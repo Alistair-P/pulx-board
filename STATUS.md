@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 28 Nov 2026 09:05, by the overseer
+Updated: 28 Nov 2026 17:50, by the dispatcher
 
 ## Overnight (27 Nov 22:35 to 28 Nov 09:05)
 - **Nothing moved.** No session has reported since merge at 21:23. #15 (D66 stage 2), #13 (the max
@@ -21,7 +21,8 @@ Updated: 28 Nov 2026 09:05, by the overseer
 - **#11**: `sbatch slurm/submit_targets18_ngc1313.sh` from wt_mt
   (/cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mt; the X-2 swap; 2 CPUs, 16 h, cap 32 core-h,
   about 1-2 expected from the pilot). The pilot passed. Still waiting (report 18:34).
-- **#44**: the D39 pilot sbatch from its confirm46d worktree (cap 6 core-h, about 2-4 expected). Then
+- **#44** (window 44): `sbatch slurm/submit_confirm46d.sh pilot` in wt_confirm46d (the D39 pilot,
+  8 draws, 4 CPUs x 1:30, cap 6 core-h billed, about 2-4 expected). Still waiting (report 16:33). Then
   the full confirming run, if within 110 core-h.
 - **#13**: DEFERRED by Alistair (27 Nov 19:50): no c13 golden until D63 is on main. (The ask was
   `sbatch slurm/submit_golden_c13_{syn,real,orbit,window}.sh` from wt_cert13, about 17.5 billed core-h.)
@@ -35,29 +36,36 @@ Updated: 28 Nov 2026 09:05, by the overseer
 3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
-- #44: instruction 15 (18:03) unread. It is most likely stopped at the D39 pilot's terminal ask,
-  which board_watch rightly leaves alone. longpext, and so figidx46, wait on it.
+- #15 (seq 14, 15.5): D63 stage 2 built on d63 f6f01a0 (suite 840/0/3), 22 of 106 targets selected,
+  not queued. Four NEEDS YOU, three addressed to Alistair: (1) the "ratio >= 1 within 25\"" criterion
+  has no batch-1 member: add M82 X-2 epochs or NGC 5907 0795712601, or drop it; (2) replace
+  0150280101 in the controls with the next seeded ObsID?; (3) move the M82-X2 src to X-2's own
+  position (params.conf); (4) approve the harness and validation run, about 25-65 billed core-h
+  (may exceed 50). Files 125,488.
+- merge: its idle report (16:03) predates #44 queueing longpext (16:33). It may need telling that
+  longpext is queued, then figidx46 (no plan step covers this).
+- #13 (seq 4, 13.4 held): max rule coded, union check 2 -> 2 confirmed, suite 827/0/5, cert13
+  re-queued at 325eb1b. FYI: its queue line's auto "manifest:" field names only survey_pipeline.py
+  (queue set can't change it); the golden field names both modules. It also chmod'ed the new
+  rf_direct_136ks.json to 444 and back to 644 at once.
 - #38 hasn't posted its rebuild report (instruction 3, sent 26 Nov 18:01). Its next step waits for
   D63 anyway.
-- #13: instruction 4 unanswered for 9.3 h (sent 27 Nov 22:30).
-- #15: instruction 14 unanswered for 9.3 h (sent 27 Nov 22:30).
-- merge: instruction 12 unanswered for 9.3 h (sent 27 Nov 22:30).
 
 ## Items
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | idle | pickfix and #41 addendum merged (main e68c2fb, 829/0/3); no ready entries; figidx46 waits for longpext, cert13 for golden | 27 Nov 21:23 |
+| merge | merge session | root tree | high | idle | read D65/D66; nothing ready at 16:03; longpext now queued (then figidx46); D63 + cert13 one trial merge and golden later | 28 Nov 16:03 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | needs-you | batch 1 prepared, not run; targets18 on main (6dd6232); swap sbatch at Alistair's terminal; tag runs wait for D63 | 27 Nov 18:34 |
-| 13 | certificate | wt_cert13 | high | told | cert13 queued (173fd0e); D65 golden after D63; D66: code the max rule, re-queue | 27 Nov 18:24 |
-| 15 | survey intake | wt_intake15 | medium | told | regfix on main; D63 stage 1 done; D66: build stage 2 (neighbour fields), then validation | 27 Nov 18:40 |
+| 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | D63 stage 2 built on d63 f6f01a0 (840/0/3), 22 targets selected; validation questions for Alistair; ~25-65 core-h | 28 Nov 16:45 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | waiting | policy27 on main (077a2eb); waits for C1–C4 | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | ? | rebuild instruction 3 (18:01) not yet picked up; needs a nudge | 26 Nov 17:06 |
 | 41 | quota and packing | root tree | medium | settled | tmp/ cleared, quota 121,644; addendum 2818a4f on main (e68c2fb) | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | coverage questions answered; 2 OPEN markers left | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | figidx46 queued; told to queue longpext; D39 pilot at Alistair's terminal | 27 Nov 17:53 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | longpext queued (main merged, 829/0/3); figidx46 depends on it; D39 pilot at Alistair's terminal | 28 Nov 16:33 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
