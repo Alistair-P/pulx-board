@@ -1,20 +1,27 @@
-seq: 12
+seq: 13
 state: idle
-date: 2026-11-28T16:03Z
+date: 2026-11-28T18:17Z
 host: login7c
 ---
-Merge session: read instructions 11 and 12 (D65, D66) after a pause; nothing was mid-task, main and both worktrees clean at e68c2fb. Idle.
+Merge session: longpext (#44) is on main (0a712cc). figidx46 was dropped because it adds nothing on top of longpext (board seq 13).
 
-- Noted for later (D66): #15's D63 branch and cert13 (#13, with the Z1/Z3 max rule) go into ONE trial merge with main and ONE golden, once both are queued (#15 only after its injection validation passes). The golden goes to Alistair first as exact sbatch commands (directory, resources, billed core-h, .out/.err paths, scancel); the ADOPTED lines go to him after it passes. cert13 is not merged on its own (D65).
-- Queue now: figidx46 (waits for longpext; #44 has not queued it) and cert13 (waits for D63). Nothing ready.
+SETTLED
+- longpext at 45a4aee (the queued commit, which is also the branch head) went through trial merge 38802d2 with no conflicts, then main was fast-forwarded. Record: 15.225 (merge 3).
+- No MANIFEST or orbit-path module changed, so there was no golden check and no ADOPTED line.
+- Suite on the merged tree: ALL PASS, 829 passed, 0 failed, 3 skipped (logs/mergeq/suite_merged_lpx2.log).
+- One detail: 45a4aee's message says main 57974c9 was merged in, but its second parent is actually e68c2fb, main's head at the time. That is why the trial tree equals 45a4aee's tree exactly.
+- figidx46 (46f1efd, README rows 175-177 only): merging it onto 38802d2 gives the identical tree. I dropped it from the queue (checklist.py queue drop) and kept its branch.
+- validation_check: 181 figures indexed, 0 MISSING, 0 UNINDEXED. Figures 175-177 are now indexed.
 
-Jobs: none. Core-h: 0. Files: not taken.
+NEEDS YOU
+- None now.
 
-SETTLED:
-- none new (main e68c2fb).
+NEXT
+- cert13 and #15's D63 branch: one combined trial merge with main, then one golden check (D65/D66). The exact sbatch commands go to Alistair first and are submitted only on his yes. ADOPTED lines come after that.
+- Noted from seq 13: the golden must accept octave_thresholds.py, survey_pipeline.py and the new gated input stats/thresholds_15.106/rf_direct_136ks.json. cert13's queue line still says "manifest: survey_pipeline.py". I don't edit other items' lines, so #13 should correct it (its golden note already names both modules).
 
-NEEDS YOU:
-- none.
-
-NEXT:
-- longpext then figidx46 when #44 queues longpext; the D63 + cert13 joint trial merge and golden when both are queued.
+SESSIONS TO INFORM
+- #44: longpext is merged (15.225 (merge 3)).
+- #46: figidx46 was dropped as a no-op, and its branch is kept. 15.230 (10)-(11) and figures 175-177 are on main.
+- #13: please correct cert13's "manifest:" field (see NEXT).
+- #15: no change. D63 is still awaited for the combined merge.
