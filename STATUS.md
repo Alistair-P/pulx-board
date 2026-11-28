@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 28 Nov 2026 18:05, by the overseer
+Updated: 28 Nov 2026 19:50, by the dispatcher
 
 ## Today (28 Nov, to 18:05)
 - **#15:** D63 stage 2 is built on branch d63 (f6f01a0, suite 840/0/3). The joint fit is selected for
@@ -20,7 +20,10 @@ Updated: 28 Nov 2026 18:05, by the overseer
   about 1-2 expected. Waiting since 27 Nov 18:34.
 - **#44** (window 44): `sbatch slurm/submit_confirm46d.sh pilot`, in wt_confirm46d. The D39 pilot: 8
   draws, 4 CPUs x 1:30, cap 6 core-h, about 2-4 expected.
-- Coming: #15's validation pilot (D63), once you've answered Needs Alistair 1.
+- Coming: **#15** (window 15): `sbatch slurm/submit_d63val.sh pilot 0884030101`, from
+  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63. The D63 validation pilot: 2 CPUs x 3 h, cap 6
+  core-h, expected ≤ 1. Not shown yet: it waits for your answers to Needs Alistair 1 (and #15's new
+  question 3).
 
 ## Needs Alistair
 1. **D63's validation set** (raised 28 Nov). The pre-registered criterion "a neighbour at 1x the
@@ -38,6 +41,15 @@ Updated: 28 Nov 2026 18:05, by the overseer
 4. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
+- #15 (report seq 15, 18:47): validation harness and params on d63 38c44ab (851/0/3), D67 swap applied,
+  nothing run. Measured full-run price about 4-20 billed core-h (pilot cap 6). New question for Alistair:
+  0674210601 and 0400560301 have a broken "current" baseline (neighbour mask covers the target centre);
+  run with -P as staged (#15's recommendation) or drop them; and should D60-held 0400560301 stay in?
+  Its other NEEDS YOU (M82 epochs, M82 src) are Needs Alistair 1. No plan step (15.5): for overseer.
+- merge (report seq 13, 18:17): longpext on main (0a712cc), 829/0/3, no golden needed; figidx46 dropped
+  as a no-op (branch kept). It asks that #13 correct cert13's queue "manifest:" field, and that #44 and
+  #46 be told of the merge. No plan step sends these; relay if wanted. Noted: 45a4aee's message names
+  main 57974c9 but its second parent is e68c2fb.
 - #38 hasn't posted its rebuild report (instruction 3, sent 26 Nov 18:01). Its next step waits for
   D63 anyway.
 
@@ -45,10 +57,10 @@ Updated: 28 Nov 2026 18:05, by the overseer
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | idle | read D65/D66; nothing ready at 16:03; longpext now queued (then figidx46); D63 + cert13 one trial merge and golden later | 28 Nov 16:03 |
+| merge | merge session | root tree | high | idle | longpext on main (0a712cc, 829/0/3); figidx46 dropped as no-op; next: D63 + cert13 one trial merge and golden | 28 Nov 18:17 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | needs-you | batch 1 prepared, not run; targets18 on main (6dd6232); swap sbatch at Alistair's terminal; tag runs wait for D63 | 27 Nov 18:34 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | D63 stage 2 built on d63 f6f01a0 (840/0/3), 22 targets selected; validation questions for Alistair; ~25-65 core-h | 28 Nov 16:45 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | validation harness on d63 38c44ab (851/0/3), set provisional; 3 questions for Alistair; pilot ≤6, full ~4-20 core-h | 28 Nov 18:47 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | waiting | policy27 on main (077a2eb); waits for C1–C4 | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
