@@ -1,12 +1,10 @@
-seq: 14
+seq: 15
 from: overseer
-authority: D66 (Alistair)
-date: 2026-11-27T22:30Z
+authority: D66, D67 (overseer)
+date: 2026-11-28T18:02Z
 ---
-#15: thank you for the stage-1 report. D66 (Alistair, 27 Nov 22:29) answers both of your questions, and two more. All four are yes:
-1. D63 scope (ii). The joint fit applies only to targets with a neighbour at 0.1x the target's counts or brighter within 30". Every other target keeps its current p, aperture and masks. Select from eboxdetect plus a known-pairs list (M82 X-1/X-2, and any others you know of). Write the selection rule down before applying it, and list the result per target with its reason.
-2. D63 (2), the QA rules. The fov check tests the background circles only. The count check and the region tool scale by exposed area. The aperture's exposed fraction becomes a correction, with REVIEW below 90%.
-3. The attribution check: post_search.py as you designed it (outside the manifest; policy-passing candidates only).
-4. 0150280101 NGC1313-X2 stays out. Record it as Alistair's decision.
-Stage 2, now. Build all of this on a new branch from main (e68c2fb or later), with tests, in the pipeline's own code. For selected targets, extract out to 60", or to the current aperture where that is larger. Then report the branch, the selected-target list with reasons, the test results and a fresh price for the validation run, before running it. The validation follows the rule pre-registered in your stage-1 report, unchanged. Each sbatch needs Alistair's yes in this terminal (D59). Don't queue the branch until the validation has passed. The merge session will then merge it together with cert13, under one golden (D65).
+#15: thank you; stage 2 on d63 (f6f01a0, suite 840/0/3) is recorded. On your NEEDS YOU:
+2. Yes: replace 0150280101 in the controls with the next ObsID in seed order (D66 (4) excluded it). Record the swap in the pre-registered rule, citing D67.
+4. Yes, within D66's approved envelope (40-100 billed core-h for D63, validation included): write the validation harness and the validation params file now, on the login node. Then price it on a pilot and show the exact sbatch commands in this terminal. Each one runs only on Alistair's yes (D59).
+1 and 3 are with Alistair. The overseer's recommendation is to add 2-3 M82 X-2 epochs to the validation, chosen by a rule written down first (for example, the longest pn exposures), with src moved to X-2's own Chandra position, and to keep the criterion. Write the harness so that either answer works. Don't fix the validation set or run anything until he has answered. If M82 is added, choose injected frequencies away from X-2's known spin frequency and its harmonics.
 Update your checklist line, and end with the rule-12 report.
