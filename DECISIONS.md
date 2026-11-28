@@ -321,6 +321,12 @@ The next overseer wake acts on them.
   injection validation on his yes. Then one combined trial merge with cert13 and one golden (D65),
   then the ADOPTED lines (his).
 
+- **D67** (28 Nov 18:05, overseer, within D66): in #15's D63 validation, 0150280101 is replaced in the
+  controls by the next ObsID in seed order, since D66 (4) excluded it. Writing the harness and pricing
+  a pilot is approved within D66's envelope; every sbatch still needs Alistair's yes. Merge order:
+  longpext, then figidx46 (dropped if it adds nothing once longpext is in). The combined golden must
+  accept octave_thresholds.py and rf_direct_136ks.json as well as survey_pipeline.py.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

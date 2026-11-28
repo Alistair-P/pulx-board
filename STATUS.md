@@ -1,53 +1,43 @@
 # PULX status
 
-Updated: 28 Nov 2026 17:50, by the dispatcher
+Updated: 28 Nov 2026 18:05, by the overseer
 
-## Overnight (27 Nov 22:35 to 28 Nov 09:05)
-- **Nothing moved.** No session has reported since merge at 21:23. #15 (D66 stage 2), #13 (the max
-  rule) and merge (the combined-golden plan) haven't read their 22:30 instructions. Please check
-  their windows (`pulx`, then Ctrl-b w) and the watch window's log (~/pulx-board/.local/watch.log).
-  If a window is idle, paste: `bash ~/pulx-board/board.sh show <ID>`, carry it out, then restart the
-  board wait.
-- **Waiting at your terminals** (the only two asks; nothing is on Slurm):
-  - **#11** (window 11): `sbatch slurm/submit_targets18_ngc1313.sh`, from
-    /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mt. The X-2 swap: 2 CPUs, 16 h, cap 32 core-h,
-    about 1-2 expected.
-  - **#44** (window 44): the D39 pilot sbatch shown in its terminal, from its confirm46d worktree. Cap
-    6 core-h, about 2-4 expected. After it, #44 queues longpext, which unblocks the merge queue.
-- **State:** main e68c2fb, suite 829/0/3. Files 121,644. D63/D66 is next: #15 builds and validates,
-  then one combined golden with cert13 (D65).
+## Today (28 Nov, to 18:05)
+- **#15:** D63 stage 2 is built on branch d63 (f6f01a0, suite 840/0/3). The joint fit is selected for
+  22 of 106 targets: 6 by neighbour, plus the 16 M82 X-2 epochs as a known pair. Unselected targets'
+  p is bit-identical (tested). The QA area rules and post_search.py are in. The validation costs about
+  25-65 billed core-h and about 1 day. Two questions for you (Needs Alistair 1).
+- **#13:** the max rule is coded (6849f7c). Thresholds only rise: at 122 ks by up to +2.26 (Z1) and
+  +2.15 (Z3); at 136 ks by up to +1.71 and +1.61. The union check stays 2, so its PASS stands.
+  cert13 is re-queued at 325eb1b for the combined merge.
+- **#44:** longpext is queued (no pipeline code, suite 829/0/3). The merge session is told to take it,
+  then figidx46.
+- **Overnight:** nothing on Slurm. merge takes longpext; #15 writes the validation harness.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#11**: `sbatch slurm/submit_targets18_ngc1313.sh` from wt_mt
-  (/cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mt; the X-2 swap; 2 CPUs, 16 h, cap 32 core-h,
-  about 1-2 expected from the pilot). The pilot passed. Still waiting (report 18:34).
-- **#44** (window 44): `sbatch slurm/submit_confirm46d.sh pilot` in wt_confirm46d (the D39 pilot,
-  8 draws, 4 CPUs x 1:30, cap 6 core-h billed, about 2-4 expected). Still waiting (report 16:33). Then
-  the full confirming run, if within 110 core-h.
-- **#13**: DEFERRED by Alistair (27 Nov 19:50): no c13 golden until D63 is on main. (The ask was
-  `sbatch slurm/submit_golden_c13_{syn,real,orbit,window}.sh` from wt_cert13, about 17.5 billed core-h.)
-- Done today: (d) on main; #11's pilot and folders; #15's two reruns; #41's 11 retirements.
+- **#11** (window 11): `sbatch slurm/submit_targets18_ngc1313.sh`, from
+  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mt. The X-2 swap: 2 CPUs, 16 h, cap 32 core-h,
+  about 1-2 expected. Waiting since 27 Nov 18:34.
+- **#44** (window 44): `sbatch slurm/submit_confirm46d.sh pilot`, in wt_confirm46d. The D39 pilot: 8
+  draws, 4 CPUs x 1:30, cap 6 core-h, about 2-4 expected.
+- Coming: #15's validation pilot (D63), once you've answered Needs Alistair 1.
 
 ## Needs Alistair
-1. **Batch 1's #17 review**: the gallery stats/region_review_gallery/ (9 FAIL, 4 REVIEW, 37 PASS, 1 held,
+1. **D63's validation set** (raised 28 Nov). The pre-registered criterion "a neighbour at 1x the
+   target or brighter, within 25", improves by 5% or more" has no member in batch 1. (a) Add 2-3 M82
+   X-2 epochs, chosen by a written rule, and keep the criterion. (b) Drop the criterion. Linked: should
+   the M82 X-2 sections' src move from the X-1+X-2 blend to X-2's own Chandra position (a params.conf
+   change)? All 16 M82 X-2 epochs are selected for D63, and a joint fit centred on the blend can't
+   separate X-1 from X-2. Overseer's recommendation: (a), plus the src move. The X-1/X-2 pair is the
+   case the joint fit exists for, while NGC 5907's neighbour (28.9") is outside 25". Cost: a few
+   more sections, at 1-3 core-h each.
+2. **Batch 1's #17 review**: the gallery stats/region_review_gallery/ (9 FAIL, 4 REVIEW, 37 PASS, 1 held,
    3 unchecked), with verdicts and light curves. Also #18's 20 D48 PNGs in stats/targets18/d48_review/png/.
-2. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
+3. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
    that ObsID isn't searched.
-3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
+4. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
-- #15 (seq 14, 15.5): D63 stage 2 built on d63 f6f01a0 (suite 840/0/3), 22 of 106 targets selected,
-  not queued. Four NEEDS YOU, three addressed to Alistair: (1) the "ratio >= 1 within 25\"" criterion
-  has no batch-1 member: add M82 X-2 epochs or NGC 5907 0795712601, or drop it; (2) replace
-  0150280101 in the controls with the next seeded ObsID?; (3) move the M82-X2 src to X-2's own
-  position (params.conf); (4) approve the harness and validation run, about 25-65 billed core-h
-  (may exceed 50). Files 125,488.
-- merge: its idle report (16:03) predates #44 queueing longpext (16:33). It may need telling that
-  longpext is queued, then figidx46 (no plan step covers this).
-- #13 (seq 4, 13.4 held): max rule coded, union check 2 -> 2 confirmed, suite 827/0/5, cert13
-  re-queued at 325eb1b. FYI: its queue line's auto "manifest:" field names only survey_pipeline.py
-  (queue set can't change it); the golden field names both modules. It also chmod'ed the new
-  rf_direct_136ks.json to 444 and back to 644 at once.
 - #38 hasn't posted its rebuild report (instruction 3, sent 26 Nov 18:01). Its next step waits for
   D63 anyway.
 

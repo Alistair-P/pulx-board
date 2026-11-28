@@ -75,6 +75,10 @@ Keep this short. Remove items once they're settled.
 - A science change needs the step-7 second look before it goes to Alistair. D63 went without one.
 
 ### Last wake
+- 28 Nov 18:00 (scheduled). The sessions resumed about 16:00. Read #15 (stage 2 built; 4 NEEDS YOU),
+  #13 (max rule; union 2 -> 2), #44 (longpext queued) and merge (idle). Sent merge (take longpext,
+  then figidx46; golden accept list) and #15 (D67: controls swap, write the harness). Needs Alistair:
+  D63's validation set (M82). Next wake 29 Nov 09:00 (trig_01WK8SwJyKQ68Me5ZzoVrFt4).
 - 28 Nov 09:00 (scheduled). Quiet night: no reports after 21:23; #15, #13 and merge haven't read
   their 22:30 instructions. Alistair asked to check the windows. Terminal asks: #11 swap, #44 D39
   pilot. Next wake 18:00 (trig_01R7A4eAkXeMqvw6Xgx6FG1m).
