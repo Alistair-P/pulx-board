@@ -75,6 +75,9 @@ Keep this short. Remove items once they're settled.
 - A science change needs the step-7 second look before it goes to Alistair. D63 went without one.
 
 ### Last wake
+- 29 Nov 18:00 (scheduled). Routine. Earlier, with Alistair: D68 (validation set) and D69 (pair shift)
+  sent to #15 at 17:44; phone helpers added (pulx_asks.sh, pulx_bashrc.sh). Next wake 30 Nov 09:00
+  (trig_01Sf96CaC39bKkh2EE6cQ6cy).
 - 29 Nov 09:00 (scheduled). Quiet night: longpext on main, figidx46 dropped; #15's harness written
   (d63 38c44ab). Sent #15 a position check: its X-2 position is about 3.5" west of CXOM82
   J095551.1+694045. Needs Alistair 1 now has (a)-(c). merge.2 written. Next wake 18:00

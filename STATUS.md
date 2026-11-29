@@ -1,15 +1,14 @@
 # PULX status
 
-Updated: 29 Nov 2026 17:55, by the overseer
+Updated: 29 Nov 2026 18:05, by the overseer
 
-## Overnight (28 Nov 18:05 to 29 Nov 09:05)
-- **merge:** longpext is on main (0a712cc), suite 829/0/3. figidx46 was dropped as a no-op. The queue
-  now holds only cert13, which waits for D63.
-- **#15:** the D63 validation harness is written and tested (d63 38c44ab, suite 851/0/3), with nothing
-  run. Measured price: pilot 6 core-h at most, full run about 4-20. It waits for your answers
-  (Needs Alistair 1). The overseer asked #15 to check X-2's position: the one it found is about 3.5"
-  west of X-2's Chandra designation.
-- **Waiting at your terminals:** the same two as yesterday, plus #15's pilot once you've answered.
+## Today (29 Nov, to 18:05)
+- **#15:** X-2's position is corrected to CSC 2.1 (2CXO J095550.9+694045). Today's src sits 1.3-6.5"
+  from it. D68 (your yes to all 3) and D69 (a shared astrometric shift for the X-1/X-2 pair) were sent
+  at 17:44. #15 adds the shift fit, regenerates the set, then shows the validation pilot for your yes.
+- **Phone approvals:** `pulx asks` and `pulx <window>` are on the board (pulx_asks.sh,
+  pulx_bashrc.sh). Install once with the commands in the conversation (29 Nov 17:55).
+- **Nothing else moved.** main e68c2fb, plus longpext (0a712cc). Nothing on Slurm.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#11** (window 11): `sbatch slurm/submit_targets18_ngc1313.sh`, from
