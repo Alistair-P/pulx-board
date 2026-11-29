@@ -75,6 +75,10 @@ Keep this short. Remove items once they're settled.
 - A science change needs the step-7 second look before it goes to Alistair. D63 went without one.
 
 ### Last wake
+- 29 Nov 09:00 (scheduled). Quiet night: longpext on main, figidx46 dropped; #15's harness written
+  (d63 38c44ab). Sent #15 a position check: its X-2 position is about 3.5" west of CXOM82
+  J095551.1+694045. Needs Alistair 1 now has (a)-(c). merge.2 written. Next wake 18:00
+  (trig_01QNPYvZC5f5FDAPvXmgZ8xn).
 - 28 Nov 18:00 (scheduled). The sessions resumed about 16:00. Read #15 (stage 2 built; 4 NEEDS YOU),
   #13 (max rule; union 2 -> 2), #44 (longpext queued) and merge (idle). Sent merge (take longpext,
   then figidx46; golden accept list) and #15 (D67: controls swap, write the harness). Needs Alistair:

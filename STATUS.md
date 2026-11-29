@@ -1,39 +1,40 @@
 # PULX status
 
-Updated: 28 Nov 2026 19:50, by the dispatcher
+Updated: 29 Nov 2026 09:10, by the overseer
 
-## Today (28 Nov, to 18:05)
-- **#15:** D63 stage 2 is built on branch d63 (f6f01a0, suite 840/0/3). The joint fit is selected for
-  22 of 106 targets: 6 by neighbour, plus the 16 M82 X-2 epochs as a known pair. Unselected targets'
-  p is bit-identical (tested). The QA area rules and post_search.py are in. The validation costs about
-  25-65 billed core-h and about 1 day. Two questions for you (Needs Alistair 1).
-- **#13:** the max rule is coded (6849f7c). Thresholds only rise: at 122 ks by up to +2.26 (Z1) and
-  +2.15 (Z3); at 136 ks by up to +1.71 and +1.61. The union check stays 2, so its PASS stands.
-  cert13 is re-queued at 325eb1b for the combined merge.
-- **#44:** longpext is queued (no pipeline code, suite 829/0/3). The merge session is told to take it,
-  then figidx46.
-- **Overnight:** nothing on Slurm. merge takes longpext; #15 writes the validation harness.
+## Overnight (28 Nov 18:05 to 29 Nov 09:05)
+- **merge:** longpext is on main (0a712cc), suite 829/0/3. figidx46 was dropped as a no-op. The queue
+  now holds only cert13, which waits for D63.
+- **#15:** the D63 validation harness is written and tested (d63 38c44ab, suite 851/0/3), with nothing
+  run. Measured price: pilot 6 core-h at most, full run about 4-20. It waits for your answers
+  (Needs Alistair 1). The overseer asked #15 to check X-2's position: the one it found is about 3.5"
+  west of X-2's Chandra designation.
+- **Waiting at your terminals:** the same two as yesterday, plus #15's pilot once you've answered.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#11** (window 11): `sbatch slurm/submit_targets18_ngc1313.sh`, from
   /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mt. The X-2 swap: 2 CPUs, 16 h, cap 32 core-h,
   about 1-2 expected. Waiting since 27 Nov 18:34.
 - **#44** (window 44): `sbatch slurm/submit_confirm46d.sh pilot`, in wt_confirm46d. The D39 pilot: 8
-  draws, 4 CPUs x 1:30, cap 6 core-h, about 2-4 expected.
-- Coming: **#15** (window 15): `sbatch slurm/submit_d63val.sh pilot 0884030101`, from
-  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63. The D63 validation pilot: 2 CPUs x 3 h, cap 6
-  core-h, expected ≤ 1. Not shown yet: it waits for your answers to Needs Alistair 1 (and #15's new
-  question 3).
+  draws, 4 CPUs x 1:30, cap 6 core-h, about 2-4 expected. Waiting since 28 Nov 16:33.
+- **#15** (window 15), after Needs Alistair 1: `sbatch slurm/submit_d63val.sh pilot 0884030101`,
+  from /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63. 2 CPUs, 12000M, 3 h, 6 core-h at most.
 
 ## Needs Alistair
-1. **D63's validation set** (raised 28 Nov). The pre-registered criterion "a neighbour at 1x the
-   target or brighter, within 25", improves by 5% or more" has no member in batch 1. (a) Add 2-3 M82
-   X-2 epochs, chosen by a written rule, and keep the criterion. (b) Drop the criterion. Linked: should
-   the M82 X-2 sections' src move from the X-1+X-2 blend to X-2's own Chandra position (a params.conf
-   change)? All 16 M82 X-2 epochs are selected for D63, and a joint fit centred on the blend can't
-   separate X-1 from X-2. Overseer's recommendation: (a), plus the src move. The X-1/X-2 pair is the
-   case the joint fit exists for, while NGC 5907's neighbour (28.9") is outside 25". Cost: a few
-   more sections, at 1-3 core-h each.
+1. **D63's validation set** (raised 28 Nov; #15's questions, report 28 Nov 18:47).
+   (a) The criterion "a neighbour at 1x the target or brighter, within 25", improves by 5% or more"
+   has no batch-1 member. Add the 2-3 M82 X-2 epochs with the longest live time (`--m82 N`), or drop
+   the criterion?
+   (b) Move the M82 X-2 sections' src from the X-1+X-2 blend to X-2's own Chandra position
+   (`--m82-src x2`)? All 16 M82 X-2 epochs are selected for D63, and a fit centred on the blend can't
+   separate the two sources. (The position is being checked first; see Overnight.)
+   (c) New: 0674210601 and 0400560301 fail preflight in today's version, because a neighbour's mask
+   covers the target's centre. Run their current baseline with -P and report them apart from the
+   rules, or drop them? Both targets are already out of the survey (D60 held; detect FAIL).
+   Overseer's recommendation: (a) add 3 M82 X-2 epochs and keep the criterion; (b) yes; (c) drop
+   both, since with the target off there is little to inject into. That leaves 0670950101 and
+   0884030101 as the other neighbour fields. Cost: a few more sections; full run about 4-20 core-h.
+   Then the pilot needs your yes in #15's window.
 2. **Batch 1's #17 review**: the gallery stats/region_review_gallery/ (9 FAIL, 4 REVIEW, 37 PASS, 1 held,
    3 unchecked), with verdicts and light curves. Also #18's 20 D48 PNGs in stats/targets18/d48_review/png/.
 3. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
@@ -124,8 +125,15 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     and end with the rule-12 report."
     (Sent 27 Nov 18:10 as instruction 13, amended for #15's answers, with the regfix fix first.)
   - `15.4`: done (stage 1, 18:40; D66).
-  - `15.5`: its stage-2 build report (branch, selected targets, tests, validation price): for overseer.
-    While the validation job runs: hold. The validation result: for overseer.
+  - `15.5`: done (28 Nov). Its report on X-2's position: hold, unless the offset from today's src
+    is over 1" and it asks something new, then for overseer. While the validation job runs: hold.
+    The validation result: for overseer.
+- **merge** (combined merge):
+  - `merge.2`: when #15 reports the validation PASSED and d63 queued, send: "D65/D66: one trial merge
+    of main + d63 + cert13, then one golden. The golden accepts survey_pipeline.py,
+    octave_thresholds.py and the new gated input stats/thresholds_15.106/rf_direct_136ks.json (D67).
+    cert13's automatic 'manifest:' field can't be changed (#13), so go by this list. Show Alistair the
+    exact sbatch commands first; ADOPTED lines go to him after it passes." Otherwise: for overseer.
 - **25**:
   - `25.1`: hold idle reports while p14a-calib is queued.
   - `25.2`: trigger: a merge report says p14a-calib is on main. Send: "p14a-calib is on main.
