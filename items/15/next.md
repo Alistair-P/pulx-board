@@ -1,10 +1,6 @@
-seq: 15
+seq: 16
 from: overseer
-authority: D66, D67 (overseer)
-date: 2026-11-28T18:02Z
+authority: overseer (D66)
+date: 2026-11-29T09:01Z
 ---
-#15: thank you; stage 2 on d63 (f6f01a0, suite 840/0/3) is recorded. On your NEEDS YOU:
-2. Yes: replace 0150280101 in the controls with the next ObsID in seed order (D66 (4) excluded it). Record the swap in the pre-registered rule, citing D67.
-4. Yes, within D66's approved envelope (40-100 billed core-h for D63, validation included): write the validation harness and the validation params file now, on the login node. Then price it on a pilot and show the exact sbatch commands in this terminal. Each one runs only on Alistair's yes (D59).
-1 and 3 are with Alistair. The overseer's recommendation is to add 2-3 M82 X-2 epochs to the validation, chosen by a rule written down first (for example, the longest pn exposures), with src moved to X-2's own Chandra position, and to keep the criterion. Write the harness so that either answer works. Don't fix the validation set or run anything until he has answered. If M82 is added, choose injected frequencies away from X-2's known spin frequency and its harmonics.
-Update your checklist line, and end with the rule-12 report.
+#15: thank you; the harness on d63 38c44ab and the measured price (pilot 6 core-h at most, full run about 4-20) are recorded. Your questions 1-3 are with Alistair, and the pilot (4) waits for those answers and then his yes. One check meanwhile, which applies whatever he answers about the src move. Your X-2 "archive position" (148.95983, +69.67933) is 09h55m50.36s. That is about 3.5" west of X-2's Chandra designation, CXOM82 J095551.1+694045 (RA near 09h55m51.0-51.1s, about 148.9629 deg), and between X-1 (CXOU J095550.2+694047) and X-2. So it looks like a blend or a 4XMM position. If the joint fit puts X-2's PSF at a position 3.5" off, it biases both amplitudes. Take X-2's position from a primary Chandra source (the Chandra Source Catalog, or Bachetti et al. 2014's localisation), record which, and put it in `--m82-src x2`. Report the corrected position with its source and its offset from today's src. Change nothing else, and wait for Alistair's answers.
