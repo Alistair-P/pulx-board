@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 29 Nov 2026 09:47, by the dispatcher
+Updated: 29 Nov 2026 17:55, by the overseer
 
 ## Overnight (28 Nov 18:05 to 29 Nov 09:05)
 - **merge:** longpext is on main (0a712cc), suite 829/0/3. figidx46 was dropped as a no-op. The queue
@@ -17,29 +17,15 @@ Updated: 29 Nov 2026 09:47, by the dispatcher
   about 1-2 expected. Waiting since 27 Nov 18:34.
 - **#44** (window 44): `sbatch slurm/submit_confirm46d.sh pilot`, in wt_confirm46d. The D39 pilot: 8
   draws, 4 CPUs x 1:30, cap 6 core-h, about 2-4 expected. Waiting since 28 Nov 16:33.
-- **#15** (window 15), after Needs Alistair 1: `sbatch slurm/submit_d63val.sh pilot 0884030101`,
+- **#15** (window 15), coming after D68/D69: `sbatch slurm/submit_d63val.sh pilot 0884030101`,
   from /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63. 2 CPUs, 12000M, 3 h, 6 core-h at most.
 
 ## Needs Alistair
-1. **D63's validation set** (raised 28 Nov; #15's questions, report 28 Nov 18:47).
-   (a) The criterion "a neighbour at 1x the target or brighter, within 25", improves by 5% or more"
-   has no batch-1 member. Add the 2-3 M82 X-2 epochs with the longest live time (`--m82 N`), or drop
-   the criterion?
-   (b) Move the M82 X-2 sections' src from the X-1+X-2 blend to X-2's own Chandra position
-   (`--m82-src x2`)? All 16 M82 X-2 epochs are selected for D63, and a fit centred on the blend can't
-   separate the two sources. (The position is being checked first; see Overnight.)
-   (c) New: 0674210601 and 0400560301 fail preflight in today's version, because a neighbour's mask
-   covers the target's centre. Run their current baseline with -P and report them apart from the
-   rules, or drop them? Both targets are already out of the survey (D60 held; detect FAIL).
-   Overseer's recommendation: (a) add 3 M82 X-2 epochs and keep the criterion; (b) yes; (c) drop
-   both, since with the target off there is little to inject into. That leaves 0670950101 and
-   0884030101 as the other neighbour fields. Cost: a few more sections; full run about 4-20 core-h.
-   Then the pilot needs your yes in #15's window.
-2. **Batch 1's #17 review**: the gallery stats/region_review_gallery/ (9 FAIL, 4 REVIEW, 37 PASS, 1 held,
+1. **Batch 1's #17 review**: the gallery stats/region_review_gallery/ (9 FAIL, 4 REVIEW, 37 PASS, 1 held,
    3 unchecked), with verdicts and light curves. Also #18's 20 D48 PNGs in stats/targets18/d48_review/png/.
-3. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
+2. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
    that ObsID isn't searched.
-4. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
+3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
 - #15 (report seq 15, 18:47): validation harness and params on d63 38c44ab (851/0/3), D67 swap applied,

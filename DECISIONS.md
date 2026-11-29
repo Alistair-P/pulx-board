@@ -18,6 +18,7 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 29 Nov 17:42: "Yes to all 3" (D68), and asked how to approve jobs from his phone.
 - 27 Nov 22:29: "Yes to all 4" (D66).
 - 27 Nov 19:50, in the dispatcher's session, on #13's golden: "Let's wait until D63 is in then." (D65)
 - 27 Nov 16:59: "go ahead with the changes" after the labelled-photon study (D63). Read as v1.0,
@@ -326,6 +327,15 @@ The next overseer wake acts on them.
   a pilot is approved within D66's envelope; every sbatch still needs Alistair's yes. Merge order:
   longpext, then figidx46 (dropped if it adds nothing once longpext is in). The combined golden must
   accept octave_thresholds.py and rf_direct_136ks.json as well as survey_pipeline.py.
+
+- **D68** (29 Nov 17:42, Alistair), on D63's validation set: (a) add the 3 M82 X-2 epochs with the
+  longest live time (0206080101, 0560590301, 0932391001) and keep the bright-field criterion; (b) move
+  the M82 X-2 src to X-2's own Chandra position (CSC 2.1, 2CXO J095550.9+694045), in the validation
+  and in all 16 production M82 X-2 sections on d63; (c) drop 0674210601 and 0400560301 from the
+  validation (preflight fails in today's version, and both targets are out of the survey).
+- **D69** (29 Nov 17:50, overseer, within D63): for KNOWN_PAIRS, the joint fit also fits a common
+  astrometric shift (one dx, dy for both sources, separation fixed from Chandra, grid within +-3").
+  XMM's 1-2" pointing errors are a third of the X-1/X-2 separation.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
