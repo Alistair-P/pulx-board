@@ -20,7 +20,7 @@ A report that would need any of these points to a file path on COSMA instead.
 | heartbeat/* | `board.sh beat` |
 | STATUS.md, DIGEST.md | the dispatcher and the overseer |
 | BRIEF.md, POLICY.md, DISPATCHER.md, OVERSEER.md, DECISIONS.md, RULE15.md | the overseer (Alistair's answers go in DECISIONS.md too) |
-| board.sh, CLAUDE.md, .claude/ | the overseer, with Alistair's agreement |
+| board.sh, board_watch.sh, pulx_asks.sh, pulx_bashrc.sh, CLAUDE.md, .claude/ | the overseer, with Alistair's agreement |
 | studies/* | the overseer. Sessions read them and run them only from outside the board clone |
 
 Use `board.sh` for every message. Never edit report.md or next.md by hand.
