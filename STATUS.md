@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 29 Nov 2026 09:10, by the overseer
+Updated: 29 Nov 2026 09:47, by the dispatcher
 
 ## Overnight (28 Nov 18:05 to 29 Nov 09:05)
 - **merge:** longpext is on main (0a712cc), suite 829/0/3. figidx46 was dropped as a no-op. The queue
@@ -61,7 +61,7 @@ Updated: 29 Nov 2026 09:10, by the overseer
 | merge | merge session | root tree | high | idle | longpext on main (0a712cc, 829/0/3); figidx46 dropped as no-op; next: D63 + cert13 one trial merge and golden | 28 Nov 18:17 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | needs-you | batch 1 prepared, not run; targets18 on main (6dd6232); swap sbatch at Alistair's terminal; tag runs wait for D63 | 27 Nov 18:34 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | validation harness on d63 38c44ab (851/0/3), set provisional; 3 questions for Alistair; pilot ≤6, full ~4-20 core-h | 28 Nov 18:47 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | X-2 position corrected to CSC 2.1 2CXO J095550.9+694045 for --m82-src x2 (d63 b2bcf24); today's src 1.25-6.54" off (median 3.37"); still waits on Needs Alistair 1; pilot ≤6, full ~4-20 core-h | 29 Nov 09:09 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | waiting | policy27 on main (077a2eb); waits for C1–C4 | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
