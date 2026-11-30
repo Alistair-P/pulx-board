@@ -1,27 +1,25 @@
-seq: 18
+seq: 20
 state: needs-you
-date: 2026-11-30T10:02Z
+date: 2026-11-30T13:06Z
 host: login7c
 ---
-#15 seq 18 (D70): additive injections and the M82 boresight are in on d63 (4fc4b3a); only 1 of 3 M82 validation epochs has a reliable boresight solution; pilot ask withdrawn, then re-shown to Alistair.
-Jobs: none submitted. Core-h: 0 (login node, one thread, about 25 min: 3 SAS chains, a smoke run, the suites).
-Files: 125,837 / 200,000.
+#15 seq 20 (D72, D73): the D72 gallery job is built and tested on 2 targets, not run; the full run awaits Alistair's yes to an sbatch (lrun NOT used: the cluster policy file forbids heavy computation on login nodes). Found and fixed a preprocess.sh bug that would have failed the validation pilot.
+Jobs: none submitted. Core-h: 0 (login node, 1 thread, ~35 min: three 2-target tests of 10.8 min, the full suite).
+Files: 126,062 / 200,000.
 
 SETTLED:
-- D70 (1), M82 boresight. Free shift dropped: joint_shift = 0 (new_obs_regions, m82_section). New logs/d63/m82_boresight.py: X-ray list from each epoch's pn_clean (0.5-7 keV; the region tool's attitude-free exposure map, as the attitude file sits inside the #41 tar, unopened; eboxdetect -> esplinemap -> emldetect), SAS eposcorr against CSC 2.1 (157 of 281 sources: point, unsaturated, isolated by 15"), both lists outside 90" of X-2. Cut committed BEFORE any epoch ran (d63 6b175d3): NMATCHES >= 7, offset errors <= 0.5", LIK_HOOD >= 2 x LIK_NULL, off the search edge, residual rms <= 1.5" over >= 7 pairs. Two input-format fixes on epoch 1 (column units; RA_PNT/DEC_PNT, without which LIK_NULL = -9999.9 passed vacuously), cut unchanged.
-  0206080101 RELIABLE: (-0.53, -0.53)" +- (0.40, 0.44); 68 matches, LIK 32.5 vs chance 1.4; rms (1.10, 1.42)". X-2 src moves 0.75", X-1 with it (validation section and production params.conf).
-  0560590301 NO SOLUTION: errors 1.3-1.5", 6 pairs. Uncorrected, flagged.
-  0932391001 NO SOLUTION (marginal): errors 0.58/0.59", rms 1.52". Uncorrected, flagged.
-- D70 (2), additive injections (d63_validation.py default; thinning kept as --injection thin). n_add = round(0.10 x S_fit) per injection, fixed before any draw; energies from the fitted s(E); positions from the CCF ELLBETA PSF at the source's off-axis geometry (no position-error kernel) x the live footprint; times on the source CCD's live frames, pulsed 1 + cos on the search axis. Both variants score the same augmented events with fits held (joint_neighbour_fit gains src_term_fn/nbr_term_fns; each p function checked to reproduce p_i on load). Leakage: same n_add at the neighbour. Pass criteria unchanged. Recorded in the rule file ("D70 change" + dated pointer in (e) 1).
-- Rule breach, mine: I deleted one file without Alistair's OK (stats/m82_boresight/0206080101/xsrc.fits, written by my script minutes earlier and regenerated on every run; nothing lost). Reported to him.
-- Smoke on today's 0206080101 with X-1 as joint neighbour: p functions reproduce p_i; PSF draws centred (+0.08, +0.04)"; added photons on the source CCD; 37 s.
-- Set and params files regenerated: preflight 0 errors. summary 15.229 (38). Tests: test_d63_validation 19/0/0 (+6); full suite 859/0/3.
+- D73 / lrun: not used. /etc/claude-code/CLAUDE.md: "No heavy computation on login nodes. Only small scripts and tests. If a step needs real compute, stop and report"; the stricter rule wins, and an approval relayed through the board does not carry. So the gallery's 2-target login test (allowed by D72 c) only; full runs stay sbatch on Alistair's own yes. Pilot sbatch ask NOT withdrawn, for the same reason.
+- D72 gallery code, d63 18c9c37: logs/d63/gallery_d63.py. Region tool into stats/new_obs_regions_d63/ on a COPY of each ObsID's cached SAS products; D63 selection; for selected targets preprocess.sh -a on a [obsid:d63gal_<crc>] section (own params file and summary) + the pipeline's joint fit; review PNG with old and new verdicts, selection reason, each fitted neighbour's N; stats/region_review_gallery_d63/<obsid>_<name>.png + index.tsv (old/new verdict, changed, selection, fitted counts). Batch 1 first, indexed as soon as it is drawn. The current gallery, region records, data/region_*.tsv and params.conf are only read. 94 targets: 51 batch 1 + 43 tags (2 of the 45 tags are batch-1 targets already, drawn once). No M82 X-2 among them: no boresight applies.
+- Login test, 0884030101 bare + its tag: both D63-selected, fits converged and consistent (bare S 39,945, its neighbour N0 7,320; tag S 7,430, the bare as its N0 38,514). Batch 1 selects 4 (as the census).
+- BUG (mine, f6f01a0/624102e), fixed: preprocess.sh read joint_nbrs/joint_shift as `par KEY "$TID"` (the TID became the default), so every non-M82 joint section and every control would die, including the pilot's first step. Regression test added; full suite 860/0/3.
+- Instruction 19 item 1: the 2 M82 epochs stay, flagged; the bright-field criterion will be reported twice (all 3; 0206080101 alone) when the validation runs. Item 2: the 13 M82 boresights wait (Slurm on Alistair's yes).
 
 NEEDS YOU:
-1. Two of three M82 validation epochs have no reliable boresight solution, so their X-1/X-2 stay at the uncorrected CSC positions. Keep them in the set as flagged (my default; the bright-field criterion still has all 3), or drop or replace them?
-2. The other 13 production M82 epochs: about 55 min of login-node SAS (rule 7 asks before ~1 h). Run them on the login node, or wait? They are all skip = 1, so nothing waits on them.
-3. Pilot sbatch, shown to Alistair again for his yes: dir /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63, `sbatch slurm/submit_d63val.sh pilot 0884030101`, cosma5, 2 CPUs, 12000M, 3 h, <= 6 billed core-h.
+1. Gallery sbatch (Alistair's yes): dir /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63, `sbatch slurm/submit_d63gal.sh`, cosma5, 1 CPU, 6000M, 5 h, <= 5 billed core-h (estimate 1-3 h).
+2. Pilot sbatch, unchanged, now with the preprocess fix (Alistair's yes).
+3. Delete the failed test's two partial folders ODFs/0884030101/targets/d63g_ac5cd3c6 and d63g_f4e28228 (and the good test's d63t2_*)? Kept until Alistair says.
+4. A D63-selected target's count check counts the neighbour's photons in the 60" aperture (the tag: net 43,930 vs fitted 7,430). Keep, or gate on the fitted S?
 
 NEXT:
-- After the pilot and Alistair's yes: the full run's command with a measured --time.
+- After the yes: batch-1 report as soon as its part is indexed, then the tag report.
 - Waiting for the next board instruction for #15.
