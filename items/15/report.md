@@ -1,22 +1,26 @@
-seq: 23
+seq: 27
 state: needs-you
-date: 2026-11-30T16:15Z
+date: 2026-11-30T17:20Z
 host: login7c
 ---
-#15 seq 23 (report only): 0150280101 NGC1313-X2's detect FAIL is NOT flares -- the region tool used S011, a CalClosed exposure (longest ONTIME, filter never checked); on S001 eboxdetect detects X-2 (5,152 counts, LIKE 2,097). p's background is time-varying; NO background scaling uses vignetting (batch 1 median -5.3%, worst -22% at 1.5 keV). Nothing changed in code. d63 395e6eb = summary 15.229 (41).
-Jobs: 12477361 batch-2 prep array (Alistair's yes; 14 of 37 done: 10 ok, 4 seed FAIL -> now downloading). Core-h: ~1.3 used + the array (~17 est.). Login ~65 min one thread (scratch SAS check 48 s).
-Files: ~133,000 / 200,000.
+#15 seq 27 (D75-D77) + D78 (Alistair, terminal): rule 15b amended on main (50cf948); D75-D77 coded and tested on d63 (61717ae, suite 871/0/3), the gallery redraw job built but not submitted; the full validation 12477414 FAILED (the 3 M82 epochs are #41-packed) -- 12 of 15 pairs done.
+Jobs: 12477414 d63val full FAILED (57 min, 2 CPUs; Alistair's yes); batch-2 prep arrays 12477361 (37) + 12477413 (13) COMPLETED. Core-h: ~1.9 + 2 x 18000M arrays (~4.6 billed measured so far). Login ~2 h one thread today (tests, checks, downloads).
+Files: 133,180 / 200,000.
 
 SETTLED:
-- (a) 0150280101: the 17 ks floor uses the span, TSTOP - TSTART of S001 = 19.27 ks (survey_spans.csv); 7.9 ks was ONTIME. The tool (ulxregions data.find_full_eventlist) took S011 CalClosed (8.37 ks ONTIME vs S001's 7.94): image, expmap, flare GTI (8.4 ks) and eboxdetect all from a closed exposure, hence "not detected", 25 counts. Re-run of the tool's own SAS steps on S001 (scratch): the 0.4 c/s cut keeps < 30% so the tool's rule relaxes to 16.9 c/s (99% kept, 19.0 ks clean); X-2 DETECTED 0.8" off (full exposure, no cut: 5,244, LIKE 2,134); the X-1 tag too (1.2", 4,037). The PNG's flare shading = S011's 0.4 threshold drawn over S001's monitor.
-- All 94: tool exposure differs from pn_clean's only in 0150280101 (S011 CalClosed, 2 targets) and 0803990401 (U002 Medium vs S003, open filters, 3 targets detected).
-- (b) detect FAILs with < 2 ks clean or filtered/full < 10%: only 0150280101's two (both detected on the right exposure). Other 7: 12-108 ks clean, ratios 0.25-0.88.
-- (c) p: f_bkg (B_q b_q(E) + B_f psi(t) b_f(E)), psi = 10-12 keV full-field monitor per CCD live time (USE_TIME, two_component); the joint fit uses the same term.
-- (d) Vignetting in none: p's B = C_bkg x BACKSCAL ratio x EXPOSURE ratio (geometric live area), f_bkg flat 1/A_live (only f_src takes the vignetted expmap); joint fit same; count check binary exposed area; the region tool scales by area but places background within +-20% of the source's vignetting. Batch 1 (CCF XRT3_XAREAEF at 1.5 keV, area-weighted over background A): v_bkg/v_src - 1 median -5.3%, median |.| 6.3%, range -22.1% (0824450301 Circinus-ULX5) to +8.1%. The vignetted part (sky + soft protons) is under-estimated at the source by that much; particles are not; total bias 0 to those numbers, by the particle fraction (not measured).
+- D78 (Alistair in the terminal; rule 14 set aside for this one commit): STANDING_RULES 15b replaced with ~/pulx-board/RULE15.md's text, committed to main as 50cf948 (that file only; main had not moved). Root tree left for the merge session. Background board wait stopped.
+- D75: region tool takes the prep's event list (pn_merged_evts.ds, else pick_pn_events.pick). 0150280101 -> S001; 0803990401 -> the prep's S003+U002 merge (the right choice: pn_clean is that merge; U002 alone was half the data). Agrees with pn_clean on 106/107 on-disk ObsIDs. Login test: 0150280101 X-2 detected (5,152 counts), PASS; its X-1 tag PASS.
+- D76 (b) three-part QA background: particles from pn corners (0.5-7 keV, median 0.51 of background A), soft protons = excess over the 10-12 keV monitor's quiet bins (not the tool's relaxed GTI) with ASSUMED vignetting 1 - 0.5 (1 - v_x), sky by CCF vignetting at 1.5 keV. 94 targets: no count check changes pass/fail; soft-proton share median 0.54; flat or photon-like soft-proton vignetting changes no verdict. p unchanged.
+- D77 (PSF-weighted aperture exposure): 5 HolmbergIX-X1 epochs REVIEW -> PASS (area 0.85-0.87, counts 0.99); nothing else changes.
+- Spurious neighbours (report): (i) gap/edge masks 78/220 vs 10.4% random; their events median 100% on edge pixels; edge-pixel veto drops 74/76 near-edge, 3/142 others; attitude-free expmap not the cause (all eexpmap); eboxdetect runs withdetmask=no. (ii) PSF wings: 20 of 615 neighbours (25-150") wing-consistent, 14 in neither 4XMM-DR13 nor CSC 2.1, none within 30" or in a D63 fit. Rule proposed: edge-pixel veto + wing test, keeping catalogue matches and listed targets.
+- Validation 12477414: 12/15 pairs done -- the 2 neighbour fields: a95 change -0.0117 (pred -0.0113), -0.0133 (pred -0.0144), nulls pass; 10 controls: a95 change 0 exactly; nulls pass in 9, FAIL in 0763120401 (M31, 13.8' off axis). The 3 M82 pairs never ran: 0206080101, 0560590301, 0932391001 are packed by #41 (preprocess refuses). Not resubmitted.
+- Batch 2: 41 ObsIDs prepped; 6 more downloaded and ready; 0112570101 and 0109270101 incomplete twice (legacy and XSA lack one listed PN offset file) -- stopped.
 
 NEEDS YOU:
-1. Alistair: the detect check (choose the exposure by filter, as pickfix did for prep) and vignetted background scaling are his decisions with these numbers.
-2. Full validation run (d63, `sbatch --time=08:00:00 slurm/submit_d63val.sh full`, <= 16 core-h) and the 13 downloads' prep array: with Alistair.
+1. Gallery redraw + batch 2 (d63, `sbatch slurm/submit_d63gal2.sh`, 1 CPU, 6000M, 5 h, <= 5 core-h): Alistair.
+2. Restore the 3 packed M82 observations (tar -xf, #41's documented step, ~+1,500 files), then a validation job for the M82 pairs + collect: Alistair.
+3. Prep array for the 6 downloaded ObsIDs (~3-4 core-h): Alistair.
+4. 0112570101, 0109270101: prep without the missing offset file, or drop: Alistair.
 
 NEXT:
-- 4 failed-seed ObsIDs downloading; batch 2 prep; then batch 2 into the d63 gallery (Slurm, shown first).
+- On the yeses: the gallery job, the M82 rerun, the bright-field criterion with all 3 M82 epochs and 0206080101 alone.
