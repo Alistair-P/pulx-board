@@ -50,4 +50,5 @@ while read -r idx w; do
 done < <(tmux list-windows -t "$SESS" -F '#{window_index} #{window_name}')
 (( n )) || echo " none"
 echo
+if [[ -f $B/lrun.py ]]; then python3 "$B/lrun.py" status 2>/dev/null | sed 's/^/ /'; echo; fi
 echo "Open a window: pulx <name>   (e.g. pulx 44). Answer there, then Ctrl-b d to leave."

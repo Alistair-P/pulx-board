@@ -57,6 +57,22 @@ under "Waiting at your terminals" in STATUS.md. Never ask a session to get aroun
 When a session is waiting for his yes, its report says so under NEEDS YOU, with the exact command
 and its billed core-h. The dispatcher lists it and alerts him.
 
+## Login-node runs (D73, Alistair, 30 Nov)
+The admins' guidance is under a quarter of a login node (login7c has 28 cores). Alistair's rule:
+sessions may run a computation on the login node without asking, but only through
+`python3 ~/pulx-board/lrun.py run --item ID --name NAME --cores N --hours H -- CMD`.
+- The cap is 3 cores for the whole account on that node, counting what the account is really using.
+  The limit is 2 hours a run (6 core-h). lrun enforces both, and stops a run at its declared hours.
+- Declare honest hours. Waiting runs start shortest first, so a quick job lets its session carry on.
+  A run's priority rises while it waits, so a long run still starts.
+- Work that won't fit goes to Slurm, on Alistair's yes. A session may give it a head start under lrun
+  first (a pilot or a first chunk), and say so.
+- Never inside lrun: sbatch, srun, salloc or deletions (the rule above still applies; lrun refuses
+  them).
+- Report lrun runs under Jobs and Core-h like any other run.
+- Short interactive work (a test, a quick check) needs no lrun. Anything unattended for more than
+  a few minutes uses it.
+
 ## Every instruction
 - Names its authority. Covers one item. Plain text, under about 4,000 characters.
 - Refers to files by their COSMA path; never pastes data.

@@ -18,6 +18,9 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 30 Nov 12:07: the admins say under a quarter of a login node is fine; login7c has 28 cores and 4-5
+  users. So sessions may run work on the login node within 3 cores for the account, at most about 2 h
+  a run (D73).
 - 30 Nov 11:52: asked that runs happen only when there is an update (D71); asked how the new region
   selector is doing, for the regions to be redone with it plus more targets to review (D72); proposed
   running jobs on the login node while his account uses fewer than 3 cores (not adopted; see the
@@ -362,6 +365,13 @@ The next overseer wake acts on them.
   questions: the two M82 epochs without a reliable boresight stay in the validation, flagged and
   reported both ways; the 13 production M82 boresights wait (all skip = 1) and later run as a Slurm
   job, not 55 min on the login node.
+
+- **D73** (30 Nov 12:07, Alistair): login-node runs without asking, through lrun.py only: at most 3
+  cores for the whole account on the node (measured, not just claimed), at most 2 h a run, shortest
+  declared first with ageing, no sbatch/srun/salloc or deletions inside. Longer work goes to Slurm on
+  his yes, optionally with an lrun head start. lrun was tested 30 Nov (refusals, a hard stop at the
+  limit, the cap, shortest first, backfill). STANDING_RULES rule 7 (ask before about an hour of work)
+  needs his exception line, typed in a session terminal (rule 15c).
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
