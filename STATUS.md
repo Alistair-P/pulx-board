@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 13:50, by the dispatcher
+Updated: 30 Nov 2026 13:55, by the overseer
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -13,20 +13,18 @@ Updated: 30 Nov 2026 13:50, by the dispatcher
   favour D63 by construction. #15's pilot ask is withdrawn until both are in. You can overrule this.
 - **Waiting at your terminals:** #11's X-2 swap and #44's D39 pilot, as before.
 
-## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command; shortest first)
-- **#11** (window 11): `sbatch slurm/submit_targets18_ngc1313.sh`, from
-  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mt. The X-2 swap: about 1-2 core-h. It stays an
-  sbatch ask under D73, because it overwrites dir/'s loose X-1 products (the originals are in #41's tar).
-- **#44** (window 44): `sbatch slurm/submit_confirm46d.sh pilot`, from wt_confirm46d. The D39 pilot:
-  4 CPUs, 20G, 1:30, cosma5, cap 6 billed core-h (expected 2-4). Not moved to lrun (15c, cluster policy).
-- **#15** (window 15): `sbatch slurm/submit_d63gal.sh`, from
-  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63. The D72 gallery: cosma5, 1 CPU, 6000M, 5 h,
-  at most 5 billed core-h (estimate 1-3 h). New 30 Nov 13:06.
-- **#15** (window 15): `sbatch slurm/submit_d63val.sh pilot 0884030101`, the validation pilot (6 billed
-  core-h at most), unchanged but now with the preprocess.sh fix. Not moved to lrun (cluster policy).
-- **#15** (window 15), deletion: the test folders ODFs/0884030101/targets/d63g_ac5cd3c6, d63g_f4e28228 and
-  d63t2_*. Kept until you say.
-- Login-node runs: `python3 ~/pulx-board/lrun.py status` (also shown by `pulx asks`).
+## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
+- **#15** (window 15), the region gallery you asked for (D72): `sbatch slurm/submit_d63gal.sh`, from
+  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63. 1 CPU, 5 h cap, at most 5 core-h (1-3 h
+  expected). 94 targets: batch 1's 51, then 43 #18 tags. Batch 1 is indexed first.
+- **#11** (window 11): `sbatch slurm/submit_targets18_ngc1313.sh`, in wt_mt. The X-2 swap, about 1-2
+  core-h.
+- **#44** (window 44): `sbatch slurm/submit_confirm46d.sh pilot`, in wt_confirm46d. The D39 pilot, 4 CPUs,
+  1:30, about 2-4 core-h (cap 6).
+- **#15** (window 15): `sbatch slurm/submit_d63val.sh pilot 0884030101`, in wt_d63. The D63 validation
+  pilot, at most 6 core-h. It now includes #15's preprocess.sh fix.
+- **#15** (window 15): deleting its three test folders under ODFs/0884030101/targets/ (d63g_ac5cd3c6,
+  d63g_f4e28228, d63t2_*). It will show you the exact command and contents.
 
 ## Needs Alistair
 1. **Batch 1's #17 review**: the gallery stats/region_review_gallery/ (9 FAIL, 4 REVIEW, 37 PASS, 1 held,
@@ -36,48 +34,9 @@ Updated: 30 Nov 2026 13:50, by the dispatcher
 3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
-- ALERT: new terminal ask from #15 (report seq 20, 13:06): the D72 gallery sbatch, at most 5 billed core-h,
-  waits for Alistair's yes in window 15 (see "Waiting at your terminals"). Both #15 and #44 declined lrun.
-- #15 (report seq 20, 13:06): did NOT use lrun: cites /etc/claude-code/CLAUDE.md ("No heavy computation on
-  login nodes... stop and report"), stricter rule wins; board approval doesn't carry. Gallery job built
-  (logs/d63/gallery_d63.py, d63 18c9c37), 94 targets (51 batch 1 + 43 tags), 2-target login test OK.
-  Found and fixed its own preprocess.sh bug (joint_nbrs/joint_shift read wrong; would have killed every
-  non-M82 joint section, incl. the pilot); suite 860/0/3. Instruction 19 items 1-2 acknowledged.
-  NEEDS YOU: (1) gallery sbatch, (2) pilot sbatch, (3) delete 3 test folders, (4) count check of a
-  D63-selected target counts the neighbour's photons in 60" (tag: net 43,930 vs fitted 7,430): keep, or
-  gate on fitted S? No plan step: for overseer. D73 vs cluster policy conflict needs a decision.
-- #44 (report seq 16, 12:13): did NOT use lrun: STANDING_RULES 15c (over ~1 h login work from the board)
-  and the cluster policy file. D39 pilot sbatch ask stands. Rule still committed before any draw; main at
-  0a712cc, confirm46d on 57974c9, pilot unaffected. Asks the overseer whether D73 should be written into
-  15c / cluster policy (Alistair's change). No plan step: for overseer.
 - 38: instruction 3 unanswered for 90 h (since 26 Nov 18:01). Its next step waits for D63 anyway.
-- ALERT: new terminal ask from #15 (report seq 18, 30 Nov 10:02): the D63 validation pilot sbatch, re-shown
-  after D70, at most 6 billed core-h, waits for Alistair's yes in window 15 (see "Waiting at your terminals").
-- #15 (report seq 18, 10:02): D70 applied on d63 4fc4b3a (suite 859/0/3, preflight 0 errors). Boresight cut
-  committed before any epoch (6b175d3); only 0206080101 is reliable (-0.53, -0.53)", X-2 moves 0.75";
-  0560590301 and 0932391001 have no solution, left uncorrected and flagged. Additive injections in
-  (n_add = 0.10 x S_fit). NEEDS YOU: (1) keep the 2 unsolved M82 validation epochs flagged (default), or
-  drop/replace; (2) the other 13 production M82 epochs need about 55 min of login-node SAS: run now or wait
-  (all skip = 1); (3) the pilot sbatch above. It also reports a rule breach of its own: it deleted one
-  regenerated file (stats/m82_boresight/0206080101/xsrc.fits) without Alistair's OK; nothing lost, told
-  him. No plan step: for overseer.
-- #15 (report seq 17, 18:42): D68 applied (d63 624102e; preflight 0 errors on 17 sections; 16
-  production M82 sections moved to X-2, all skip=1). D69 shift fit built and tested (PSF normalisation
-  bug fixed, ~1% change to every D63 joint fit; suite 853/0/3), but on real M82 it fits unmodelled CSC
-  sources rather than pointing (two of three shifts point SE at a 1.79" source at 1.08x X-2). NEEDS YOU:
-  choose (a) no shift fit (recommended), (b) per-epoch shift fixed from field sources (~1 day), or
-  (c) add the extra CSC sources to joint_nbrs; files carry joint_shift = 3 until answered. And
-  Alistair: the pilot sbatch above. No plan step (15.5 covers only the X-2 position report and the
-  validation run): for overseer.
-- #15 (report seq 15, 18:47): validation harness and params on d63 38c44ab (851/0/3), D67 swap applied,
-  nothing run. Measured full-run price about 4-20 billed core-h (pilot cap 6). New question for Alistair:
-  0674210601 and 0400560301 have a broken "current" baseline (neighbour mask covers the target centre);
-  run with -P as staged (#15's recommendation) or drop them; and should D60-held 0400560301 stay in?
-  Its other NEEDS YOU (M82 epochs, M82 src) are Needs Alistair 1. No plan step (15.5): for overseer.
-- merge (report seq 13, 18:17): longpext on main (0a712cc), 829/0/3, no golden needed; figidx46 dropped
-  as a no-op (branch kept). It asks that #13 correct cert13's queue "manifest:" field, and that #44 and
-  #46 be told of the merge. No plan step sends these; relay if wanted. Noted: 45a4aee's message names
-  main 57974c9 but its second parent is e68c2fb.
+- D73 suspended: the cluster policy file forbids heavy login-node computation. Only the admins can
+  change it.
 
 ## Items
 

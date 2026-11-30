@@ -57,7 +57,11 @@ under "Waiting at your terminals" in STATUS.md. Never ask a session to get aroun
 When a session is waiting for his yes, its report says so under NEEDS YOU, with the exact command
 and its billed core-h. The dispatcher lists it and alerts him.
 
-## Login-node runs (D73, Alistair, 30 Nov)
+## Login-node runs (D73, Alistair, 30 Nov) — SUSPENDED
+Suspended 30 Nov 13:50. The cluster's policy file (/etc/claude-code/CLAUDE.md) says "No heavy
+computation on login nodes. Only small scripts and tests. If a step needs real compute, stop and
+report", and it wins. #15 and #44 rightly declined. This section applies only once the admins change
+that file. Until then, real compute goes through sbatch on Alistair's yes.
 The admins' guidance is under a quarter of a login node (login7c has 28 cores). Alistair's rule:
 sessions may run a computation on the login node without asking, but only through
 `python3 ~/pulx-board/lrun.py run --item ID --name NAME --cores N --hours H -- CMD`.

@@ -373,6 +373,13 @@ The next overseer wake acts on them.
   limit, the cap, shortest first, backfill). STANDING_RULES rule 7 (ask before about an hour of work)
   needs his exception line, typed in a session terminal (rule 15c).
 
+- D73 SUSPENDED (30 Nov 13:50): the cluster policy file forbids heavy computation on login nodes,
+  and it overrides. It needs the admins to change that file. lrun.py stays on the board, unused.
+- **D74** (30 Nov 13:50, overseer, within D63): for a D63-selected target, the region count check
+  gates on the joint fit's fitted target counts S, not the aperture net, which includes the
+  neighbour's photons (tag in 0884030101: net 43,930 against fitted 7,430). Same reason as D62.
+  Alistair can overrule.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

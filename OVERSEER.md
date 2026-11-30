@@ -72,6 +72,8 @@ Keep this short. Remove items once they're settled.
 - Merges follow D64's order; each one triggers plan steps.
 
 ### Lessons
+- Read the cluster policy file's wording before building around it. D73 assumed login-node work was
+  outside it, but it says "No heavy computation on login nodes" (30 Nov).
 - Check a validation's truth for circularity: injecting with the new method's own p as truth makes
   the new method win by construction (30 Nov, D70).
 - Check POLICY.md before instructing (D13 overrode Alistair's own policy wording; #27 refused it).
@@ -81,6 +83,9 @@ Keep this short. Remove items once they're settled.
 - A science change needs the step-7 second look before it goes to Alistair. D63 went without one.
 
 ### Last wake
+- 30 Nov 13:48 (fired by the dispatcher: #15 and #44 declined lrun). D73 suspended (the cluster policy
+  file forbids heavy login-node compute); D74 (count gate on fitted S for selected targets). Terminal
+  asks: the gallery first. Fallback wake 3 Dec 09:00.
 - 30 Nov 09:00 (scheduled). #15: D68 applied; D69's free shift failed on M82 (unresolved CSC sources).
   D70 sent: eposcorr boresight correction instead, and additive injections (the thinning truth was
   circular). Pilot ask withdrawn. Next wake 18:00 (trig_0195yaWh86JLdfuGNBrKzRvf).
