@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 19:48, by the dispatcher
+Updated: 30 Nov 2026 21:47, by the dispatcher
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -14,15 +14,13 @@ Updated: 30 Nov 2026 19:48, by the dispatcher
 - **Waiting at your terminals:** #11's X-2 swap and #44's D39 pilot, as before.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-Shortest first. Both are recommended yes.
-- **#15** (window 15): the D63 validation rerun, `sbatch slurm/submit_d63val_rerun.sh`, in wt_d63veto
-  (3a68cd0, with the vetoes). 2 CPUs, 12000M, 4 h, at most 8 core-h. It runs the 3 M82 pairs (packs
-  restored) and the 7 controls whose sections changed under the vetoes, then collects. Its pass unlocks the
-  combined merge.
-- **#44** (window 44): detectability map Stage A1, `sbatch slurm/submit_detmap46.sh` (as #44 shows it):
-  the 130 ks span's noise-free draws, 8-11 core-h. Stage A2 (the 240-draw noisy test, 19-25 core-h) is a
-  second yes later. The pass rule is committed (15.236 (7), ae281a3).
-- Done today: merge's wt_merge restore (19:30), #44's D39 (71.1 core-h), #15's gallery redraw 12478039 (141/142, one flagged target) and the
+Shortest first.
+- **#44** (window 44): detectability map Stage A2, the 240-draw noisy test (4-task array x 4 CPUs, 2:00
+  limit), expected ~12-14 core-h billed, cap 32; exact command as #44 shows it in its terminal. Stage A1
+  (12478396) is done, 4.6 core-h. Test lambdas fixed by the committed rule first (15.236 (7)(e), f62e3b1).
+- **#15** (window 15): vetoed gallery redraw, `sbatch slurm/submit_d63gal3.sh` on d63; price not given
+  in the report. The validation rerun is NOT waiting any more: it ran and failed (see For overseer).
+- Done today: confirm46d on main (07f8d27, 20:04), #15's validation rerun 12478395 (FAILED, ~0.7 core-h), #44's Stage A1 12478396 (4.6 core-h), merge's wt_merge restore (19:30), #44's D39 (71.1 core-h), #15's gallery redraw 12478039 (141/142, one flagged target) and the
   6-ObsID prep 12478040 (6/6), the M82 packs restored, 0112570101 and 0109270101 dropped.
 
 ## Needs Alistair
@@ -35,6 +33,20 @@ Shortest first. Both are recommended yes.
 3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
+- **ALERT, #15 (19:57):** validation rerun 12478395 FAILED on two faults, nothing resubmitted. (1) The
+  rerun script lacked preprocess -f, so the 7 changed controls reused old products; their harness results
+  don't count (fixed: d63veto 88b52df, merged into d63 6a56954). (2) The 3 M82 pairs can't be paired: the
+  production "current" variant and the new d63new section differ by 0.116 s in photon times (cause not
+  pinned). NEEDS YOU (Alistair, science): build M82 "current" as a fresh tagged [obsid:d63cur] section,
+  which changes the pre-registered M82 pairing (D68/D70); then one priced rerun job (7 controls with -f +
+  3 M82 pairs). merge.2 stays blocked.
+- #44 (20:10): Stage A1 done, 100/100 noise-free draws, 4.6 core-h. Orbit arm keeps 0.6-0.86 of the power
+  at every period; Z1 under 0.25 below 1.5 d, 0.93-1.0 from 8 d; (d) ~0.8 from 1.5 d. A2 repriced to
+  ~12-14 core-h (cap 32), at Alistair's terminal.
+- merge (20:04): confirm46d on main (07f8d27), suite 829/0/3, validation_check 182/182. It asks that #44
+  be told confirm46d is merged (15.236 (merge 2)), figure 178 indexed. No plan step triggered.
+- Overseer heartbeat (17:47Z) is older than the last wake (17:48Z), but instructions from the overseer at
+  18:04Z and 19:29Z show it did wake; its heartbeat wasn't refreshed. Not raised as an alert.
 - #44 (19:14): the 0.36 model was coherent Z1 only, without the orbit arm. On D39's own orbits it gives
   24.4/64 for Z1; measured Z1 34, orbit arm 56, both 57. Z1 beating its model (34 vs 24.4) is unexplained;
   Stage A measures Z1's rho directly. Z3 in the map comes from Z1's rho (pure sinusoid).
@@ -47,17 +59,17 @@ Shortest first. Both are recommended yes.
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | told | wt_merge's STANDING_RULES.md restored (clean at 5a31e98, D78 text live); confirm46d next (seq 15); combined merge waits for #15's rerun | 30 Nov 19:30 |
+| merge | merge session | root tree | high | idle | confirm46d on main (07f8d27, suite 829/0/3); combined merge waits for merge.2 (#15's rerun failed) | 30 Nov 20:04 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | vetoes on d63 (3a68cd0, 873/0/3); gallery redraw done (no vetoes); validation rerun at Alistair's terminal; vetoed redraw priced next; files 142,490 | 30 Nov 19:03 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | validation rerun 12478395 FAILED (no -f on controls; M82 time axes differ by 0.116 s); asks Alistair for a fresh d63cur M82 section, then one rerun; vetoed redraw (submit_d63gal3.sh) with Alistair; files ~143,000 | 30 Nov 19:57 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | D39 recorded (D80), fig 178, confirm46d queued (da33b61); detectability map designed (15.236 (7)); Stage A1 at Alistair's terminal | 30 Nov 19:14 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | confirm46d on main; Stage A1 done (12478396, 4.6 core-h); Stage A2 (~12-14 core-h, cap 32) at Alistair's terminal | 30 Nov 20:10 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans

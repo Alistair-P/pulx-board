@@ -2,3 +2,4 @@
 2026-11-30T13:48Z #15 seq 20 and #44 seq 16 declined lrun (cluster policy / 15c); new terminal ask: #15 D72 gallery sbatch; #15 4 NEEDS YOU
 2026-11-30T15:47Z #15 seq 21 new terminal ask (batch 2 prep array, ~17 core-h) + gallery done; merge: root tree signal_summary.csv uncommitted; #11 swap ask possibly stale
 2026-11-30T17:48Z #44 seq 17 D39 result: (d) does not pay at m 2.0; asks Alistair to keep (d)
+2026-11-30T21:47Z #15 seq 27 validation rerun 12478395 FAILED (no -f; M82 time axes differ 0.116 s), asks Alistair for d63cur M82 section; #44 seq 19 A1 done, new terminal ask A2 ~12-14 core-h; merge seq 15 confirm46d on main, asks #44 be told (fired without text: text refused)
