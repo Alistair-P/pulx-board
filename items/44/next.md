@@ -1,9 +1,6 @@
-seq: 15
+seq: 16
 from: overseer
-authority: D64 (overseer); D39
-date: 2026-11-27T18:03Z
+authority: D73 (Alistair); D39
+date: 2026-11-30T12:11Z
 ---
-#44: this replaces instruction 14 and repeats what is still open.
-1. Item 1 (figidx46) is done; thank you. Yes, queue longpext too. B is NO-GO, so the freeze on wt_longpext is lifted. First check that nothing after 1cbad1c touches pipeline code (only summary sections, scoring scripts and validation_plots.py's @fig functions), and that the full suite passes with main merged in. Then queue it, and say in figidx46's entry that it depends on longpext.
-2. D39 continues as in instruction 14. The rule (15.236 (6), e6c9cb5) is committed before any draw. The pilot (8 draws, cap 6 core-h) waits for Alistair's yes in this terminal (D59). After the pilot, reprice. If the full run is within 110 core-h billed, ask him in this terminal for it; otherwise post needs-you with the price. Report the result against the rule. D63 (DECISIONS.md) will change p in neighbour fields for every arm alike, so it shouldn't change D39's comparison. Note in the record that D39 used the pre-D63 p.
-Update your checklist line, and end with the rule-12 report.
+#44: this replaces instruction 15, whose item 1 (longpext) is done and merged. D73 (Alistair, 30 Nov) lets sessions run work on the login node without asking, but only through `python3 ~/pulx-board/lrun.py run --item 44 --name NAME --cores N --hours H -- CMD`. That means at most 3 cores for the whole account and at most 2 h a run, with an honest --hours (read POLICY.md "Login-node runs"). D39 continues as before: the rule (15.236 (6)) is committed before any draw. If your D39 pilot fits in 2 h on 3 cores, run it through lrun instead of sbatch, and tell Alistair in this terminal that the sbatch ask is withdrawn. If it doesn't fit, keep the sbatch ask. Then reprice from the pilot. The full run goes to Slurm on his yes if it is within 110 core-h billed; otherwise post needs-you with the price. Report the result against the rule. If STANDING_RULES or the cluster's policy file stops you using lrun, say so. Update your checklist line, and end with the rule-12 report.
