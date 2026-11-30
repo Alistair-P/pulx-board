@@ -18,6 +18,10 @@
 #   board.sh ages                     heartbeat ages, and each item's last report and instruction
 #   board.sh log ID                   message history for ID
 #   board.sh sync                     pull the latest board
+#   board.sh gate [--morning]         QUIET if a dispatcher pass has nothing to do, else WORK and why:
+#                                     a pending report, an instruction unanswered for 3 h that STATUS.md
+#                                     doesn't list yet, or (--morning) any board change since the
+#                                     overseer's last heartbeat. Cheap: run it before reading anything.
 #
 # Environment: BOARD_DIR (default: this script's folder), BOARD_ROLE (dispatcher|overseer|alistair),
 # BOARD_POLL (seconds between checks in wait, default 180), BOARD_COMMIT_TRAILER (text added to commits).
@@ -219,6 +223,34 @@ do_ages() {
     done
 }
 
+do_gate() {
+    local morning=${1:-} d id r h done_h n=0 why=() ns rs t age ob
+    pull || { echo "WORK: can't reach GitHub"; return 0; }
+    for d in "$B"/items/*/; do
+        [[ -d $d ]] || continue
+        id=$(basename "$d"); r=$d/report.md
+        if [[ -f $r ]]; then
+            h=$(g hash-object "$r"); done_h=$(head -n 1 "$d/handled" 2>/dev/null)
+            [[ $h != "$done_h" ]] && n=$((n + 1))
+        fi
+        ns=$(seq_of HEAD "items/$id/next.md"); rs=$(field_of "$r" seq); [[ $rs =~ ^[0-9]+$ ]] || rs=0
+        if (( ns > rs )); then
+            t=$(g log -1 --format=%ct HEAD -- "items/$id/next.md" 2>/dev/null)
+            age=$(( ($(date +%s) - ${t:-$(date +%s)}) / 3600 ))
+            if (( age >= 3 )) && ! grep -q "$id: instruction $ns unanswered" "$B/STATUS.md" 2>/dev/null; then
+                why+=("$id: instruction $ns unanswered for ${age} h, not yet in STATUS.md")
+            fi
+        fi
+    done
+    (( n )) && why=("$n report(s) pending" "${why[@]}")
+    if [[ $morning == --morning ]]; then
+        read -r ob _ < "$B/heartbeat/overseer" 2>/dev/null || ob=0
+        n=$(g log --since="@$ob" --format=%s 2>/dev/null | grep -cE ': report \(|instruction seq .*\(dispatcher' || true)
+        (( n )) && why+=("$n report(s) or dispatcher instruction(s) since the overseer last ran")
+    fi
+    if (( ${#why[@]} == 0 )); then echo "QUIET"; else echo "WORK"; printf '  %s\n' "${why[@]}"; fi
+}
+
 cmd=${1:-}; shift || true
 case $cmd in
     post)    (( $# == 3 )) || die "usage: board.sh post ID STATE FILE|-"; locked do_post "$@" ;;
@@ -231,5 +263,6 @@ case $cmd in
     ages)    locked do_ages ;;
     log)     (( $# == 1 )) || die "usage: board.sh log ID"; checkid "$1"; g log --date=format:'%d %b %H:%M' --format='%h %ad  %s' -- "items/$1" | head -n 30 ;;
     sync)    locked pull && echo "Board up to date." ;;
+    gate)    locked do_gate "${1:-}" ;;
     *)       sed -n '2,25p' "${BASH_SOURCE[0]}"; exit 1 ;;
 esac
