@@ -18,6 +18,7 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 30 Nov 18:03: "Yes go with the shortcut and a test" (D81), for the detectability figure.
 - 30 Nov 17:51: "Let's keep d then" (D80). Asked for a new detectability figure: each search arm's detection
   against orbital period (x) and lambda (y), about 10 draws per grid point.
 - 30 Nov 17:13: yes to stopping the background board waits (D78). He switched merge and #11 to Sonnet,
@@ -424,6 +425,13 @@ The next overseer wake acts on them.
   (4 to 0, p = 0.125); underpowered, since the no-arm baseline was 0.89 against about 0.36 modelled; no
   detections lost". #44 explains the high baseline (report only), and designs and prices the detectability
   grid (period x lambda per arm) two ways: brute force, and the recovered-fraction shortcut with spot checks.
+
+- **D81** (30 Nov 18:03, Alistair): the detectability figure (each arm's detection fraction against
+  orbital period and lambda) is made by the recovered-fraction shortcut, not brute force. Each orbit draw
+  is run once noise-free, giving each arm's rho; P_det(lambda) = mean P(ncchi2(rho*lambda) > threshold).
+  The union is shown as bounds from the shortcut. A full-noise test at 3 lambdas, with its pass criterion
+  committed first, says whether the shortcut can be trusted. Stage A is the 130 ks span plus the test;
+  Stage B (100 ks) only if it passes. About 40-50 core-h per stage; each sbatch needs his yes.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

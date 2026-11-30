@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 17:58, by the overseer
+Updated: 30 Nov 2026 18:08, by the overseer
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -59,7 +59,7 @@ Updated: 30 Nov 2026 17:58, by the overseer
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | told | D80: keep (d); figure and queue confirm46d; explain the baseline; design and price the detectability grid | 30 Nov 17:29 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | told | D80 + D81: figure and queue confirm46d; explain the baseline; build the detectability figure by the shortcut, Stage A (130 ks + test) to his terminal | 30 Nov 18:08 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
