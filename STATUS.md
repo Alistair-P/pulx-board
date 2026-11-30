@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 11:50, by the dispatcher
+Updated: 30 Nov 2026 12:10, by the overseer
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -13,16 +13,16 @@ Updated: 30 Nov 2026 11:50, by the dispatcher
   favour D63 by construction. #15's pilot ask is withdrawn until both are in. You can overrule this.
 - **Waiting at your terminals:** #11's X-2 swap and #44's D39 pilot, as before.
 
-## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
+## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command; shortest first)
 - **#11** (window 11): `sbatch slurm/submit_targets18_ngc1313.sh`, from
-  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mt. The X-2 swap: 2 CPUs, 16 h, cap 32 core-h,
-  about 1-2 expected. Waiting since 27 Nov 18:34.
-- **#44** (window 44): `sbatch slurm/submit_confirm46d.sh pilot`, in wt_confirm46d. The D39 pilot: 8
-  draws, 4 CPUs x 1:30, cap 6 core-h, about 2-4 expected. Waiting since 28 Nov 16:33.
+  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mt. The X-2 swap: 2 CPUs, 16 h cap, about 1-2
+  core-h expected (cap 32). Waiting since 27 Nov 18:34.
 - **#15** (window 15): `sbatch slurm/submit_d63val.sh pilot 0884030101`, from
-  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63. The D63 validation pilot, re-shown after D70
-  (additive injections and M82 boresight in, d63 4fc4b3a): cosma5, 2 CPUs, 12000M, 3 h, at most 6 billed
-  core-h. Waiting since 30 Nov 10:02.
+  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63. The D63 validation pilot with D70's additive
+  injections: 2 CPUs, 3 h, at most 6 billed core-h. Waiting since 30 Nov 10:02.
+- **#44** (window 44): `sbatch slurm/submit_confirm46d.sh pilot`, in wt_confirm46d. The D39 pilot: 8
+  draws, 4 CPUs x 1:30, about 2-4 core-h expected (cap 6). Waiting since 28 Nov 16:33.
+- Coming from #15: the region-gallery job (D72), priced first.
 
 ## Needs Alistair
 1. **Batch 1's #17 review**: the gallery stats/region_review_gallery/ (9 FAIL, 4 REVIEW, 37 PASS, 1 held,

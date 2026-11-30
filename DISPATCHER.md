@@ -58,7 +58,8 @@ Never send a step whose condition isn't clearly met. Never change a plan.
 **Terminal asks.** If a report says the session is waiting for Alistair's yes in its terminal (an
 sbatch, a deletion, or anything else the cluster policy reserves), add or update its line under
 "Waiting at your terminals" in STATUS.md, with the window, the exact command and the billed core-h.
-Remove the line once a later report shows it done. Each new terminal ask is an alert.
+Remove the line once a later report shows it done. Keep the list in order of expected run time,
+shortest first, so the quickest job gets Alistair's yes first. Each new terminal ask is an alert.
 
 Raise an alert when:
 - the overseer's heartbeat is stale (step 1);
