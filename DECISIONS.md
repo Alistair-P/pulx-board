@@ -18,6 +18,8 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 30 Nov 17:51: "Let's keep d then" (D80). Asked for a new detectability figure: each search arm's detection
+  against orbital period (x) and lambda (y), about 10 draws per grid point.
 - 30 Nov 17:13: yes to stopping the background board waits (D78). He switched merge and #11 to Sonnet,
   and #13, #37 and #38 to medium effort. Asked whether sessions can compact before they sleep (D78).
 - 30 Nov 16:30: "Yes to both" (D77), plus the background idea in D76 (b): use the 10-12 keV monitor to
@@ -417,6 +419,11 @@ The next overseer wake acts on them.
   rebuilt once, from main after the D63 + cert13 merge, by #37, which then runs a50 (about 2.5 core-h, on
   Alistair's yes). #44's D39 draws lost to the time limit are re-run with the same seeds and code before
   scoring.
+
+- **D80** (30 Nov 17:51, Alistair): (d) stays adopted after D39. D39 recorded as "did not pay at m = 2.0
+  (4 to 0, p = 0.125); underpowered, since the no-arm baseline was 0.89 against about 0.36 modelled; no
+  detections lost". #44 explains the high baseline (report only), and designs and prices the detectability
+  grid (period x lambda per arm) two ways: brute force, and the recovered-fraction shortcut with spot checks.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

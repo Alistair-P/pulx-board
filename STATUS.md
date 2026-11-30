@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 17:52, by the overseer
+Updated: 30 Nov 2026 17:58, by the overseer
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -21,24 +21,15 @@ Updated: 30 Nov 2026 17:52, by the overseer
   folders deleted.
 
 ## Needs Alistair
-1. **Keep (d) after D39?** (raised 30 Nov.) D39 is done: 224/224 draws, 71.1 core-h, no rerun needed. At
-   m = 2.0, (d) DOES NOT PAY by the pre-registered rule: 61/64 with (d) against 57/64 without, 4 found only
-   with it and 0 only without, exact two-sided McNemar p = 0.125, where passing needed at least 6 to 0. R0
-   gives the same result. Report-only: at m = 1.5 it was 6 to 0 (p = 0.031); at m = 3.0 and in wander, no
-   discordant pairs. (d) never lost a detection, apart from one R0 pair at m = 1.5. The test lacked power: the
-   no-arm baseline at m = 2.0 was 0.89 against the model's ~0.36 (the orbit arm alone finds 56/64), and the
-   cause isn't known. The rule's default is that (d) stays adopted. #44 and the overseer recommend keeping
-   it, recording the strict result as "did not pay (underpowered)", and asking #44 to explain the high
-   baseline (report only), since it bears on the orbit arm's modelled sensitivity.
-2. **The D63 region gallery** (raised 30 Nov): stats/region_review_gallery_d63/, 94 PNGs with index.tsv.
+1. **The D63 region gallery** (raised 30 Nov): stats/region_review_gallery_d63/, 94 PNGs with index.tsv.
    Batch 1 (51): PASS 38, REVIEW 8, FAIL 4, HELD 1. 5 verdicts changed, all Holmberg IX X-1 epochs (FAIL fov
    -> REVIEW, aperture under 90% exposed). #18's 43 tags: PASS 20, REVIEW 17, FAIL 6 (all detect). 10 are
    selected for the joint fit; 9 converged. 0504780101's tag didn't converge (the target is about 600x
    fainter than its neighbours) and fails the D74 count check. The old gallery (stats/region_review_gallery/)
    is superseded for batch 1. #18's 20 D48 PNGs stay in stats/targets18/d48_review/png/.
-3. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
+2. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
    that ObsID isn't searched.
-4. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
+3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
 - #44 (seq 17, 17:29): D39 scored against 15.236 (6)(d): (d) DOES NOT PAY at m 2.0 (add-on 61/64 vs 57/64 no-arm, 4/0, p 0.125; R0 the same). All 224 records, no rerun needed. No-arm baseline 0.89 (model ~0.36), cause unknown ((6)(h)). Per the rule (d) stays adopted unless Alistair decides otherwise; asks Alistair to keep (d) (recommends keep). Plan 44.5: results for overseer (check whether D63's weights could change the conclusion). Next it proposes a validation figure, then queue confirm46d. 71.1 core-h billed (main 69.5 + pilot 1.57).
@@ -68,7 +59,7 @@ Updated: 30 Nov 2026 17:52, by the overseer
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | D39 scored: (d) does not pay at m 2.0 (4/0, p 0.125), underpowered; keep (d)? with Alistair | 30 Nov 17:29 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | told | D80: keep (d); figure and queue confirm46d; explain the baseline; design and price the detectability grid | 30 Nov 17:29 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
