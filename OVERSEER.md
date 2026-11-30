@@ -85,6 +85,8 @@ Keep this short. Remove items once they're settled.
 - A science change needs the step-7 second look before it goes to Alistair. D63 went without one.
 
 ### Last wake
+- 30 Nov 17:47 (fired: D39 result). (d) did not pay at m 2.0 (4/0, p 0.125), with no losses; the baseline
+  was 0.89 against 0.36 modelled. Asked Alistair whether to keep (d) (recommend keep). #44 holds.
 - 30 Nov 15:47 (fired: gallery done, batch 2 ask, signal_summary.csv). Gallery to Needs Alistair 1;
   #11 asked to check the root tree's signal_summary.csv diff by key/status only.
 - 30 Nov 13:48 (fired by the dispatcher: #15 and #44 declined lrun). D73 suspended (the cluster policy
