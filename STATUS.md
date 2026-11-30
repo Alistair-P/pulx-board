@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 18:08, by the overseer
+Updated: 30 Nov 2026 19:35, by the overseer
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -14,34 +14,35 @@ Updated: 30 Nov 2026 18:08, by the overseer
 - **Waiting at your terminals:** #11's X-2 swap and #44's D39 pilot, as before.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15** (window 15): the full D63 validation run, `sbatch --time=08:00:00 slurm/submit_d63val.sh full`, in
-  the d63 tree. 2 CPUs, at most 16 core-h (2-6 h expected). The pilot passed (a95 change -0.0133 against
-  -0.0144 predicted; null pass; 0.39 core-h).
-- Running: #15's batch 2 prep array (12477361, about 17 core-h); Done today: #44's D39 main run (12476987, 71.1 core-h billed with pilot), the gallery (0.86 core-h), #11's X-2 swap, #44's pilot, #15's test
-  folders deleted.
+Shortest first. All three are recommended yes.
+- **merge** (window merge): restore wt_merge's stale staged docs/STANDING_RULES.md to HEAD,
+  `git restore --source=HEAD --staged --worktree -- docs/STANDING_RULES.md`. It undoes nothing: the staged
+  copy is d4e28ed's version, and a commit with -a there would silently reverse D78's 15b. 0 core-h.
+- **#15** (window 15): the D63 validation rerun, `sbatch slurm/submit_d63val_rerun.sh`, in wt_d63veto
+  (3a68cd0, with the vetoes). 2 CPUs, 12000M, 4 h, at most 8 core-h. It runs the 3 M82 pairs (packs
+  restored) and the 7 controls whose sections changed under the vetoes, then collects. Its pass unlocks the
+  combined merge.
+- **#44** (window 44): detectability map Stage A1, `sbatch slurm/submit_detmap46.sh` (as #44 shows it):
+  the 130 ks span's noise-free draws, 8-11 core-h. Stage A2 (the 240-draw noisy test, 19-25 core-h) is a
+  second yes later. The pass rule is committed (15.236 (7), ae281a3).
+- Done today: #44's D39 (71.1 core-h), #15's gallery redraw 12478039 (141/142, one flagged target) and the
+  6-ObsID prep 12478040 (6/6), the M82 packs restored, 0112570101 and 0109270101 dropped.
 
 ## Needs Alistair
-1. **The D63 region gallery** (raised 30 Nov): stats/region_review_gallery_d63/, 94 PNGs with index.tsv.
-   Batch 1 (51): PASS 38, REVIEW 8, FAIL 4, HELD 1. 5 verdicts changed, all Holmberg IX X-1 epochs (FAIL fov
-   -> REVIEW, aperture under 90% exposed). #18's 43 tags: PASS 20, REVIEW 17, FAIL 6 (all detect). 10 are
-   selected for the joint fit; 9 converged. 0504780101's tag didn't converge (the target is about 600x
-   fainter than its neighbours) and fails the D74 count check. The old gallery (stats/region_review_gallery/)
-   is superseded for batch 1. #18's 20 D48 PNGs stay in stats/targets18/d48_review/png/.
+1. **The D63 region gallery**: best left until the vetoed redraw, which #15 prices next (with the 6 new
+   batch-2 ObsIDs). The current redraw (stats/region_review_gallery_d63/, no vetoes yet): batch 1 PASS 44,
+   REVIEW 1, FAIL 3, HELD 1; tags PASS 21, REVIEW 17, FAIL 5; batch 2 (41) PASS 31, REVIEW 6, FAIL 4, and
+   0093650201's NGC5128 target flagged by the tool. The 7 expected verdicts changed (D75, D77).
 2. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
    that ObsID isn't searched.
 3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
-- #44 (seq 17, 17:29): D39 scored against 15.236 (6)(d): (d) DOES NOT PAY at m 2.0 (add-on 61/64 vs 57/64 no-arm, 4/0, p 0.125; R0 the same). All 224 records, no rerun needed. No-arm baseline 0.89 (model ~0.36), cause unknown ((6)(h)). Per the rule (d) stays adopted unless Alistair decides otherwise; asks Alistair to keep (d) (recommends keep). Plan 44.5: results for overseer (check whether D63's weights could change the conclusion). Next it proposes a validation figure, then queue confirm46d. 71.1 core-h billed (main 69.5 + pilot 1.57).
-- D78 rollout: Alistair restarts the watch window and amends STANDING_RULES 15b in the merge window.
-  Sessions stop their waits at their next timeout (board.sh tells them).
-- #15 asked (30 Nov 16:10, report only): does D62's detect check fail flare-heavy observations because
-  eboxdetect runs on flare-filtered events (0150280101 X-2: 25 filtered counts, against 5,235 over the full
-  exposure)? Also the span behind D66 (4)'s "below 17 ks", whether p's background varies in time, and
-  vignetting in the background scaling, spurious neighbours along CCD gaps, and verdicts for the three X-2
-  swap PNGs (instruction 24).
-- merge: told to commit the root tree's signal_summary.csv (a widened header plus the swap's 6 ANALYSIS_ONLY
-  rows, checked by #18 by key and status only).
+- #44 (19:14): the 0.36 model was coherent Z1 only, without the orbit arm. On D39's own orbits it gives
+  24.4/64 for Z1; measured Z1 34, orbit arm 56, both 57. Z1 beating its model (34 vs 24.4) is unexplained;
+  Stage A measures Z1's rho directly. Z3 in the map comes from Z1's rho (pure sinusoid).
+- #15: if the rerun's 0763120401 null still fails, its candidate cause is KS overstating (20 realisations
+  reuse the same 500 frequencies); its check is a KS of the per-frequency means.
 - D73 suspended: the cluster policy file forbids heavy login-node computation. Only the admins can
   change it.
 
@@ -49,17 +50,17 @@ Updated: 30 Nov 2026 18:08, by the overseer
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | idle | targets18 on main (77769fa, 829/0/3); root tree's signal_summary.csv uncommitted changes, for overseer; next: D63 + cert13 trial merge | 30 Nov 15:14 |
+| merge | merge session | root tree | high | told | rednoise on main (5a31e98, 829/0/3); restore of wt_merge's stale STANDING_RULES.md at Alistair's terminal; then confirm46d; combined merge waits for #15's rerun | 30 Nov 19:02 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | D63 gallery complete (94/94); pilot 12476986 running; batch 2 downloads running; batch 2 prep array at Alistair's terminal | 30 Nov 15:16 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | vetoes on d63 (3a68cd0, 873/0/3); gallery redraw done (no vetoes); validation rerun at Alistair's terminal; vetoed redraw priced next; files 142,490 | 30 Nov 19:03 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | told | D80 + D81: figure and queue confirm46d; explain the baseline; build the detectability figure by the shortcut, Stage A (130 ks + test) to his terminal | 30 Nov 18:08 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | D39 recorded (D80), fig 178, confirm46d queued (da33b61); detectability map designed (15.236 (7)); Stage A1 at Alistair's terminal | 30 Nov 19:14 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
