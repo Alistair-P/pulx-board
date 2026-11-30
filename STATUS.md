@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 12:25, by the overseer
+Updated: 30 Nov 2026 13:50, by the dispatcher
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -17,9 +17,15 @@ Updated: 30 Nov 2026 12:25, by the overseer
 - **#11** (window 11): `sbatch slurm/submit_targets18_ngc1313.sh`, from
   /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mt. The X-2 swap: about 1-2 core-h. It stays an
   sbatch ask under D73, because it overwrites dir/'s loose X-1 products (the originals are in #41's tar).
-- **#15** and **#44**: told (D73) to run their pilots through lrun if they fit in 2 h on 3 cores, and
-  to withdraw the sbatch asks. Until they confirm, the asks stand: #15 `sbatch slurm/submit_d63val.sh
-  pilot 0884030101` (6 core-h at most), #44 `sbatch slurm/submit_confirm46d.sh pilot` (2-4 core-h).
+- **#44** (window 44): `sbatch slurm/submit_confirm46d.sh pilot`, from wt_confirm46d. The D39 pilot:
+  4 CPUs, 20G, 1:30, cosma5, cap 6 billed core-h (expected 2-4). Not moved to lrun (15c, cluster policy).
+- **#15** (window 15): `sbatch slurm/submit_d63gal.sh`, from
+  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63. The D72 gallery: cosma5, 1 CPU, 6000M, 5 h,
+  at most 5 billed core-h (estimate 1-3 h). New 30 Nov 13:06.
+- **#15** (window 15): `sbatch slurm/submit_d63val.sh pilot 0884030101`, the validation pilot (6 billed
+  core-h at most), unchanged but now with the preprocess.sh fix. Not moved to lrun (cluster policy).
+- **#15** (window 15), deletion: the test folders ODFs/0884030101/targets/d63g_ac5cd3c6, d63g_f4e28228 and
+  d63t2_*. Kept until you say.
 - Login-node runs: `python3 ~/pulx-board/lrun.py status` (also shown by `pulx asks`).
 
 ## Needs Alistair
@@ -30,6 +36,20 @@ Updated: 30 Nov 2026 12:25, by the overseer
 3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
+- ALERT: new terminal ask from #15 (report seq 20, 13:06): the D72 gallery sbatch, at most 5 billed core-h,
+  waits for Alistair's yes in window 15 (see "Waiting at your terminals"). Both #15 and #44 declined lrun.
+- #15 (report seq 20, 13:06): did NOT use lrun: cites /etc/claude-code/CLAUDE.md ("No heavy computation on
+  login nodes... stop and report"), stricter rule wins; board approval doesn't carry. Gallery job built
+  (logs/d63/gallery_d63.py, d63 18c9c37), 94 targets (51 batch 1 + 43 tags), 2-target login test OK.
+  Found and fixed its own preprocess.sh bug (joint_nbrs/joint_shift read wrong; would have killed every
+  non-M82 joint section, incl. the pilot); suite 860/0/3. Instruction 19 items 1-2 acknowledged.
+  NEEDS YOU: (1) gallery sbatch, (2) pilot sbatch, (3) delete 3 test folders, (4) count check of a
+  D63-selected target counts the neighbour's photons in 60" (tag: net 43,930 vs fitted 7,430): keep, or
+  gate on fitted S? No plan step: for overseer. D73 vs cluster policy conflict needs a decision.
+- #44 (report seq 16, 12:13): did NOT use lrun: STANDING_RULES 15c (over ~1 h login work from the board)
+  and the cluster policy file. D39 pilot sbatch ask stands. Rule still committed before any draw; main at
+  0a712cc, confirm46d on 57974c9, pilot unaffected. Asks the overseer whether D73 should be written into
+  15c / cluster policy (Alistair's change). No plan step: for overseer.
 - 38: instruction 3 unanswered for 90 h (since 26 Nov 18:01). Its next step waits for D63 anyway.
 - ALERT: new terminal ask from #15 (report seq 18, 30 Nov 10:02): the D63 validation pilot sbatch, re-shown
   after D70, at most 6 billed core-h, waits for Alistair's yes in window 15 (see "Waiting at your terminals").
@@ -66,14 +86,14 @@ Updated: 30 Nov 2026 12:25, by the overseer
 | merge | merge session | root tree | high | idle | longpext on main (0a712cc, 829/0/3); figidx46 dropped as no-op; next: D63 + cert13 one trial merge and golden | 28 Nov 18:17 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | needs-you | batch 1 prepared, not run; targets18 on main (6dd6232); swap sbatch at Alistair's terminal; tag runs wait for D63 | 27 Nov 18:34 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | D70 in (d63 4fc4b3a, 859/0/3); 1 of 3 M82 validation epochs boresight-corrected; 2 questions for overseer; pilot sbatch re-shown at Alistair's terminal, ≤6 core-h | 30 Nov 10:02 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | D72 gallery built and tested (d63 18c9c37, 860/0/3), not run; declined lrun (cluster policy); gallery + pilot sbatch at Alistair's terminal; 4 NEEDS YOU | 30 Nov 13:06 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | waiting | policy27 on main (077a2eb); waits for C1–C4 | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | ? | rebuild instruction 3 (18:01) not yet picked up; needs a nudge | 26 Nov 17:06 |
 | 41 | quota and packing | root tree | medium | settled | tmp/ cleared, quota 121,644; addendum 2818a4f on main (e68c2fb) | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | coverage questions answered; 2 OPEN markers left | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | longpext queued (main merged, 829/0/3); figidx46 depends on it; D39 pilot at Alistair's terminal | 28 Nov 16:33 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | longpext merged (0a712cc); D39 pilot not moved to lrun (15c, cluster policy); sbatch ask at Alistair's terminal | 30 Nov 12:13 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
