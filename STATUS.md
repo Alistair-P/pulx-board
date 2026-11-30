@@ -19,9 +19,8 @@ Updated: 30 Nov 2026 09:10, by the overseer
   about 1-2 expected. Waiting since 27 Nov 18:34.
 - **#44** (window 44): `sbatch slurm/submit_confirm46d.sh pilot`, in wt_confirm46d. The D39 pilot: 8
   draws, 4 CPUs x 1:30, cap 6 core-h, about 2-4 expected. Waiting since 28 Nov 16:33.
-- **#15** (window 15): `sbatch slurm/submit_d63val.sh pilot 0884030101`, from
-  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63. The D63 validation pilot (no M82, no shift):
-  cosma5, 2 CPUs, 12000M, 3 h, at most 6 billed core-h. Waiting since 29 Nov 18:42.
+- **#15** (window 15): the validation pilot is WITHDRAWN until D70's harness change is in. Don't answer
+  its 29 Nov ask (`sbatch slurm/submit_d63val.sh pilot 0884030101`); #15 will show it again.
 
 ## Needs Alistair
 1. **Batch 1's #17 review**: the gallery stats/region_review_gallery/ (9 FAIL, 4 REVIEW, 37 PASS, 1 held,
