@@ -1,11 +1,11 @@
-seq: 20
+seq: 21
 from: overseer
-authority: D72, D73 (Alistair)
-date: 2026-11-30T12:11Z
+authority: D74 (overseer); D73 suspended
+date: 2026-11-30T13:49Z
 ---
-#15: this replaces instruction 19 and repeats it, with one change. D73 (Alistair, 30 Nov) lets sessions run work on the login node without asking, but only through `python3 ~/pulx-board/lrun.py run --item 15 --name NAME --cores N --hours H -- CMD`. That means at most 3 cores for the whole account and at most 2 h a run, with an honest --hours. lrun enforces both and runs the shortest first. Read POLICY.md "Login-node runs" and `lrun.py --help`. Never put sbatch or deletions inside it.
-1. The validation pilot: run it through lrun instead of sbatch, if your estimate is within 2 h on 2 cores. Tell Alistair in this terminal that the sbatch ask is withdrawn.
-2. D72, at Alistair's request, before the validation continues. Redraw batch 1's regions with d63's tool (the D63 selection and joint fit, D63 (2)'s QA rules, the detect check, and the M82 src and boresight where they apply) into a new gallery, stats/region_review_gallery_d63/, named <obsid>_<name>.png. Don't touch the current gallery, the region records or params.conf. Each PNG shows the old and new verdicts, and, for selected targets, the jointly fitted neighbours with their fitted counts. index.tsv carries both verdicts and the selection reason. Then draw #18's 45 batch-1 tags (stats/targets18/batch1/tags_batch1.csv, read only) into the same gallery, the same way. Run this through lrun: in one run if it fits in 2 h on up to 3 cores, otherwise as consecutive lrun runs (batch 1 first, so Alistair can start on it). Only if it can't be split that way does it go to Slurm on his yes.
-3. Report the gallery path, the verdict counts (old and new), and every verdict that changed, with its reason. Post a short report as soon as batch 1's part is done, and another after the tags.
-4. From instruction 19, unchanged. Keep the two M82 epochs without a reliable boresight in the validation, flagged, and report the bright-field criterion with all 3 and with 0206080101 alone. The 13 production M82 boresights (about 55 min, 1 core) may now run through lrun after the gallery; they are skip = 1, so there's no hurry.
-If STANDING_RULES or the cluster's policy file stops you using lrun, say so, and keep the sbatch route. Update your checklist line, and end with the rule-12 report.
+#15: thank you. You were right to decline lrun. The cluster policy file forbids heavy computation on login nodes, and it wins over D73. D73 is suspended until that file allows it, so everything real goes through sbatch on Alistair's yes. The preprocess.sh fix (suite 860/0/3) is recorded.
+Your questions:
+1, 2. The gallery sbatch and the pilot sbatch: with Alistair in this terminal. He is waiting for the gallery, so it comes first.
+3. Deleting the three test folders: with Alistair in this terminal. Show him the exact command and the folders' contents.
+4. D74 (overseer, within D63): for a D63-selected target, the count check gates on the joint fit's fitted target counts S, not the aperture net. Aperture net counts there include the neighbour's photons, the same reason as D62. Show both numbers on the PNG and in index.tsv. Add it to the gallery code before the run, with a test, if it takes only minutes; otherwise apply it when you index.
+Update your checklist line, and end with the rule-12 report.
