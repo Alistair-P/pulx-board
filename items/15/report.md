@@ -1,18 +1,18 @@
 seq: 27
 state: needs-you
-date: 2026-11-30T19:03Z
+date: 2026-11-30T19:57Z
 host: login7c
 ---
-#15: gallery redraw 12478039 done (141/142; exit 1 only for one flagged batch-2 target); 6-ObsID prep 12478040 all ok; d63 fast-forwarded to d63veto (3a68cd0, the vetoes); the validation rerun still awaits Alistair's yes.
-Jobs: 12478039 d63gal2 ended 60 min (FAILED by its own rule: 141/142 region results); 12478040 COMPLETED 6/6 ok. Core-h: ~1.0 + ~1.8 (3 billed CPUs x 6 tasks, 4-22 min). Login ~2.5 h today.
-Files: 142,490 / 200,000 (earlier report's "~135,000" was an estimate; this is the lfs reading).
+#15: validation rerun 12478395 FAILED on two faults, both diagnosed, nothing resubmitted: (1) my rerun script lacked preprocess -f, so the 7 changed controls were NOT re-analysed (old products reused); (2) the 3 M82 pairs cannot be paired: the production "current" variant and the new d63new section have different time axes (same photon, times 0.116 s apart).
+Jobs: 12478395 d63valR FAILED (22 min, 2 CPUs, ~0.7 billed core-h; Alistair's yes). Core-h today ~10 billed. Login ~3 h one thread today.
+Files: ~143,000 / 200,000.
 
 SETTLED:
-- Gallery /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/stats/region_review_gallery_d63/ now points at the new store (stats/new_obs_regions_d63b; index.tsv has old, prev and new verdicts). Changed vs this afternoon's d63 gallery: exactly the expected 7 -- 0150280101 X-2 and its X-1 tag FAIL -> PASS (D75), Holmberg IX X-1 x5 REVIEW -> PASS (D77). Batch 1 now PASS 44, REVIEW 1, FAIL 3, HELD 1 (+2 batch1+tag REVIEW); tags PASS 21, REVIEW 17, FAIL 5.
-- NGC 1313 X-2 swap targets (0405090101, 0693850501, 0693851201; X-2 bare + X-1 tag): all 6 PASS.
-- Batch 2: 41 drawn -- PASS 31, REVIEW 6, FAIL 4 (all detect); 4 D63-selected; 0093650201 NGC5128-J132524.5-430136 FLAGGED by the tool (undetected, no clean local annulus); the 6 just prepped not yet drawn.
-- This redraw has NO neighbour vetoes (submitted before them). d63 = d63veto now.
+- Fault 1 (mine): the log says "products already present -- skipping the analysis stage (-f to redo)" for each control (7 s each vs 2-5 min). Their harness results (a95 change 0; nulls pass in 6, 0763120401 fails again) are on the OLD masks and do not count. Fixed: prep uses preprocess -a -f (d63veto 88b52df; d63 merged 6a56954).
+- Fault 2: run_pair's match_into pairs photons on (t_raw, E, X, Y). Loaded both 0932391001 variants on the login node: every old photon is in the new list with the same E, X, Y, but t differs by 0.116 s (816510624.2369 vs .3527). The old variant is the PRODUCTION section (products 29 Sep, before D68/D70 moved src); the new one is a tagged section prepped today with its own per-target barycentring. A 1.7" src move explains ms, not 0.1 s, so the September products' time processing differs; exact cause not pinned. All 3 M82 pairs fail the same way.
+- Gallery: vetoed redraw job ready on d63 (submit_d63gal3.sh), keep files 87/88; with Alistair.
 
 NEEDS YOU:
-1. Validation rerun (wt_d63veto or wt_d63, both 3a68cd0: `sbatch slurm/submit_d63val_rerun.sh`): Alistair.
-2. A vetoed gallery redraw incl. the 6 new batch-2 ObsIDs, after keep files for every field: priced next.
+1. M82 design (Alistair): build the M82 "current" variant as a fresh tagged [obsid:d63cur] section (the production section's settings, prepped now like every other field), so both variants share one time axis. This changes the pre-registered M82 pairing (D68/D70); nothing else changes.
+2. Then one rerun job (7 controls with -f + 3 M82 pairs, cur and new) + collect: shown to Alistair with its price.
+3. Vetoed gallery redraw (sbatch slurm/submit_d63gal3.sh): Alistair.
