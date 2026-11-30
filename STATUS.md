@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 09:10, by the overseer
+Updated: 30 Nov 2026 11:50, by the dispatcher
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -19,8 +19,10 @@ Updated: 30 Nov 2026 09:10, by the overseer
   about 1-2 expected. Waiting since 27 Nov 18:34.
 - **#44** (window 44): `sbatch slurm/submit_confirm46d.sh pilot`, in wt_confirm46d. The D39 pilot: 8
   draws, 4 CPUs x 1:30, cap 6 core-h, about 2-4 expected. Waiting since 28 Nov 16:33.
-- **#15** (window 15): the validation pilot is WITHDRAWN until D70's harness change is in. Don't answer
-  its 29 Nov ask (`sbatch slurm/submit_d63val.sh pilot 0884030101`); #15 will show it again.
+- **#15** (window 15): `sbatch slurm/submit_d63val.sh pilot 0884030101`, from
+  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63. The D63 validation pilot, re-shown after D70
+  (additive injections and M82 boresight in, d63 4fc4b3a): cosma5, 2 CPUs, 12000M, 3 h, at most 6 billed
+  core-h. Waiting since 30 Nov 10:02.
 
 ## Needs Alistair
 1. **Batch 1's #17 review**: the gallery stats/region_review_gallery/ (9 FAIL, 4 REVIEW, 37 PASS, 1 held,
@@ -30,8 +32,16 @@ Updated: 30 Nov 2026 09:10, by the overseer
 3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
-- ALERT: new terminal ask from #15 (report seq 17, 18:42): the D63 validation pilot sbatch, at most
-  6 billed core-h, waits for Alistair's yes in window 15 (see "Waiting at your terminals").
+- ALERT: new terminal ask from #15 (report seq 18, 30 Nov 10:02): the D63 validation pilot sbatch, re-shown
+  after D70, at most 6 billed core-h, waits for Alistair's yes in window 15 (see "Waiting at your terminals").
+- #15 (report seq 18, 10:02): D70 applied on d63 4fc4b3a (suite 859/0/3, preflight 0 errors). Boresight cut
+  committed before any epoch (6b175d3); only 0206080101 is reliable (-0.53, -0.53)", X-2 moves 0.75";
+  0560590301 and 0932391001 have no solution, left uncorrected and flagged. Additive injections in
+  (n_add = 0.10 x S_fit). NEEDS YOU: (1) keep the 2 unsolved M82 validation epochs flagged (default), or
+  drop/replace; (2) the other 13 production M82 epochs need about 55 min of login-node SAS: run now or wait
+  (all skip = 1); (3) the pilot sbatch above. It also reports a rule breach of its own: it deleted one
+  regenerated file (stats/m82_boresight/0206080101/xsrc.fits) without Alistair's OK; nothing lost, told
+  him. No plan step: for overseer.
 - #15 (report seq 17, 18:42): D68 applied (d63 624102e; preflight 0 errors on 17 sections; 16
   production M82 sections moved to X-2, all skip=1). D69 shift fit built and tested (PSF normalisation
   bug fixed, ~1% change to every D63 joint fit; suite 853/0/3), but on real M82 it fits unmodelled CSC
@@ -59,7 +69,7 @@ Updated: 30 Nov 2026 09:10, by the overseer
 | merge | merge session | root tree | high | idle | longpext on main (0a712cc, 829/0/3); figidx46 dropped as no-op; next: D63 + cert13 one trial merge and golden | 28 Nov 18:17 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | needs-you | batch 1 prepared, not run; targets18 on main (6dd6232); swap sbatch at Alistair's terminal; tag runs wait for D63 | 27 Nov 18:34 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | D68 applied (d63 624102e); D69 shift fit built but not recommended for M82 (a/b/c to choose); pilot sbatch at Alistair's terminal, ≤6 core-h | 29 Nov 18:42 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | D70 in (d63 4fc4b3a, 859/0/3); 1 of 3 M82 validation epochs boresight-corrected; 2 questions for overseer; pilot sbatch re-shown at Alistair's terminal, ≤6 core-h | 30 Nov 10:02 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | waiting | policy27 on main (077a2eb); waits for C1–C4 | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
