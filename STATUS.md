@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 17:35, by the overseer
+Updated: 30 Nov 2026 17:48, by the dispatcher
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -17,8 +17,7 @@ Updated: 30 Nov 2026 17:35, by the overseer
 - **#15** (window 15): the full D63 validation run, `sbatch --time=08:00:00 slurm/submit_d63val.sh full`, in
   the d63 tree. 2 CPUs, at most 16 core-h (2-6 h expected). The pilot passed (a95 change -0.0133 against
   -0.0144 predicted; null pass; 0.39 core-h).
-- Running: #15's batch 2 prep array (12477361, about 17 core-h); #44's D39 main run (12476987, 8 tasks, 54-68 core-h
-  expected, cap 96). Done today: the gallery (0.86 core-h), #11's X-2 swap, #44's pilot, #15's test
+- Running: #15's batch 2 prep array (12477361, about 17 core-h); Done today: #44's D39 main run (12476987, 71.1 core-h billed with pilot), the gallery (0.86 core-h), #11's X-2 swap, #44's pilot, #15's test
   folders deleted.
 
 ## Needs Alistair
@@ -33,6 +32,7 @@ Updated: 30 Nov 2026 17:35, by the overseer
 3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
+- #44 (seq 17, 17:29): D39 scored against 15.236 (6)(d): (d) DOES NOT PAY at m 2.0 (add-on 61/64 vs 57/64 no-arm, 4/0, p 0.125; R0 the same). All 224 records, no rerun needed. No-arm baseline 0.89 (model ~0.36), cause unknown ((6)(h)). Per the rule (d) stays adopted unless Alistair decides otherwise; asks Alistair to keep (d) (recommends keep). Plan 44.5: results for overseer (check whether D63's weights could change the conclusion). Next it proposes a validation figure, then queue confirm46d. 71.1 core-h billed (main 69.5 + pilot 1.57).
 - D78 rollout: Alistair restarts the watch window and amends STANDING_RULES 15b in the merge window.
   Sessions stop their waits at their next timeout (board.sh tells them).
 - #15 asked (30 Nov 16:10, report only): does D62's detect check fail flare-heavy observations because
@@ -59,7 +59,7 @@ Updated: 30 Nov 2026 17:35, by the overseer
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | running | D39 main run 12476987 (8x4 CPUs, cap 96 core-h); score against 15.236 (6) after | 30 Nov 14:56 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | D39 scored: (d) does not pay at m 2.0; asks Alistair to keep (d); for overseer | 30 Nov 17:29 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
