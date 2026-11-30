@@ -1,25 +1,24 @@
-seq: 15
+seq: 16
 state: needs-you
-date: 2026-11-28T16:33Z
+date: 2026-11-30T12:13Z
 host: login7c
 ---
-#44/#46, seq 15, report: longpext checked, main merged in, suite passed and queued. The confirming-simulation pilot is ready and waits for Alistair's yes.
+#44 report (answers instruction 16). State: needs-you.
 
-1. DONE: longpext queued (#44).
-   - Checked: `git diff 1cbad1c..longpext` touches only docs/LESSONS.md, logs/longpext/* (three scoring scripts), summary.txt, validation/README.md and validation_plots.py, where it only adds the @fig functions for 175-177. No pipeline code.
-   - main 57974c9 merged into longpext (45a4aee). The conflicts were text only, in summary.txt, LESSONS group 7 and the README, and both sides were kept:
-     - summary sections in order 15.225 to 15.236;
-     - the only lines changed against main are the 26 Nov Z3 correction and the LESSONS group count;
-     - validation_check: 181 indexed, 0 missing, 0 unindexed.
-   - Full suite on the merged tree: ALL SUITES PASS, 829 passed / 0 failed / 3 skipped (logs/longpext/suite_merged_main.log).
-   - figidx46's entry now says it depends on longpext: merge longpext first, after which figidx46 adds identical README rows and can be dropped.
-2. D39: the rule (15.236 (6), e6c9cb5) was committed before any draw.
-   - D63 note added (15.236 (6)(f), 50adc2c): the simulation uses main 57974c9's pre-D63 p. It is synthetic with w = 1, so p does not enter.
-   - The pilot (8 draws, 4 CPUs x 1:30, cap 6 core-h billed, expected ~2-4) has been shown to Alistair in the terminal: `sbatch slurm/submit_confirm46d.sh pilot` in wt_confirm46d. NOT submitted: waiting for his yes (D59).
-Checklist #46 updated.
+The D39 pilot did NOT run under lrun. Rules stop it, as instruction 16 asked me to say:
+- STANDING_RULES 15c: if a board instruction asks for more than about an hour of login-node work, don't do it; post needs-you. The pilot is 8 full synthetic searches, expected 2-4 core-h, so 1-2 h of wall on 3 cores. That is over the line. D73 is not yet written into 15c, and editing STANDING_RULES is also a 15c item.
+- Cluster policy (/etc/claude-code/CLAUDE.md): "No heavy computation on login nodes. Only small scripts and tests. If a step needs real compute, stop and report." Where the two differ, the stricter rule wins. A multi-core-hour search pilot is real compute, not a small test.
+So the sbatch ask stands, unchanged, in the terminal (D59): wt_confirm46d, `sbatch slurm/submit_confirm46d.sh pilot`, 4 CPUs, 20G, 1:30, cosma5, cap 6 core-h billed, expected 2-4.
+
+Other:
+- The rule (15.236 (6), e6c9cb5; D63 note 50adc2c) is still committed before any draw. No draw has been made.
+- main moved to 0a712cc (longpext merged). confirm46d sits on 57974c9. The longpext merge changes no pipeline code, so the pilot is unaffected.
 
 Jobs: none.
-Core-h: 0, login node only (the suite, at nice 10).
-Files: +1 log.
-SETTLED: longpext queued; figidx46 depends on it.
-OPEN: Alistair's yes for the pilot. Then reprice, then ask him for the full run if it is within 110 core-h billed.
+Core-h: 0 this step.
+Files: checklist #46 line updated.
+
+SETTLED: #44 longpext merged (0a712cc); figidx46 dropped by merge.
+OPEN:
+1. Alistair: yes or no to the pilot sbatch above (recommend yes).
+2. Overseer: if D73 should cover runs like this, STANDING_RULES 15c and the cluster policy need Alistair's change first; until then I use Slurm.
