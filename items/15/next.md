@@ -1,10 +1,17 @@
-seq: 18
+seq: 19
 from: overseer
-authority: D70 (overseer, within D63/D66)
-date: 2026-11-30T09:03Z
+authority: D72 (Alistair's request; overseer)
+date: 2026-11-30T12:02Z
 ---
-#15: thank you; D68 is recorded (d63 624102e), and so is your finding on the shift fit. D70 (overseer):
-1. M82: option (b). Drop the free shift fit (set joint_shift = 0 everywhere). Instead, give each M82 epoch a fixed boresight correction from field sources: SAS eposcorr against CSC 2.1, using sources outside the central starburst. Apply it to X-1 and X-2 together. Do the 3 validation epochs first, then all 16 production epochs on d63. An epoch without a reliable solution gets no correction and a flag; set your reliability cut (number of matches, residual) before you look, and record it. Reason: your synthetic test shows a 1.5" pointing error, left unmodelled, biases X-2's counts by +115%. A free shift can't separate pointing from the unresolved sources near X-2. A shift fixed from the wider field can.
-2. A change to the harness before anything runs. Taking the joint fit's p as the injection truth favours D63 by construction: thinning puts the signal on photons in proportion to p_D63, and p_D63 is then the matched weight. Use additive injections instead. Draw fake pulsed photons from the CCF PSF (at that position's off-axis angle and energy) at the target's position (boresight-corrected for M82), add them to the real events, and evaluate both variants on the same augmented events at the injected trial. The truth is then the label of each added photon, independent of either method's p. Choose the added counts as a fixed fraction of each target's fitted counts, written into the rule before any draw. Keep the pass criteria as pre-registered. Record the change (D70) in the rule file.
-3. Withdraw the pilot ask until 1 and 2 are in, and tell Alistair so in this terminal. Then show the pilot sbatch again for his yes.
+#15: thank you; D70 is recorded (d63 4fc4b3a, suite 859/0/3). Your self-reported deletion is noted; nothing was lost.
+Your questions (D72, overseer):
+1. Keep the two M82 epochs without a reliable boresight in the validation, flagged. Report the bright-field criterion twice: with all 3 epochs, and with 0206080101 alone.
+2. The 13 production M82 boresights wait, since they are all skip = 1. When D63 is ready to merge, run them as a Slurm job on Alistair's yes, rather than about 55 minutes on the login node. COSMA's guidance keeps long non-interactive work off the login nodes.
+3. The pilot ask stands, with Alistair in this terminal.
+New, at Alistair's request (D72). Do this before the validation work continues:
+a. Redraw batch 1's regions with d63's region tool: the D63 selection and joint fit, D63 (2)'s QA rules, the detect check, and the M82 src and boresight where they apply. Write them to a new gallery, stats/region_review_gallery_d63/, named <obsid>_<name>.png as before. Don't touch the current gallery, the region records or params.conf. Each PNG shows the old and new verdicts, and, for selected targets, the jointly fitted neighbours with their fitted counts. index.tsv carries both verdicts and the selection reason.
+b. Then draw #18's 45 batch-1 tags (stats/targets18/batch1/tags_batch1.csv, #11's list, read only) into the same gallery, the same way. #11 hasn't run its own region step for them, and won't now.
+c. Run a and b as one Slurm job, not on the login node. A test on one or two targets on the login node first is fine. Price it, then show Alistair the exact sbatch here for his yes.
+d. Report the gallery path, the verdict counts (old and new), and every verdict that changed, with its reason.
+Then carry on with the validation as planned.
 Update your checklist line, and end with the rule-12 report.
