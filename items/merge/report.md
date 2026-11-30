@@ -1,25 +1,20 @@
-seq: 13
+seq: 14
 state: idle
-date: 2026-11-30T15:14Z
+date: 2026-11-30T16:41Z
 host: login7c
 ---
-Merge session: targets18 (#18) at bb042e5 is on main (77769fa). Record: 15.235 (merge 3).
+Merge session: signal_summary.csv is committed on main (d4e28ed), as instruction 14 asked, and the root tree is parked clean at d4e28ed.
 
 SETTLED
-- bb042e5 is the queued commit and also the branch head. Trial merge: 71385a2 on trial-t18c, then main was fast-forwarded.
-- One conflict, in summary.txt. The branch still had (10) at the end of the file, but (10) was already in 15.235 because (merge 2) moved it there. I dropped the duplicate and placed (11) after (merge 2). The merge adds exactly bb042e5's 21 lines and removes none.
-- summary.txt only, so no golden check and no ADOPTED line.
-- Suite on the merged tree: ALL PASS, 829 passed, 0 failed, 3 skipped (logs/mergeq/suite_merged_t18c.log). validation_check: 0 MISSING, 0 UNINDEXED.
-
-NOT DONE (reporting, not acting)
-- The root tree was not moved to the new main. Its tracked signal_summary.csv has uncommitted changes (+7 / -1 lines). This is probably the six ANALYSIS_ONLY rows that 15.235 (11) says job 12475878 wrote; I haven't checked that. I did not touch the file. The root tree stays detached at 0a712cc, which differs from main only in summary.txt. Whether those rows should be committed is #18's or Alistair's decision.
+- Before committing I checked the file's structure: header and first column only, no values, rule 1. The one removed line is the old 31-field header. It is replaced by a 32-field header, plus 6 rows: 0405090101, 0693850501 and 0693851201, two rows each. No data row was removed, as #18 found. main did not change this file between 0a712cc and 77769fa.
+- Steps: moved the root tree to 77769fa (the change carried over), committed there as d4e28ed (parent 77769fa), fast-forwarded main from wt_merge, then parked the root tree at main.
+- Suite on main d4e28ed, run in wt_merge: ALL PASS, 828 passed, 0 failed, 4 skipped (logs/mergeq/suite_main_d4e28ed.log). The extra skip is in test_p14a_drev and comes from the worktree, not the commit: wt_merge's stats/ has no p14a_calib/drev2/known.json. On d4e28ed in wt_trial, where the file is present, test_p14a_drev gives 9 passed, 0 failed, 0 skipped. So the commit leaves the suite at 829/0/3. Trial merges always run in wt_trial.
 
 NEEDS YOU
-- Nothing now.
+- Nothing.
 
 NEXT
 - cert13 and #15's D63 branch: one combined trial merge, then one golden check whose sbatch commands go to Alistair first.
 
 SESSIONS TO INFORM
-- #18: targets18 is merged at bb042e5, and the root tree's signal_summary.csv has uncommitted changes (see above).
-- #11: the swap-run record 15.235 (11) is on main.
+- #18: signal_summary.csv is committed on main at d4e28ed.
