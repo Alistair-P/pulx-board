@@ -32,6 +32,7 @@ Updated: 30 Nov 2026 11:50, by the dispatcher
 3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
+- 38: instruction 3 unanswered for 90 h (since 26 Nov 18:01). Its next step waits for D63 anyway.
 - ALERT: new terminal ask from #15 (report seq 18, 30 Nov 10:02): the D63 validation pilot sbatch, re-shown
   after D70, at most 6 billed core-h, waits for Alistair's yes in window 15 (see "Waiting at your terminals").
 - #15 (report seq 18, 10:02): D70 applied on d63 4fc4b3a (suite 859/0/3, preflight 0 errors). Boresight cut
@@ -59,8 +60,6 @@ Updated: 30 Nov 2026 11:50, by the dispatcher
   as a no-op (branch kept). It asks that #13 correct cert13's queue "manifest:" field, and that #44 and
   #46 be told of the merge. No plan step sends these; relay if wanted. Noted: 45a4aee's message names
   main 57974c9 but its second parent is e68c2fb.
-- #38 hasn't posted its rebuild report (instruction 3, sent 26 Nov 18:01). Its next step waits for
-  D63 anyway.
 
 ## Items
 

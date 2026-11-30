@@ -22,12 +22,13 @@ A report that would need any of these points to a file path on COSMA instead.
 | BRIEF.md, POLICY.md, DISPATCHER.md, OVERSEER.md, DECISIONS.md, RULE15.md | the overseer (Alistair's answers go in DECISIONS.md too) |
 | board.sh, board_watch.sh, pulx_asks.sh, pulx_bashrc.sh, CLAUDE.md, .claude/ | the overseer, with Alistair's agreement |
 | studies/* | the overseer. Sessions read them and run them only from outside the board clone |
+| wake/overseer, wake/fired | the overseer (its wake's ID); the dispatcher (a line each time it fires it) |
 
 Use `board.sh` for every message. Never edit report.md or next.md by hand.
 
 ## The three levels
 - **Dispatcher**: an hourly scheduled run. It follows DISPATCHER.md and acts only on written plans.
-- **Overseer**: Alistair's long-running management conversation, woken every three hours. It follows OVERSEER.md.
+- **Overseer**: Alistair's long-running management conversation, woken by the dispatcher when there is something for it (D71). It follows OVERSEER.md.
 - **Alistair**: decides everything POLICY.md reserves for him. His word overrides the board.
 
 ## Sources of truth

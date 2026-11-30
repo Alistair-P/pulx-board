@@ -18,6 +18,10 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 30 Nov 11:52: asked that runs happen only when there is an update (D71); asked how the new region
+  selector is doing, for the regions to be redone with it plus more targets to review (D72); proposed
+  running jobs on the login node while his account uses fewer than 3 cores (not adopted; see the
+  conversation, 30 Nov 12:10); asked for the shortest job to go first.
 - 29 Nov 17:42: "Yes to all 3" (D68), and asked how to approve jobs from his phone.
 - 27 Nov 22:29: "Yes to all 4" (D66).
 - 27 Nov 19:50, in the dispatcher's session, on #13's golden: "Let's wait until D63 is in then." (D65)
@@ -345,6 +349,19 @@ The next overseer wake acts on them.
   from the CCF PSF at the target's position and added to the real events. Thinning with the joint
   fit's p as truth would favour D63 by construction. The pass criteria are unchanged. (3) The pilot
   ask is withdrawn until both are in. Alistair can overrule any of this.
+
+- **D71** (30 Nov, Alistair's request): runs happen only when there is an update. The dispatcher's
+  trigger runs `board.sh gate` before reading anything; QUIET ends the run with no commit. The
+  overseer has no timetable: the dispatcher fires its wake (ID in wake/overseer) when something is
+  for it, and at the 07:45 run if anything moved overnight, logging each fire in wake/fired. A 3-day
+  fallback remains. Tested 30 Nov: firing the wake from outside delivers into this conversation,
+  and the wake stays booked afterwards.
+- **D72** (30 Nov, overseer, on Alistair's request): #15 redraws batch 1's regions with d63's tool
+  into a separate gallery, then draws #18's 45 batch-1 tags the same way, for his review. Per COSMA's
+  guidance, long non-interactive work runs as a Slurm job on his yes, not on the login node. On #15's
+  questions: the two M82 epochs without a reliable boresight stay in the validation, flagged and
+  reported both ways; the 13 production M82 boresights wait (all skip = 1) and later run as a Slurm
+  job, not 55 min on the login node.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

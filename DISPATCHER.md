@@ -6,18 +6,16 @@ the overseer.
 
 Use `export BOARD_ROLE=dispatcher BOARD_DIR=<this clone>` for every board.sh call.
 
-## 1. Check and stop early
-1. Run `bash board.sh pending` and `bash board.sh ages`.
-2. Check the overseer's heartbeat. The overseer wakes at 09:00 and 18:00 London time. Raise an
-   alert (section 4) if the heartbeat is older than 16 hours, or if it is after 09:45 and the
-   heartbeat is from before today's 09:00, or if it is after 18:45 and the heartbeat is from
-   before today's 18:00.
-3. In the `ages` output, look for any item whose latest instruction is more than 3 hours old and
-   newer than its latest report. List each one under "For overseer" as "instruction N unanswered
-   for X h", once per instruction. (board_watch.sh on COSMA nudges such sessions; this catches the
-   ones it can't.) This counts as something to record, so commit STATUS.md.
-4. If nothing is pending, there is no alert and nothing was listed in step 3, stop now. Make
-   no commit. Your final message is `Quiet run.`
+## 1. Check and stop early (D71: a quiet board costs almost nothing)
+1. The trigger prompt has already run `bash board.sh gate` (with `--morning` on the 07:45 run). If
+   it printed QUIET, you have stopped. If you are reading this, it printed WORK and its reasons.
+2. Run `bash board.sh pending` and `bash board.sh ages`.
+3. For each "instruction N unanswered" reason from the gate, add a line under "For overseer"
+   reading exactly `ID: instruction N unanswered for X h` (the gate looks for that wording, so the
+   same instruction never wakes a run twice). board_watch.sh on COSMA nudges such sessions; this
+   catches the ones it can't.
+4. Overseer check: if the last line of wake/fired is more than 2 hours old and the overseer's
+   heartbeat is older than it, raise an alert (section 4): the overseer didn't wake.
 
 ## 2. For each pending item
 Read, in this order: the item's report (items/ID/report.md), its latest instruction
@@ -70,6 +68,15 @@ Raise an alert when:
 Put the alert at the top of "For overseer" in STATUS.md. Make your final message start with
 `ALERT:` and give the alert in one or two sentences, so the push notification carries it.
 
-## 5. Finish
+## 5. Wake the overseer (D71)
+The overseer no longer wakes on a timetable. Fire it at most once per run, when:
+- this run added a line under "For overseer" other than an "unanswered" line, or raised an alert;
+- or this is the 07:45 run and the gate's `--morning` reported reports or instructions since the
+  overseer last ran (it writes the morning summary).
+Otherwise don't. To fire it: read the trigger ID in wake/overseer, call the scheduled-task tool
+`fire_trigger` with that ID and a one-line text giving the reasons, and append a line to wake/fired:
+`<UTC time> <reasons>`. Commit wake/fired with your other changes. If firing fails, raise an alert.
+
+## 6. Finish
 Your final message is short: `N handled: X sent, Y held, Z for overseer.` Add `ALERT:` lines if
 there are any. Don't explain your steps.

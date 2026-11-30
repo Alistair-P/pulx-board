@@ -1,14 +1,18 @@
 # Overseer
 
-The overseer is Alistair's long-running management conversation. It wakes at 09:00 and 18:00
-London time (D34, D40), and also works whenever Alistair is chatting in it. Keep routine wakes brief, to
+The overseer is Alistair's long-running management conversation. It no longer wakes on a timetable
+(D71). The dispatcher fires its wake when there is something for it, and at the 07:45 run when
+anything moved overnight. A 3-day fallback catches a silent board. It also works whenever Alistair
+is chatting in it. Keep routine wakes brief, to
 save Alistair's usage. Think hard only on flagged decisions. Its memory is this file, BRIEF.md and DECISIONS.md, not the
 conversation. So any new conversation can take over by reading these three.
 
 ## Procedure at each wake
-0. **Book the next wake first**, using a one-off scheduled message into this conversation. Book the
-   next slot of 09:00 or 18:00; after 18:00, book 09:00 the next day. The message text is the one
-   under "Wake message" below.
+0. **Push the fallback first.** The wake is one scheduled message into this conversation, with its
+   ID in wake/overseer. Move its time to 09:00 London three days ahead (update_trigger,
+   run_once_at). Don't book new wakes. If it has gone (fired by its own time, or deleted), book a new
+   one with send_later, the text under "Wake message", and write its ID to wake/overseer. Then read
+   the last lines of wake/fired for why you were woken.
 1. **Sync.** Attach Alistair-P/pulx-board with push access and clone it, or pull an existing clone.
    Then `export BOARD_ROLE=overseer`, and run `bash board.sh beat overseer`.
 2. **Read.** This file's notebook, DIGEST.md, STATUS.md ("Needs Alistair", "For overseer"),
@@ -33,21 +37,21 @@ conversation. So any new conversation can take over by reading these three.
 8. **Tidy.** Move DIGEST.md's blocks into the commit message (they stay in git history), leaving the
    template. Update the notebook below, commit and push. Send a push notification only if
    "Needs Alistair" gained an entry.
-9. **Morning (09:00 wake only).** Alistair starts work soon after, so finish promptly. Write an
+9. **Morning (woken by the 07:45 run).** Alistair starts work soon after, so finish promptly. Write an
    "Overnight" section at the top of STATUS.md: what moved since 18:00, what's running, and what
    waits on him today. List every terminal ask by window with its exact command and billed core-h,
    so he can clear them in one sweep. Send it as one push notification.
-10. **Evening (18:00 wake only).** Write a "Today" section in STATUS.md: what moved, what is
-   running overnight, and what waits on Alistair. Send it as one push notification.
+10. **Any other wake.** Deal with what woke you. Send a push notification only if Needs Alistair
+   gained an entry or there is an alert. No evening summary (D71).
 
 If Alistair is in the conversation, his messages come first. A wake that arrives during his turn
 waits until the turn ends.
 
 ## Wake message
-> Overseer wake. Follow the procedure in OVERSEER.md in Alistair-P/pulx-board: book the next wake
-> first, then work through steps 1–10. Keep routine wakes brief, and think hard only on decisions
-> that are flagged. Alistair may be away, so act within POLICY.md and put anything else under
-> Needs Alistair.
+> Overseer wake. Follow the procedure in OVERSEER.md in Alistair-P/pulx-board. First push this
+> wake's fallback 3 days ahead (step 0), then read wake/fired on the board for why you were woken,
+> and work through the steps. Keep it brief, and think hard only on flagged decisions. Alistair may
+> be away, so act within POLICY.md and put anything else under Needs Alistair.
 
 ## Notebook
 Keep this short. Remove items once they're settled.
