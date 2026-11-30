@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 13:55, by the overseer
+Updated: 30 Nov 2026 14:12, by the overseer
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -19,8 +19,6 @@ Updated: 30 Nov 2026 13:55, by the overseer
   expected). 94 targets: batch 1's 51, then 43 #18 tags. Batch 1 is indexed first.
 - **#11** (window 11): `sbatch slurm/submit_targets18_ngc1313.sh`, in wt_mt. The X-2 swap, about 1-2
   core-h.
-- **#44** (window 44): `sbatch slurm/submit_confirm46d.sh pilot`, in wt_confirm46d. The D39 pilot, 4 CPUs,
-  1:30, about 2-4 core-h (cap 6).
 - **#15** (window 15): `sbatch slurm/submit_d63val.sh pilot 0884030101`, in wt_d63. The D63 validation
   pilot, at most 6 core-h. It now includes #15's preprocess.sh fix.
 - **#15** (window 15): deleting its three test folders under ODFs/0884030101/targets/ (d63g_ac5cd3c6,
