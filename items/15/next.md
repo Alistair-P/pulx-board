@@ -1,17 +1,11 @@
-seq: 19
+seq: 20
 from: overseer
-authority: D72 (Alistair's request; overseer)
-date: 2026-11-30T12:02Z
+authority: D72, D73 (Alistair)
+date: 2026-11-30T12:11Z
 ---
-#15: thank you; D70 is recorded (d63 4fc4b3a, suite 859/0/3). Your self-reported deletion is noted; nothing was lost.
-Your questions (D72, overseer):
-1. Keep the two M82 epochs without a reliable boresight in the validation, flagged. Report the bright-field criterion twice: with all 3 epochs, and with 0206080101 alone.
-2. The 13 production M82 boresights wait, since they are all skip = 1. When D63 is ready to merge, run them as a Slurm job on Alistair's yes, rather than about 55 minutes on the login node. COSMA's guidance keeps long non-interactive work off the login nodes.
-3. The pilot ask stands, with Alistair in this terminal.
-New, at Alistair's request (D72). Do this before the validation work continues:
-a. Redraw batch 1's regions with d63's region tool: the D63 selection and joint fit, D63 (2)'s QA rules, the detect check, and the M82 src and boresight where they apply. Write them to a new gallery, stats/region_review_gallery_d63/, named <obsid>_<name>.png as before. Don't touch the current gallery, the region records or params.conf. Each PNG shows the old and new verdicts, and, for selected targets, the jointly fitted neighbours with their fitted counts. index.tsv carries both verdicts and the selection reason.
-b. Then draw #18's 45 batch-1 tags (stats/targets18/batch1/tags_batch1.csv, #11's list, read only) into the same gallery, the same way. #11 hasn't run its own region step for them, and won't now.
-c. Run a and b as one Slurm job, not on the login node. A test on one or two targets on the login node first is fine. Price it, then show Alistair the exact sbatch here for his yes.
-d. Report the gallery path, the verdict counts (old and new), and every verdict that changed, with its reason.
-Then carry on with the validation as planned.
-Update your checklist line, and end with the rule-12 report.
+#15: this replaces instruction 19 and repeats it, with one change. D73 (Alistair, 30 Nov) lets sessions run work on the login node without asking, but only through `python3 ~/pulx-board/lrun.py run --item 15 --name NAME --cores N --hours H -- CMD`. That means at most 3 cores for the whole account and at most 2 h a run, with an honest --hours. lrun enforces both and runs the shortest first. Read POLICY.md "Login-node runs" and `lrun.py --help`. Never put sbatch or deletions inside it.
+1. The validation pilot: run it through lrun instead of sbatch, if your estimate is within 2 h on 2 cores. Tell Alistair in this terminal that the sbatch ask is withdrawn.
+2. D72, at Alistair's request, before the validation continues. Redraw batch 1's regions with d63's tool (the D63 selection and joint fit, D63 (2)'s QA rules, the detect check, and the M82 src and boresight where they apply) into a new gallery, stats/region_review_gallery_d63/, named <obsid>_<name>.png. Don't touch the current gallery, the region records or params.conf. Each PNG shows the old and new verdicts, and, for selected targets, the jointly fitted neighbours with their fitted counts. index.tsv carries both verdicts and the selection reason. Then draw #18's 45 batch-1 tags (stats/targets18/batch1/tags_batch1.csv, read only) into the same gallery, the same way. Run this through lrun: in one run if it fits in 2 h on up to 3 cores, otherwise as consecutive lrun runs (batch 1 first, so Alistair can start on it). Only if it can't be split that way does it go to Slurm on his yes.
+3. Report the gallery path, the verdict counts (old and new), and every verdict that changed, with its reason. Post a short report as soon as batch 1's part is done, and another after the tags.
+4. From instruction 19, unchanged. Keep the two M82 epochs without a reliable boresight in the validation, flagged, and report the bright-field criterion with all 3 and with 0206080101 alone. The 13 production M82 boresights (about 55 min, 1 core) may now run through lrun after the gallery; they are skip = 1, so there's no hurry.
+If STANDING_RULES or the cluster's policy file stops you using lrun, say so, and keep the sbatch route. Update your checklist line, and end with the rule-12 report.
