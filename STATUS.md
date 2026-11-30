@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 16:40, by the overseer
+Updated: 30 Nov 2026 17:05, by the overseer
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -53,11 +53,11 @@ Updated: 30 Nov 2026 16:40, by the overseer
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_intake15 | medium | needs-you | D63 gallery complete (94/94); pilot 12476986 running; batch 2 downloads running; batch 2 prep array at Alistair's terminal | 30 Nov 15:16 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
-| 27 | detection policy draft | wt_policy27 | high | waiting | policy27 on main (077a2eb); waits for C1–C4 | 26 Nov 17:30 |
+| 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | ? | rebuild instruction 3 (18:01) not yet picked up; needs a nudge | 26 Nov 17:06 |
-| 41 | quota and packing | root tree | medium | settled | tmp/ cleared, quota 121,644; addendum 2818a4f on main (e68c2fb) | 27 Nov 19:44 |
-| 42 | methods paper (#43, #45) | root tree | medium | waiting | coverage questions answered; 2 OPEN markers left | 27 Nov 12:55 |
+| 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
+| 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
 | 44 | long-period part (#44, #46) | wt_longpext | medium | running | D39 main run 12476987 (8x4 CPUs, cap 96 core-h); score against 15.236 (6) after | 30 Nov 14:56 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
@@ -130,7 +130,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     Check the merged-tree suite result in the merge record, set your checklist line to settled,
     post a done report and stop."
 - **27**:
-  - `27.1`: hold. It waits for C1–C4, or for #19 to freeze N.
+  - `27.1`: paused, window closed. When C1-C4 report, or #19 freezes N: for overseer, who asks Alistair to
+    `pulx reopen 27`. Also open for it: (k) tests h=1 only, which leaves a gap for Z3 harmonics.
 - **37**:
   - `37.1`: while the golden jobs run, hold.
   - `37.2`: done (golden PASS; D41). Hold until 37.3's triggers are met.
