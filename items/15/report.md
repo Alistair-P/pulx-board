@@ -1,22 +1,22 @@
 seq: 21
-state: running
-date: 2026-11-30T14:48Z
+state: needs-you
+date: 2026-11-30T15:16Z
 host: login7c
 ---
-#15 seq 21 (D72/D74), batch-1 interim: batch 1 redrawn with d63's tool (job 12476071, Alistair's yes; 51/51 drawn, 4 selected, 23 min); 5 verdicts changed, all Holmberg IX X-1 FAIL -> REVIEW under D63 (2), as the stage-1 report predicted. Tags still running.
-Jobs: 12476071 d63gal (cosma5, 1 CPU, 6000M, 5 h cap; running). Core-h: <= 5 billed for it; login ~45 min one thread.
-Files: ~126,200 / 200,000.
+#15 seq 21 (D72/D74): the D63 gallery is COMPLETE -- 94/94 targets drawn (51 batch 1 + 43 tags), 10 selected for the joint fit, 9 converged; job 12476071 COMPLETED 0:0 in 51 min. Batch 1 changed 5 verdicts (Holmberg IX X-1 FAIL -> REVIEW, D63 (2)); tags 20 PASS, 17 REVIEW, 6 FAIL. At Alistair's request (this terminal): pilot 12476986 submitted; batch 2's downloads started.
+Jobs: 12476071 d63gal COMPLETED (51 min, 1 billed CPU = 0.86 core-h); 12476986 d63val pilot (Alistair's yes; 2 CPUs, 3 h cap). Core-h: 0.86 + pilot (<= 6); login ~50 min one thread.
+Files: ~126,300 / 200,000.
 
 SETTLED:
-- Gallery: /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/stats/region_review_gallery_d63/ (index.tsv: old/new verdict, changed, selection, fitted counts, the count gate). Current gallery, region records, params.conf only read. d63 43d2ade (D74 in; suite 862/0/3).
-- Batch 1 verdicts, old -> new: PASS 38 -> 38, REVIEW 3 -> 8, FAIL 9 -> 4, HELD 1 -> 1.
-- Changed (5): 0870930101, 0870930301, 0870930401, 0870930501, 0870931001 HolmbergIX-X1: FAIL (fov) -> REVIEW (aperture<90%). D63 (2): fov tests background circles only; the aperture's exposed fraction < 0.90 is a REVIEW flag and corrects the count. All counts pass (net 46,614-78,189). 0111800101 also gains aperture<90% but stays PASS (Alistair accepted its REVIEW flags, D61).
-- Selected (4), fitted target S under D74: 0670950101 64,857 (PASS, unchanged); 0884030101 39,945 (REVIEW, unchanged); 0674210601 3,890 vs aperture net 30,716 (FAIL on detect, unchanged); 0400560301 2,749 (HELD under D60, unchanged; its detect check fails). All fits converged.
-- Remaining FAILs unchanged: 0150280101 X-2 (detect), 0504780101 (counts, net -1,103), 0830191401 M51ULX7 (counts, net 929), 0674210601 (detect).
-- Alistair's OK (this terminal): deleted the 4 test folders ODFs/0884030101/targets/d63g_*, d63t2_* (1.3 GB, 54 files) and the stray untracked data/d63_validation.conf (d63 tree).
+- Gallery: /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/stats/region_review_gallery_d63/ (94 PNGs + index.tsv: old/new verdict, changed, selection reason, fitted counts, count gate). d63 43d2ade.
+- Batch 1 (51), old -> new: PASS 38 -> 38, REVIEW 3 -> 8, FAIL 9 -> 4, HELD 1 -> 1. Changed 5, all HolmbergIX-X1 (0870930101/0301/0401/0501/1001): FAIL (fov) -> REVIEW (aperture<90%), D63 (2). Selected 4: fitted S 64,857 (0670950101), 39,945 (0884030101), 3,890 (0674210601, FAIL detect), 2,749 (0400560301, HELD).
+- Tags (43; no old verdict, #11 never ran regions): PASS 20, REVIEW 17, FAIL 6. Every FAIL fails detect (no eboxdetect source within 10"): 0150280101, 0400560301, 0504780101, 0657802201, 0674210601 and 0883960201 tags; with counts too for 0504780101, 0657802201, 0674210601, 0883960201. Selected 6: 0670950101 S 8,605 (aperture net 69,249: the bright neighbour), 0884030101 S 7,430 (net 43,930), 0842340201 S 11,021, 0400560301 S 1,543, 0883960201 S 129 (net 8,105: D74 fails its count), 0504780101 S 1,452 NOT converged (500 iterations; target ~600x fainter than its neighbours) -> D74 count FAIL.
+- Batch 2 (Alistair, this terminal: "download the next bunch ... process them and extend the gallery"): 13 downloads running on the login node, one at a time, single attempt (download_odfs.sh ATTEMPTS, intake15 609ce7e); pickfix's two commits cherry-picked onto intake15 (pick_pn_events.py = main's; tests 32/0/0). Seed+prep array for the 37 ready shown to Alistair, NOT submitted.
+- Deleted with Alistair's OK: the 4 test folders in ODFs/0884030101/targets/ and the untracked data/d63_validation.conf.
 
 NEEDS YOU:
-1. Pilot sbatch: Alistair said "yes to the validation plots"; I asked him to confirm the exact command before submitting.
+1. Batch 2 seed+prep array (37 ObsIDs, ~17 billed core-h): with Alistair in this terminal.
 
 NEXT:
-- Tags part (43): report when indexed.
+- The 13 downloads' prep array; batch 2's regions into the d63 gallery (one more Slurm job, shown first).
+- Pilot result, then the full validation command with a measured --time; bright-field criterion reported with all 3 M82 epochs and with 0206080101 alone.
