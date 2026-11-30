@@ -337,6 +337,15 @@ The next overseer wake acts on them.
   astrometric shift (one dx, dy for both sources, separation fixed from Chandra, grid within +-3").
   XMM's 1-2" pointing errors are a third of the X-1/X-2 separation.
 
+- **D70** (30 Nov 09:10, overseer, within D63/D66): (1) M82: the free shift fit (D69) is dropped,
+  because it fits the unresolved CSC sources near X-2, not pointing. Each M82 epoch instead gets a fixed
+  boresight correction from field sources (eposcorr against CSC 2.1), applied to X-1 and X-2 together,
+  with a reliability cut set beforehand. Reason: #15's synthetic test shows an unmodelled 1.5" error
+  biases X-2's counts by +115%. (2) The validation uses additive injections: fake pulsed photons drawn
+  from the CCF PSF at the target's position and added to the real events. Thinning with the joint
+  fit's p as truth would favour D63 by construction. The pass criteria are unchanged. (3) The pilot
+  ask is withdrawn until both are in. Alistair can overrule any of this.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

@@ -1,14 +1,17 @@
 # PULX status
 
-Updated: 29 Nov 2026 19:50, by the dispatcher
+Updated: 30 Nov 2026 09:10, by the overseer
 
-## Today (29 Nov, to 18:05)
-- **#15:** X-2's position is corrected to CSC 2.1 (2CXO J095550.9+694045). Today's src sits 1.3-6.5"
-  from it. D68 (your yes to all 3) and D69 (a shared astrometric shift for the X-1/X-2 pair) were sent
-  at 17:44. #15 adds the shift fit, regenerates the set, then shows the validation pilot for your yes.
-- **Phone approvals:** `pulx asks` and `pulx <window>` are on the board (pulx_asks.sh,
-  pulx_bashrc.sh). Install once with the commands in the conversation (29 Nov 17:55).
-- **Nothing else moved.** main e68c2fb, plus longpext (0a712cc). Nothing on Slurm.
+## Overnight (29 Nov 18:05 to 30 Nov 09:10)
+- **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
+  X-2's CSC position. The 16 production M82 sections are moved too (all skip = 1, so production is
+  untouched). D69's free shift fit failed on real M82: it fits unresolved CSC sources near X-2 (one is
+  1.79" away at 1.08x X-2's brightness), not pointing. A PSF normalisation bug (about 1%) was found and
+  fixed. Suite 853/0/3.
+- **Overseer (D70):** for M82, a fixed boresight correction from field sources replaces the free shift.
+  The validation switches to additive injections, because the old truth (the joint fit's own p) would
+  favour D63 by construction. #15's pilot ask is withdrawn until both are in. You can overrule this.
+- **Waiting at your terminals:** #11's X-2 swap and #44's D39 pilot, as before.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#11** (window 11): `sbatch slurm/submit_targets18_ngc1313.sh`, from

@@ -68,6 +68,8 @@ Keep this short. Remove items once they're settled.
 - Merges follow D64's order; each one triggers plan steps.
 
 ### Lessons
+- Check a validation's truth for circularity: injecting with the new method's own p as truth makes
+  the new method win by construction (30 Nov, D70).
 - Check POLICY.md before instructing (D13 overrode Alistair's own policy wording; #27 refused it).
 - An instruction saying "as in instruction N" fails if N was never seen. Always restate it.
 - Establish the pipeline's actual baseline before recommending a method change. The study's first
@@ -75,6 +77,9 @@ Keep this short. Remove items once they're settled.
 - A science change needs the step-7 second look before it goes to Alistair. D63 went without one.
 
 ### Last wake
+- 30 Nov 09:00 (scheduled). #15: D68 applied; D69's free shift failed on M82 (unresolved CSC sources).
+  D70 sent: eposcorr boresight correction instead, and additive injections (the thinning truth was
+  circular). Pilot ask withdrawn. Next wake 18:00 (trig_0195yaWh86JLdfuGNBrKzRvf).
 - 29 Nov 18:00 (scheduled). Routine. Earlier, with Alistair: D68 (validation set) and D69 (pair shift)
   sent to #15 at 17:44; phone helpers added (pulx_asks.sh, pulx_bashrc.sh). Next wake 30 Nov 09:00
   (trig_01Sf96CaC39bKkh2EE6cQ6cy).
