@@ -83,6 +83,8 @@ Keep this short. Remove items once they're settled.
 - A science change needs the step-7 second look before it goes to Alistair. D63 went without one.
 
 ### Last wake
+- 30 Nov 15:47 (fired: gallery done, batch 2 ask, signal_summary.csv). Gallery to Needs Alistair 1;
+  #11 asked to check the root tree's signal_summary.csv diff by key/status only.
 - 30 Nov 13:48 (fired by the dispatcher: #15 and #44 declined lrun). D73 suspended (the cluster policy
   file forbids heavy login-node compute); D74 (count gate on fitted S for selected targets). Terminal
   asks: the gallery first. Fallback wake 3 Dec 09:00.

@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 15:50, by the dispatcher
+Updated: 30 Nov 2026 15:55, by the overseer
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -14,30 +14,26 @@ Updated: 30 Nov 2026 15:50, by the dispatcher
 - **Waiting at your terminals:** #11's X-2 swap and #44's D39 pilot, as before.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#11** (window 11): `sbatch slurm/submit_targets18_ngc1313.sh`, in wt_mt. The X-2 swap, about 1-2
-  core-h. (Possibly already run: the merge report cites job 12475878 in 15.235 (11); overseer to check.)
-- **#15** (window 15): batch 2's seed+prep array, 37 ready ObsIDs, about 17 core-h billed. Shown to you
-  in that window, not submitted (#15 seq 21). Its regions job for the gallery comes after, shown first.
-- Done since last update: #15's gallery (12476071, 0.86 core-h), #15's pilot submitted (12476986), #15's
-  test-folder deletions, #44's D39 main run submitted (12476987).
+- **#15** (window 15): the batch 2 seed and prep array (37 ObsIDs, about 17 billed core-h), as you asked
+  in its terminal. The 13 other downloads are running.
+- Running: #15's D63 validation pilot (12476986); #44's D39 main run (12476987, 8 tasks, 54-68 core-h
+  expected, cap 96). Done today: the gallery (0.86 core-h), #11's X-2 swap, #44's pilot, #15's test
+  folders deleted.
 
 ## Needs Alistair
-1. **Batch 1's #17 review**: the gallery stats/region_review_gallery/ (9 FAIL, 4 REVIEW, 37 PASS, 1 held,
-   3 unchecked), with verdicts and light curves. Also #18's 20 D48 PNGs in stats/targets18/d48_review/png/.
+1. **The D63 region gallery** (raised 30 Nov): stats/region_review_gallery_d63/, 94 PNGs with index.tsv.
+   Batch 1 (51): PASS 38, REVIEW 8, FAIL 4, HELD 1. 5 verdicts changed, all Holmberg IX X-1 epochs (FAIL fov
+   -> REVIEW, aperture under 90% exposed). #18's 43 tags: PASS 20, REVIEW 17, FAIL 6 (all detect). 10 are
+   selected for the joint fit; 9 converged. 0504780101's tag didn't converge (the target is about 600x
+   fainter than its neighbours) and fails the D74 count check. The old gallery (stats/region_review_gallery/)
+   is superseded for batch 1. #18's 20 D48 PNGs stay in stats/targets18/d48_review/png/.
 2. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
    that ObsID isn't searched.
 3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
-- ALERT: new terminal ask: #15 batch 2 seed+prep array (37 ObsIDs, ~17 core-h billed), with Alistair in window 15.
-- 15: seq 21 needs-you. D63 gallery complete (94/94, stats/region_review_gallery_d63/), changes 5 batch-1
-  verdicts; one selected tag (0504780101) not converged. Pilot 12476986 running; batch 2's 13 downloads
-  started at Alistair's terminal request. Gallery review likely goes to Needs Alistair.
-- merge: targets18 on main (77769fa, 829/0/3). Root tree's tracked signal_summary.csv has uncommitted
-  changes (+7/-1, probably 12475878's ANALYSIS_ONLY rows); root tree left detached at 0a712cc. Needs a
-  decision (#18 or Alistair) and telling #18/#11.
-- 11: seq 12 idle. Alistair accepted RA_OBJ barycentring for the X-2 bare in its terminal (15.235 (11)).
-  Check whether the X-2 swap terminal ask is now stale.
+- merge: the root tree's signal_summary.csv has uncommitted changes (+7/-1). #11 is checking them by key and
+  status columns only (rule 1); then the merge session commits them if they are right.
 - 38: instruction 3 unanswered for 90 h (since 26 Nov 18:01). Its next step waits for D63 anyway.
 - D73 suspended: the cluster policy file forbids heavy login-node computation. Only the admins can
   change it.
