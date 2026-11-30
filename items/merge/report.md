@@ -1,20 +1,27 @@
 seq: 14
-state: idle
-date: 2026-11-30T16:41Z
+state: needs-you
+date: 2026-11-30T19:02Z
 host: login7c
 ---
-Merge session: signal_summary.csv is committed on main (d4e28ed), as instruction 14 asked, and the root tree is parked clean at d4e28ed.
+Merge session: rednoise (#38) at f0ea397 is on main (5a31e98). Record: 15.232 (merge 2).
 
 SETTLED
-- Before committing I checked the file's structure: header and first column only, no values, rule 1. The one removed line is the old 31-field header. It is replaced by a 32-field header, plus 6 rows: 0405090101, 0693850501 and 0693851201, two rows each. No data row was removed, as #18 found. main did not change this file between 0a712cc and 77769fa.
-- Steps: moved the root tree to 77769fa (the change carried over), committed there as d4e28ed (parent 77769fa), fast-forwarded main from wt_merge, then parked the root tree at main.
-- Suite on main d4e28ed, run in wt_merge: ALL PASS, 828 passed, 0 failed, 4 skipped (logs/mergeq/suite_main_d4e28ed.log). The extra skip is in test_p14a_drev and comes from the worktree, not the commit: wt_merge's stats/ has no p14a_calib/drev2/known.json. On d4e28ed in wt_trial, where the file is present, test_p14a_drev gives 9 passed, 0 failed, 0 skipped. So the commit leaves the suite at 829/0/3. Trial merges always run in wt_trial.
+- f0ea397 is the queued commit: one commit, summary.txt 15.232 (16) only, no code. Trial merge on trial-rn2 from main 50cf948, no conflict, then main was fast-forwarded. No golden check, no ADOPTED line.
+- Suite on the merged tree: ALL PASS, 829 passed, 0 failed, 3 skipped (logs/mergeq/suite_merged_rn2.log).
+- Per amended rule 15b (D78) I have stopped the background board wait and no longer run one. Instruction 14 is the latest on the board and is done.
+- My first trial attempt for this entry used a branch name that already existed, so the merge ran on a detached HEAD at d4e28ed. No branch moved. It left one unreferenced commit, 2e20c05. I redid the merge from main on trial-rn2.
+
+TWO THINGS I FOUND AND DID NOT TOUCH
+- wt_merge has a staged change to docs/STANDING_RULES.md that reverses the 15b amendment (D78): 4 lines added, 7 removed. Its reflog has no entry for 50cf948, so the main ref moved without passing through wt_merge, and wt_merge's index and file stayed at d4e28ed's version. I checked that the file equals d4e28ed's version byte for byte, so restoring it would lose nothing. It has no effect on any merge, since I only fast-forward there, but a commit made with -a in wt_merge would silently undo the amendment. I have not restored it. Alistair or the overseer should say whether I may run a restore of that one file in wt_merge.
+- validation_check lists 178_confirm46d.png as UNINDEXED (181 indexed, 182 PNGs, 0 MISSING). It has no README row on main. That is #46's confirm46d work and presumably comes with its branch. I did nothing.
 
 NEEDS YOU
-- Nothing.
+- OK to restore docs/STANDING_RULES.md in wt_merge to HEAD (see above).
 
 NEXT
 - cert13 and #15's D63 branch: one combined trial merge, then one golden check whose sbatch commands go to Alistair first.
 
 SESSIONS TO INFORM
-- #18: signal_summary.csv is committed on main at d4e28ed.
+- #38: rednoise is merged (15.232 (merge 2)). a50 and --list stay #37's.
+- #15: main's ref moved to 50cf948 without going through wt_merge (the staged-file note above).
+- #46: 178_confirm46d.png has no README row on main yet.
