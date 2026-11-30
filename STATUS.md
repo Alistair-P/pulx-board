@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 16:10, by the overseer
+Updated: 30 Nov 2026 16:20, by the overseer
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -14,9 +14,10 @@ Updated: 30 Nov 2026 16:10, by the overseer
 - **Waiting at your terminals:** #11's X-2 swap and #44's D39 pilot, as before.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15** (window 15): the batch 2 seed and prep array (37 ObsIDs, about 17 billed core-h), as you asked
-  in its terminal. The 13 other downloads are running.
-- Running: #15's D63 validation pilot (12476986); #44's D39 main run (12476987, 8 tasks, 54-68 core-h
+- **#15** (window 15): the full D63 validation run, `sbatch --time=08:00:00 slurm/submit_d63val.sh full`, in
+  the d63 tree. 2 CPUs, at most 16 core-h (2-6 h expected). The pilot passed (a95 change -0.0133 against
+  -0.0144 predicted; null pass; 0.39 core-h).
+- Running: #15's batch 2 prep array (12477361, about 17 core-h); #44's D39 main run (12476987, 8 tasks, 54-68 core-h
   expected, cap 96). Done today: the gallery (0.86 core-h), #11's X-2 swap, #44's pilot, #15's test
   folders deleted.
 
@@ -34,9 +35,10 @@ Updated: 30 Nov 2026 16:10, by the overseer
 ## For overseer
 - #15 asked (30 Nov 16:10, report only): does D62's detect check fail flare-heavy observations because
   eboxdetect runs on flare-filtered events (0150280101 X-2: 25 filtered counts, against 5,235 over the full
-  exposure)? Also the span behind D66 (4)'s "below 17 ks", and whether p's background varies in time.
-- merge: the root tree's signal_summary.csv has uncommitted changes (+7/-1). #11 is checking them by key and
-  status columns only (rule 1); then the merge session commits them if they are right.
+  exposure)? Also the span behind D66 (4)'s "below 17 ks", whether p's background varies in time, and
+  vignetting in the background scaling (instruction 23).
+- merge: told to commit the root tree's signal_summary.csv (a widened header plus the swap's 6 ANALYSIS_ONLY
+  rows, checked by #18 by key and status only).
 - 38: instruction 3 unanswered for 90 h (since 26 Nov 18:01). Its next step waits for D63 anyway.
 - D73 suspended: the cluster policy file forbids heavy login-node computation. Only the admins can
   change it.
