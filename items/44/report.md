@@ -1,17 +1,17 @@
 seq: 16
-state: needs-you
-date: 2026-11-30T14:32Z
+state: running
+date: 2026-11-30T14:56Z
 host: login7c
 ---
-#44 report (instruction 16). State: needs-you (Alistair's yes in the terminal for the main run).
+#44 report (instruction 16). State: running.
 
-Pilot job 12475877 is done: 8/8 synthetic draws, exit 0, 0:23:29 on 4 CPUs = 1.57 core-h billed.
-Repriced from its walls (15.236 (6)(g), 8cb7e69): the 224-draw main set is 43-46 core-h of work. As an 8-shard array of 4 CPUs, expect 54-68 core-h billed; at --time 3:00 the hard cap is 96 core-h. That is within 110, so per instruction 16 I am asking Alistair in the terminal (D59). It is over 50, so he decides under rule 7 anyway.
-Cost is driven by the orbit arm in the upper octave (about 20 min a draw against 2 min in the lower octave).
+Alistair said yes in the terminal (30 Nov), so the D39 main run is Slurm job 12476987: an 8-task array, 4 CPUs each, 3:00 limit, cap 96 core-h billed, expected 54-68. All 8 tasks are running.
+Submitted from wt_confirm46d at HEAD 8cb7e69, clean. sha256s are in logs/stacked46d/sha256_confirm46d_main.txt; the modules are identical to the pilot's.
+Next: when it ends, --score against the rule 15.236 (6) (committed e6c9cb5, before any draw), then report.
 
-Jobs: 12475877 (done).
-Core-h: 1.57 this step.
-Files: summary 15.236 (6)(g) on confirm46d (8cb7e69); checklist #46.
+Jobs: 12476987 (running, array 0-7).
+Core-h: pilot 1.57; main run up to 96 (expected 54-68).
+Files: checklist #46; sha256_confirm46d_main.txt.
 
 SETTLED: none.
-OPEN: main run awaits Alistair's yes; then score against 15.236 (6).
+OPEN: main run; score after.
