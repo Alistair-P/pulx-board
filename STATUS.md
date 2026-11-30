@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 15:55, by the overseer
+Updated: 30 Nov 2026 16:10, by the overseer
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -32,6 +32,9 @@ Updated: 30 Nov 2026 15:55, by the overseer
 3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
+- #15 asked (30 Nov 16:10, report only): does D62's detect check fail flare-heavy observations because
+  eboxdetect runs on flare-filtered events (0150280101 X-2: 25 filtered counts, against 5,235 over the full
+  exposure)? Also the span behind D66 (4)'s "below 17 ks", and whether p's background varies in time.
 - merge: the root tree's signal_summary.csv has uncommitted changes (+7/-1). #11 is checking them by key and
   status columns only (rule 1); then the merge session commits them if they are right.
 - 38: instruction 3 unanswered for 90 h (since 26 Nov 18:01). Its next step waits for D63 anyway.
