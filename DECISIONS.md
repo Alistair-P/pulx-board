@@ -412,6 +412,12 @@ The next overseer wake acts on them.
   compaction, never while it is working, showing a question or waiting for his yes. STANDING_RULES 15b
   needs his amendment (RULE15.md has the text), typed in the merge window (15c).
 
+- **D79** (30 Nov 17:35, overseer): #38's 88 red-noise records (1399fad) are stale on main, because
+  params.conf, survey_pipeline.py and survey_sensitivity.py have changed, and a50 refuses them. They are
+  rebuilt once, from main after the D63 + cert13 merge, by #37, which then runs a50 (about 2.5 core-h, on
+  Alistair's yes). #44's D39 draws lost to the time limit are re-run with the same seeds and code before
+  scoring.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

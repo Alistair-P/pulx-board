@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 17:25, by the overseer
+Updated: 30 Nov 2026 17:35, by the overseer
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -42,7 +42,6 @@ Updated: 30 Nov 2026 17:25, by the overseer
   swap PNGs (instruction 24).
 - merge: told to commit the root tree's signal_summary.csv (a widened header plus the swap's 6 ANALYSIS_ONLY
   rows, checked by #18 by key and status only).
-- 38: instruction 3 unanswered for 90 h (since 26 Nov 18:01). Its next step waits for D63 anyway.
 - D73 suspended: the cluster policy file forbids heavy login-node computation. Only the admins can
   change it.
 
@@ -57,7 +56,7 @@ Updated: 30 Nov 2026 17:25, by the overseer
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
-| 38 | red noise | wt_rednoise | high | ? | rebuild instruction 3 (18:01) not yet picked up; needs a nudge | 26 Nov 17:06 |
+| 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
 | 44 | long-period part (#44, #46) | wt_longpext | medium | running | D39 main run 12476987 (8x4 CPUs, cap 96 core-h); score against 15.236 (6) after | 30 Nov 14:56 |
@@ -137,9 +136,10 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
 - **37**:
   - `37.1`: while the golden jobs run, hold.
   - `37.2`: done (golden PASS; D41). Hold until 37.3's triggers are met.
-  - `37.3`: trigger: #38 reports the production red-noise records rebuilt, AND a95cut and rednoise
-    are both on main, AND a merge report says D63's weights are on main (D63 changes a50, so it is
-    run once, after D63). Send: "D12: rerun a50 --all --thresholds applied and survey_pipeline --list
+  - `37.3`: trigger: a merge report says D63 and cert13 are on main (D79). Then for overseer, who sends
+    #37 the records rebuild from that main (`ZSQW_A50_RED_DIR=red_records_<sha> sbatch --cpus-per-task=8
+    --mem=48000M --time=01:00:00 slurm/submit_rednoise_records.sh`, about 2.5 core-h, on Alistair's yes),
+    then a50 and the list as in D12. Send: "D12: rerun a50 --all --thresholds applied and survey_pipeline --list
     on main, using #38's rebuilt records (folder in #38's report). Apply the near-cut rule (48
     injections within ±20% of 0.25); price it first, and ask if it is above 50 core-h billed.
     Report the list changes before rewriting the live list file."
