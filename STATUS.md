@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 19:35, by the overseer
+Updated: 30 Nov 2026 19:48, by the dispatcher
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -14,10 +14,7 @@ Updated: 30 Nov 2026 19:35, by the overseer
 - **Waiting at your terminals:** #11's X-2 swap and #44's D39 pilot, as before.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-Shortest first. All three are recommended yes.
-- **merge** (window merge): restore wt_merge's stale staged docs/STANDING_RULES.md to HEAD,
-  `git restore --source=HEAD --staged --worktree -- docs/STANDING_RULES.md`. It undoes nothing: the staged
-  copy is d4e28ed's version, and a commit with -a there would silently reverse D78's 15b. 0 core-h.
+Shortest first. Both are recommended yes.
 - **#15** (window 15): the D63 validation rerun, `sbatch slurm/submit_d63val_rerun.sh`, in wt_d63veto
   (3a68cd0, with the vetoes). 2 CPUs, 12000M, 4 h, at most 8 core-h. It runs the 3 M82 pairs (packs
   restored) and the 7 controls whose sections changed under the vetoes, then collects. Its pass unlocks the
@@ -25,7 +22,7 @@ Shortest first. All three are recommended yes.
 - **#44** (window 44): detectability map Stage A1, `sbatch slurm/submit_detmap46.sh` (as #44 shows it):
   the 130 ks span's noise-free draws, 8-11 core-h. Stage A2 (the 240-draw noisy test, 19-25 core-h) is a
   second yes later. The pass rule is committed (15.236 (7), ae281a3).
-- Done today: #44's D39 (71.1 core-h), #15's gallery redraw 12478039 (141/142, one flagged target) and the
+- Done today: merge's wt_merge restore (19:30), #44's D39 (71.1 core-h), #15's gallery redraw 12478039 (141/142, one flagged target) and the
   6-ObsID prep 12478040 (6/6), the M82 packs restored, 0112570101 and 0109270101 dropped.
 
 ## Needs Alistair
@@ -50,7 +47,7 @@ Shortest first. All three are recommended yes.
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | told | rednoise on main (5a31e98, 829/0/3); restore of wt_merge's stale STANDING_RULES.md at Alistair's terminal; then confirm46d; combined merge waits for #15's rerun | 30 Nov 19:02 |
+| merge | merge session | root tree | high | told | wt_merge's STANDING_RULES.md restored (clean at 5a31e98, D78 text live); confirm46d next (seq 15); combined merge waits for #15's rerun | 30 Nov 19:30 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_intake15 | medium | needs-you | vetoes on d63 (3a68cd0, 873/0/3); gallery redraw done (no vetoes); validation rerun at Alistair's terminal; vetoed redraw priced next; files 142,490 | 30 Nov 19:03 |
