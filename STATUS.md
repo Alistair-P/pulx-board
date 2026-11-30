@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 14:36, by the overseer
+Updated: 30 Nov 2026 15:50, by the dispatcher
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -14,17 +14,12 @@ Updated: 30 Nov 2026 14:36, by the overseer
 - **Waiting at your terminals:** #11's X-2 swap and #44's D39 pilot, as before.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15** (window 15), the region gallery you asked for (D72): `sbatch slurm/submit_d63gal.sh`, from
-  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63. 1 CPU, 5 h cap, at most 5 core-h (1-3 h
-  expected). 94 targets: batch 1's 51, then 43 #18 tags. Batch 1 is indexed first.
 - **#11** (window 11): `sbatch slurm/submit_targets18_ngc1313.sh`, in wt_mt. The X-2 swap, about 1-2
-  core-h.
-- **#44** (window 44): the D39 main run, an 8-shard array of 4 CPUs, 54-68 core-h billed expected (cap 96;
-  within D39's 110). The pilot (12475877) took 1.57 core-h, 8/8 draws.
-- **#15** (window 15): `sbatch slurm/submit_d63val.sh pilot 0884030101`, in wt_d63. The D63 validation
-  pilot, at most 6 core-h. It now includes #15's preprocess.sh fix.
-- **#15** (window 15): deleting its three test folders under ODFs/0884030101/targets/ (d63g_ac5cd3c6,
-  d63g_f4e28228, d63t2_*). It will show you the exact command and contents.
+  core-h. (Possibly already run: the merge report cites job 12475878 in 15.235 (11); overseer to check.)
+- **#15** (window 15): batch 2's seed+prep array, 37 ready ObsIDs, about 17 core-h billed. Shown to you
+  in that window, not submitted (#15 seq 21). Its regions job for the gallery comes after, shown first.
+- Done since last update: #15's gallery (12476071, 0.86 core-h), #15's pilot submitted (12476986), #15's
+  test-folder deletions, #44's D39 main run submitted (12476987).
 
 ## Needs Alistair
 1. **Batch 1's #17 review**: the gallery stats/region_review_gallery/ (9 FAIL, 4 REVIEW, 37 PASS, 1 held,
@@ -34,6 +29,15 @@ Updated: 30 Nov 2026 14:36, by the overseer
 3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
+- ALERT: new terminal ask: #15 batch 2 seed+prep array (37 ObsIDs, ~17 core-h billed), with Alistair in window 15.
+- 15: seq 21 needs-you. D63 gallery complete (94/94, stats/region_review_gallery_d63/), changes 5 batch-1
+  verdicts; one selected tag (0504780101) not converged. Pilot 12476986 running; batch 2's 13 downloads
+  started at Alistair's terminal request. Gallery review likely goes to Needs Alistair.
+- merge: targets18 on main (77769fa, 829/0/3). Root tree's tracked signal_summary.csv has uncommitted
+  changes (+7/-1, probably 12475878's ANALYSIS_ONLY rows); root tree left detached at 0a712cc. Needs a
+  decision (#18 or Alistair) and telling #18/#11.
+- 11: seq 12 idle. Alistair accepted RA_OBJ barycentring for the X-2 bare in its terminal (15.235 (11)).
+  Check whether the X-2 swap terminal ask is now stale.
 - 38: instruction 3 unanswered for 90 h (since 26 Nov 18:01). Its next step waits for D63 anyway.
 - D73 suspended: the cluster policy file forbids heavy login-node computation. Only the admins can
   change it.
@@ -42,17 +46,17 @@ Updated: 30 Nov 2026 14:36, by the overseer
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | idle | longpext on main (0a712cc, 829/0/3); figidx46 dropped as no-op; next: D63 + cert13 one trial merge and golden | 28 Nov 18:17 |
-| 11 | #18 (multi-target), was #11 | wt_mt | medium | needs-you | batch 1 prepared, not run; targets18 on main (6dd6232); swap sbatch at Alistair's terminal; tag runs wait for D63 | 27 Nov 18:34 |
+| merge | merge session | root tree | high | idle | targets18 on main (77769fa, 829/0/3); root tree's signal_summary.csv uncommitted changes, for overseer; next: D63 + cert13 trial merge | 30 Nov 15:14 |
+| 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | D72 gallery built and tested (d63 18c9c37, 860/0/3), not run; declined lrun (cluster policy); gallery + pilot sbatch at Alistair's terminal; 4 NEEDS YOU | 30 Nov 13:06 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | D63 gallery complete (94/94); pilot 12476986 running; batch 2 downloads running; batch 2 prep array at Alistair's terminal | 30 Nov 15:16 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | waiting | policy27 on main (077a2eb); waits for C1–C4 | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | ? | rebuild instruction 3 (18:01) not yet picked up; needs a nudge | 26 Nov 17:06 |
 | 41 | quota and packing | root tree | medium | settled | tmp/ cleared, quota 121,644; addendum 2818a4f on main (e68c2fb) | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | coverage questions answered; 2 OPEN markers left | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | longpext merged (0a712cc); D39 pilot not moved to lrun (15c, cluster policy); sbatch ask at Alistair's terminal | 30 Nov 12:13 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | running | D39 main run 12476987 (8x4 CPUs, cap 96 core-h); score against 15.236 (6) after | 30 Nov 14:56 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans

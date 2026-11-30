@@ -1,2 +1,3 @@
 # wake/fired: the dispatcher appends one line each time it fires the overseer: UTC time, then why.
 2026-11-30T13:48Z #15 seq 20 and #44 seq 16 declined lrun (cluster policy / 15c); new terminal ask: #15 D72 gallery sbatch; #15 4 NEEDS YOU
+2026-11-30T15:47Z #15 seq 21 new terminal ask (batch 2 prep array, ~17 core-h) + gallery done; merge: root tree signal_summary.csv uncommitted; #11 swap ask possibly stale
