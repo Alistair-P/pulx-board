@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 17:05, by the overseer
+Updated: 30 Nov 2026 17:25, by the overseer
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -33,6 +33,8 @@ Updated: 30 Nov 2026 17:05, by the overseer
 3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
+- D78 rollout: Alistair restarts the watch window and amends STANDING_RULES 15b in the merge window.
+  Sessions stop their waits at their next timeout (board.sh tells them).
 - #15 asked (30 Nov 16:10, report only): does D62's detect check fail flare-heavy observations because
   eboxdetect runs on flare-filtered events (0150280101 X-2: 25 filtered counts, against 5,235 over the full
   exposure)? Also the span behind D66 (4)'s "below 17 ks", whether p's background varies in time, and

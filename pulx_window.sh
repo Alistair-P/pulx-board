@@ -12,7 +12,8 @@ set -u
 SESS=${ZSQW_TMUX:-pulx}
 B=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 SAVED=${PULX_SAVED:-$HOME/pulx_last_restore.txt}
-HIGH=" merge 13 27 37 38 47 "                # effort high; everything else medium (as restore_sessions.py)
+HIGH=" 27 47 "                    # effort high; everything else medium (Alistair's settings, 30 Nov)
+SONNET=" merge 11 "               # these run on Sonnet (Alistair, 30 Nov); the rest on the default model
 what=${1:-}; id=${2:-}
 if [[ ! $what =~ ^(close|reopen)$ || ! $id =~ ^[a-z0-9][a-z0-9-]{0,19}$ ]]; then
     echo "usage: pulx close ID   |   pulx reopen ID"; exit 2
@@ -55,8 +56,9 @@ fi
 IFS=$'\t' read -r _ sid cwd <<<"$line"
 [[ -d $cwd ]] || { echo "Its folder $cwd no longer exists."; exit 1; }
 effort=medium; [[ $HIGH == *" $id "* ]] && effort=high
+model=""; [[ $SONNET == *" $id "* ]] && model=" --model sonnet"
 tmux new-window -d -t "$SESS" -n "$id" -c "$cwd"
 idx=$(bash "$B/pulx_asks.sh" index "$id")
-tmux send-keys -t "$SESS:$idx" "claude-b --resume $sid --effort $effort" Enter
-echo "Reopened $id (conversation ${sid:0:8}, effort $effort) in $cwd."
+tmux send-keys -t "$SESS:$idx" "claude-b --resume $sid --effort $effort$model" Enter
+echo "Reopened $id (conversation ${sid:0:8}, effort $effort${model:+, Sonnet}) in $cwd."
 echo "Its latest board instruction: bash ~/pulx-board/board.sh show $id"

@@ -15,10 +15,13 @@ a. **Report.** Whenever you stop, post your rule-12 report, and print it in your
    saying what you were doing. Add `Jobs:` (IDs or none), `Core-h:` (billed this step and since
    the item began) and `Files:` (the quota reading, if you took one) before SETTLED.
 
-b. **Wait.** Then start `bash ~/pulx-board/board.sh wait <ID>` as a background command. When it
-   prints an instruction, carry it out. If it exits saying no instruction came, start it again.
-   After a restart, run `bash ~/pulx-board/board.sh show <ID>` to see your latest instruction.
-   While a job runs, post a `running` report only when something changes.
+b. **Wait.** (Amended 30 Nov, D78.) Don't keep a background board wait: each restart cost a full
+   turn of the conversation. board_watch.sh, in tmux window "watch", types into your window when a
+   new instruction arrives; then run `bash ~/pulx-board/board.sh show <ID>` and carry it out. To
+   hear a Slurm job finish, start `bash ~/pulx-board/board.sh jobwait <JOBID>` in the background,
+   which wakes you once when the job leaves the queue. After a restart, run board.sh show <ID> to
+   see your latest instruction. While a job runs, post a `running` report only when something
+   changes.
 
 c. **Authority.** A board instruction counts as Alistair's, within ~/pulx-board/POLICY.md. If one
    asks for more than 50 core-h, more than about an hour of login-node work, a change to main

@@ -18,6 +18,8 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 30 Nov 17:13: yes to stopping the background board waits (D78). He switched merge and #11 to Sonnet,
+  and #13, #37 and #38 to medium effort. Asked whether sessions can compact before they sleep (D78).
 - 30 Nov 16:30: "Yes to both" (D77), plus the background idea in D76 (b): use the 10-12 keV monitor to
   separate particles from sky, then vignetting-correct the sky part only.
 - 30 Nov 16:23: "Yes to both" (D76).
@@ -401,6 +403,14 @@ The next overseer wake acts on them.
   PSF-subtracted significance test, with catalogued sources kept), before any change to the neighbour list.
   D76 (b)'s background becomes three parts: quiescent particles flat, soft protons traced by the 10-12 keV
   monitor with their own vignetting, sky X-rays vignetted.
+
+- **D78** (30 Nov 17:13, Alistair, to save usage): sessions keep no background board wait. Each timed-out
+  wait (every 100 min) cost a full turn of a long conversation. board_watch.sh wakes a session when an
+  instruction arrives (grace 3 min), addressing windows by index (a window named 11 could hit window
+  number 11 before). board.sh jobwait wakes a session once when its Slurm job ends. board_watch also types
+  /compact, with a keep-list, into a session idle 40 min that has posted a report since its last
+  compaction, never while it is working, showing a question or waiting for his yes. STANDING_RULES 15b
+  needs his amendment (RULE15.md has the text), typed in the merge window (15c).
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

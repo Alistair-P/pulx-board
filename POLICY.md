@@ -77,6 +77,12 @@ sessions may run a computation on the login node without asking, but only throug
 - Short interactive work (a test, a quick check) needs no lrun. Anything unattended for more than
   a few minutes uses it.
 
+## Waking sessions (D78, 30 Nov)
+Sessions keep no background `board.sh wait`. board_watch.sh types into an idle session's window when an
+instruction arrives, and compacts sessions that have gone idle after a report. To hear a Slurm job end, a
+session runs `board.sh jobwait JOBID` in the background. Instructions should be few and short: batch
+decisions into one instruction, because every instruction is a full turn of that session's conversation.
+
 ## Every instruction
 - Names its authority. Covers one item. Plain text, under about 4,000 characters.
 - Refers to files by their COSMA path; never pastes data.

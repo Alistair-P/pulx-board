@@ -1,30 +1,38 @@
 #!/usr/bin/env bash
-# board_watch.sh: nudges a PULX session whose board instruction has gone unread.
+# board_watch.sh: wakes a PULX session when it has a board instruction, and compacts idle ones.
 #
-# A session hears the board through its background "board.sh wait". That wait doesn't survive a
-# resumed or restarted conversation, so a session can keep working but stop hearing the board.
-# This script runs outside Claude, in its own tmux window. Every few minutes it pulls the board,
-# and for each tmux window named after a board ID (merge, 11, 38, ...) it checks three things:
-#   1. an instruction is waiting: next.md's seq is above the seq that session last read, and it
-#      has waited at least WATCH_GRACE minutes (the session's own wait checks every 3 minutes);
-#   2. Claude is running in that window (directly or through a wrapper such as claude-b);
-#   3. Claude is idle: not working, and no permission question on screen.
-# Then it types one line into that window, asking the session to read the board. It nudges the
-# same instruction at most 3 times, at least 30 minutes apart, then logs that Alistair is needed.
-# It never types into a window showing a permission question or a busy session.
+# Since D78 (30 Nov) sessions keep no background "board.sh wait": every timed-out wait cost a full
+# turn of a long conversation. This script, running outside Claude in its own tmux window, is what
+# wakes a session instead, so an idle session costs nothing. Every few minutes it pulls the board,
+# and for each tmux window named after a board ID (merge, 11, 38, ...):
+#   1. Instruction waiting: next.md's seq is above the seq that session last read (.local/ID.seen),
+#      and it has waited WATCH_GRACE minutes. If Claude is running there, idle and not showing a
+#      question, it types one line asking the session to read and carry out the instruction. It
+#      nudges the same instruction at most 3 times, 30 minutes apart, then logs that Alistair is needed.
+#   2. Otherwise, compaction (WATCH_COMPACT=1): if the window's screen hasn't changed for
+#      WATCH_COMPACT_IDLE minutes, the session isn't working, isn't showing a question or waiting for
+#      Alistair's yes, and it has posted a board report since its last compaction, it types /compact
+#      with a note of what to keep. That makes the next wake-up cheap. Once per report.
+# It never types into a window that is working or showing a question.
 #
 # Usage: bash ~/pulx-board/board_watch.sh [--once] [--dry-run]
 #   start it:  tmux new-window -d -t pulx -n watch 'bash ~/pulx-board/board_watch.sh'
+#   restart it after a board update:  tmux kill-window -t pulx:watch; then the line above
 #   --once      one pass, then exit;   --dry-run   say what it would type, type nothing
 # Environment: BOARD_DIR (default: this script's folder), ZSQW_TMUX (session, default pulx),
-#   WATCH_EVERY (seconds between passes, default 300), WATCH_GRACE (minutes, default 10).
+#   WATCH_EVERY (seconds between passes, default 300), WATCH_GRACE (minutes, default 3),
+#   WATCH_COMPACT (1 or 0, default 1), WATCH_COMPACT_IDLE (minutes, default 40).
 set -u
 B=${BOARD_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}
 SESS=${ZSQW_TMUX:-pulx}
 EVERY=${WATCH_EVERY:-300}
-GRACE=${WATCH_GRACE:-10}
+GRACE=${WATCH_GRACE:-3}
+COMPACT=${WATCH_COMPACT:-1}
+CIDLE=${WATCH_COMPACT_IDLE:-40}
 MAXNUDGE=3
 GAP=1800
+QUESTION='Do you want to|❯ *1\.|[0-9]\. Yes|Yes, and don.t ask'
+ASKING='yes to|your yes|in this terminal|Alistair[,:]|sbatch .*\?|\? *\(recommend'
 once=0; dry=0
 for a in "$@"; do
     case $a in --once) once=1 ;; --dry-run) dry=1 ;; *) echo "unknown option $a"; exit 1 ;; esac
@@ -46,7 +54,7 @@ seq_of() {  # seq_of <rev> <path>
     echo "${s:-0}"
 }
 
-pane_has_claude() {  # is Claude running anywhere under this window's shell (directly or via a wrapper)?
+pane_has_claude() {  # is Claude running anywhere under this pane's shell (directly or via a wrapper)?
     local root
     root=$(tmux display-message -p -t "$1" '#{pane_pid}' 2>/dev/null) || return 1
     [[ -n $root ]] || return 1
@@ -63,28 +71,65 @@ pane_has_claude() {  # is Claude running anywhere under this window's shell (dir
         }'
 }
 
+type_line() {  # type_line <target> <text>
+    tmux send-keys -t "$1" -l "$2"
+    sleep 0.5
+    tmux send-keys -t "$1" Enter
+}
+
+maybe_compact() {  # maybe_compact <id> <target> <screen>
+    local id=$1 tgt=$2 screen=$3 now h st oh since lastc rep
+    now=$(date +%s)
+    h=$(printf '%s' "$screen" | md5sum | cut -c1-16)
+    st=$B/.local/screen_$id
+    oh=""; since=$now
+    [[ -f $st ]] && read -r oh since < "$st"
+    if [[ $h != "$oh" ]]; then echo "$h $now" > "$st"; return; fi   # the screen changed: not idle yet
+    (( now - since >= CIDLE * 60 )) || return
+    grep -qiE 'esc to interrupt' <<<"$screen" && return
+    grep -qE "$QUESTION" <<<"$screen" && return
+    tail -n 25 <<<"$screen" | grep -qiE "$ASKING" && return           # waiting for Alistair's answer
+    rep=$(git -C "$B" log -1 --format=%ct HEAD -- "items/$id/report.md" 2>/dev/null)
+    lastc=$(cat "$B/.local/compacted_$id" 2>/dev/null || echo 0)
+    [[ -n $rep ]] && (( rep > lastc )) || return                        # nothing new since the last compaction
+    pane_has_claude "$tgt" || return
+    local msg="/compact Keep what you need to carry on: your board ID and item, the latest board instruction and how far you got, anything waiting for Alistair (with exact commands), open questions, running job IDs, and the paths and commits in use."
+    if (( dry )); then
+        log "$id: WOULD COMPACT (idle $(( (now - since) / 60 )) min, report newer than last compaction)"
+    else
+        type_line "$tgt" "$msg"
+        echo "$now" > "$B/.local/compacted_$id"
+        log "$id: compacted (idle $(( (now - since) / 60 )) min)"
+    fi
+}
+
 pass() {
     tmux has-session -t "$SESS" 2>/dev/null || { log "no tmux session '$SESS' on $(hostname -s)"; return; }
-    bash "$B/board.sh" sync >/dev/null 2>&1 || log "couldn't pull the board; using the local copy"
-    local now id n seen t age screen st sseq scount slast msg
+    bash "$B/board.sh" sync >/dev/null 2>&1 || note all 0 pull "couldn't pull the board; using the local copy"
+    local now idx id n seen t age screen tgt st sseq scount slast msg
     now=$(date +%s)
-    while IFS= read -r id; do
+    # Address windows by index: a window named "11" must not be confused with window number 11.
+    while read -r idx id; do
         [[ $id =~ ^[a-z0-9][a-z0-9-]{0,19}$ && -d $B/items/$id ]] || continue
+        tgt="$SESS:$idx"
+        screen=$(tmux capture-pane -p -t "$tgt" -S -25 2>/dev/null)
         n=$(seq_of HEAD "items/$id/next.md")
         seen=$(cat "$B/.local/$id.seen" 2>/dev/null || echo 0)
-        (( n > seen )) || continue
+        if (( n <= seen )); then
+            (( COMPACT )) && maybe_compact "$id" "$tgt" "$screen"
+            continue
+        fi
         t=$(git -C "$B" log -1 --format=%ct HEAD -- "items/$id/next.md" 2>/dev/null)
         age=$(( (now - ${t:-$now}) / 60 ))
         (( age >= GRACE )) || continue
-        if ! pane_has_claude "$SESS:$id"; then
+        if ! pane_has_claude "$tgt"; then
             note "$id" "$n" noclaude "$id: instruction $n unread for $age min, but no Claude is running in that window"
             continue
         fi
-        screen=$(tmux capture-pane -p -t "$SESS:$id" -S -25 2>/dev/null)
         if grep -qiE 'esc to interrupt' <<<"$screen"; then
-            continue            # working; its own wait may still pick the instruction up
+            continue            # working; nudge once it is idle
         fi
-        if grep -qE 'Do you want to|❯ *1\.|[0-9]\. Yes|Yes, and don.t ask' <<<"$screen"; then
+        if grep -qE "$QUESTION" <<<"$screen"; then
             note "$id" "$n" perm "$id: instruction $n unread, but the window shows a permission question; left alone"
             continue
         fi
@@ -99,22 +144,20 @@ pass() {
         fi
         (( now - slast >= GAP )) || continue
         if [[ $id == merge ]]; then msg="PULX board, merge session:"; else msg="PULX board, item $id:"; fi
-        msg+=" board instruction $n is waiting unread. Run bash ~/pulx-board/board.sh show $id and carry it out."
+        msg+=" board instruction $n is waiting. Run bash ~/pulx-board/board.sh show $id and carry it out."
         msg+=" If you were interrupted mid-edit, check for half-finished changes first."
-        msg+=" Then start bash ~/pulx-board/board.sh wait $id in the background."
+        msg+=" Don't start a background board wait (D78); this watcher will type here when the next one comes."
         if (( dry )); then
             log "$id: WOULD NUDGE (instruction $n, unread $age min): $msg"
         else
-            tmux send-keys -t "$SESS:$id" -l "$msg"
-            sleep 0.5
-            tmux send-keys -t "$SESS:$id" Enter
+            type_line "$tgt" "$msg"
             log "$id: nudged (instruction $n, unread $age min, nudge $((scount + 1)) of $MAXNUDGE)"
             echo "$n $((scount + 1)) $now" > "$st"
         fi
-    done < <(tmux list-windows -t "$SESS" -F '#{window_name}' 2>/dev/null)
+    done < <(tmux list-windows -t "$SESS" -F '#{window_index} #{window_name}' 2>/dev/null)
 }
 
-log "board_watch started on $(hostname -s): session $SESS, every $EVERY s, grace $GRACE min$( ((dry)) && echo ', dry run')"
+log "board_watch started on $(hostname -s): session $SESS, every $EVERY s, grace $GRACE min, compact $( ((COMPACT)) && echo "after $CIDLE min idle" || echo off)$( ((dry)) && echo ', dry run')"
 while :; do
     pass
     (( once )) && break

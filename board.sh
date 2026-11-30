@@ -8,7 +8,10 @@
 # Session commands (COSMA):
 #   board.sh post ID STATE FILE|-     post your rule-12 report. STATE: running done blocked needs-you idle
 #   board.sh wait ID [MINUTES]        wait for a new instruction (default 100 min). Prints it and exits 0.
-#                                     Exits 3 if none came; then simply start it again.
+#                                     Since D78 sessions don't keep one running: board_watch.sh types into
+#                                     an idle session's window when an instruction arrives.
+#   board.sh jobwait JOBID [MINUTES]  wait in the background for a Slurm job to leave the queue (default
+#                                     600 min), then print its state. One wake-up per job.
 #   board.sh show ID                  print your latest instruction (use after a restart)
 # Manager commands (dispatcher, overseer):
 #   board.sh pending                  items whose latest report hasn't been dealt with
@@ -94,7 +97,9 @@ do_post() {
     commit "$id: report ($state, answers seq $seq)"
     push
     echo "Posted $id's report ($state, answers instruction $seq)."
-    echo "Next: start 'bash $B/board.sh wait $id' as a background command."
+    echo "Next: nothing. Don't start a board wait (D78): board_watch types into this window when an"
+    echo "instruction arrives. If you're waiting for a Slurm job, start 'bash $B/board.sh jobwait JOBID'"
+    echo "in the background, so the job's end wakes you once."
 }
 
 do_wait_fetch() { g fetch -q origin main 2>/dev/null; }
@@ -118,10 +123,13 @@ do_wait() {
             echo "$n" > "$B/.local/$id.seen"
             echo
             echo "When you stop, post your report: bash $B/board.sh post $id STATE FILE"
+            echo "Don't start another board wait afterwards (D78); board_watch will wake you."
             exit 0
         fi
         if (( SECONDS - start >= mins * 60 )); then
-            echo "No new instruction for $id in $mins min. Start 'bash $B/board.sh wait $id' again."
+            echo "No new instruction for $id in $mins min. Don't start the wait again: since D78 (30 Nov,"
+            echo "STANDING_RULES 15b), board_watch.sh types into your window when an instruction arrives."
+            echo "Stop here. Each restarted wait cost a full turn of this conversation."
             exit 3
         fi
         sleep "$POLL"
@@ -251,6 +259,23 @@ do_gate() {
     if (( ${#why[@]} == 0 )); then echo "QUIET"; else echo "WORK"; printf '  %s\n' "${why[@]}"; fi
 }
 
+do_jobwait() {
+    local job=$1 mins=${2:-600} start=$SECONDS
+    [[ $job =~ ^[0-9]+(_[0-9]+)?$ ]] || die "JOBID must be a Slurm job ID"
+    [[ $mins =~ ^[0-9]+$ ]] || die "MINUTES must be a whole number"
+    command -v squeue >/dev/null || die "squeue isn't available here"
+    while [[ -n $(squeue -h -j "$job" 2>/dev/null) ]]; do
+        if (( SECONDS - start >= mins * 60 )); then
+            echo "Job $job is still queued or running after $mins min. Start jobwait again if you need it."
+            exit 3
+        fi
+        sleep 120
+    done
+    echo "Job $job has left the queue:"
+    sacct -X -n -j "$job" --format=JobID,State,Elapsed,AllocCPUS 2>/dev/null || echo "(sacct gave nothing)"
+    echo "Check its outputs, then post your report: bash $B/board.sh post ID STATE FILE"
+}
+
 cmd=${1:-}; shift || true
 case $cmd in
     post)    (( $# == 3 )) || die "usage: board.sh post ID STATE FILE|-"; locked do_post "$@" ;;
@@ -263,6 +288,7 @@ case $cmd in
     ages)    locked do_ages ;;
     log)     (( $# == 1 )) || die "usage: board.sh log ID"; checkid "$1"; g log --date=format:'%d %b %H:%M' --format='%h %ad  %s' -- "items/$1" | head -n 30 ;;
     sync)    locked pull && echo "Board up to date." ;;
+    jobwait) (( $# >= 1 )) || die "usage: board.sh jobwait JOBID [MINUTES]"; do_jobwait "$@" ;;
     gate)    locked do_gate "${1:-}" ;;
     *)       sed -n '2,25p' "${BASH_SOURCE[0]}"; exit 1 ;;
 esac

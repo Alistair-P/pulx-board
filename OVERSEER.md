@@ -72,6 +72,8 @@ Keep this short. Remove items once they're settled.
 - Merges follow D64's order; each one triggers plan steps.
 
 ### Lessons
+- Every instruction costs a session a full turn of its conversation. Batch decisions into one short
+  instruction; don't send a restated instruction for each new item (30 Nov: #15 got six in 90 minutes).
 - Read the cluster policy file's wording before building around it. D73 assumed login-node work was
   outside it, but it says "No heavy computation on login nodes" (30 Nov).
 - Check a validation's truth for circularity: injecting with the new method's own p as truth makes
