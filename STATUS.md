@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 16:36, by the overseer
+Updated: 30 Nov 2026 16:40, by the overseer
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at

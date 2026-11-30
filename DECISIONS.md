@@ -18,6 +18,8 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 30 Nov 16:30: "Yes to both" (D77), plus the background idea in D76 (b): use the 10-12 keV monitor to
+  separate particles from sky, then vignetting-correct the sky part only.
 - 30 Nov 16:23: "Yes to both" (D76).
 - 30 Nov 12:07: the admins say under a quarter of a login node is fine; login7c has 28 cores and 4-5
   users. So sessions may run work on the login node within 3 cores for the account, at most about 2 h
@@ -392,6 +394,13 @@ The next overseer wake acts on them.
   a two-part, vignetting-aware background scaling: particles by area, sky and soft protons by vignetted
   exposure. p's background is unchanged for v1.0 (the sensitivity effect is well under 1%, and it can't
   make a false signal).
+
+- **D77** (30 Nov 16:30, Alistair): (a) the aperture-exposure check uses the fraction of the target's
+  predicted counts on exposed pixels (its PSF over the aperture), with REVIEW below 90%, not the area
+  fraction. (b) #15 counts spurious neighbours, along CCD gaps and in bright targets' PSF wings (a
+  PSF-subtracted significance test, with catalogued sources kept), before any change to the neighbour list.
+  D76 (b)'s background becomes three parts: quiescent particles flat, soft protons traced by the 10-12 keV
+  monitor with their own vignetting, sky X-rays vignetted.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
