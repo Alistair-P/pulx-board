@@ -380,6 +380,12 @@ The next overseer wake acts on them.
   neighbour's photons (tag in 0884030101: net 43,930 against fitted 7,430). Same reason as D62.
   Alistair can overrule.
 
+- **D75** (30 Nov 16:30, overseer, a bug fix): the region tool chooses the event list by filter and
+  skips CalClosed exposures, like pick_pn_events.py (D54). It had taken 0150280101's CalClosed S011,
+  which is why X-2 "wasn't detected" (on S001 it is, LIKE about 2,100) and the PNG showed false flares.
+  0150280101's span is 19.27 ks (7.9 ks was ONTIME), so both reasons behind D66 (4) were wrong.
+  Bringing it back is Alistair's call.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
