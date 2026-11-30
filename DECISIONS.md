@@ -18,6 +18,7 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 30 Nov 16:23: "Yes to both" (D76).
 - 30 Nov 12:07: the admins say under a quarter of a login node is fine; login7c has 28 cores and 4-5
   users. So sessions may run work on the login node within 3 cores for the account, at most about 2 h
   a run (D73).
@@ -385,6 +386,12 @@ The next overseer wake acts on them.
   which is why X-2 "wasn't detected" (on S001 it is, LIKE about 2,100) and the PNG showed false flares.
   0150280101's span is 19.27 ks (7.9 ks was ONTIME), so both reasons behind D66 (4) were wrong.
   Bringing it back is Alistair's call.
+
+- **D76** (30 Nov 16:23, Alistair): (a) 0150280101 NGC1313-X2 comes back, with its X-1 tag, reversing
+  D66 (4) (span 19.27 ks; detected on the right exposure, D75). (b) The count check and the region tool get
+  a two-part, vignetting-aware background scaling: particles by area, sky and soft protons by vignetted
+  exposure. p's background is unchanged for v1.0 (the sensitivity effect is well under 1%, and it can't
+  make a false signal).
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

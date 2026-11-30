@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 30 Nov 2026 16:32, by the overseer
+Updated: 30 Nov 2026 16:36, by the overseer
 
 ## Overnight (29 Nov 18:05 to 30 Nov 09:10)
 - **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
@@ -22,25 +22,15 @@ Updated: 30 Nov 2026 16:32, by the overseer
   folders deleted.
 
 ## Needs Alistair
-1. **Bring 0150280101 NGC1313-X2 back?** (raised 30 Nov.) D66 (4) left it out as "below 17 ks, not
-   detected". Both were wrong: its span is 19.27 ks (7.9 ks was ONTIME), and the region tool had read a
-   CalClosed exposure (now being fixed, D75). On the right exposure X-2 is detected (LIKE about 2,100).
-   Recommend yes, with the X-1 tag too.
-2. **Vignetting in the background** (raised 30 Nov). No scaling uses it. Batch 1's background circles
-   have median -5.3% vignetting against their source (worst -22.1%, Circinus ULX5; range up to +8.1%), so
-   the sky and soft-proton part is underestimated at the source by about that much. The particle part
-   isn't, and its fraction isn't measured. Recommend: correct the count check and the region tool now
-   (QA only, a two-part scaling: particles by area, sky by vignetted exposure). Leave p as it is for v1.0:
-   the effect on sensitivity is well under 1%, and a wrong background level can't make a false signal.
-3. **The D63 region gallery** (raised 30 Nov): stats/region_review_gallery_d63/, 94 PNGs with index.tsv.
+1. **The D63 region gallery** (raised 30 Nov): stats/region_review_gallery_d63/, 94 PNGs with index.tsv.
    Batch 1 (51): PASS 38, REVIEW 8, FAIL 4, HELD 1. 5 verdicts changed, all Holmberg IX X-1 epochs (FAIL fov
    -> REVIEW, aperture under 90% exposed). #18's 43 tags: PASS 20, REVIEW 17, FAIL 6 (all detect). 10 are
    selected for the joint fit; 9 converged. 0504780101's tag didn't converge (the target is about 600x
    fainter than its neighbours) and fails the D74 count check. The old gallery (stats/region_review_gallery/)
    is superseded for batch 1. #18's 20 D48 PNGs stay in stats/targets18/d48_review/png/.
-4. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
+2. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
    that ObsID isn't searched.
-5. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
+3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
 - #15 asked (30 Nov 16:10, report only): does D62's detect check fail flare-heavy observations because
