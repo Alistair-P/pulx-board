@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 14:48, by the overseer
+Updated: 1 Dec 2026 15:05, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -19,9 +19,9 @@ Updated: 1 Dec 2026 14:48, by the overseer
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- None. Nothing is running. #44 is building D85 step 2 (no job yet; about 17-19 core-h when priced).
-- Done 1 Dec: #15's rerun2 12481596 (all 15 pairs, ~2.2 core-h) and vetoed gallery 12481911 (147/148, ~0.8);
-  #44's fresh test 12481671 (8.6). #44's K-plan asks were withdrawn by #44 (superseded by D85).
+- **#44** (window 44): the 130 ks parameter-free model, `sbatch --array=0-4 --time=02:00:00
+  slurm/submit_pfmodel46.sh model 130 5` (100 orbits, ~10-15 core-h). Recommended yes. Its nulls job
+  12483565 is done (0.78 core-h); the ends job 12483569 is running (~2.2).
 
 ## Needs Alistair
 1. **#44's detectability model: budget and a finding** (raised 1 Dec 13:10). The model is partly built and
@@ -78,7 +78,7 @@ Updated: 1 Dec 2026 14:48, by the overseer
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | model partly built, matches the pipeline; refinement finding; ~33-38 core-h, over 30, with Alistair | 1 Dec 13:10 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | model complete (refines around noisy proposals); nulls done; ends running; 130 ks model at Alistair's terminal | 1 Dec 14:53 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -137,7 +137,12 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `15.4`: done (stage 1, 18:40; D66).
   - `15.8`: done (checks reported).
   - `15.9`: D87, D88, D89 and the X8 epoch check sent (instruction 30). Its report: for overseer, who sends
-    Alistair's KNOWN_PAIRS answer and the go-ahead to queue d63 (which triggers merge.2).
+    Alistair's KNOWN_PAIRS answer and the go-ahead to queue d63 (which triggers merge.2), and adds:
+    (a) the gallery PNG's text block wraps to the figure width (it runs off the right edge; future draws
+    only); (b) report only: for each detect-FAIL target, did 4XMM-DR13 detect it in that same ObsID, and in
+    its other epochs? (variability against catalogue or position problems); (c) report only: is the masked
+    "neighbour" about 55" from 0763120401's M31 target a catalogued source (KEEP) or a PSF spoke the wing
+    test missed? (d) any user verdict Alistair gives (e.g. 0152020101 NGC 253).
   - `15.7`: its reports while rerun2 (12481596) and the gallery (12481911) run: hold. The results: for
     overseer, who checks the 15 pairs against the pre-registered rule (with D82's M82 pairing), sends
     merge.2 if it passed, and answers #15's 0763120401 question in the same instruction: if its null
