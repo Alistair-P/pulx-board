@@ -69,7 +69,7 @@ Updated: 1 Dec 2026 09:50, by the overseer
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_detmap46 | medium | needs-you | Stage A done (12.3 core-h); shortcut fails the orbit-arm test (+0.103), conservative; fig 179; options (i)-(iii) with Alistair | 1 Dec 01:02 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | Stage A done (12.3 core-h); shortcut fails the orbit-arm test (+0.103), conservative; fig 179; options (i)-(iii) with Alistair | 1 Dec 01:02 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
