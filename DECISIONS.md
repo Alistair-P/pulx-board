@@ -529,6 +529,16 @@ The next overseer wake acts on them.
   exposure-map panel; a radial profile against the PSF model and the three-part background; source and
   background spectra with g(E)^0.75; cumulative K against radius; and a numbers box. Nothing from any search.
   Examples first, then a priced redraw. The old gallery folder gets a SUPERSEDED note.
+- **D95** (1 Dec 18:10, overseer, test design within D85/D90): #44's parameter-free model passed on all 480
+  noisy draws at 130 ks (Z1 +0.006, window -0.022, orbit -0.001, pooled -0.006). The 60-draw ends test failed
+  on Z1's interval (+0.057, 95% to 0.153 against 0.15). It is recorded as a FAIL. The rule couldn't pass
+  beyond about 0.05 offset with 60 draws (the overseer's design), so a fresh 180-draw ends test runs under the
+  same rule, committed first, and both are reported. The later checks are sized for the rule (120 draws).
+- **D96** (1 Dec 18:10, overseer, order of work): d63 is queued once the X8 epochs are drawn and staged,
+  without waiting for Alistair's REVIEW_VERDICTS, provided params.conf is not a gated golden input. His
+  REVIEW answers are staged afterwards as their own params.conf update, before #37's records rebuild, a50
+  and list (a50 checks params.conf's hash). X8's boresight is uncorrected (UNRELIABLE in both epochs), so
+  #15 reports how X8's fitted S moves with a 1.5" shift of the pair.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

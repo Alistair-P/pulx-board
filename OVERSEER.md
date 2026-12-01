@@ -82,10 +82,14 @@ Keep this short. Remove items once they're settled.
 - A science change needs the step-7 second look before it goes to Alistair. D63 went without one.
 - Before a job on observations that may be #41-packed, check for <obs>/<obs>.tar first (d63gal4 and the
   first M82 validation both failed on packed event lists, 30 Nov and 1 Dec).
+- Size a pre-registered test for its own rule: an interval within +-0.15 needs about 120 draws or more. The
+  60-draw ends test (D85) could not pass beyond about 0.05 offset (1 Dec, D95).
 - A rerun after a mask or code change must regenerate its products. Ask for proof in the log (#15's
   rerun reused old products for want of -f, 30 Nov).
 
 ### Last wake
+- 1 Dec 17:47 (fired: #15's gal5 ask and review file; #44's 130 ks result). Model passes on 480 draws; ends test
+  failed, underpowered (D95). D96: queue d63 without waiting for the review file. Push sent.
 - 1 Dec 15:47 (fired: #15's d63gal4 ask, #44's ends done). Both held; two terminal asks listed. #15's next
   instruction (15.10) waits for the D88 verdicts and Alistair's answers, so it carries everything at once.
 - 1 Dec 11:47 (fired: #44's report crossed D85). Its K-plan asks (short 130 6, nf 100 2) confirmed
