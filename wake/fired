@@ -7,3 +7,4 @@
 2026-12-01T11:47Z #44 seq 19 crossed D85 instruction 20: terminal asks for K-plan sbatches (~13 + 3.4 core-h) look superseded (fired without text: text refused)
 2026-12-01T15:47Z #15 seq 30 plan 15.9 for overseer, new terminal ask d63gal4 (cap 1 core-h); #44 seq 20 ends job done, 130 ks model at terminal (fired without text: text refused)
 2026-12-01T17:47Z #15 seq 31 for overseer, new terminal ask d63gal5 (cap 1 core-h), REVIEW_VERDICTS for Alistair; #44 seq 21 130 ks scored: A2+fresh PASS, ends FAIL on Z1 interval (fired without text: text refused)
+2026-12-01T19:47Z #15 seq 32 d63 queued, merge.2 sent, 15.12 for overseer (X8 shift flag, REVIEW_VERDICTS); #44 seq 23 shared-cache incident, new terminal asks Stage B noisy ~3.3 + refinement ~2.9 (fired without text: text refused)

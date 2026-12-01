@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 18:58, by the overseer
+Updated: 1 Dec 2026 19:50, by the dispatcher
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -19,8 +19,10 @@ Updated: 1 Dec 2026 18:58, by the overseer
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- None now. Running: #44's 100 ks model 12486600 (~7-8 core-h). Next: #44's 10 ks bank build (priced first),
-  and the golden checks once d63 is queued.
+- #44 (wt_longpext): refinement report (~2.9 core-h) and Stage B noisy test (~3.3 core-h); then the 10 ks bank job
+  (~0.03, slurm/submit_bank46.sh) and the 20 ks nulls. Exact commands are in that window (report seq 23 gives none).
+- Next: merge's trial merge + golden and orbit golden sbatches (merge.2 sent 19:50), once it shows them.
+- Done since: #44's 100 ks model 12486600 (seq 23 shows nothing running, 19.1 core-h used of 75).
 - Done 1 Dec: gal5 12486557 (~0.13 core-h); nulls 12486601 (0.47); 130 ks model (8.11); d88prep (~0.08).
 
 ## Needs Alistair
@@ -32,6 +34,16 @@ Updated: 1 Dec 2026 18:58, by the overseer
    those.
 
 ## For overseer
+- ALERT (dispatcher 19:50): #44 INCIDENT (seq 23): the study overwrote 3 banks in the shared stats/ cache without
+  approval (orbit_bank_He_0.425Hz_14ks, _12ks, _15ks; old contents not kept). _16ks and stats/orbit_nulls/banks/
+  untouched; every read checks T, f, m and fingerprint, so no wrong bank used. Fixed: study banks now in
+  stats/detmap46/banks/ (pfmodel46.py --build-banks; slurm/submit_bank46.sh, ~0.03 core-h). New terminal asks:
+  refinement report (~2.9) and Stage B noisy (~3.3), listed under "Waiting at your terminals". 19.1 of 75 used, priced ~63.
+- 15: report seq 32 (18:52), plan 15.13: d63 QUEUED at bf8578b (D96); suite 878/0/3. merge.2 sent (merge instruction 16).
+  15.12 now triggered: for overseer (D98, D94). X8 0110900201 FAIL (S 491) with 1.5" shift FLAG (-76/+94%, >30%, for
+  Alistair per instruction 32 item 2); 0943790101 REVIEW (S 7955, shifts within +-23%). Neither in params.conf. Item 9
+  dropped (both catalogue routes failed). D88 epochs need a qa_obs record and an a50 each, after the merge. a50 red-record
+  inputs changed -> #37 rebuild after the merge. NEEDS YOU (Alistair): REVIEW_VERDICTS.txt, 28 blank lines.
 - ALERT (dispatcher 17:50): new terminal ask, #15's d63gal5 job (cap 1 core-h), listed under "Waiting at your terminals".
 - 15: report seq 31 (16:48), plan 15.11: for overseer. d88prep 12485070 done (~0.08 core-h); D92 code, D91, D93
   (REVIEW_VERDICTS.txt, 27 blank for Alistair), items 7-8 done. D88 survey_list still PENDING (0401360301 needs a
@@ -73,17 +85,17 @@ Updated: 1 Dec 2026 18:58, by the overseer
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | idle | confirm46d on main (07f8d27, 829/0/3); wt_merge clean; waits for merge.2 | 30 Nov 20:04 |
+| merge | merge session | root tree | high | running | merge.2 sent 1 Dec 19:50 (instruction 16): trial merge main + d63 + cert13, golden + orbit golden | 30 Nov 20:04 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | running | gal5 done: X8 0110900201 FAIL + shift flag, 0943790101 REVIEW (both to Alistair); full suite, then queue d63 | 1 Dec 18:20 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | d63 queued at bf8578b (878/0/3); waits for REVIEW_VERDICTS, then params.conf update and #37 rebuild | 1 Dec 18:52 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | running | 100 ks model 12486600 running; nulls 75/50/30 done (0.47 core-h); instruction 23 next | 1 Dec 18:16 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | shared-cache incident (3 banks overwritten), fixed; asks Stage B noisy and refinement report at terminal; 19.1/75 core-h | 1 Dec 18:49 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
