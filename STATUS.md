@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 15:50, by the dispatcher
+Updated: 1 Dec 2026 16:05, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -19,29 +19,27 @@ Updated: 1 Dec 2026 15:50, by the dispatcher
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15** (window 15, new 15:13): the d63 region/QA job for 0200670401, 0401360301 and 0943790101 (D88, X8
-  epoch 2), `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63 ; sbatch slurm/submit_d63gal4.sh`
-  (1 CPU, 1 h, cap 1 billed core-h, expected 0.2-0.5).
+Shortest first. Both recommended yes.
+- **#15** (window 15): regions and QA for 0200670401, 0401360301 (D88) and X8's second epoch 0943790101,
+  `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63 ; sbatch slurm/submit_d63gal4.sh`. 1 CPU, 1 h,
+  cap 1 core-h (0.2-0.5 expected). It also rebuilds the gallery index over all 150.
 - **#44** (window 44): the 130 ks parameter-free model, `sbatch --array=0-4 --time=02:00:00
-  slurm/submit_pfmodel46.sh model 130 5` (100 orbits, ~13 core-h, 10-16). Recommended yes. Its nulls job
-  12483565 (0.78 core-h) and ends job 12483569 (1.94, 60/60, exit 0) are both done.
+  slurm/submit_pfmodel46.sh model 130 5` (100 orbits, ~10-15 core-h). Done: nulls 12483565 (0.78 core-h) and
+  the ends draws 12483569 (1.94, 60/60, scored once the model runs).
 
 ## Needs Alistair
-1. **#44's detectability model: budget and a finding** (raised 1 Dec 13:10). The model is partly built and
-   matches the pipeline cell for cell. The 0.12 d shortfall's mechanism: the noisy orbit search refines
-   around its own noisy coarse proposals and misses the peak. In 12 of 12 test draws its statistic is
-   below the best reachable cell, by 2-55 (e.g. 82.3 against 114.0, threshold 114.4).
-   - Budget: ~33-38 core-h in all, over D85's 30. Approve ~38 (recommended), or cut (5 orbits per period at
-     100 ks). Ready now, each needing your yes in #44's window: nulls (~2 core-h) and the ends draws (~2.2).
-   - The finding is a real sensitivity loss in v1.0's orbit search at short periods. (a) Keep the search as
-     it is for v1.0 and model it honestly (recommended: a better refinement changes the null maxima, so the
-     thresholds, certificate and golden would all be redone). (b) Ask #44 to estimate, report only, what a
-     wider refinement would recover and cost, before the tag.
+1. **#44's map: more spans, and the refinement loss** (raised 1 Dec 15:05). (a) Extend the map to spans of 20,
+   30, 50, 75, 100 and 130 ks, with a summary figure of lambda_50 against period, one curve per span (about
+   +15-20 core-h, about 60 in all; #44 to price). (b) A report-only estimate, a few core-h, of what a better
+   refinement would recover at short periods after the threshold rise. At 0.12 d the real search gives
+   P_det 0.087 / 0.274 / 0.552 where an ideal refinement gives 0.163 / 0.463 / 0.794.
 2. **NGC 4631 X8 and KNOWN_PAIRS**: which source is "X-2"? #15 finds no second bright source within 30" of
    X8: eboxdetect (0110900201) lists 0.07x at 45" and 0.50x at 58"; CSC 2.1 has one bright source (X8 itself,
    production src about 1" from it) and only faint ones (<= 7.9e-15) within 30". #15 checks the second epoch
    (0943790101) for a transient. Adding the pair would move p, a50 and the recovery calibrations.
-3. **The region gallery, with the vetoes**, at
+3. **0152020101 (NGC 253, REVIEW)**: worth searching (about 30,900 net counts, all checks pass; 9.1%
+   neighbour contamination dilutes a pulse by about 9%). Record it as your PASS, as for D61?
+4. **The region gallery, with the vetoes**, at
    /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/stats/region_review_gallery_d63/ (PNGs plus index.tsv with
    old, previous and new verdicts; store d63c): batch 1 PASS 44,
    REVIEW 2, FAIL 2, HELD 1; tags PASS 21, REVIEW 17, FAIL 5; the 6 swap PASS; batch 2 PASS 36, REVIEW 6,
@@ -82,14 +80,14 @@ Updated: 1 Dec 2026 15:50, by the dispatcher
 | merge | merge session | root tree | high | idle | confirm46d on main (07f8d27, 829/0/3); wt_merge clean; waits for merge.2 | 30 Nov 20:04 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | D87, D89 done; D88 checked; d63gal4 (D88 QA + X8 epoch 2) at Alistair's terminal; then staging, queue d63 | 1 Dec 15:13 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | D87 and D89 done (d63 ab43a17, suites pass); d63gal4 (D88 regions + X8 epoch) at Alistair's terminal | 1 Dec 15:13 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | model complete; nulls and ends done (2.72 core-h); 130 ks model at Alistair's terminal | 1 Dec 15:01 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | nulls and ends done (2.7 core-h); 130 ks model at Alistair's terminal | 1 Dec 15:50 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -147,13 +145,15 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     (Sent 27 Nov 18:10 as instruction 13, amended for #15's answers, with the regfix fix first.)
   - `15.4`: done (stage 1, 18:40; D66).
   - `15.8`: done (checks reported).
-  - `15.9`: D87, D88, D89 and the X8 epoch check sent (instruction 30). Its report: for overseer, who sends
-    Alistair's KNOWN_PAIRS answer and the go-ahead to queue d63 (which triggers merge.2), and adds:
-    (a) the gallery PNG's text block wraps to the figure width (it runs off the right edge; future draws
-    only); (b) report only: for each detect-FAIL target, did 4XMM-DR13 detect it in that same ObsID, and in
-    its other epochs? (variability against catalogue or position problems); (c) report only: is the masked
-    "neighbour" about 55" from 0763120401's M31 target a catalogued source (KEEP) or a PSF spoke the wing
-    test missed? (d) any user verdict Alistair gives (e.g. 0152020101 NGC 253).
+  - `15.9`: done (D87, D89 done; d63 ab43a17; d63gal4 at Alistair's terminal).
+  - `15.10`: while d63gal4 runs: hold. Its result (the two D88 verdicts and X8's neighbours in 0943790101):
+    for overseer, who sends one instruction with: stage the D88 targets on d63 if they pass; Alistair's
+    KNOWN_PAIRS and 0152020101 answers; re-stage the 14 D63-selected targets with joint_nbrs from the vetoed
+    store on d63 BEFORE queuing (so one golden covers params.conf), unless it must follow the merge, and
+    verify how the staged files reach params.conf (report); (a) wrap the PNG text block to the figure
+    width (future draws); (b) report only: for each detect-FAIL target, did 4XMM-DR13 detect it in that
+    ObsID and in its other epochs; (c) report only: is the masked source about 55" from 0763120401's M31
+    target catalogued (KEEP) or a PSF spoke; then queue d63 (which triggers merge.2).
   - `15.7`: its reports while rerun2 (12481596) and the gallery (12481911) run: hold. The results: for
     overseer, who checks the 15 pairs against the pre-registered rule (with D82's M82 pairing), sends
     merge.2 if it passed, and answers #15's 0763120401 question in the same instruction: if its null

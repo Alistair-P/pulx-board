@@ -84,6 +84,8 @@ Keep this short. Remove items once they're settled.
   rerun reused old products for want of -f, 30 Nov).
 
 ### Last wake
+- 1 Dec 15:47 (fired: #15's d63gal4 ask, #44's ends done). Both held; two terminal asks listed. #15's next
+  instruction (15.10) waits for the D88 verdicts and Alistair's answers, so it carries everything at once.
 - 1 Dec 11:47 (fired: #44's report crossed D85). Its K-plan asks (short 130 6, nf 100 2) confirmed
   superseded; no new instruction (20 already says diagnosis first, no runs).
 - 1 Dec 07:46 (morning; read 09:43). Fallback moved to 4 Dec 09:00. D82 recorded (Alistair chose fresh
