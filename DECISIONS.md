@@ -18,6 +18,8 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 1 Dec about 00:30, in #15's terminal (per #15's report): build M82's "current" variant as fresh
+  [obsid:d63cur] sections (D82).
 - 30 Nov 18:03: "Yes go with the shortcut and a test" (D81), for the detectability figure.
 - 30 Nov 17:51: "Let's keep d then" (D80). Asked for a new detectability figure: each search arm's detection
   against orbital period (x) and lambda (y), about 10 draws per grid point.
@@ -432,6 +434,12 @@ The next overseer wake acts on them.
   The union is shown as bounds from the shortcut. A full-noise test at 3 lambdas, with its pass criterion
   committed first, says whether the shortcut can be trusted. Stage A is the 130 ks span plus the test;
   Stage B (100 ks) only if it passes. About 40-50 core-h per stage; each sbatch needs his yes.
+- **D82** (1 Dec about 00:30, Alistair in #15's terminal): the D63 validation's M82 "current" variant is
+  built fresh as [obsid:d63cur] sections with the production settings, so both variants share one
+  barycentre (the D70 X-2 position). This amends D68/D70's pairing only. Cause of the 0.116 s (#15,
+  measured on 0206080101): the bare 29 Sep section is barycentred at RA_OBJ, tagged sections at their own
+  src; TIME_RAW is identical. Harmless for the search: a fixed barycentre error of about 1' shifts the
+  frequency by about 1e-8 of itself, constant over an observation, far below the 1/T grid.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

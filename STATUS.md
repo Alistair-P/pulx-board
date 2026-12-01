@@ -1,73 +1,56 @@
 # PULX status
 
-Updated: 1 Dec 2026 07:50, by the dispatcher
+Updated: 1 Dec 2026 09:50, by the overseer
 
-## Overnight (29 Nov 18:05 to 30 Nov 09:10)
-- **#15:** D68 is applied: the set is 2 neighbour fields, 10 controls and 3 M82 X-2 epochs, with src at
-  X-2's CSC position. The 16 production M82 sections are moved too (all skip = 1, so production is
-  untouched). D69's free shift fit failed on real M82: it fits unresolved CSC sources near X-2 (one is
-  1.79" away at 1.08x X-2's brightness), not pointing. A PSF normalisation bug (about 1%) was found and
-  fixed. Suite 853/0/3.
-- **Overseer (D70):** for M82, a fixed boresight correction from field sources replaces the free shift.
-  The validation switches to additive injections, because the old truth (the joint fit's own p) would
-  favour D63 by construction. #15's pilot ask is withdrawn until both are in. You can overrule this.
-- **Waiting at your terminals:** #11's X-2 swap and #44's D39 pilot, as before.
+## Overnight (30 Nov 18:00 to 1 Dec 09:45)
+- **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
+  and the M82 pairs didn't match. Cause: the bare 29 Sep section is barycentred at RA_OBJ, the tagged
+  sections at their own src, so TIME differs by 0.116 s with TIME_RAW identical. Harmless for the search.
+  On your yes (D82), M82 "current" is now fresh [obsid:d63cur] sections. Tests pass; d63 at de58c55.
+  rerun2 is ready at its terminal.
+- **#44:** Stage A done, 12.3 core-h (A2 12479693, 240/240). The shortcut FAILS its committed test on the
+  orbit arm: offset +0.103, 95% [0.051, 0.156], against a limit of 0.10 and 0.15. Z1 +0.035, window
+  +0.054 and pooled +0.064 pass. Every arm under-predicts: the noisy maximum over neighbouring templates
+  beats the single-template prediction by a median of about 6 in Z^2, worth 5-10% in lambda. So the map
+  is a lower bound. Its shape: below about 2 d only the orbit search detects at modest strength; Z1 is
+  strongest above about 8 d; the (d) window helps from about 1.5 d. Lambda for 50% detection by any
+  search is 52-143. Figure 179 (validation/179_detmap46.png). Per the rule, no Stage B without your choice.
+- **merge:** confirm46d on main (07f8d27, 30 Nov 20:04).
+- Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-Shortest first.
-- **#15** (window 15): vetoed gallery redraw, `sbatch slurm/submit_d63gal3.sh` on d63 (keep files 87/88).
-  #15 shows the price there; the last redraw cost about 1 core-h (5 h cap). Recommended yes.
-- **#15** (window 15, new 1 Dec 00:32): D63 validation rerun with the fresh M82 [obsid:d63cur] sections,
-  `cd wt_d63veto; sbatch slurm/submit_d63val_rerun2.sh` (cosma5, 2 CPU, 12000M, 4 h; cap 8 billed core-h,
-  expected 2-5). Not yet reviewed by the overseer.
-- Done 30 Nov/1 Dec: #44's Stage A2 12479693 (240/240, ~7.7 core-h billed); #44's Stage A1 12478396 (100/100, 4.6 core-h); confirm46d on main (07f8d27); #15's validation
-  rerun 12478395 (FAILED, ~0.7 core-h, see Needs Alistair 1); wt_merge's restore; #44's D39 (71.1 core-h);
-  #15's gallery redraw 12478039 and the 6-ObsID prep 12478040.
+- **#15** (window 15): the D63 validation rerun2, `cd wt_d63veto; sbatch slurm/submit_d63val_rerun2.sh`.
+  2 CPUs, 12000M, 4 h; cap 8 core-h billed, 2-5 expected. 7 controls with -f, plus the 3 M82 pairs (d63cur
+  against d63new), then the 15-pair collect. Recommended yes. Its pass unlocks the combined merge.
+- **#15**, after that: the vetoed gallery redraw, `sbatch slurm/submit_d63gal3.sh`, about 1 core-h; #15
+  shows the price.
 
 ## Needs Alistair
-1. **M82 pairing in the D63 validation** (raised 30 Nov 19:57 by #15, to you by name; it changes a
-   pre-registered validation rule, D68/D70). The rerun 12478395 failed two ways. (a) #15's script lacked
-   preprocess -f, so the 7 changed controls reused old products (fixed, 88b52df / 6a56954). (b) The 3 M82
-   pairs can't be paired: the production "current" section (prepped 29 Sep) has every photon 0.116 s later
-   or earlier than today's d63new section, with E, X, Y identical. Pairing matches on time, so it fails.
-   - Option A (recommended): build M82's "current" variant fresh, as a tagged [obsid:d63cur] section with the
-     production settings, prepped now. Both variants then share one time axis, and the comparison still
-     isolates current p against D63's p, which is what D68/D70 meant. Then one rerun (7 controls with -f, 3
-     M82 pairs) and collect, priced at your terminal; the last estimate was at most 8 core-h.
-   - Option B: match M82 photons on (E, X, Y) and time within 0.2 s. It keeps the 29 Sep section but is
-     fragile, since pn photons can share E, X, Y.
-   - Either way the overseer will ask #15, report only, to pin the 0.116 s: compare both sections'
-     barycentring position, ephemeris and SAS/CCF clock inputs, and check that the offset is constant from
-     the first to the last photon. A constant offset is a phase shift and can't hurt a single-observation
-     search. A barycentring position about 50" or more off would give about 0.1 s. A drift would matter.
-   - Blocks merge.2 (the combined merge) and so 37.3, 38.4 and the certificate.
-2. **The D63 region gallery**: best left until the vetoed redraw (at #15's terminal). The current redraw
-   (stats/region_review_gallery_d63/, no vetoes yet): batch 1 PASS 44, REVIEW 1, FAIL 3, HELD 1; tags PASS
-   21, REVIEW 17, FAIL 5; batch 2 (41) PASS 31, REVIEW 6, FAIL 4, and 0093650201's NGC5128 target flagged.
+1. **The detectability map after the failed test** (raised 1 Dec 01:02 by #44, to you by name). The shortcut
+   is conservative everywhere, but the orbit arm misses the pass rule by 0.003 on the offset.
+   - (i) Accept the 130 ks map as a stated lower bound, overplot the 12 noisy test points, and run Stage B
+     (100 ks), about 6-8 core-h. Cheapest; the shape and the ranking of the searches stand.
+   - (ii) Fix the cause, then retest on fresh noisy draws (rescoring the same 240 would be circular). The
+     shortcut used one template; the real search takes the maximum over correlated neighbours. The
+     principled fix: record each draw's noise-free amplitudes at the templates around the peak, and their
+     noise covariance from the event weights; then compute the maximum with correlated Gaussian noise. Do
+     it for every arm, since all read low. About 5 + 8 core-h for Stage A again, then Stage B with its own
+     small test, about 20 core-h in all. Gives a calibrated map rather than a bound.
+   - (iii) Stop at the 130 ks map with the flag.
+   - Overseer: (ii) if the figure is for the paper; (i) if it's for your own understanding of the arms.
+2. **The D63 region gallery**: best left until the vetoed redraw (after rerun2 at #15's terminal). The
+   current redraw (stats/region_review_gallery_d63/, no vetoes yet): batch 1 PASS 44, REVIEW 1, FAIL 3,
+   HELD 1; tags PASS 21, REVIEW 17, FAIL 5; batch 2 (41) PASS 31, REVIEW 6, FAIL 4, one flagged.
 3. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
    that ObsID isn't searched.
 4. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
-- ALERT (dispatcher 07:50): new terminal ask at #15's window: the D63 validation rerun2 (cap 8 core-h,
-  expected 2-5). See "Waiting at your terminals".
-- #15 (seq 27, 00:32): M82 "cur" rebuilt as fresh [obsid:d63cur] sections (Option A, Alistair 1 Dec). Cause of
-  12478395's M82 failure: tagged sections barycentred at their own src, the bare 29 Sep one at RA_OBJ (same
-  TIME_RAW, shifted TIME). Preflight 0 errors, test_d63 25/0/0, d63veto merged into d63 (de58c55). Asks
-  Alistair's yes for rerun2. Instruction 27's items 1-5 (D75, D76, gaps/PSF-wing counts, D77) are not
-  reported on, nor the d63gal3 redraw.
-- #44 (seq 19, 01:02): Stage A done (A2 12479693, ~7.7 core-h; Stage A ~12.3). The shortcut FAILS its committed
-  test on the orbit arm (+0.103, 95% [0.051, 0.156]); Z1, window and pooled pass; union 0.746 above both
-  bounds. All offsets positive (shortcut under-predicts, so curves conservative). No Stage B, per the rule.
-  Alistair's choice (i) accept as lower bound and run Stage B (~6-8 core-h), (ii) add a max-over-trials term
-  and test on fresh draws, (iii) stop at the 130 ks map. detmap46 not queued until then. 44.7: for overseer.
-- #44's next instruction (after its A2 report) should say confirm46d is on main (07f8d27, 15.236 (merge 2),
-  figure 178 indexed). Not sent alone, to save #44 a turn while it waits for Alistair.
-- merge (19:30) noted that other worktrees with main checked out may have the same stale index after
+- #44's next instruction should say confirm46d is on main (07f8d27, 15.236 (merge 2), figure 178 indexed).
+  detmap46 (a4173cc) isn't queued; it waits on Needs Alistair 1.
+- merge (30 Nov 19:30) noted that other worktrees with main checked out may have the same stale index after
   50cf948. Unchecked; git allows main in only one worktree unless forced.
-- #44 (19:14): Z1 beat its model on D39's orbits (34 vs 24.4), unexplained. A1's rho per arm should show
-  why: Z1 keeps under 0.25 below 1.5 d and 0.93-1.0 from 8 d; the orbit arm 0.6-0.86 at all periods.
-- #15: if the rerun's 0763120401 null still fails on the new masks, its candidate cause is KS overstating
+- #15: if rerun2's 0763120401 null still fails on the new masks, its candidate cause is KS overstating
   (20 realisations reuse the same 500 frequencies); its check is a KS of the per-frequency means.
 - D73 suspended: the cluster policy file forbids heavy login-node computation. Only the admins can
   change it.
@@ -79,14 +62,14 @@ Shortest first.
 | merge | merge session | root tree | high | idle | confirm46d on main (07f8d27, 829/0/3); wt_merge clean; waits for merge.2 | 30 Nov 20:04 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | M82 cur rebuilt as [obsid:d63cur] (Option A); validation rerun2 at Alistair's terminal (cap 8 core-h); vetoed gallery redraw at his terminal; files ~143,000 | 1 Dec 00:32 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | D82: M82 cur as fresh d63cur sections (d63 de58c55, test_d63 25/0/0); rerun2 at Alistair's terminal; then the vetoed gallery redraw | 1 Dec 00:32 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | Stage A done (A2 12479693, ~7.7 core-h); shortcut fails test on orbit arm (+0.103); no Stage B; options (i)-(iii) for Alistair | 1 Dec 01:02 |
+| 44 | long-period part (#44, #46) | wt_detmap46 | medium | needs-you | Stage A done (12.3 core-h); shortcut fails the orbit-arm test (+0.103), conservative; fig 179; options (i)-(iii) with Alistair | 1 Dec 01:02 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -143,6 +126,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     and end with the rule-12 report."
     (Sent 27 Nov 18:10 as instruction 13, amended for #15's answers, with the regfix fix first.)
   - `15.4`: done (stage 1, 18:40; D66).
+  - `15.7`: its reports while rerun2 runs: hold. Its result: for overseer, who checks the 15 pairs against
+    the pre-registered rule (with D82's M82 pairing) and then sends merge.2 if it passed.
   - `15.6`: its reports while the vetoed gallery redraw (d63gal3) runs: hold. The redraw's result (verdict
     changes from the vetoes): for overseer, who puts the gallery to Alistair. The M82 pairing (Needs
     Alistair 1) and the validation rerun's result: for overseer.
@@ -216,8 +201,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     against the rule. Update your checklist line, and end with the rule-12 report." If B's futility
     check (44.4) is still running, send this after it reports.
   - `44.6`: its report that longpext is queued: hold.
-  - `44.7`: while A2 runs: hold. Its A2 report: for overseer, who checks the score against 15.236 (7)(c) and
-    sends Stage B (100 ks) if it passed, with the note that confirm46d is on main.
+  - `44.7`: done (A2 scored: the orbit arm failed the test). The next step waits on Alistair's choice
+    (Needs Alistair 1); the overseer sends it, with the note that confirm46d is on main.
   - `44.4`: done (B NO-GO). Text kept for the record: "D36: B's futility check on batch 1. First write this
     rule into §15.225 and commit it, before looking at any B result: if, even with batch 2's 116
     draws falling as favourably as batch 1's 95% upper bound allows, the combined test couldn't

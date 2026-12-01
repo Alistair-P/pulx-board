@@ -57,9 +57,10 @@ waits until the turn ends.
 Keep this short. Remove items once they're settled.
 
 ### Open threads
-- D63 validation: rerun 12478395 failed (no -f; M82 time axes 0.116 s apart). M82 pairing is with Alistair
-  (Needs 1). merge.2, 37.3, 38.4, the certificate and #18's tag runs all wait on the validation passing.
-- Detectability map (D81): A1 done; A2 at Alistair's terminal; then Stage B if the test passes (44.7).
+- D63 validation: D82 (fresh d63cur M82 sections); rerun2 at Alistair's terminal (15.7). merge.2, 37.3,
+  38.4, the certificate and #18's tag runs all wait on it passing.
+- Detectability map (D81): Stage A done; the shortcut failed the orbit-arm test, conservatively. Options
+  with Alistair (Needs 1).
 - board_watch.sh v2 (D78): nudges unread instructions and compacts idle sessions. Log on COSMA,
   ~/pulx-board/.local/watch.log. Alistair was asked to restart it on 30 Nov; not confirmed.
 
@@ -83,6 +84,9 @@ Keep this short. Remove items once they're settled.
   rerun reused old products for want of -f, 30 Nov).
 
 ### Last wake
+- 1 Dec 07:46 (morning; read 09:43). Fallback moved to 4 Dec 09:00. D82 recorded (Alistair chose fresh
+  d63cur in #15's terminal); rerun2 at his terminal. #44's failed shortcut test to Needs 1 with options.
+  No dispatcher instruction to audit.
 - 30 Nov 21:47 (fired: #15's rerun failed, #44's A2 ask, confirm46d merged; read 1 Dec 00:21). Fallback
   wake moved to 3 Dec 09:00. M82 pairing to Needs Alistair 1 (recommend a fresh d63cur section, plus a
   report-only check of the 0.116 s). A2 and the vetoed gallery redraw at his terminals. No dispatcher
