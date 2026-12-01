@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 16:25, by the overseer
+Updated: 1 Dec 2026 16:32, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -19,10 +19,12 @@ Updated: 1 Dec 2026 16:25, by the overseer
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15** (window 15): it re-asks with D92 applied: restore the packed tars (0200670401, 0401360301, 0943790101,
-  and 0110900201 if packed; about 1,250+ files, 8+ GB) and one d63gal4 job for all four ObsIDs (cap about
-  1 core-h). Recommended yes.
-- Running: #44's 130 ks model 12484577 (~13 core-h, on your yes at 16:02).
+- **#15** (window 15): the D88 prep, `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63 ; sbatch
+  slurm/submit_d88prep.sh` (1 CPU, 1 h, cap 1 core-h). preprocess -a -f for 0200670401 and 0401360301 with
+  their new regions; it overwrites their dir/ products, backed up first to archive/d88_pre_20261201/
+  (sha256-checked); no search. Recommended yes. Both PASSed (net 5911 and 5862) and are staged on d63.
+- Next from #15 (instruction 31, not yet read; its 16:14 report crossed it): the X8 epochs redrawn with D92.
+- Running: #44's 130 ks model 12484577 (~13 core-h).
 
 ## Needs Alistair
 1. **The region gallery, with the vetoes**, at
@@ -66,7 +68,7 @@ Updated: 1 Dec 2026 16:25, by the overseer
 | merge | merge session | root tree | high | idle | confirm46d on main (07f8d27, 829/0/3); wt_merge clean; waits for merge.2 | 30 Nov 20:04 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | told | instruction 31: D92 (X8 pair, src moved), restore + d63gal4 for 4 ObsIDs at Alistair's terminal, D91, D93 review file, re-stage with joint_nbrs, then queue d63 | 1 Dec 16:20 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | D88 targets PASS and staged (d63 755a119); d88prep at Alistair's terminal; instruction 31 (D92 etc.) next | 1 Dec 16:14 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
