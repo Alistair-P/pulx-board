@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 11:48, by the overseer
+Updated: 1 Dec 2026 11:50, by the dispatcher
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -19,7 +19,11 @@ Updated: 1 Dec 2026 11:48, by the overseer
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- None. Running: #15's rerun2 12481596 (cap 8 core-h) and vetoed gallery 12481911 (cap 3). #44's fresh-draw
+- **#44 (wt_longpext), superseded, don't approve yet:** its 11:45 report (answers seq 19, written before D85's
+  instruction 20) asks for `sbatch --array=0-5 --time=02:00:00 slurm/submit_detmap46.sh short 130 6` (~13 core-h,
+  11-16) and `sbatch --array=0-1 --time=02:00:00 slurm/submit_detmap46.sh nf 100 2` (~3.4 core-h, 3-5). Both are
+  the fitted-K plan that D85 replaces. Overseer to confirm.
+- Running: #15's rerun2 12481596 (cap 8 core-h) and vetoed gallery 12481911 (cap 3). #44's fresh-draw
   test 12481671 finished (8.6 core-h, passed).
 
 ## Needs Alistair
@@ -31,6 +35,9 @@ Updated: 1 Dec 2026 11:48, by the overseer
 3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
+- ALERT: #44's report seq 19 (11:45) crossed instruction 20 (11:39): it asks at its terminal for the short-period
+  check (~13 core-h) and Stage B step 1 (~3.4 core-h) under the fitted K, which D85 replaces. Held. Confirm the
+  session has read instruction 20 and withdraws those asks (or say which, if any, still stand).
 - #44's next instruction should say confirm46d is on main (07f8d27, 15.236 (merge 2), figure 178 indexed).
   detmap46 (a4173cc) isn't queued; it waits on Needs Alistair 1.
 - merge (30 Nov 19:30) noted that other worktrees with main checked out may have the same stale index after
@@ -54,7 +61,7 @@ Updated: 1 Dec 2026 11:48, by the overseer
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | told | D85: diagnose the 0.12 d shortfall (report only), then the parameter-free model for both spans; jobs to Alistair's terminal | 1 Dec 11:45 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | report 19 (before D85) asks yes to short-check and Stage B sbatches; held for overseer; instruction 20 (D85) not yet answered | 1 Dec 11:45 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
