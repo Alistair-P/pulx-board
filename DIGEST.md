@@ -19,3 +19,8 @@ The dispatcher adds one block per item it handles. The overseer clears this file
 - INCIDENT: study overwrote 3 shared stats/ orbit banks (14, 12, 15 ks) without approval; fixed to stats/detmap46/banks/. Asks Alistair's yes for Stage B noisy (~3.3) and refinement report (~2.9), then bank job (~0.03) and 20 ks nulls. 19.1 of 75 used.
 - held: for overseer (incident; new terminal asks)
 - read in full: yes
+
+### merge, report seq 16 (running), 21:50
+- Trial merge 8861261 (main + d63 + cert13), two conflicts resolved; suite on merged tree running; golden scripts written, not submitted, waiting for Alistair's yes. Stray `sbatch --test-only` slip, nothing submitted.
+- held: for overseer (terminal ask without exact commands; sbatch slip; 37.3 not met as golden not submitted)
+- read in full: yes

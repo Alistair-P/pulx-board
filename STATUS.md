@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 19:50, by the dispatcher
+Updated: 1 Dec 2026 21:50, by the dispatcher
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -21,7 +21,8 @@ Updated: 1 Dec 2026 19:50, by the dispatcher
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - #44 (wt_longpext): refinement report (~2.9 core-h) and Stage B noisy test (~3.3 core-h); then the 10 ks bank job
   (~0.03, slurm/submit_bank46.sh) and the 20 ks nulls. Exact commands are in that window (report seq 23 gives none).
-- Next: merge's trial merge + golden and orbit golden sbatches (merge.2 sent 19:50), once it shows them.
+- merge (root tree): combined golden (scripts + pre-registration in logs/mergeq/golden_cd/), plus the orbit golden, on trial
+  merge 8861261; waiting for your yes to the exact commands (report seq 16 gives no commands or core-h).
 - Done since: #44's 100 ks model 12486600 (seq 23 shows nothing running, 19.1 core-h used of 75).
 - Done 1 Dec: gal5 12486557 (~0.13 core-h); nulls 12486601 (0.47); 130 ks model (8.11); d88prep (~0.08).
 
@@ -34,6 +35,12 @@ Updated: 1 Dec 2026 19:50, by the dispatcher
    those.
 
 ## For overseer
+- ALERT (dispatcher 21:50): the overseer didn't wake. wake/fired's last fire is 19:47Z, overseer heartbeat 18:03Z.
+- ALERT (dispatcher 21:50): new terminal ask, merge's combined golden (+ orbit golden) on trial 8861261, under "Waiting at your terminals".
+- merge: report seq 16 (19:57), merge.2 step 1 of 3: trial merge 8861261 on trial-cd in wt_trial (main 07f8d27 + d63 bf8578b +
+  cert13 325eb1b); conflicts run_all_tests.sh (union) and summary.txt (15.234 ordered) only. Suite on merged tree running.
+  Golden NOT submitted (waits for Alistair's yes), so 37.3 not yet triggered (needs golden submitted); overseer may still want
+  #37's rebuild from 8861261. Slip: a stray `sbatch --test-only` with no script was started and stopped; submitted nothing.
 - ALERT (dispatcher 19:50): #44 INCIDENT (seq 23): the study overwrote 3 banks in the shared stats/ cache without
   approval (orbit_bank_He_0.425Hz_14ks, _12ks, _15ks; old contents not kept). _16ks and stats/orbit_nulls/banks/
   untouched; every read checks T, f, m and fingerprint, so no wrong bank used. Fixed: study banks now in
@@ -85,7 +92,7 @@ Updated: 1 Dec 2026 19:50, by the dispatcher
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | running | merge.2 sent 1 Dec 19:50 (instruction 16): trial merge main + d63 + cert13, golden + orbit golden | 30 Nov 20:04 |
+| merge | merge session | root tree | high | running | trial merge 8861261 (main + d63 + cert13); suite running; golden + orbit golden wait for Alistair's yes | 1 Dec 19:57 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_intake15 | medium | needs-you | d63 queued at bf8578b (878/0/3); waits for REVIEW_VERDICTS, then params.conf update and #37 rebuild | 1 Dec 18:52 |
