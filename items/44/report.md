@@ -1,19 +1,20 @@
 seq: 19
 state: needs-you
-date: 2026-12-01T01:02Z
+date: 2026-12-01T10:54Z
 host: login7c
 ---
-Item 44 / checklist #46 -- seq 19 (D81): Stage A done. The shortcut FAILS its pre-committed test, narrowly and on the safe side. No Stage B (per the rule). Needs Alistair.
-Jobs: 12479693 (A2, 4-task array x 4 CPUs) COMPLETED, 240/240 synthetic noisy draws, no errors. A1 12478396 earlier.
-Core-h: A2 ~7.7 billed (expected 12-14); Stage A total ~12.3.
-Files (wt_detmap46, branch detmap46, a4173cc): stats/detmap46/test130_score.json, map130.json; logs/stacked46d/sha256_detmap46_A2.txt; summary 15.236 (7)(f); figure /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/validation/179_detmap46.png (README row 179; validation_check 183/0/0).
-Test (synthetic only), offset = (observed - predicted)/n, pass needs |offset| <= 0.10 and the 95% interval within +-0.15:
-  Z1 +0.035 pass; window +0.054 pass; orbit +0.103, 95% [0.051, 0.156] FAIL; pooled +0.064 pass. Union observed 0.746, above both bounds (0.688 / 0.713).
+#46 detectability map: option (ii) chosen by Alistair (terminal). Correction built, fitted and committed BEFORE any fresh draw. The fresh-draw job WAITS for Alistair's yes to the exact sbatch.
+
+Jobs: none running. Proposed: sbatch --array=0-3 --time=02:00:00 slurm/submit_detmap46.sh fresh 130 4 (wt_detmap46, 414cabd), 4 x 4 CPUs, 20G, cosma5; ~7.7 core-h (quoted 6-10).
+Core-h: 0 this step (login node: K fit and in-sample check, ~1 min, nice 10, 1 thread). Stage A total ~12.3.
+Files: logs/stacked46d/detmap46.py (--calib, --fresh, --score --kcorr, --map --kcorr; ORBIT_K frozen); stats/detmap46/orbit_k130.json; summary.txt 15.236 (7)(g); backups archive/*.bak_kcorr_*.
+
 SETTLED
-- Every arm's offset is positive: the shortcut UNDER-predicts. The orbit arm's noisy maximum over the bank reads a median ~6 units of Z2 above the single-template prediction, worst at long periods (3.4 d +0.15, 18.5 d +0.16). That is worth ~5-10% in lambda, so the map's orbit and union curves are conservative.
-- The map's shape stands: below ~2 d only the orbit search detects at modest strength; coherent Z1 is strongest above ~8 d; the (d) window helps from ~1.5 d up. Lambda for 50% by any search is 52-143.
-OPEN (Alistair's choice; none taken)
-- (i) Accept the 130 ks map as a stated lower bound and run Stage B (~6-8 core-h at A2's rate).
-- (ii) Add a measured max-over-trials term to the orbit arm, then test it on FRESH noisy draws. Re-scoring these 240 would be circular.
-- (iii) Stop at the 130 ks map with this flag.
-- detmap46 is not queued for merge yet: it waits on this choice.
+- Correction: orbit P_det = 1 - F_ncx2(thr; nu, rho lam)^K (best of K effective trials). K is fitted per test period by max likelihood on the A2 noisy orbit z: 0.12 d 1.10, 0.63 d 1.05, 3.4 d 1.56, 18.5 d 1.86; linear in log P between the test periods, held at the ends outside them (flagged as extrapolated). A single K (1.33) was rejected: it over-corrects the short periods.
+- In-sample orbit offset +0.103 -> +0.027 (not a test).
+- Map effect: orbit-arm lambda50 down ~10% at P >= 8 d; union lambda50 moves <= 2%.
+- Test rule unchanged from (7)(c), on fresh noise: same plan, new seeds (reps 2-3, no overlap with A2), 240 draws. PASS iff the orbit arm and the pooled count both pass.
+
+OPEN
+- Alistair's yes to the exact sbatch above (D59 / cluster policy: his earlier yes came before any command existed).
+- After the job: score, redraw fig 179, record. Stage B stays a separate decision.
