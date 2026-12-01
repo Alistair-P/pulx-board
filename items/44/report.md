@@ -1,19 +1,17 @@
 seq: 20
 state: running
-date: 2026-12-01T14:45Z
+date: 2026-12-01T14:53Z
 host: login7c
 ---
-#46 D85: Alistair approved a ~45 core-h ceiling and both ready jobs, in the terminal. Both are submitted. Running.
+#46 D85: the nulls job ENDED cleanly. The model's last piece (refine around noisy proposals) is built and committed. The 130 ks model job waits for Alistair's yes. The ends job (12483569) is running.
 
-Jobs (wt_detmap46 at eef4166; sha256s in logs/stacked46d/sha256_pfmodel46_nulls_ends.txt):
-- 12483565: nulls, 40 pure-noise lists (20 per span), sbatch --array=0-3 --time=02:00:00 slurm/submit_pfmodel46.sh nulls "130 100" 4; ~2 core-h.
-- 12483569: end-period draws, 60 (0.05 d and 43 d x 3 lambdas x 10 orbits), sbatch --array=0-1 --time=02:00:00 slurm/submit_detmap46.sh ends 130 2; ~2.2 core-h.
-Core-h: ~4 expected for these two; ceiling now ~45 for D85 step 2.
-Files: outputs to stats/detmap46/pfnull130_100.s*of4.jsonl and ends130.s*of2.jsonl.
+Jobs: 12483565 COMPLETED, exit 0, 40/40 null lists, 0.78 core-h. 12483569 (ends) running.
+Core-h: D85 step 2 so far 0.78 (+ ends ~2.2 when done); ceiling ~45.
+Files: stats/detmap46/pfnull130_100.s{0..3}of4.jsonl; pfmodel46.py (94ae51d); summary 15.236 (7)(m) (aee commit after 94ae51d).
 
 SETTLED
-- The pass rule and the ends plan were committed before these runs (15.236 (7)(l)).
+- Null 20th-largest candidates: 130 ks orbit 71.6, coherent 29.4, window 76.9; 100 ks 65.9 / 28.1 / stacked 73.4.
+- The orbit arm now refines around each sample's noisy proposals. Code test, orbit 0.12 d j0: P_det 0.087 / 0.274 / 0.552 at the three test lambdas (shortcut 0.163 / 0.463 / 0.794); <= 2.2% of samples fell outside the precomputed lattices; the noise-free checks still match the pipeline exactly. 381 s per orbit.
 
 OPEN
-- The refine simulated from each sample's noisy coarse winner is being built in a scratch copy; the worktree stays untouched while these jobs read it.
-- Then: re-run the one-orbit check, then the 130 ks model command (needs his yes).
+- Proposed: sbatch --array=0-4 --time=02:00:00 slurm/submit_pfmodel46.sh model 130 5 (100 orbits; ~10-15 core-h), needs Alistair's yes.
