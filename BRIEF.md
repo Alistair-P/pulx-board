@@ -74,7 +74,8 @@ Last full revision: 1 Dec 2026 18:50.
   0943790101. Recovery epochs must pass the survey's QA, including the 1,000-count minimum. They
   are exempt only from the a95 cut. SMC X-3 stays out (held for pile-up on 12 Oct). Under D92,
   0110900201's X8 fits S = 491 (X-2 1406), FAILs the 1,000-count check and swings -76% to +94% under a 1.5"
-  shift; 0943790101's X8 fits S = 7955 (stable to about 23%). Both are with Alistair.
+  shift; 0943790101's X8 fits S = 7955 (stable to about 23%). D98: 0110900201 no, 0943790101 yes, so the
+  fixed recovery set is now 2 epochs (NGC 2403 ULX 0164560901, X8 0943790101).
 - Dropped from batch 2: 0112570101, 0109270101 (incomplete ODFs) and 0093650201's NGC 5128 target (D87).
   0200670401 and 0401360301 (NGC 6946 X-1) are staged as ordinary blind targets (D88). Details of A1 stay
   off the board.
@@ -140,7 +141,7 @@ Last full revision: 1 Dec 2026 18:50.
 - Separate study: #47, the β question. It is analytic only.
 
 ## Alistair's own open items
-- #17: his review file, REVIEW_VERDICTS.txt (27 REVIEW lines plus the two X8 epochs).
+- #17: his review file, REVIEW_VERDICTS.txt (27 REVIEW lines; the two X8 epochs are decided, D98).
 - #30: the A1 candidate details (off the board).
 - #35: his edit of the frame-alignment note (docs/research_note_frame_times_DRAFT.md) and a venue. Parked
   1 Dec: nothing waits on it.

@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 18:52, by the overseer
+Updated: 1 Dec 2026 18:58, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -24,13 +24,7 @@ Updated: 1 Dec 2026 18:52, by the overseer
 - Done 1 Dec: gal5 12486557 (~0.13 core-h); nulls 12486601 (0.47); 130 ks model (8.11); d88prep (~0.08).
 
 ## Needs Alistair
-1. **NGC 4631 X8's two epochs under D92** (raised 1 Dec 18:20), both in your review file. 0110900201: X8 fits
-   S = 491 against X-2's 1,406, FAILs the recovery set's 1,000-count check, and swings -76% to +94% when the
-   pair is shifted 1.5" (the boresight couldn't be corrected). 0943790101: X8 fits S = 7,955 against 2,476,
-   passes the counts, stable to about 23%, REVIEW only for diffuse emission. Overseer: no for 0110900201
-   (XMM can't split the pair there), yes for 0943790101. Dropping 0110900201 leaves the fixed recovery set
-   with 2 epochs; that is your call.
-2. **Your review file** (raised 1 Dec 16:48): stats/region_review_gallery_d63/REVIEW_VERDICTS.txt has 28 lines:
+1. **Your review file** (raised 1 Dec 16:48): stats/region_review_gallery_d63/REVIEW_VERDICTS.txt has 28 lines:
    NGC 253 (yes, D91) and 27 REVIEW targets with a blank yes/no column. Fill in yes or no, and add any other
    target to override the tool. Check it with `python3 region_review.py review-file check` (in wt_d63).
    7 of the REVIEW lines are D63-selected targets. Not needed for the merge (D96), but needed before #37's
@@ -149,7 +143,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `15.8`: done (checks reported).
   - `15.9`: done (D87, D89 done; d63 ab43a17; d63gal4 at Alistair's terminal).
   - `15.10`: done (d63gal4 failed on packed tars).
-  - `15.12`: trigger: its report that d63 is queued. Then for overseer, who sends D94 (gallery plot v2), on a new
+  - `15.12`: trigger: its report that d63 is queued. Then for overseer, who sends D98 (write Alistair's no for X8
+    0110900201 and yes for X8 0943790101 into REVIEW_VERDICTS.txt; the recovery set is now 2 epochs) and D94
+    (gallery plot v2), on a new
     branch from d63, rendering only: "(a) zoom: contours of the target's p (0.5, 0.1) at 1.5 keV and, for
     D63-selected targets, shaded dominance regions (where the target, each fitted neighbour, or the
     background has the largest p); (b) a panel with the vignetted exposure map the QA uses, with the

@@ -18,6 +18,7 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 1 Dec 18:45: "I agree, no then yes": no for X8 0110900201, yes for X8 0943790101 (D98).
 - 1 Dec 18:15: "Yes go with option a" (D97): keep the 20 ks span, with a private 10 ks orbit bank; cap 75.
 - 1 Dec 16:18: asked for more detail on the gallery plots: dominance regions around fitted sources, an
   exposure map, and anything else informative (D94).
@@ -543,6 +544,10 @@ The next overseer wake acts on them.
 - **D97** (1 Dec 18:15, Alistair): #44's map keeps the 20 ks span. Its 10 ks orbit bank is built with the
   pipeline's own code and settings in the study's own folder, never the shared stats/ cache the survey reads,
   and only the study's runs use it. The D85 + D90 cap rises to 75 core-h.
+- **D98** (1 Dec 18:45, Alistair): NGC 4631 X8 0110900201 is a no (X8 S = 491 against X-2's 1,406, below the
+  1,000-count minimum, and -76% to +94% under a 1.5" shift; XMM can't split the pair there), so the fixed
+  recovery set has 2 epochs: NGC 2403 ULX 0164560901 and X8 0943790101. 0943790101 is a yes (S = 7,955,
+  stable to about 23%; REVIEW only for diffuse emission). #15 writes both into REVIEW_VERDICTS.txt.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
