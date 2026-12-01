@@ -84,6 +84,8 @@ Keep this short. Remove items once they're settled.
   rerun reused old products for want of -f, 30 Nov).
 
 ### Last wake
+- 1 Dec 11:47 (fired: #44's report crossed D85). Its K-plan asks (short 130 6, nf 100 2) confirmed
+  superseded; no new instruction (20 already says diagnosis first, no runs).
 - 1 Dec 07:46 (morning; read 09:43). Fallback moved to 4 Dec 09:00. D82 recorded (Alistair chose fresh
   d63cur in #15's terminal); rerun2 at his terminal. #44's failed shortcut test to Needs 1 with options.
   No dispatcher instruction to audit.

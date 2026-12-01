@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 11:50, by the dispatcher
+Updated: 1 Dec 2026 11:52, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -22,7 +22,9 @@ Updated: 1 Dec 2026 11:50, by the dispatcher
 - **#44 (wt_longpext), superseded, don't approve yet:** its 11:45 report (answers seq 19, written before D85's
   instruction 20) asks for `sbatch --array=0-5 --time=02:00:00 slurm/submit_detmap46.sh short 130 6` (~13 core-h,
   11-16) and `sbatch --array=0-1 --time=02:00:00 slurm/submit_detmap46.sh nf 100 2` (~3.4 core-h, 3-5). Both are
-  the fitted-K plan that D85 replaces. Overseer to confirm.
+  the fitted-K plan that D85 replaces. Confirmed by the overseer (11:52): step 1 is a report-only diagnosis,
+  and Stage B's noise-free draws must now record the amplitudes near the peak, which `nf` doesn't. The
+  committed 360-draw short-period design (a68f6a7) may be reused as a fresh test after the diagnosis.
 - Running: #15's rerun2 12481596 (cap 8 core-h) and vetoed gallery 12481911 (cap 3). #44's fresh-draw
   test 12481671 finished (8.6 core-h, passed).
 
@@ -202,7 +204,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `44.6`: its report that longpext is queued: hold.
   - `44.7`: done. Alistair chose (ii) (D83).
   - `44.8`: done (fresh test passed with K; fig 180).
-  - `44.9`: D85 sent (instruction 20). Its diagnosis report and its pricing: for overseer. While its jobs
+  - `44.9`: D85 sent (instruction 20); #44's 11:45 report crossed it (K-plan asks superseded). Its
+    diagnosis report and its pricing: for overseer, who decides then whether the committed short-period
+    set (a68f6a7, 360 draws, about 13 core-h) is reused as a fresh test of the new model. While its jobs
     run: hold. Each scored result: for overseer, who checks it against the committed rule.
   - `44.4`: done (B NO-GO). Text kept for the record: "D36: B's futility check on batch 1. First write this
     rule into §15.225 and commit it, before looking at any B result: if, even with batch 2's 116
