@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 16:20, by the overseer
+Updated: 1 Dec 2026 16:25, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -133,6 +133,20 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `15.8`: done (checks reported).
   - `15.9`: done (D87, D89 done; d63 ab43a17; d63gal4 at Alistair's terminal).
   - `15.10`: done (d63gal4 failed on packed tars).
+  - `15.12`: trigger: its report that d63 is queued. Then for overseer, who sends D94 (gallery plot v2), on a new
+    branch from d63, rendering only: "(a) zoom: contours of the target's p (0.5, 0.1) at 1.5 keV and, for
+    D63-selected targets, shaded dominance regions (where the target, each fitted neighbour, or the
+    background has the largest p); (b) a panel with the vignetted exposure map the QA uses, with the
+    aperture, background circles and masks, and D77's counts-weighted exposed fraction; (c) a radial
+    profile, counts per arcsec^2 against radius, with the ELLBETA model scaled to the fitted counts, the
+    background level split by D76 (particles, soft protons, sky) and neighbours marked; (d) source-aperture
+    and scaled-background spectra, 0.2-12 keV, with g(E)^0.75 overlaid; (e) cumulative effective counts K
+    against radius, with the chosen radius marked; (f) a numbers box: off-axis angle, pn mode and frame
+    time, filter, span and live time, flare fraction, S/B in the aperture, K, each fitted source's counts
+    and convergence, the background shares, and a pile-up indicator for bright sources if cheap. Nothing
+    from any search. Text wrapped to the figure width. Show 3 examples first (a bright on-axis target, a
+    D63-selected field, a Small Window epoch), then price the full redraw." Also: a SUPERSEDED.txt in
+    stats/region_review_gallery/ pointing at region_review_gallery_d63/.
   - `15.11`: instruction 31 (D91, D92, D93 and the checks, through queuing d63). Its reports while restores
     or jobs run: hold. Its job report (D88 verdicts, the X8 epochs' fits, D92's knock-ons): for overseer.
     Its report that d63 is queued triggers merge.2.

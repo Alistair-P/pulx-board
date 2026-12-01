@@ -18,6 +18,8 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 1 Dec 16:18: asked for more detail on the gallery plots: dominance regions around fitted sources, an
+  exposure map, and anything else informative (D94).
 - 1 Dec 16:09: "Yes add them and go ahead": NGC 4631 X8 / X-2 into KNOWN_PAIRS, X8's src moved (D92).
 - 1 Dec 16:05: yes to the map over all observation lengths (D90). Gave the NGC 4631 X-2 / X8 positions from
   the literature (D92 pending). Records 0152020101 NGC 253 as his PASS (D91). Asked for a review text file in
@@ -521,6 +523,12 @@ The next overseer wake acts on them.
   X8's src moved to the paper's 12 42 11.37 +32 32 39.1 in both recovery sections (0110900201, 0943790101),
   plus D70's boresight correction. It moves their p, a50 and recovery calibrations; if an X8 epoch then
   fails D74's count check, it goes back to Alistair.
+- **D94** (1 Dec 16:18, Alistair's request; overseer, tooling): gallery plot v2, rendering only (no change to
+  regions, p or staging), on a branch from d63 after d63 is queued, so it doesn't delay the merge. Adds the
+  target's p contours and, for D63-selected targets, each fitted source's dominance region; a vignetted
+  exposure-map panel; a radial profile against the PSF model and the three-part background; source and
+  background spectra with g(E)^0.75; cumulative K against radius; and a numbers box. Nothing from any search.
+  Examples first, then a priced redraw. The old gallery folder gets a SUPERSEDED note.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
