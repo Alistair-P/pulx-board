@@ -1,16 +1,16 @@
 seq: 20
-state: needs-you
-date: 2026-12-01T15:01Z
+state: running
+date: 2026-12-01T16:02Z
 host: login7c
 ---
-#46 D85: the ends job ENDED cleanly. Its draws are not scored yet: scoring waits for the model. The 130 ks model job waits for Alistair's yes.
+#46 D85: the 130 ks parameter-free model is submitted on Alistair's yes in the terminal. Running.
 
-Jobs: 12483569 COMPLETED, exit 0, 60/60 draws, no errors. No job running.
-Core-h: 1.94 (sacct). D85 step 2 so far 2.72 of the ~45 ceiling.
-Files: stats/detmap46/ends130.s{0,1}of2.jsonl; summary 15.236 (7)(m).
+Jobs: 12484577 (array 0-4, 4 CPUs, 22G, 2 h each, cosma5), submitted 16:02 from wt_detmap46 at 2f32073: sbatch --array=0-4 --time=02:00:00 slurm/submit_pfmodel46.sh model 130 5. 100 orbits; ~13 core-h expected (10-16).
+Core-h: D85 step 2 so far 2.72; this job ~13 more; ceiling ~45.
+Files: logs/stacked46d/sha256_pfmodel46_model130.txt; outputs to stats/detmap46/pf130.s{0..4}of5.jsonl.
 
 SETTLED
-- Both pre-model jobs are done (nulls 0.78, ends 1.94).
+- Model settings and the pass rule were committed before this job (15.236 (7)(l)-(m)).
 
 OPEN
-- Proposed: sbatch --array=0-4 --time=02:00:00 slurm/submit_pfmodel46.sh model 130 5 (~13 core-h, 10-16); needs Alistair's yes.
+- On its end: score the 480 A2 + fresh draws and the 60 ends draws under the committed rule; then the 100 ks model (needs Alistair's yes).
