@@ -1,17 +1,19 @@
 seq: 22
-state: running
-date: 2026-12-01T18:16Z
+state: needs-you
+date: 2026-12-01T18:42Z
 host: login7c
 ---
-#46: the 75/50/30 ks nulls job ENDED cleanly. The 100 ks model (12486600) is still running.
+#46: the 100 ks model job ENDED cleanly. The Stage B plan (120 draws, from the model) and the fresh-ends plan (180 draws) are committed. The next two jobs wait for Alistair's yes. The total may go a little over 65.
 
-Jobs: 12486601 COMPLETED, exit 0, 60/60 null lists, no errors. 12486600 running.
-Core-h: 0.47 (sacct). Used so far ~11.3, plus the 100 ks model when done.
-Files: stats/detmap46/pfnull75_50_30.s{0..2}of3.jsonl; summary 15.236 (7)(o).
+Jobs: 12486600 COMPLETED, exit 0, 100/100 orbits, no errors. None running.
+Core-h: 7.84 (sacct). Used 19.1. Priced total ~63 (58-68): the overseer's 45-50 was low, mainly because each span's model costs ~7-8.
+Files: stats/detmap46/pf100.s{0..4}of5.jsonl, testb100_plan.json, ends2130_plan.json; refine46.py, submit_refine46.sh; summary 15.236 (7)(p), 33b0298.
 
 SETTLED
-- Null 20th-largest candidates: 75 ks orbit 57.1, coherent 25.6, stacked 56.2; 50 ks 49.9 / 23.6 / 38.4; 30 ks 39.1 / 20.1 (no stacked arm).
-- 10 ks orbit bank (for 20 ks): 7097 templates, ~170 KB, builds in seconds on the login node. Not built: it is a new file in the shared stats cache and waits for Alistair's OK.
+- Stage B plan: 0.05/0.63/3.4/18.5 d x model-union 0.2/0.5/0.8 lambdas x 10 orbits = 120 draws. Fresh ends: 180 draws. Both committed before any draw; no seeds shared.
+- Refinement report coded. Code test, orbit j0 at 0.12 d (threshold not yet raised): A 0.096/0.302/0.574, B (top 50) 0.118/0.332/0.612, C (+-2-step lattices) 0.111/0.316/0.606.
 
 OPEN
-- After 12486600: the Stage B plan (120 draws) and the refinement report's job, each needing Alistair's yes.
+- Proposed, needing Alistair's yes: Stage B noisy, sbatch --array=0-3 --time=02:00:00 slurm/submit_detmap46.sh testb 100 4 (~3.3 core-h); refinement, sbatch --array=0-1 slurm/submit_refine46.sh (~2.9).
+- The 10 ks bank (7097 templates, ~170 KB) waits for Alistair's OK to write it into the shared stats cache.
+- Budget: ~63 central, up to ~68.
