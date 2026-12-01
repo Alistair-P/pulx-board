@@ -18,6 +18,8 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 1 Dec 12:39: "I think I want to go with option A, as it does seem to perform better" (D86): adopt D63
+  as is despite its failed validation.
 - 1 Dec 11:39: "Go ahead with both of these" (D85): the 0.12 d diagnosis, then the parameter-free model.
 - 1 Dec 11:34: yes to the two watcher changes (D84). Asked how the overseer's version of (ii) differs from
   #44's K correction, given he wants the full map for the paper.
@@ -463,6 +465,14 @@ The next overseer wake acts on them.
   by Monte Carlo. Scored on all 480 noisy draws (nothing fitted) under the (7)(c) rule committed first,
   plus about 60 fresh draws at the ends (0.05 d, about 60 d). Then Stage B (100 ks) with the same model
   and about 120 noisy draws. Fig 180 (K) stays as the cross-check. About 17-19 core-h; over 30 comes back.
+- **D86** (1 Dec 12:39, Alistair): D63 is adopted as is for v1.0, although its pre-registered validation
+  (rerun2 12481596, 15 pairs) failed 2 of 5 rules: the bright-field median (M82 a95 -3.4%, -10.6%, -1.5%;
+  median -3.4% against >= 5%) and "leakage falls in every neighbour field" (M82 falls; 0670950101 0.029 ->
+  0.040 at 25" and 0884030101 0.007 -> 0.016 at 27" rise). Controls, none-worse and nulls pass. Recorded as
+  a deviation from the pre-registered rule, in 15.229 and later in the methods (#42). Reasons: a95
+  improves in every selected field; both rising-leakage neighbours are inside the attribution check's 30".
+  The overseer had recommended (B), dropping the joint fit from v1.0. 0763120401 needs nothing more;
+  0093650201 stays HELD until Alistair decides.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
