@@ -1,18 +1,17 @@
 seq: 22
 state: running
-date: 2026-12-01T18:13Z
+date: 2026-12-01T18:16Z
 host: login7c
 ---
-#46 D85/D90/D95: the 100 ks model and the 75/50/30 ks nulls are submitted on Alistair's yes in the terminal. Running.
+#46: the 75/50/30 ks nulls job ENDED cleanly. The 100 ks model (12486600) is still running.
 
-Jobs (wt_detmap46 at 45ae7a8; sha256s in logs/stacked46d/sha256_pfmodel46_m100_nulls3.txt):
-- 12486600: sbatch --array=0-4 --time=02:00:00 slurm/submit_pfmodel46.sh model 100 5 (100 orbits; ~7-8 core-h).
-- 12486601: sbatch --array=0-2 --time=01:00:00 slurm/submit_pfmodel46.sh nulls "75 50 30" 3 (60 lists; ~1.2 core-h).
-Core-h: used 10.8; these ~9 more.
-Files: outputs to stats/detmap46/pf100.s*of5.jsonl and pfnull75_50_30.s*of3.jsonl.
+Jobs: 12486601 COMPLETED, exit 0, 60/60 null lists, no errors. 12486600 running.
+Core-h: 0.47 (sacct). Used so far ~11.3, plus the 100 ks model when done.
+Files: stats/detmap46/pfnull75_50_30.s{0..2}of3.jsonl; summary 15.236 (7)(o).
 
 SETTLED
-- Seq 22 (D95) taken: the ends FAIL is recorded as it stands. A fresh ends test of 180 draws and checks of 120 draws at 30/75 ks are to be committed before they run.
+- Null 20th-largest candidates: 75 ks orbit 57.1, coherent 25.6, stacked 56.2; 50 ks 49.9 / 23.6 / 38.4; 30 ks 39.1 / 20.1 (no stacked arm).
+- 10 ks orbit bank (for 20 ks): 7097 templates, ~170 KB, builds in seconds on the login node. Not built: it is a new file in the shared stats cache and waits for Alistair's OK.
 
 OPEN
-- After 12486600: the Stage B plan (120 draws, from the model) and the refinement report's null job, each needing Alistair's yes.
+- After 12486600: the Stage B plan (120 draws) and the refinement report's job, each needing Alistair's yes.
