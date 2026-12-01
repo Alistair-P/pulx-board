@@ -57,18 +57,14 @@ waits until the turn ends.
 Keep this short. Remove items once they're settled.
 
 ### Open threads
-- D63: #15's stage-1 report (15.4), then Alistair's scope decision (Needs Alistair 2). 37.3, 38.4,
-  #13's final certificate and #18's full tag runs all wait on it.
-- #38: silent since 26 Nov 17:06. Its rebuild was done (88/88) but not reported. Less urgent now,
-  since its records are rebuilt again after D63.
-- Dispatcher (27 Nov): it wrote DIGEST blocks inside the format comment and lost the `-->`. Fixed,
-  and DISPATCHER.md now says to append below it. Check the digest at the next wake.
-- board_watch.sh (27 Nov): runs on COSMA in tmux window "watch". It nudges a session whose
-  instruction has gone unread. Log: ~/pulx-board/.local/watch.log. Check it isn't nudging sessions
-  that are mid-task.
+- D63 validation: rerun 12478395 failed (no -f; M82 time axes 0.116 s apart). M82 pairing is with Alistair
+  (Needs 1). merge.2, 37.3, 38.4, the certificate and #18's tag runs all wait on the validation passing.
+- Detectability map (D81): A1 done; A2 at Alistair's terminal; then Stage B if the test passes (44.7).
+- board_watch.sh v2 (D78): nudges unread instructions and compacts idle sessions. Log on COSMA,
+  ~/pulx-board/.local/watch.log. Alistair was asked to restart it on 30 Nov; not confirmed.
 
 ### Watch list
-- Files: 164,367 (27 Nov 17:57). tmp/ clean-up (about 37,000) runs once testshim-tmp merges.
+- Files: about 143,000 (30 Nov 19:57, #15's lfs reading 142,490 at 19:03).
 - Merges follow D64's order; each one triggers plan steps.
 
 ### Lessons
@@ -83,8 +79,14 @@ Keep this short. Remove items once they're settled.
 - Establish the pipeline's actual baseline before recommending a method change. The study's first
   comparison used a 20" baseline the survey doesn't use (27 Nov); #15's answers corrected it.
 - A science change needs the step-7 second look before it goes to Alistair. D63 went without one.
+- A rerun after a mask or code change must regenerate its products. Ask for proof in the log (#15's
+  rerun reused old products for want of -f, 30 Nov).
 
 ### Last wake
+- 30 Nov 21:47 (fired: #15's rerun failed, #44's A2 ask, confirm46d merged; read 1 Dec 00:21). Fallback
+  wake moved to 3 Dec 09:00. M82 pairing to Needs Alistair 1 (recommend a fresh d63cur section, plus a
+  report-only check of the 0.116 s). A2 and the vetoed gallery redraw at his terminals. No dispatcher
+  instruction to audit.
 - 30 Nov 17:47 (fired: D39 result). (d) did not pay at m 2.0 (4/0, p 0.125), with no losses; the baseline
   was 0.89 against 0.36 modelled. Asked Alistair whether to keep (d) (recommend keep). #44 holds.
 - 30 Nov 15:47 (fired: gallery done, batch 2 ask, signal_summary.csv). Gallery to Needs Alistair 1;
