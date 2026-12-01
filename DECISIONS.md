@@ -548,6 +548,13 @@ The next overseer wake acts on them.
   1,000-count minimum, and -76% to +94% under a 1.5" shift; XMM can't split the pair there), so the fixed
   recovery set has 2 epochs: NGC 2403 ULX 0164560901 and X8 0943790101. 0943790101 is a yes (S = 7,955,
   stable to about 23%; REVIEW only for diffuse emission). #15 writes both into REVIEW_VERDICTS.txt.
+- **D99** (1 Dec 22:30, overseer): after #44's study overwrote the shared stats/ orbit banks for 12, 14 and
+  15 ks (its loader's default cache rebuilds on a T or fingerprint mismatch; old contents not kept), no study
+  job writes outside stats/detmap46/. Every bank the study uses is built there with the pipeline's own code,
+  every study run points at it (noisy checks included), and a dry run shows no other file under stats/ is
+  opened. Reads check T, f, m and the code fingerprint, so no run used a wrong bank, and the survey rebuilds
+  a bank in seconds. Also: #37's records rebuild waits for Alistair's review answers to be staged (D96),
+  since a50 checks params.conf's hash; it doesn't start from the trial commit.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

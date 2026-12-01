@@ -82,12 +82,17 @@ Keep this short. Remove items once they're settled.
 - A science change needs the step-7 second look before it goes to Alistair. D63 went without one.
 - Before a job on observations that may be #41-packed, check for <obs>/<obs>.tar first (d63gal4 and the
   first M82 validation both failed on packed event lists, 30 Nov and 1 Dec).
+- A study must never share a cache the survey reads. #44's loader wrote 3 shared orbit banks through its
+  default cache path before D97 said so (1 Dec, D99). Ask for a dry-run file audit before study jobs.
+- A wake whose step 0 is interrupted must still be worked through. The 19:47 wake on 1 Dec was missed.
 - Size a pre-registered test for its own rule: an interval within +-0.15 needs about 120 draws or more. The
   60-draw ends test (D85) could not pass beyond about 0.05 offset (1 Dec, D95).
 - A rerun after a mask or code change must regenerate its products. Ask for proof in the log (#15's
   rerun reused old products for want of -f, 30 Nov).
 
 ### Last wake
+- 1 Dec 21:47 (fired: merge's trial merge and golden ask; the 19:47 wake was missed). D99 (study banks
+  private; #37 waits for the review staging). Instructions: #44 24, merge 17, #15 33. Push sent.
 - 1 Dec 17:47 (fired: #15's gal5 ask and review file; #44's 130 ks result). Model passes on 480 draws; ends test
   failed, underpowered (D95). D96: queue d63 without waiting for the review file. Push sent.
 - 1 Dec 15:47 (fired: #15's d63gal4 ask, #44's ends done). Both held; two terminal asks listed. #15's next

@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 21:50, by the dispatcher
+Updated: 1 Dec 2026 22:35, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -19,12 +19,12 @@ Updated: 1 Dec 2026 21:50, by the dispatcher
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- #44 (wt_longpext): refinement report (~2.9 core-h) and Stage B noisy test (~3.3 core-h); then the 10 ks bank job
-  (~0.03, slurm/submit_bank46.sh) and the 20 ks nulls. Exact commands are in that window (report seq 23 gives none).
-- merge (root tree): combined golden (scripts + pre-registration in logs/mergeq/golden_cd/), plus the orbit golden, on trial
-  merge 8861261; waiting for your yes to the exact commands (report seq 16 gives no commands or core-h).
-- Done since: #44's 100 ks model 12486600 (seq 23 shows nothing running, 19.1 core-h used of 75).
-- Done 1 Dec: gal5 12486557 (~0.13 core-h); nulls 12486601 (0.47); 130 ks model (8.11); d88prep (~0.08).
+- **merge** (window merge): the golden and the orbit golden on the trial merge 8861261 (main 07f8d27 + d63
+  bf8578b + cert13 325eb1b). The merge session posts the exact commands and the suite result first
+  (instruction 17). Recommended yes once they're shown.
+- **#44** (window 44), after its D99 fix: Stage B's noisy test (~3.3 core-h) and the refinement report (~2.9),
+  then the bank job (~0.03) and the 20 ks nulls.
+- Done 1 Dec: #44's 100 ks model 12486600; gal5; nulls; 130 ks model; d88prep.
 
 ## Needs Alistair
 1. **Your review file** (raised 1 Dec 16:48): stats/region_review_gallery_d63/REVIEW_VERDICTS.txt has 28 lines:
@@ -92,17 +92,17 @@ Updated: 1 Dec 2026 21:50, by the dispatcher
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | running | trial merge 8861261 (main + d63 + cert13); suite running; golden + orbit golden wait for Alistair's yes | 1 Dec 19:57 |
+| merge | merge session | root tree | high | told | trial merge 8861261 (main + d63 + cert13), 2 conflicts resolved; golden + orbit golden at Alistair's terminal once the commands are posted | 1 Dec 19:57 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | d63 queued at bf8578b (878/0/3); waits for REVIEW_VERDICTS, then params.conf update and #37 rebuild | 1 Dec 18:52 |
+| 15 | survey intake | wt_intake15 | medium | told | d63 queued (bf8578b, suite 878/0/3); D98 verdicts; gallery v2 examples (D94) | 1 Dec 22:30 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | shared-cache incident (3 banks overwritten), fixed; asks Stage B noisy and refinement report at terminal; 19.1/75 core-h | 1 Dec 18:49 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | told | shared-bank overwrite incident; D99 private banks for all study runs; then Stage B noisy and the refinement report | 1 Dec 22:30 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -162,7 +162,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `15.8`: done (checks reported).
   - `15.9`: done (D87, D89 done; d63 ab43a17; d63gal4 at Alistair's terminal).
   - `15.10`: done (d63gal4 failed on packed tars).
-  - `15.12`: trigger: its report that d63 is queued. Then for overseer, who sends D98 (write Alistair's no for X8
+  - `15.14`: instruction 33 (D98 verdicts, D94 gallery v2 examples, SUPERSEDED note). Its report: for overseer,
+    who shows Alistair the examples and the redraw price.
+  - `15.12`: done (sent as instruction 33). Was: trigger: its report that d63 is queued. Then for overseer, who sends D98 (write Alistair's no for X8
     0110900201 and yes for X8 0943790101 into REVIEW_VERDICTS.txt; the recovery set is now 2 epochs) and D94
     (gallery plot v2), on a new
     branch from d63, rendering only: "(a) zoom: contours of the target's p (0.5, 0.1) at 1.5 keV and, for
@@ -217,10 +219,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
 - **37**:
   - `37.1`: while the golden jobs run, hold.
   - `37.2`: done (golden PASS; D41). Hold until 37.3's triggers are met.
-  - `37.3`: trigger: a merge report gives the combined trial-merge commit with its golden submitted, or says
-    D63 and cert13 are on main (D79). Then for overseer. To save a step, the rebuild can run from the
-    trial-merge commit while the golden runs: if the golden passes, main fast-forwards to that same commit
-    and the records match. If the golden fails, they are redone (about 2.5 core-h). The overseer sends
+  - `37.3`: trigger: a merge report says D63 and cert13 are on main (D79), AND #15 reports Alistair's review
+    answers staged into params.conf (D96, D99: a50 checks params.conf's hash). Then for overseer, who sends
     #37 the records rebuild from that main (`ZSQW_A50_RED_DIR=red_records_<sha> sbatch --cpus-per-task=8
     --mem=48000M --time=01:00:00 slurm/submit_rednoise_records.sh`, about 2.5 core-h, on Alistair's yes),
     then a50 and the list as in D12. Send: "D12: rerun a50 --all --thresholds applied and survey_pipeline --list
@@ -272,6 +272,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `44.6`: its report that longpext is queued: hold.
   - `44.7`: done. Alistair chose (ii) (D83).
   - `44.8`: done (fresh test passed with K; fig 180).
+  - `44.12`: instruction 24 (D99: private banks for every study run, then the job list). While jobs run: hold.
+    Each scored result: for overseer.
   - `44.11`: instruction 23 (replaces 22; adds D97: private 10 ks bank, cap 75). While jobs run: hold. Each
     scored result: for overseer.
   - `44.10`: instruction 22 (D95: fresh 180-draw ends test; checks sized at 120; the job order). While jobs run:
