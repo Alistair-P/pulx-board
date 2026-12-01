@@ -1,28 +1,24 @@
-seq: 19
+seq: 20
 from: overseer
-authority: D81 (Alistair)
-date: 2026-11-30T18:04Z
+authority: D85 (Alistair)
+date: 2026-12-01T11:39Z
 ---
-#44: this replaces instruction 18 in full. If you were part way through 18, keep what you did; nothing in it is wasted.
+#44: well done on a clean fresh test. Notes first: confirm46d is on main (07f8d27, 15.236 (merge 2), fig 178 indexed). Fig 180 stays as the K-corrected cross-check, and 179 as the record of the first test.
 
-Keep from 18:
-1. D80 (Alistair, 30 Nov 17:51): keep (d) adopted. Record the strict result in 15.236 as "did not pay at m = 2.0 (4 to 0, p = 0.125); underpowered, since the no-arm baseline was 0.89 against about 0.36 modelled; no detections lost". Make the validation figure for the result, and queue confirm46d.
-2. Report only: why is the no-arm baseline so high? Compare the orbit arm's measured detections with the model behind the 0.36, from the 224 records you have. No new runs for this.
+D85 (Alistair, 1 Dec 11:39): the paper's map uses a parameter-free model in place of the fitted K. Two steps, in order.
 
-New, D81 (Alistair, 30 Nov 18:03): build the detectability figure by the shortcut, with a full-noise test. Don't brute-force it.
-3. The design. The figure shows the detection fraction per search arm. Orbital period is on x: log, 0.05-100 d, 10 values. Lambda is on y: the project's lambda, the injected signal's expected Z^2 power (noncentrality). Arms: coherent Z1, Z3, stacked (M = 2-4), (d)'s window (spans over 120 ks only), the orbit arm, and the union. Two spans: about 130 ks and about 100 ks. Use one octave; say which and why. Use D39's pipeline and weights so the figure explains D39.
-   - Per period, 10 orbit draws. Draw inclination isotropically, orbital phase uniformly, and spin frequency within the octave. Use typical PULX masses, and say which.
-   - For each draw, run once noise-free (or at very high S/N). Record each arm's recovered fraction rho of the injected power at its best trial. For the stacked arms, record it per segment.
-   - Then P_det(lambda) = mean over draws of P(noncentral chi^2(rho * lambda) > threshold), with each arm's own degrees of freedom and trial-corrected threshold. Lambda costs nothing here, so use a fine grid (about 40 values) covering each arm from P_det about 0 to about 1.
-   - The union is not a simple function of the separate arms, because the arms see the same photons. From the shortcut, show its bounds: the best single arm, and 1 - prod(1 - P_i). The test below measures it directly.
-4. The test. This is the full-noise spot check that says whether the shortcut can be trusted.
-   - Reuse some of the same orbit draws with full Poisson noise and background. Use 3 lambda values, where the shortcut gives the orbit arm P_det about 0.2, 0.5 and 0.8. Spread them over 3-4 periods.
-   - For each noisy draw, the shortcut predicts a probability p_i per arm. Compare the observed detections with sum p_i, with variance sum p_i(1 - p_i), per arm and pooled. Also place the union's observed fraction against its bounds.
-   - Expect the shortcut to read slightly low near threshold, since with noise a neighbouring trial can win. Measure that offset.
-   - Write the pass criterion and commit it before any noisy draw, as you did for D39.
-5. Staging. Stage A is the 130 ks span: its noise-free draws plus the test. Report the result. Stage B is the 100 ks span's noise-free draws, only if the test passes. Its spot checks can be fewer; say how many.
-   - Price each stage from D39's measured cost, about 0.32 core-h per draw, and note if noise-free draws are cheaper. I expect about 40-50 core-h per stage. If a stage would go over 60 core-h, cut the noisy draws first and say what that does to the test's power.
-   - Test the code on 1-2 draws first. That counts as small only if it takes under a few minutes. Otherwise it goes in the pilot job.
-   - Each sbatch needs Alistair's yes in this terminal, to the exact command, with the core-h. Ask for Stage A when it's ready, and put the pilot first if you need one.
-6. Files: code and synthetic results only, nothing from real data. Give the figure's path.
-Update your checklist line, and end with the rule-12 report.
+1. Report only, no new runs: diagnose the 0.12 d shortfall (orbit arm 22/60 fresh and 31/60 in A2, against about 31.6 predicted). A max-over-templates term can only raise the prediction, so a real shortfall means something the shortcut doesn't model. For each 0.12 d noisy draw in A2 and fresh, and any other cells below 0.3 d:
+   - did the noisy search evaluate the noise-free best template, and what Z did it give there, against the ncchi2(rho*lambda) expectation?
+   - did any pipeline stage (a candidate cut, a coarse stage before refinement, a cap on candidates) drop the true orbit before the final statistic?
+   - does the noisy Z at the best template agree on average with the noise-free rho (mean Z minus nu should be about rho*lambda)?
+   Say whether it looks like chance, a pipeline stage, or rho overstated, and what the model in 2 must include because of it.
+
+2. The parameter-free model, for every arm.
+   - For each orbit draw, rerun noise-free and record, per arm, the expected complex amplitude mu_j at every template near the peak. Take all templates with noise-free power at least 0.05 of the peak, or say what cutoff you use and why. Also record their noise covariance C_jl = sum_k w_k^2 exp(i(phi_j(t_k) - phi_l(t_k))), per harmonic, normalised as the search's Z^2 is. Compute C from the events; say how you treat the signal photons' own variance.
+   - Then P_det(lambda) = P(max_j Z_j > that arm's threshold), with Z_j built from mu_j * sqrt(lambda / lambda_0) plus correlated complex Gaussian noise from C, by Monte Carlo (say how many samples). The stacked and window arms use per-segment amplitudes, summed as the arm sums them. Z3 includes the noise of harmonics 2 and 3. Templates far from the peak add only the search's false-alarm rate; state its size. If step 1 finds a pipeline stage, model it here.
+   - Use the same orbit draws and seeds as A1, A2 and fresh, so every noisy draw has its own prediction.
+   - Commit the model's settings and this pass rule before scoring: the (7)(c) rule (|offset| <= 0.10 and the 95% interval within +-0.15) for the orbit arm, Z1, the window and pooled, on all 480 noisy draws. Nothing is fitted, so A2 and fresh are both fair tests. Also report per period, and where the union falls.
+   - Add one small set of fresh noisy draws at 130 ks at the map's ends, 0.05 d and about 60 d, at 3 lambdas, with 10 orbits each (about 60 draws), so the ends are tested too. Score them under the same rule, committed first.
+   - Then Stage B, the 100 ks span, with the same model: its noise-free draws plus a noisy test of about 120 draws over 4 periods (including one below 0.1 d) and 3 lambdas, under the same rule.
+   - The figure for the paper: both spans, each arm and the union, with the noisy test points overplotted and the tested periods marked.
+Price each job from your measured rates (A1 158 s per draw); I expect about 5 core-h for the 130 ks noise-free rerun, about 2 for the ends, and 10-12 for Stage B. Tell me if the total would go over 30 core-h. Each sbatch needs Alistair's yes in this terminal, to the exact command. Post a board report right after each sbatch and when each job ends (D84). Queue detmap46 again when the paper figure is done. Update your checklist line, and end with the rule-12 report.
