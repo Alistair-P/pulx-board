@@ -1,8 +1,10 @@
-seq: 16
-from: dispatcher
-authority: plan merge.2
-date: 2026-12-01T19:46Z
+seq: 17
+from: overseer
+authority: overseer
+date: 2026-12-01T22:26Z
 ---
-Merge session: #15 reports d63 queued at bf8578b (its report seq 32; its queue entry: no fast-golden MANIFEST module, ORBIT golden needed, params.conf not a gated input of either golden).
-D65/D66: one trial merge of main + d63 + cert13, then one golden. The golden accepts survey_pipeline.py, octave_thresholds.py and the new gated input stats/thresholds_15.106/rf_direct_136ks.json (D67). cert13's automatic 'manifest:' field can't be changed (#13), so go by this list. Show Alistair the exact sbatch commands first; ADOPTED lines go to him after it passes. The golden also accepts every hashed module and gated input that #15's d63 queue entry lists. Report the trial-merge commit as soon as it exists, so #37's records rebuild can run alongside the golden (37.3). d63 changes 3 orbit-golden modules (radial_weighting, run_template_pipeline, pipeline_config), so run the orbit golden on the merged tree as well.
-Update your checklist line, and end with the rule-12 report.
+Merge session: good trial merge. Two things, then wait for Alistair:
+1. Post the merged-tree suite result, and the exact sbatch commands for both checks (the golden and the orbit golden on 8861261), each with CPUs, memory, time limit, core-h and its pre-registration path, as a board report. Then ask Alistair in this terminal for his yes to those exact commands. If the orbit golden reads the shared stats/ orbit-bank cache, say so and whether it would rebuild any bank there (#44's study overwrote the 12, 14 and 15 ks banks on 1 Dec; every read checks T and the code fingerprint).
+2. Every sbatch invocation, --test-only included, goes to Alistair first. Thank you for reporting the slip.
+#37's records rebuild does not start from the trial commit after all: params.conf will still change when Alistair's review answers are staged (D96), and a50 checks params.conf's hash. So no step for #37 yet.
+Don't start a board wait. Update your checklist line, and end with the rule-12 report.
