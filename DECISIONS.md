@@ -18,6 +18,7 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 1 Dec 18:15: "Yes go with option a" (D97): keep the 20 ks span, with a private 10 ks orbit bank; cap 75.
 - 1 Dec 16:18: asked for more detail on the gallery plots: dominance regions around fitted sources, an
   exposure map, and anything else informative (D94).
 - 1 Dec 16:09: "Yes add them and go ahead": NGC 4631 X8 / X-2 into KNOWN_PAIRS, X8's src moved (D92).
@@ -539,6 +540,9 @@ The next overseer wake acts on them.
   REVIEW answers are staged afterwards as their own params.conf update, before #37's records rebuild, a50
   and list (a50 checks params.conf's hash). X8's boresight is uncorrected (UNRELIABLE in both epochs), so
   #15 reports how X8's fitted S moves with a 1.5" shift of the pair.
+- **D97** (1 Dec 18:15, Alistair): #44's map keeps the 20 ks span. Its 10 ks orbit bank is built with the
+  pipeline's own code and settings in the study's own folder, never the shared stats/ cache the survey reads,
+  and only the study's runs use it. The D85 + D90 cap rises to 75 core-h.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 18:20, by the overseer
+Updated: 1 Dec 2026 18:22, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -27,13 +27,7 @@ Shortest first. All recommended yes.
 - Done 1 Dec: d88prep 12485070 (~0.08 core-h); #44's 130 ks model 12484577 (8.11).
 
 ## Needs Alistair
-1. **#44's 20 ks span and budget** (raised 1 Dec 18:09). The 20 ks span's orbit search uses 2 x 10 ks segments,
-   and no 10 ks orbit bank exists. Building one in the shared stats/ cache would put a study file where the
-   survey reads. With D95's fresh ends test and 120-draw checks the total is about 63 core-h plus the bank,
-   over the 65 cap. (a) Keep 20 ks: build the 10 ks bank in the study's own folder (never the shared cache),
-   priced first, and raise the cap to 75. (b) Drop 20 ks, stay under 65, and let 30 ks be the shortest curve.
-   Overseer: (a).
-2. **Your review file** (raised 1 Dec 16:48): stats/region_review_gallery_d63/REVIEW_VERDICTS.txt has 28 lines:
+1. **Your review file** (raised 1 Dec 16:48): stats/region_review_gallery_d63/REVIEW_VERDICTS.txt has 28 lines:
    NGC 253 (yes, D91) and 27 REVIEW targets with a blank yes/no column. Fill in yes or no, and add any other
    target to override the tool. Check it with `python3 region_review.py review-file check` (in wt_d63).
    7 of the REVIEW lines are D63-selected targets. Not needed for the merge (D96), but needed before #37's
@@ -92,7 +86,7 @@ Shortest first. All recommended yes.
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | told | 130 ks model PASSES on 480 draws; ends FAIL (underpowered, D95); next jobs at Alistair's terminal | 1 Dec 18:10 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | told | instruction 23: D95 + D97 (20 ks kept, private 10 ks bank, cap 75); 100 ks model and nulls at Alistair's terminal | 1 Dec 18:20 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -258,6 +252,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `44.6`: its report that longpext is queued: hold.
   - `44.7`: done. Alistair chose (ii) (D83).
   - `44.8`: done (fresh test passed with K; fig 180).
+  - `44.11`: instruction 23 (replaces 22; adds D97: private 10 ks bank, cap 75). While jobs run: hold. Each
+    scored result: for overseer.
   - `44.10`: instruction 22 (D95: fresh 180-draw ends test; checks sized at 120; the job order). While jobs run:
     hold. Each scored result: for overseer.
   - `44.9`: D85 sent (instruction 20); #44's 11:45 report crossed it (K-plan asks superseded). Its
