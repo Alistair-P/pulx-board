@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 18:12, by the overseer
+Updated: 1 Dec 2026 18:20, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -27,7 +27,13 @@ Shortest first. All recommended yes.
 - Done 1 Dec: d88prep 12485070 (~0.08 core-h); #44's 130 ks model 12484577 (8.11).
 
 ## Needs Alistair
-1. **Your review file** (raised 1 Dec 16:48): stats/region_review_gallery_d63/REVIEW_VERDICTS.txt has 28 lines:
+1. **#44's 20 ks span and budget** (raised 1 Dec 18:09). The 20 ks span's orbit search uses 2 x 10 ks segments,
+   and no 10 ks orbit bank exists. Building one in the shared stats/ cache would put a study file where the
+   survey reads. With D95's fresh ends test and 120-draw checks the total is about 63 core-h plus the bank,
+   over the 65 cap. (a) Keep 20 ks: build the 10 ks bank in the study's own folder (never the shared cache),
+   priced first, and raise the cap to 75. (b) Drop 20 ks, stay under 65, and let 30 ks be the shortest curve.
+   Overseer: (a).
+2. **Your review file** (raised 1 Dec 16:48): stats/region_review_gallery_d63/REVIEW_VERDICTS.txt has 28 lines:
    NGC 253 (yes, D91) and 27 REVIEW targets with a blank yes/no column. Fill in yes or no, and add any other
    target to override the tool. Check it with `python3 region_review.py review-file check` (in wt_d63).
    7 of the REVIEW lines are D63-selected targets. Not needed for the merge (D96), but needed before #37's
