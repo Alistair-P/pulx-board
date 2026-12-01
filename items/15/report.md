@@ -1,20 +1,18 @@
-seq: 29
+seq: 30
 state: needs-you
-date: 2026-12-01T12:55Z
+date: 2026-12-01T15:13Z
 host: login7c
 ---
-#15 (seq 29): D86 deviation recorded, 0093650201 HELD, checks 5-8 reported. Item 8 needs Alistair: CSC shows no second bright source near X8. Merge not queued yet (item 4).
-Jobs: none. Core-h: 0 (login minutes). Files: +2 (scratch CSC downloads).
-SETTLED (summary 15.229 (47); d63 1f3d7f9)
-1. D86 deviation in 15.229 (47): rule (quoted from COSMA), result, decision and reasons. No code change.
-2. 0763120401: nothing more.
-3. 0093650201: HOLD_TARGETS entry (not staged/searched) + test; test_regfix 15/0/0, test_d63 25/0/0 (full suite not rerun).
-5. COSMA wording (d63_stage1_20261127.md (e) 1; 27 Nov archive copy identical): "leakage into the target falls in every neighbour field." a3e8fea abbreviated it.
-6. Harness: 200 additive injections/pair, both variants on the same augmented events; lambda = mean Z1^2 - 2; a95 change = sqrt(lam_old/lam_new) - 1; leak = lambda(target w)/lambda(neighbour's own w). Error: paired bootstrap over injections (injection scatter only, not fit uncertainty). 95% ranges: a95 0670950101 [-1.32,-1.02]%, 0884030101 [-1.52,-1.14]%, M82 [-3.45,-3.30] [-10.89,-10.31] [-1.57,-1.44]%; leak new/old 0670950101 [1.37,1.41] @25", 0884030101 [2.10,2.36] @27", M82 [0.856,0.859] [0.740,0.754] [0.895,0.898]. Nothing is within its own noise. Controls exactly 0 by construction.
-7. 14 D63-selected (batch1 4, tags 6, batch2 4). Neighbour >=1x within 25": ONE, tag 0504780101 NGC0704 (22.0" at 646x; FAIL detect, not staged). Near misses: 0883960201 tag 0.96x@15.5" (+1.64x@28.0"), tags 0670950101 8.05x@26.5" and 0884030101 7.07x@26.9". post_search.py: reads production CONFIG and needs joint_nbrs -- no params.conf section has them yet, so it runs on no selected target until staged. Two defects (not fixed): it picks the target by ObsID only (wrong target possible on 4 ObsIDs with bare+tag), and it ignores `converged`. 0504780101 tag: 30 Nov fit non-converged (9 nbrs); vetoed refit converged (S 1548); still FAIL.
-8. NGC 4631 X8: eboxdetect (0110900201) lists nothing within 30" (0.07x@45", 0.50x@58"). CSC 2.1 within 30" of the archive position: one bright source, 2CXO J124211.1+323236 (6.6" off; F 2.9e-13; production src ~1" from it), others 4.0" 7.9e-15, 12.9" 2.0e-15, 28.3" 2.2e-15; next >=1e-14 at 50.8". I cannot identify X-2 from this (no published position in the project). KNOWN_PAIRS change = region-tool selection only; production sections change only if re-staged with joint_nbrs, then p, a50 and recovery calibrations on 0110900201/0943790101 move, and test_d63's bit-identical test needs a new target. Not in the golden set.
+#15 (seq 30): D87 and D89 done; D88 and the 0943790101 X8 list are ready as one small job, NOT submitted -- needs Alistair's yes.
+Jobs: none. Core-h: 0 (login minutes; 6 VizieR keep-file requests). Files: +3 keep files.
+SETTLED (summary 15.229 (48); d63 ab43a17; full suite ALL SUITES PASS; test_d63 27/0/0, test_regfix 15/0/0)
+1. D87: 0093650201 dropped from batch 2 -- row in stats/intake15/batch2_dropped.tsv beside 0112570101/0109270101; seq-29 HOLD entry removed; gallery batch-2 set skips dropped ObsIDs (47). No result.json (FLAGGED), so never staged.
+2. D88 prepared: D75 checked, no re-prep needed -- each ObsID has one science pn exposure (S003, Medium, open) and dir/pn_clean.fits is S003; products 28 Oct (0200670401), 29 Sep (0401360301). Neither in calibration_obs_v1. Gallery sets "d88" (name NGC6946-X1, intake_targets position) and "x8" (0943790101, report only); keep files made. params.conf staging (skip 0, timing 1, full accel band, CONFIG via an analysis-only row) waits for the QA verdicts.
+3. D89: post_search.py (a) target by section key (OBSID or OBSID:TAG via pipeline_config.tid_of), never ObsID alone; (b) converged False -> not used, reported, exit 3. +2 tests. joint_nbrs is written by new_obs_regions.py --stage -> stage() -> section(d63=True) (new_obs_regions.py:404; tags -> data/params_new_targets.conf), reading NOR.OUT = stats/new_obs_regions (pre-D63, pre-veto). data/params_new_obs.conf has no joint_nbrs today. After the merge, staging must be re-run on d63 code from the vetoed store (stats/new_obs_regions_d63c) for the 14 selected targets to carry joint_nbrs. How staged files reach params.conf: not re-verified.
+4. X8 in 0943790101: no eboxdetect list exists yet (no region run, no SAS cache); the job below makes it.
 NEEDS YOU (Alistair)
-- Item 8: X-2's position (reference), and add the pair to KNOWN_PAIRS or not.
-- The two post_search defects: fix on d63 before the merge?
+- yes to: cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63 ; sbatch slurm/submit_d63gal4.sh
+  cosma5, 1 CPU, 6000M, 1 h (cap 1 billed core-h, expected 0.2-0.5). Region tool + QA + PNG + verdict for 0200670401, 0401360301, 0943790101 into stats/new_obs_regions_d63c; gallery index rebuilt over all 150. Out/err: stats/new_obs_regions_d63c/d63gal4_<jobid>.out/.err. Stop: scancel <jobid>.
 NEXT
-- After item 8's answer: queue d63 for the combined merge with every hashed module and gated input it changes (item 4).
+- On yes: submit, jobwait, report the two verdicts and X8's neighbours within 60"; then stage NGC 6946 X-1 per D88.
+- KNOWN_PAIRS answer and the queue go-ahead from the overseer.
