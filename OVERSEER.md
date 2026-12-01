@@ -62,7 +62,7 @@ Keep this short. Remove items once they're settled.
 - Detectability map (D81): Stage A done; the shortcut failed the orbit-arm test, conservatively. Options
   with Alistair (Needs 1).
 - board_watch.sh v2 (D78): nudges unread instructions and compacts idle sessions. Log on COSMA,
-  ~/pulx-board/.local/watch.log. Alistair was asked to restart it on 30 Nov; not confirmed.
+  ~/pulx-board/.local/watch.log. Restarted by Alistair on 1 Dec with D84's changes.
 
 ### Watch list
 - Files: about 143,000 (30 Nov 19:57, #15's lfs reading 142,490 at 19:03).

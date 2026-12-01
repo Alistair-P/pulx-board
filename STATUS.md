@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 13:00, by the overseer
+Updated: 1 Dec 2026 13:10, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -31,16 +31,13 @@ Updated: 1 Dec 2026 13:00, by the overseer
 2. **NGC 4631 X8 and KNOWN_PAIRS** (raised 1 Dec): you've said X8 is unresolved from X-2 in XMM, like M82's
    pair. It is in the fixed recovery set (0110900201, 0943790101) but not in KNOWN_PAIRS, so D63 leaves it
    on the old two-way p. Add the pair? #15 reports the positions, separation and knock-ons first.
-3. **0093650201 (NGC 5128 target, batch 2)**: flagged by the region tool (not detected, no clean annulus),
-   twice. Drop it from batch 2 (recommended: hand-placed regions break the automatic selection), or
-   hand-place its regions?
-4. **The region gallery, now with the vetoes** (stats/region_review_gallery_d63/, store d63c): batch 1 PASS
+3. **The region gallery, now with the vetoes** (stats/region_review_gallery_d63/, store d63c): batch 1 PASS
    44, REVIEW 2, FAIL 2, HELD 1 (0504780101 NGC0703 FAIL -> REVIEW under the vetoes); tags PASS 21, REVIEW
    17, FAIL 5; the 6 swap PASS; batch 2 PASS 36, REVIEW 6, FAIL 5, 1 not drawn. With D63 adopted (D86), these
    are the regions v1.0 uses.
-5. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
-   that ObsID isn't searched.
-6. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
+4. **0401360301**: in the same state as 0200670401 was (skip = 1, no QA record). Stage it too, under D88?
+5. **#35**: the frame-alignment research note (docs/research_note_frame_times_DRAFT.md, on main since 1 Nov,
+   "not for circulation"): your edit and a venue. Nothing waits on it; the methods paper uses the same content.
 
 ## For overseer
 - #15's 0763120401 question: its null now passes (KS p 0.0129) on the vetoed section, so nothing more (plan
@@ -122,7 +119,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     and end with the rule-12 report."
     (Sent 27 Nov 18:10 as instruction 13, amended for #15's answers, with the regfix fix first.)
   - `15.4`: done (stage 1, 18:40; D66).
-  - `15.8`: D86 and checks sent (instruction 29, replacing 28). Its checks report: for overseer. Its later
+  - `15.8`: D86 and checks sent (instruction 29, replacing 28). Its checks report: for overseer, who then
+    sends one instruction with D87 (drop 0093650201), D88 (stage 0200670401: QA, then timing = 1 and
+    skip = 0 on d63), Alistair's NGC 4631 X8 and 0401360301 answers, and the go-ahead to queue d63. Its later
     report that d63 is queued triggers merge.2. Anything else: for overseer.
   - `15.7`: its reports while rerun2 (12481596) and the gallery (12481911) run: hold. The results: for
     overseer, who checks the 15 pairs against the pre-registered rule (with D82's M82 pairing), sends
