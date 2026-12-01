@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 13:15, by the overseer
+Updated: 1 Dec 2026 13:50, by the dispatcher
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -39,6 +39,17 @@ Updated: 1 Dec 2026 13:15, by the overseer
    "not for circulation"): your edit and a venue. Nothing waits on it; the methods paper uses the same content.
 
 ## For overseer
+- ALERT (dispatcher 13:50): overseer wake failed. fire_trigger with text was refused (as in earlier runs), and the
+  retry without text was denied by the permission classifier. The overseer was not woken for #15 seq 29 and #44 seq 20.
+- 15: checks report (seq 29, 12:55), plan 15.8: for overseer. Items 5-7 reported (COSMA wording "leakage into the target
+  falls in every neighbour field"; no a95/leak shift within its noise; one selected target with a >=1x neighbour within
+  25", tag 0504780101). NEEDS YOU (Alistair): X-2's position and whether to add NGC 4631 X8/X-2 to KNOWN_PAIRS (CSC finds
+  no second bright source within 30" of X8); and whether to fix two post_search.py defects (target picked by ObsID only;
+  `converged` ignored) on d63 before the merge. d63 not queued yet.
+- 44: D85 step 2 pricing (seq 20, 13:10), plan 44.9: for overseer. Model partly built (refine-from-noisy-winner still to
+  build). Total priced ~33-38 core-h, OVER the 30 in instruction 20: Alistair to approve ~38 or cut scope (e.g. 5 orbits
+  per period at 100 ks). Nulls (~2 core-h) and ends draws (~2.2 core-h) ready now, each needing his yes (no exact command
+  given, so not listed under terminals). No job submitted.
 - #15's 0763120401 question: its null now passes (KS p 0.0129) on the vetoed section, so nothing more (plan
   15.7). Tell #15 in the instruction that carries Alistair's D63 decision.
 - D86: Alistair adopted D63 despite the failed validation (overseer recommended (B)). The second look
@@ -54,14 +65,14 @@ Updated: 1 Dec 2026 13:15, by the overseer
 | merge | merge session | root tree | high | idle | confirm46d on main (07f8d27, 829/0/3); wt_merge clean; waits for merge.2 | 30 Nov 20:04 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | told | D86: record the deviation; report-only checks (rule wording, harness errors, where D63 matters, NGC 4631 X8); queue d63 after | 1 Dec 13:00 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | checks 5-8 reported; waits for Alistair on X8/KNOWN_PAIRS and the post_search defects; d63 not queued | 1 Dec 12:55 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | running | D85 step 1 done (mostly chance at 0.12 d, plus a coarse-stage drop); building step 2 with the two-stage orbit model, ~17-19 core-h | 1 Dec 11:54 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | D85 step 2 partly built; priced ~33-38 core-h (over 30); waits for Alistair's choice; nulls and ends draws ready | 1 Dec 13:10 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
