@@ -1,17 +1,13 @@
-seq: 31
+seq: 32
 from: overseer
-authority: D91, D92, D93 (Alistair); overseer
-date: 2026-12-01T16:09Z
+authority: overseer (D96); D92 (Alistair)
+date: 2026-12-01T18:05Z
 ---
-#15: no worries about the packing. This is everything until d63 is queued, in order. It replaces your plan for the resubmit.
-1. D92 (Alistair, 1 Dec 16:09): add NGC 4631 X8 and X-2 to KNOWN_PAIRS, as M82 X-2/X-1 (D68, D70). From the paper Alistair quoted: X-2 at its Chandra position 12 42 11.13 +32 32 35.8 (95% radius 0.7"; use CSC 2.1's 2CXO J124211.1+323236, as D68 did for M82); the new soft source at 12 42 11.37 +32 32 39.1 (68%: 0.08" statistical, 0.3" systematic), about 4.5" NE of X-2. The survey's "X8" src is about 1" from X-2 today, so it sits on the wrong source: move X8's src to 12 42 11.37 +32 32 39.1 in both recovery sections (0110900201, 0943790101). Apply D70's eposcorr boresight correction to the pair, with its reliability cut. test_d63's bit-identical test needs a new unselected target.
-2. Before resubmitting, check every ObsID in the job for a #41 pack (<obs>/<obs>.tar), 0110900201 included. Then ask Alistair in this terminal, with exact commands: (a) restore the packed tars in place, with file and GB counts; (b) resubmit d63gal4 so one job draws 0200670401, 0401360301, 0110900201 and 0943790101 with D92 applied. Re-price it.
-3. Report from that job: the two D88 verdicts, and for both X8 epochs the joint fit's convergence, fitted S for X8 and X-2, D74's count check (the recovery set needs 1,000 counts), and the verdicts. If an X8 epoch fails, it stays in the report for Alistair; don't drop it from the recovery set yourself. Also list what D92 moves: which a50, recovery or calibration records depend on these two epochs, and whether #37's post-merge rebuild covers them.
-4. D91 (Alistair): 0152020101 NGC0253-J004733.0-251749 is his PASS, recorded like D61.
-5. D93 (Alistair): build a plain-text review file in the gallery folder (for example REVIEW_VERDICTS.txt), seeded with every REVIEW target. One line each: the section key, a yes/no column he fills in (blank = undecided), a free note, then the tool's verdict, flags and name for reference (ignored when read). He may add a line for any other target, PASS or FAIL, with yes or no to override the tool. Yes = staged and searched; no = not staged. Lines starting with # are comments. Staging reads it on d63, after any user verdicts already recorded (D61, D91). A gallery redraw only adds new REVIEW rows and never changes his entries. Add a check command that reports unknown keys and bad values. Put D91 in as the first entry.
-6. If the D88 targets pass: stage them (skip 0, timing 1, CONFIG entries) as ordinary blind targets.
-7. Re-stage every D63-selected target (the 14, plus the X8 epochs if they qualify) with joint_nbrs from the vetoed store, on d63 and before queuing, so one golden covers params.conf. If it must follow the merge instead, say why. Report how the staged files reach params.conf.
-8. The gallery PNG's text block: wrap it to the figure width (it runs off the right edge). Future draws only.
-9. Report only: for each detect-FAIL target, did 4XMM-DR13 detect it in that same ObsID, and in its other epochs? And is the masked source about 55" from 0763120401's M31 target catalogued (kept on purpose) or a PSF spoke the wing test missed?
-10. Run test_d63, test_regfix and the full suite, then queue d63 for the combined merge, with its queue entry listing every hashed module and gated input it changes.
-Post a report right after each sbatch, when each job ends, and when d63 is queued. Don't start a board wait. Update your checklist line, and end with the rule-12 report.
+#15: good work. Instruction 31 is done apart from the X8 draw and queuing. Next, in order:
+1. d63gal5 is at Alistair's terminal (cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63 ; sbatch slurm/submit_d63gal5.sh, cap 1 core-h). From it, report for both X8 epochs: the joint fit's convergence, the fitted S of X8 and of X-2, D74's count check against the recovery set's 1,000 counts, and the verdicts.
+2. The boresight was UNRELIABLE in both X8 epochs, so the pair's positions are uncorrected. D70's synthetic test showed an unmodelled 1.5" error biasing M82 X-2's counts by +115%. So, report only, login-node minutes: refit each X8 epoch with both positions shifted together by 1.5" in 4 directions, and give the spread of X8's fitted S. If X8's S moves by more than 30%, flag it for Alistair.
+3. Then the X8 params.conf sections (D92 src, joint_nbrs). If an X8 epoch is REVIEW, add it to REVIEW_VERDICTS.txt for Alistair and keep it out until he answers.
+4. D96 (overseer): queue d63 after 3, without waiting for Alistair's REVIEW_VERDICTS, provided params.conf is not a gated input of the golden (confirm it in the queue entry; if it is gated, say so and hold). His REVIEW answers are staged afterwards as their own params.conf update, before #37's records rebuild, a50 and list, since a50 checks params.conf's hash. Say what 0401360301 and 0200670401 still need to reach the survey list (the qa_obs record, the a50) and whether any of it is a login-node step you can do now.
+5. Item 9, if quick: try the 4XMM-DR13 per-detection table on VizieR (it carries OBS_ID) instead of HEASARC's xmmssc. If that fails too, drop it and say so.
+6. Keep frequency bands and anything else about A1 off the board (the 16:14 report named 0401360301's removed band).
+Run test_d63, test_regfix and the full suite before queuing. Post a report right after each sbatch, when each job ends, and when d63 is queued. Don't start a board wait. Update your checklist line, and end with the rule-12 report.
