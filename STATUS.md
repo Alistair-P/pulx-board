@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 16:32, by the overseer
+Updated: 1 Dec 2026 17:50, by the dispatcher
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -19,12 +19,9 @@ Updated: 1 Dec 2026 16:32, by the overseer
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15** (window 15): the D88 prep, `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63 ; sbatch
-  slurm/submit_d88prep.sh` (1 CPU, 1 h, cap 1 core-h). preprocess -a -f for 0200670401 and 0401360301 with
-  their new regions; it overwrites their dir/ products, backed up first to archive/d88_pre_20261201/
-  (sha256-checked); no search. Recommended yes. Both PASSed (net 5911 and 5862) and are staged on d63.
-- Next from #15 (instruction 31, not yet read; its 16:14 report crossed it): the X8 epochs redrawn with D92.
-- Running: #44's 130 ks model 12484577 (~13 core-h).
+- **#15** (window 15): d63gal5 (D92 draw of the X8 epochs and the D88 targets), `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63 ;
+  sbatch slurm/submit_d63gal5.sh` (1 CPU, 6000M, 1 h; cap 1 core-h). (d88prep 12485070 done, 16:48.)
+- Running: nothing (#44's 130 ks model 12484577 completed, 8.11 core-h).
 
 ## Needs Alistair
 1. **The region gallery, with the vetoes**, at
@@ -34,6 +31,16 @@ Updated: 1 Dec 2026 16:32, by the overseer
    FAIL 5. These are the regions v1.0 uses (D86).
 
 ## For overseer
+- ALERT (dispatcher 17:50): new terminal ask, #15's d63gal5 job (cap 1 core-h), listed under "Waiting at your terminals".
+- 15: report seq 31 (16:48), plan 15.11: for overseer. d88prep 12485070 done (~0.08 core-h); D92 code, D91, D93
+  (REVIEW_VERDICTS.txt, 27 blank for Alistair), items 7-8 done. D88 survey_list still PENDING (0401360301 needs a
+  qa_obs record; 0200670401 no row in this tree's summary copy; both need an a50). Item 7: of the 14 D63-selected only
+  0670950101 staged; 7 REVIEW wait for Alistair's REVIEW_VERDICTS; staged files reach params.conf only by hand
+  (15.235 iii). Item 9 not done (HEASARC xmmssc returns no rows). NEEDS YOU: d63gal5 yes; REVIEW_VERDICTS.
+- 44: report seq 21 (16:35), plan 44.9: for overseer (scored result). 130 ks model 12484577 done (8.11 core-h). 480 A2 +
+  fresh draws PASS the committed rule; 60 ends draws FAIL on Z1's interval only (+0.057, 95% to 0.153 > 0.15). D85+D90
+  used 10.8 core-h, total priced ~55 (48-66). Proposed for Alistair's yes (no exact commands): 100 ks model (~7-8),
+  nulls 75/50/30 ks (~0.6), 10 ks bank then 20 ks nulls (unpriced). D90 item 5 needs a small null job, design to follow.
 - ALERT (dispatcher 15:50): new terminal ask, #15's d63gal4 job (cap 1 core-h), listed under "Waiting at your terminals".
 - 15: report seq 30 (15:13), plan 15.9: for overseer. D87 and D89 done (post_search fixes + 2 tests, suites pass); D88
   checked (products current, no re-prep), staging waits for the QA verdicts of the d63gal4 job at Alistair's terminal.
@@ -68,14 +75,14 @@ Updated: 1 Dec 2026 16:32, by the overseer
 | merge | merge session | root tree | high | idle | confirm46d on main (07f8d27, 829/0/3); wt_merge clean; waits for merge.2 | 30 Nov 20:04 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | D88 targets PASS and staged (d63 755a119); d88prep at Alistair's terminal; instruction 31 (D92 etc.) next | 1 Dec 16:14 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | instruction 31: d88prep done; D92/D91/D93 done; d63gal5 at Alistair's terminal; REVIEW_VERDICTS for him | 1 Dec 16:48 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | running | 130 ks model 12484577 running (~13 core-h); D90 sent (instruction 21) | 1 Dec 16:02 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | 130 ks model done: A2+fresh PASS, ends FAIL on Z1 interval; next jobs wait for Alistair's yes | 1 Dec 16:35 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
