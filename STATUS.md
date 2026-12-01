@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 09:50, by the overseer
+Updated: 1 Dec 2026 11:20, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -26,24 +26,12 @@ Updated: 1 Dec 2026 09:50, by the overseer
   shows the price.
 
 ## Needs Alistair
-1. **The detectability map after the failed test** (raised 1 Dec 01:02 by #44, to you by name). The shortcut
-   is conservative everywhere, but the orbit arm misses the pass rule by 0.003 on the offset.
-   - (i) Accept the 130 ks map as a stated lower bound, overplot the 12 noisy test points, and run Stage B
-     (100 ks), about 6-8 core-h. Cheapest; the shape and the ranking of the searches stand.
-   - (ii) Fix the cause, then retest on fresh noisy draws (rescoring the same 240 would be circular). The
-     shortcut used one template; the real search takes the maximum over correlated neighbours. The
-     principled fix: record each draw's noise-free amplitudes at the templates around the peak, and their
-     noise covariance from the event weights; then compute the maximum with correlated Gaussian noise. Do
-     it for every arm, since all read low. About 5 + 8 core-h for Stage A again, then Stage B with its own
-     small test, about 20 core-h in all. Gives a calibrated map rather than a bound.
-   - (iii) Stop at the 130 ks map with the flag.
-   - Overseer: (ii) if the figure is for the paper; (i) if it's for your own understanding of the arms.
-2. **The D63 region gallery**: best left until the vetoed redraw (after rerun2 at #15's terminal). The
+1. **The D63 region gallery**: best left until the vetoed redraw (after rerun2 at #15's terminal). The
    current redraw (stats/region_review_gallery_d63/, no vetoes yet): batch 1 PASS 44, REVIEW 1, FAIL 3,
    HELD 1; tags PASS 21, REVIEW 17, FAIL 5; batch 2 (41) PASS 31, REVIEW 6, FAIL 4, one flagged.
-3. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
+2. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
    that ObsID isn't searched.
-4. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
+3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
 - #44's next instruction should say confirm46d is on main (07f8d27, 15.236 (merge 2), figure 178 indexed).
@@ -69,7 +57,7 @@ Updated: 1 Dec 2026 09:50, by the overseer
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | Stage A done (12.3 core-h); shortcut fails the orbit-arm test (+0.103), conservative; fig 179; options (i)-(iii) with Alistair | 1 Dec 01:02 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | running | D83: K-corrected orbit arm; fresh-draw test 12481671 running (~7.7 core-h); then score, fig 179, queue detmap46 | 1 Dec 10:55 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -201,8 +189,10 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     against the rule. Update your checklist line, and end with the rule-12 report." If B's futility
     check (44.4) is still running, send this after it reports.
   - `44.6`: its report that longpext is queued: hold.
-  - `44.7`: done (A2 scored: the orbit arm failed the test). The next step waits on Alistair's choice
-    (Needs Alistair 1); the overseer sends it, with the note that confirm46d is on main.
+  - `44.7`: done. Alistair chose (ii) (D83).
+  - `44.8`: while 12481671 (the fresh-draw test) runs: hold. Its scored result: for overseer, who sends the
+    next step with three notes: confirm46d is on main (07f8d27); mark the 4 tested periods on fig 179 and
+    flag the extrapolated ends; Stage B stays Alistair's decision.
   - `44.4`: done (B NO-GO). Text kept for the record: "D36: B's futility check on batch 1. First write this
     rule into §15.225 and commit it, before looking at any B result: if, even with batch 2's 116
     draws falling as favourably as batch 1's 95% upper bound allows, the combined test couldn't

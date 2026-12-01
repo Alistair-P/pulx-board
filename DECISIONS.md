@@ -18,6 +18,8 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 1 Dec morning, in #44's terminal (per #44's report): option (ii) for the detectability map (D83), and
+  yes to the fresh-draw test 12481671.
 - 1 Dec about 00:30, in #15's terminal (per #15's report): build M82's "current" variant as fresh
   [obsid:d63cur] sections (D82).
 - 30 Nov 18:03: "Yes go with the shortcut and a test" (D81), for the detectability figure.
@@ -440,6 +442,13 @@ The next overseer wake acts on them.
   measured on 0206080101): the bare 29 Sep section is barycentred at RA_OBJ, tagged sections at their own
   src; TIME_RAW is identical. Harmless for the search: a fixed barycentre error of about 1' shifts the
   frequency by about 1e-8 of itself, constant over an observation, far below the 1/T grid.
+- **D83** (1 Dec, Alistair in #44's terminal): the detectability map takes option (ii): correct the
+  shortcut, then test on fresh noise. #44's correction (15.236 (7)(g), committed before the fresh draws):
+  orbit P_det = 1 - F_ncchi2(thr; nu, rho*lambda)^K, with K fitted per test period on A2's draws (1.10,
+  1.05, 1.56, 1.86 at 0.12, 0.63, 3.4, 18.5 d), interpolated in log P and held flat outside. The test
+  rule is unchanged, on 240 fresh draws (12481671, about 7.7 core-h). Overseer's note: this is a fitted
+  correction, not the correlated-noise model; the fresh test validates it at the 4 test periods only, so
+  the figure should mark them and flag the extrapolated ends (below 0.12 d, above 18.5 d).
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
