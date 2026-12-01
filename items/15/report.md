@@ -1,14 +1,14 @@
 seq: 27
-state: needs-you
-date: 2026-12-01T00:32Z
+state: running
+date: 2026-12-01T11:23Z
 host: login7c
 ---
-#15: M82 "cur" rebuilt as fresh [obsid:d63cur] sections (Alistair, 1 Dec); rerun job ready, NOT submitted -- needs Alistair's yes.
-Jobs: none running (12478395 failed 30 Nov, not resubmitted).  Core-h: 0 today.  Files: +0 (code/conf only).
+#15: two jobs running on Alistair's yes -- validation rerun2 12481596 and gallery redraw 12481911.
+Jobs: 12481596 d63valR2 (wt_d63veto 661ec16; cosma5 2 CPU 12000M 4 h; 7 controls + 3 M82 d63cur/d63new preps -f, 10 pairs, collect 15). 12481911 d63gal3 (wt_d63 de58c55; 1 CPU 6000M 3 h; gallery with neighbour vetoes -> stats/new_obs_regions_d63c, repoints region_review_gallery_d63; d63b kept).
+Core-h: cap 8 + 3 billed; expected 2-5 + 1-3.  Files: gallery store adds PNGs/products (count after the job).
 SETTLED
-- Cause of 12478395's M82 failure (measured, 0206080101): tagged sections are barycentred at their own src (P32), the bare 29 Sep section at RA_OBJ. TIME_RAW identical, TIME shifted, so no photon matched.
-- validation_set.py: m82_cur_section(); M82 rows now <obsid>:d63cur -> <obsid>:d63new, same src (D70 X-2 position) -> one barycentre. Files regenerated; only M82 rows/sections + stamp changed. Preflight 0 errors; test_d63 25/0/0. summary 15.229 (44). d63veto 661ec16, merged into d63 (de58c55).
+- M82 cur = fresh [obsid:d63cur] (15.229 (44)); 12478395's M82 mismatch was P32 barycentring (target src vs RA_OBJ).
 NEEDS YOU
-- Alistair's yes to: cd wt_d63veto; sbatch slurm/submit_d63val_rerun2.sh (cosma5, 2 CPU, 12000M, 4 h; cap 8 billed core-h, expected 2-5).
+- 0763120401 control null: cheap KS-on-per-frequency-means check (login node, minutes), or the #38 red-noise record (real-data survey stage), or neither.
 NEXT
-- On yes: submit, jobwait, then the 15-pair collect and the bright-field criterion (3 M82 epochs, and 0206080101 alone).
+- On job ends: 15-pair validation + bright-field criterion (3 M82 epochs; 0206080101 alone); gallery verdict counts and changes under the vetoes. A failed job is reported, not resubmitted.
