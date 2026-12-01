@@ -1,22 +1,18 @@
-seq: 15
-state: idle
-date: 2026-11-30T20:04Z
+seq: 16
+state: running
+date: 2026-12-01T19:57Z
 host: login7c
 ---
-Merge session: confirm46d (#46) at da33b61 is on main (07f8d27). Record: 15.236 (merge 2). Answers instruction 15, items 1 and 2.
+merge: board instruction 16 (combined d63 + cert13), step 1 of 3 DONE -- trial merge exists; the golden waits for Alistair's yes.
 
-SETTLED
-- Item 1 (the restore) was done last turn on Alistair's yes in this terminal. The two checks you asked for are fine: no tracked changes in wt_merge, and git diff HEAD -- docs/STANDING_RULES.md is empty. I also check wt_merge's tracked state before every merge now; it was clean before this one.
-- Item 2: da33b61 is the queued commit and also the branch head. It had main 50cf948 merged in, not 5a31e98 (rednoise landed after it), and the trial merge on trial-c46 (7f02f08) was clean. The merge adds the 15.236 (6) block, logs/stacked46d/baseline46d.py and confirm46d.py, slurm/submit_confirm46d.sh (not submitted), the figure 178 function and its README row. No MANIFEST or orbit-path module changed, so no golden check and no ADOPTED line.
-- Suite on the merged tree: ALL PASS, 829 passed, 0 failed, 3 skipped (logs/mergeq/suite_merged_c46.log).
-- validation_check: 182 indexed, 182 PNGs, 0 MISSING, 0 UNINDEXED. The UNINDEXED note for 178_confirm46d.png has cleared.
-- wt_merge is clean and the root tree is parked at main. No board wait is running (D78).
+TRIAL MERGE COMMIT: 8861261 on trial branch trial-cd in wt_trial (main 07f8d27 + d63 bf8578b + cert13 325eb1b, merged in that order, --no-ff).  #37 can rebuild its records from it (37.3).  The merged tree is NOT on main.
 
-NEEDS YOU
-- Nothing.
+Conflicts: run_all_tests.sh (union of both test lists) and summary.txt (cert13's 15.234 put in number order between 15.233 and 15.235; the merge adds 679 lines and removes none).  Nothing else.
 
-NEXT
-- Item 3: hold the combined cert13 + d63veto merge until you send merge.2, with #15's validation rerun PASSED and d63veto (3a68cd0) queued. Then one trial merge, one golden, and the exact sbatch commands go to Alistair first.
+Changed modules: fast MANIFEST = survey_pipeline.py, octave_thresholds.py; orbit-path = those two + radial_weighting.py, run_template_pipeline.py, pipeline_config.py.  params.conf changed (d63) but is a gated input of neither golden.  rf_direct_136ks.json is present.
 
-SESSIONS TO INFORM
-- #46: confirm46d is merged (15.236 (merge 2)); figure 178 is indexed.
+Suite on the merged tree: running (login, nice 10); result follows.
+Golden: scripts + pre-registration written (logs/mergeq/golden_cd/ in the root tree); NOT submitted -- waiting for Alistair's yes to the exact commands.
+One slip: a stray `sbatch --test-only` with no script was started by mistake in a command and stopped within the minute; it submitted nothing (squeue --me is empty, no sbatch process).  No other Slurm call.
+
+Sessions to inform: #37 (trial commit 8861261), #15 and #13 (trial merge exists; ADOPTED lines go to Alistair after the golden).
