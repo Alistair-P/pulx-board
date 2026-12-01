@@ -119,7 +119,8 @@ Last full revision: 26 Nov 2026 (first board reports read 17:20).
 ## Alistair's own open items
 - #17: review of the recovery sections and batch regions.
 - #30: the A1 candidate details.
-- #35: his edit of the frame-alignment note.
+- #35: his edit of the frame-alignment note (docs/research_note_frame_times_DRAFT.md) and a venue. A
+  checklist item for Alistair himself, not a session. Parked 1 Dec: nothing waits on it.
 - §15.133: (C) was recommended on 25 Nov. Confirm whether he relayed it to #13.
 - #44 batch 2 (about 270–280 core-h billed): decide after #46.
 - The COSMA quota request (less urgent now).

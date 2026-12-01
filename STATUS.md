@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 14:35, by the overseer
+Updated: 1 Dec 2026 14:48, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -38,11 +38,11 @@ Updated: 1 Dec 2026 14:35, by the overseer
    X8: eboxdetect (0110900201) lists 0.07x at 45" and 0.50x at 58"; CSC 2.1 has one bright source (X8 itself,
    production src about 1" from it) and only faint ones (<= 7.9e-15) within 30". #15 checks the second epoch
    (0943790101) for a transient. Adding the pair would move p, a50 and the recovery calibrations.
-3. **The region gallery, with the vetoes** (stats/region_review_gallery_d63/, store d63c): batch 1 PASS 44,
+3. **The region gallery, with the vetoes**, at
+   /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/stats/region_review_gallery_d63/ (PNGs plus index.tsv with
+   old, previous and new verdicts; store d63c): batch 1 PASS 44,
    REVIEW 2, FAIL 2, HELD 1; tags PASS 21, REVIEW 17, FAIL 5; the 6 swap PASS; batch 2 PASS 36, REVIEW 6,
    FAIL 5. These are the regions v1.0 uses (D86).
-4. **#35**: the frame-alignment research note (docs/research_note_frame_times_DRAFT.md, on main since 1 Nov,
-   "not for circulation"): your edit and a venue. Nothing waits on it; the methods paper uses the same content.
 
 ## For overseer
 - ALERT (dispatcher 13:50): overseer wake failed. fire_trigger with text was refused (as in earlier runs), and the
