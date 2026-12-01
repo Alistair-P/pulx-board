@@ -19,21 +19,13 @@ Updated: 1 Dec 2026 16:20, by the overseer
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15** (window 15): d63gal4 12484582 failed in 46 s (~0.01 core-h): 0200670401, 0401360301 and 0943790101
-  are #41-packed (event lists in <obs>/<obs>.tar). Two yeses, both recommended: (1) restore the 3 tars in
-  place (1,250 files, about 8 GB; files about 143,000 + 1,250 of 200,000; as for M82 on 30 Nov); (2) resubmit
-  `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63 ; sbatch slurm/submit_d63gal4.sh` (1 CPU, 1 h,
-  cap 1 core-h).
+- **#15** (window 15): it re-asks with D92 applied: restore the packed tars (0200670401, 0401360301, 0943790101,
+  and 0110900201 if packed; about 1,250+ files, 8+ GB) and one d63gal4 job for all four ObsIDs (cap about
+  1 core-h). Recommended yes.
 - Running: #44's 130 ks model 12484577 (~13 core-h, on your yes at 16:02).
 
 ## Needs Alistair
-1. **NGC 4631 X8 and X-2** (D92): per your paper, the soft new source sits 12 42 11.37 +32 32 39.1, about
-   4.5" NE of X-2 (Chandra 12 42 11.13 +32 32 35.8): unresolved by XMM, like M82's 4.89". The survey's "X8"
-   src is about 1" from X-2's Chandra position (#15), so it currently sits on X-2, not on the new source.
-   Recommended: add the pair to KNOWN_PAIRS with both positions fixed, and move X8's src to the paper's
-   position (as D68 did for M82 X-2). This moves p, a50 and the recovery calibrations for 0110900201 and
-   0943790101 (both in the fixed recovery set).
-2. **The region gallery, with the vetoes**, at
+1. **The region gallery, with the vetoes**, at
    /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/stats/region_review_gallery_d63/ (PNGs plus index.tsv with
    old, previous and new verdicts; store d63c): batch 1 PASS 44,
    REVIEW 2, FAIL 2, HELD 1; tags PASS 21, REVIEW 17, FAIL 5; the 6 swap PASS; batch 2 PASS 36, REVIEW 6,
@@ -74,7 +66,7 @@ Updated: 1 Dec 2026 16:20, by the overseer
 | merge | merge session | root tree | high | idle | confirm46d on main (07f8d27, 829/0/3); wt_merge clean; waits for merge.2 | 30 Nov 20:04 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | d63gal4 failed (3 ObsIDs #41-packed); restore + resubmit at Alistair's terminal | 1 Dec 16:05 |
+| 15 | survey intake | wt_intake15 | medium | told | instruction 31: D92 (X8 pair, src moved), restore + d63gal4 for 4 ObsIDs at Alistair's terminal, D91, D93 review file, re-stage with joint_nbrs, then queue d63 | 1 Dec 16:20 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
@@ -140,16 +132,10 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `15.4`: done (stage 1, 18:40; D66).
   - `15.8`: done (checks reported).
   - `15.9`: done (D87, D89 done; d63 ab43a17; d63gal4 at Alistair's terminal).
-  - `15.10`: while d63gal4 runs: hold. Its result (the two D88 verdicts and X8's neighbours in 0943790101):
-    for overseer, who sends one instruction with: D91 (0152020101 is Alistair's PASS); D93 (the review text
-    file, built on d63 and read by staging, seeded with every REVIEW target and D91); D92 if Alistair
-    decides it; stage the D88 targets on d63 if they pass; Alistair's
-    KNOWN_PAIRS and 0152020101 answers; re-stage the 14 D63-selected targets with joint_nbrs from the vetoed
-    store on d63 BEFORE queuing (so one golden covers params.conf), unless it must follow the merge, and
-    verify how the staged files reach params.conf (report); (a) wrap the PNG text block to the figure
-    width (future draws); (b) report only: for each detect-FAIL target, did 4XMM-DR13 detect it in that
-    ObsID and in its other epochs; (c) report only: is the masked source about 55" from 0763120401's M31
-    target catalogued (KEEP) or a PSF spoke; then queue d63 (which triggers merge.2).
+  - `15.10`: done (d63gal4 failed on packed tars).
+  - `15.11`: instruction 31 (D91, D92, D93 and the checks, through queuing d63). Its reports while restores
+    or jobs run: hold. Its job report (D88 verdicts, the X8 epochs' fits, D92's knock-ons): for overseer.
+    Its report that d63 is queued triggers merge.2.
   - `15.7`: its reports while rerun2 (12481596) and the gallery (12481911) run: hold. The results: for
     overseer, who checks the 15 pairs against the pre-registered rule (with D82's M82 pairing), sends
     merge.2 if it passed, and answers #15's 0763120401 question in the same instruction: if its null

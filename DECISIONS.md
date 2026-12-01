@@ -18,6 +18,7 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 1 Dec 16:09: "Yes add them and go ahead": NGC 4631 X8 / X-2 into KNOWN_PAIRS, X8's src moved (D92).
 - 1 Dec 16:05: yes to the map over all observation lengths (D90). Gave the NGC 4631 X-2 / X8 positions from
   the literature (D92 pending). Records 0152020101 NGC 253 as his PASS (D91). Asked for a review text file in
   the gallery folder (D93).
@@ -515,8 +516,11 @@ The next overseer wake acts on them.
 - NGC 4631 X8 / X-2 (1 Dec 16:05, from the paper Alistair quoted): X-2 at the Chandra position 12 42 11.13
   +32 32 35.8 (95% radius 0.7"), the new soft source at 12 42 11.37 +32 32 39.1 (68% 0.08" stat, 0.3" sys),
   about 4.5" apart: unresolved by XMM, like M82 (4.89"). #15 found the production src for "X8" about 1" from
-  2CXO J124211.1+323236, which is X-2's Chandra position. Adding the pair to KNOWN_PAIRS (D92) is with
-  Alistair.
+  2CXO J124211.1+323236, which is X-2's Chandra position.
+- **D92** (1 Dec 16:09, Alistair): NGC 4631 X8 and X-2 join KNOWN_PAIRS, with X-2 at its CSC 2.1 position and
+  X8's src moved to the paper's 12 42 11.37 +32 32 39.1 in both recovery sections (0110900201, 0943790101),
+  plus D70's boresight correction. It moves their p, a50 and recovery calibrations; if an X8 epoch then
+  fails D74's count check, it goes back to Alistair.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
