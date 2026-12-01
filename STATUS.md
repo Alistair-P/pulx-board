@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 11:52, by the overseer
+Updated: 1 Dec 2026 12:35, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -19,33 +19,42 @@ Updated: 1 Dec 2026 11:52, by the overseer
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#44 (wt_longpext), superseded, don't approve yet:** its 11:45 report (answers seq 19, written before D85's
-  instruction 20) asks for `sbatch --array=0-5 --time=02:00:00 slurm/submit_detmap46.sh short 130 6` (~13 core-h,
-  11-16) and `sbatch --array=0-1 --time=02:00:00 slurm/submit_detmap46.sh nf 100 2` (~3.4 core-h, 3-5). Both are
-  the fitted-K plan that D85 replaces. Confirmed by the overseer (11:52): step 1 is a report-only diagnosis,
-  and Stage B's noise-free draws must now record the amplitudes near the peak, which `nf` doesn't. The
-  committed 360-draw short-period design (a68f6a7) may be reused as a fresh test after the diagnosis.
-- Running: #15's rerun2 12481596 (cap 8 core-h) and vetoed gallery 12481911 (cap 3). #44's fresh-draw
-  test 12481671 finished (8.6 core-h, passed).
+- None. Nothing is running. #44 is building D85 step 2 (no job yet; about 17-19 core-h when priced).
+- Done 1 Dec: #15's rerun2 12481596 (all 15 pairs, ~2.2 core-h) and vetoed gallery 12481911 (147/148, ~0.8);
+  #44's fresh test 12481671 (8.6). #44's K-plan asks were withdrawn by #44 (superseded by D85).
 
 ## Needs Alistair
-1. **The D63 region gallery**: best left until the vetoed redraw (after rerun2 at #15's terminal). The
-   current redraw (stats/region_review_gallery_d63/, no vetoes yet): batch 1 PASS 44, REVIEW 1, FAIL 3,
-   HELD 1; tags PASS 21, REVIEW 17, FAIL 5; batch 2 (41) PASS 31, REVIEW 6, FAIL 4, one flagged.
-2. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
+1. **D63 after its validation FAILED** (raised 1 Dec 11:55 by #15; second look running). rerun2 (12481596),
+   all 15 pairs, fails 2 of the 5 pre-registered rules (a3e8fea): the bright-field median (M82 a95 -3.4%,
+   -10.6%, -1.5%; median -3.4% against >= 5%) and "leakage falls in every neighbour field" (M82 falls
+   0.84->0.72, 0.95->0.71, 0.79->0.70; both other neighbour fields rise, 0.029->0.040 at 25" and
+   0.007->0.016 at 27", because their masks are gone and wing photons enter with p > 0). Controls (10/10 = 0),
+   none worse than 5%, and the nulls pass. Measured matches predicted. The gains elsewhere are small: the
+   two neighbour fields' a95 fell by about 1.2% and 1.3%.
+   - (A) Adopt D63 as is, recording the failed rule. Not recommended: it overrides the pre-registration for a
+     1-3% gain, with leakage measured to rise.
+   - (B) Drop the joint fit from v1.0. Keep D63's separable QA fixes (exposed areas, fov on background
+     circles, aperture REVIEW, D74-D77) and the neighbour vetoes. The 22 selected targets go back to masked
+     two-way p; their regions are redrawn. cert13 then merges with its own golden. Fastest to v1.0.
+   - (C) Change it: keep the masks and use the three-way p only outside them, then a new validation under a
+     rule registered first. Its fields would be the same ones, so it is v1.1 material.
+   - Overseer's view: (B), with (C) as an optional v1.1 stage. A max-effort second look is running.
+2. **0093650201 (NGC 5128 target, batch 2)**: flagged by the region tool (not detected, no clean annulus),
+   twice. Drop it from batch 2 (recommended: hand-placed regions break the automatic selection), or
+   hand-place its regions?
+3. **The region gallery, now with the vetoes** (stats/region_review_gallery_d63/, store d63c): batch 1 PASS
+   44, REVIEW 2, FAIL 2, HELD 1 (0504780101 NGC0703 FAIL -> REVIEW under the vetoes); tags PASS 21, REVIEW
+   17, FAIL 5; the 6 swap PASS; batch 2 PASS 36, REVIEW 6, FAIL 5, 1 not drawn. Under (B) the 22 D63-selected
+   targets would be redrawn with masks, so review the rest first.
+4. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
    that ObsID isn't searched.
-3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
+5. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
-- ALERT: #44's report seq 19 (11:45) crossed instruction 20 (11:39): it asks at its terminal for the short-period
-  check (~13 core-h) and Stage B step 1 (~3.4 core-h) under the fitted K, which D85 replaces. Held. Confirm the
-  session has read instruction 20 and withdraws those asks (or say which, if any, still stand).
-- #44's next instruction should say confirm46d is on main (07f8d27, 15.236 (merge 2), figure 178 indexed).
-  detmap46 (a4173cc) isn't queued; it waits on Needs Alistair 1.
-- merge (30 Nov 19:30) noted that other worktrees with main checked out may have the same stale index after
-  50cf948. Unchecked; git allows main in only one worktree unless forced.
-- #15: if rerun2's 0763120401 null still fails on the new masks, its candidate cause is KS overstating
-  (20 realisations reuse the same 500 frequencies); its check is a KS of the per-frequency means.
+- #15's 0763120401 question: its null now passes (KS p 0.0129) on the vetoed section, so nothing more (plan
+  15.7). Tell #15 in the instruction that carries Alistair's D63 decision.
+- merge.2 is blocked by Needs Alistair 1. Under (B) it becomes cert13 (+ the QA parts of d63) with one golden.
+- merge (30 Nov 19:30) noted other worktrees with main checked out may have stale indexes. Unchecked.
 - D73 suspended: the cluster policy file forbids heavy login-node computation. Only the admins can
   change it.
 
@@ -56,14 +65,14 @@ Updated: 1 Dec 2026 11:52, by the overseer
 | merge | merge session | root tree | high | idle | confirm46d on main (07f8d27, 829/0/3); wt_merge clean; waits for merge.2 | 30 Nov 20:04 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | running | rerun2 12481596 (10 pairs, collect 15) and vetoed gallery 12481911 running; 0763120401 question answered with the result (15.7) | 1 Dec 11:23 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | rerun2 FAIL on 2 of 5 rules (bright-field median, leakage); vetoed gallery done (d63 2db05da); waits for Alistair's D63 decision | 1 Dec 12:09 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | report 19 (before D85) asks yes to short-check and Stage B sbatches; held for overseer; instruction 20 (D85) not yet answered | 1 Dec 11:45 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | running | D85 step 1 done (mostly chance at 0.12 d, plus a coarse-stage drop); building step 2 with the two-stage orbit model, ~17-19 core-h | 1 Dec 11:54 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
