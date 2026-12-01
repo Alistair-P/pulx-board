@@ -18,6 +18,8 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 1 Dec 11:34: yes to the two watcher changes (D84). Asked how the overseer's version of (ii) differs from
+  #44's K correction, given he wants the full map for the paper.
 - 1 Dec morning, in #44's terminal (per #44's report): option (ii) for the detectability map (D83), and
   yes to the fresh-draw test 12481671.
 - 1 Dec about 00:30, in #15's terminal (per #15's report): build M82's "current" variant as fresh
@@ -449,6 +451,10 @@ The next overseer wake acts on them.
   rule is unchanged, on 240 fresh draws (12481671, about 7.7 core-h). Overseer's note: this is a fitted
   correction, not the correlated-noise model; the fresh test validates it at the 4 test periods only, so
   the figure should mark them and flag the extrapolated ends (below 0.12 d, above 18.5 d).
+- **D84** (1 Dec 11:34, Alistair): board_watch.sh doesn't compact a session with an ask for Alistair in its
+  last 40 lines (now also "Alistair's yes/choice/call/answer" and "NEEDS YOU"), and the compact note keeps
+  the rule to post a board report right after each sbatch and when each job ends. Reason: #15's rerun2
+  ran about 30 min before the board showed it. Needs the watch window restarted.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
