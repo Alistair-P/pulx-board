@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 16:05, by the overseer
+Updated: 1 Dec 2026 16:15, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -28,18 +28,13 @@ Shortest first. Both recommended yes.
   the ends draws 12483569 (1.94, 60/60, scored once the model runs).
 
 ## Needs Alistair
-1. **#44's map: more spans, and the refinement loss** (raised 1 Dec 15:05). (a) Extend the map to spans of 20,
-   30, 50, 75, 100 and 130 ks, with a summary figure of lambda_50 against period, one curve per span (about
-   +15-20 core-h, about 60 in all; #44 to price). (b) A report-only estimate, a few core-h, of what a better
-   refinement would recover at short periods after the threshold rise. At 0.12 d the real search gives
-   P_det 0.087 / 0.274 / 0.552 where an ideal refinement gives 0.163 / 0.463 / 0.794.
-2. **NGC 4631 X8 and KNOWN_PAIRS**: which source is "X-2"? #15 finds no second bright source within 30" of
-   X8: eboxdetect (0110900201) lists 0.07x at 45" and 0.50x at 58"; CSC 2.1 has one bright source (X8 itself,
-   production src about 1" from it) and only faint ones (<= 7.9e-15) within 30". #15 checks the second epoch
-   (0943790101) for a transient. Adding the pair would move p, a50 and the recovery calibrations.
-3. **0152020101 (NGC 253, REVIEW)**: worth searching (about 30,900 net counts, all checks pass; 9.1%
-   neighbour contamination dilutes a pulse by about 9%). Record it as your PASS, as for D61?
-4. **The region gallery, with the vetoes**, at
+1. **NGC 4631 X8 and X-2** (D92): per your paper, the soft new source sits 12 42 11.37 +32 32 39.1, about
+   4.5" NE of X-2 (Chandra 12 42 11.13 +32 32 35.8): unresolved by XMM, like M82's 4.89". The survey's "X8"
+   src is about 1" from X-2's Chandra position (#15), so it currently sits on X-2, not on the new source.
+   Recommended: add the pair to KNOWN_PAIRS with both positions fixed, and move X8's src to the paper's
+   position (as D68 did for M82 X-2). This moves p, a50 and the recovery calibrations for 0110900201 and
+   0943790101 (both in the fixed recovery set).
+2. **The region gallery, with the vetoes**, at
    /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/stats/region_review_gallery_d63/ (PNGs plus index.tsv with
    old, previous and new verdicts; store d63c): batch 1 PASS 44,
    REVIEW 2, FAIL 2, HELD 1; tags PASS 21, REVIEW 17, FAIL 5; the 6 swap PASS; batch 2 PASS 36, REVIEW 6,
@@ -87,7 +82,7 @@ Shortest first. Both recommended yes.
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | nulls and ends done (2.7 core-h); 130 ks model at Alistair's terminal | 1 Dec 15:50 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | told | D90: the map over spans 20-130 ks (about 60 core-h in all); 130 ks model at Alistair's terminal | 1 Dec 16:15 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -147,7 +142,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `15.8`: done (checks reported).
   - `15.9`: done (D87, D89 done; d63 ab43a17; d63gal4 at Alistair's terminal).
   - `15.10`: while d63gal4 runs: hold. Its result (the two D88 verdicts and X8's neighbours in 0943790101):
-    for overseer, who sends one instruction with: stage the D88 targets on d63 if they pass; Alistair's
+    for overseer, who sends one instruction with: D91 (0152020101 is Alistair's PASS); D93 (the review text
+    file, built on d63 and read by staging, seeded with every REVIEW target and D91); D92 if Alistair
+    decides it; stage the D88 targets on d63 if they pass; Alistair's
     KNOWN_PAIRS and 0152020101 answers; re-stage the 14 D63-selected targets with joint_nbrs from the vetoed
     store on d63 BEFORE queuing (so one golden covers params.conf), unless it must follow the merge, and
     verify how the staged files reach params.conf (report); (a) wrap the PNG text block to the figure

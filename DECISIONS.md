@@ -18,6 +18,9 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 1 Dec 16:05: yes to the map over all observation lengths (D90). Gave the NGC 4631 X-2 / X8 positions from
+  the literature (D92 pending). Records 0152020101 NGC 253 as his PASS (D91). Asked for a review text file in
+  the gallery folder (D93).
 - 1 Dec 12:55: stage 0401360301 too (D88). Both were set aside only so they wouldn't be grouped with the
   known pulsators.
 - 1 Dec 12:47: drop the NGC 5128 target 0093650201 (D87); remove 0200670401's timing = 0 (D88); the
@@ -499,6 +502,21 @@ The next overseer wake acts on them.
   field"; all a95 and leakage shifts are outside their bootstrap noise (a95 0670950101 [-1.32,-1.02]%,
   0884030101 [-1.52,-1.14]%); only one of 14 selected targets has a neighbour >= 1x within 25" (tag
   0504780101, FAIL, not staged).
+- **D90** (1 Dec 16:05, Alistair): #44's detectability map covers spans of 20, 30, 50, 75, 100 and 130 ks with
+  the parameter-free model, each span with the arms the pipeline runs there, plus noisy checks of about 60
+  draws at about 30 and 75 ks. Paper figures: lambda_50 against period, one curve per span, per arm and the
+  union; and each span's full map. About 60 core-h in all for D85 + D90; over 65 comes back. A report-only
+  refinement estimate (at most 3 core-h) follows the 130 ks model.
+- **D91** (1 Dec 16:05, Alistair): 0152020101 NGC0253-J004733.0-251749 is his PASS (REVIEW: outshines,
+  contamination 9.1%, diffuse, shrunk), recorded like D61.
+- **D93** (1 Dec 16:05, Alistair): a plain-text review file in the gallery folder. It lists every REVIEW
+  target with a yes/no column for him; he can add any other target (a PASS or FAIL) with yes or no to
+  override the tool. Yes = searched, no = not. Staging reads it; a redraw never overwrites his entries.
+- NGC 4631 X8 / X-2 (1 Dec 16:05, from the paper Alistair quoted): X-2 at the Chandra position 12 42 11.13
+  +32 32 35.8 (95% radius 0.7"), the new soft source at 12 42 11.37 +32 32 39.1 (68% 0.08" stat, 0.3" sys),
+  about 4.5" apart: unresolved by XMM, like M82 (4.89"). #15 found the production src for "X8" about 1" from
+  2CXO J124211.1+323236, which is X-2's Chandra position. Adding the pair to KNOWN_PAIRS (D92) is with
+  Alistair.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
