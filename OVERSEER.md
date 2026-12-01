@@ -80,6 +80,8 @@ Keep this short. Remove items once they're settled.
 - Establish the pipeline's actual baseline before recommending a method change. The study's first
   comparison used a 20" baseline the survey doesn't use (27 Nov); #15's answers corrected it.
 - A science change needs the step-7 second look before it goes to Alistair. D63 went without one.
+- Before a job on observations that may be #41-packed, check for <obs>/<obs>.tar first (d63gal4 and the
+  first M82 validation both failed on packed event lists, 30 Nov and 1 Dec).
 - A rerun after a mask or code change must regenerate its products. Ask for proof in the log (#15's
   rerun reused old products for want of -f, 30 Nov).
 

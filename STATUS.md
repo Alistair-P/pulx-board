@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 16:15, by the overseer
+Updated: 1 Dec 2026 16:20, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -19,13 +19,12 @@ Updated: 1 Dec 2026 16:15, by the overseer
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-Shortest first. Both recommended yes.
-- **#15** (window 15): regions and QA for 0200670401, 0401360301 (D88) and X8's second epoch 0943790101,
-  `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63 ; sbatch slurm/submit_d63gal4.sh`. 1 CPU, 1 h,
-  cap 1 core-h (0.2-0.5 expected). It also rebuilds the gallery index over all 150.
-- **#44** (window 44): the 130 ks parameter-free model, `sbatch --array=0-4 --time=02:00:00
-  slurm/submit_pfmodel46.sh model 130 5` (100 orbits, ~10-15 core-h). Done: nulls 12483565 (0.78 core-h) and
-  the ends draws 12483569 (1.94, 60/60, scored once the model runs).
+- **#15** (window 15): d63gal4 12484582 failed in 46 s (~0.01 core-h): 0200670401, 0401360301 and 0943790101
+  are #41-packed (event lists in <obs>/<obs>.tar). Two yeses, both recommended: (1) restore the 3 tars in
+  place (1,250 files, about 8 GB; files about 143,000 + 1,250 of 200,000; as for M82 on 30 Nov); (2) resubmit
+  `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63 ; sbatch slurm/submit_d63gal4.sh` (1 CPU, 1 h,
+  cap 1 core-h).
+- Running: #44's 130 ks model 12484577 (~13 core-h, on your yes at 16:02).
 
 ## Needs Alistair
 1. **NGC 4631 X8 and X-2** (D92): per your paper, the soft new source sits 12 42 11.37 +32 32 39.1, about
@@ -75,14 +74,14 @@ Shortest first. Both recommended yes.
 | merge | merge session | root tree | high | idle | confirm46d on main (07f8d27, 829/0/3); wt_merge clean; waits for merge.2 | 30 Nov 20:04 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | D87 and D89 done (d63 ab43a17, suites pass); d63gal4 (D88 regions + X8 epoch) at Alistair's terminal | 1 Dec 15:13 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | d63gal4 failed (3 ObsIDs #41-packed); restore + resubmit at Alistair's terminal | 1 Dec 16:05 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | told | D90: the map over spans 20-130 ks (about 60 core-h in all); 130 ks model at Alistair's terminal | 1 Dec 16:15 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | running | 130 ks model 12484577 running (~13 core-h); D90 sent (instruction 21) | 1 Dec 16:02 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
