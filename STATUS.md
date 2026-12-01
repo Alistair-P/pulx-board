@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 11:20, by the overseer
+Updated: 1 Dec 2026 11:30, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -19,11 +19,8 @@ Updated: 1 Dec 2026 11:20, by the overseer
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15** (window 15): the D63 validation rerun2, `cd wt_d63veto; sbatch slurm/submit_d63val_rerun2.sh`.
-  2 CPUs, 12000M, 4 h; cap 8 core-h billed, 2-5 expected. 7 controls with -f, plus the 3 M82 pairs (d63cur
-  against d63new), then the 15-pair collect. Recommended yes. Its pass unlocks the combined merge.
-- **#15**, after that: the vetoed gallery redraw, `sbatch slurm/submit_d63gal3.sh`, about 1 core-h; #15
-  shows the price.
+- None. Running: #15's rerun2 12481596 (cap 8 core-h) and vetoed gallery 12481911 (cap 3); #44's fresh-draw
+  test 12481671 (about 7.7 core-h).
 
 ## Needs Alistair
 1. **The D63 region gallery**: best left until the vetoed redraw (after rerun2 at #15's terminal). The
@@ -50,7 +47,7 @@ Updated: 1 Dec 2026 11:20, by the overseer
 | merge | merge session | root tree | high | idle | confirm46d on main (07f8d27, 829/0/3); wt_merge clean; waits for merge.2 | 30 Nov 20:04 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | D82: M82 cur as fresh d63cur sections (d63 de58c55, test_d63 25/0/0); rerun2 at Alistair's terminal; then the vetoed gallery redraw | 1 Dec 00:32 |
+| 15 | survey intake | wt_intake15 | medium | running | rerun2 12481596 (10 pairs, collect 15) and vetoed gallery 12481911 running; 0763120401 question answered with the result (15.7) | 1 Dec 11:23 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
@@ -114,8 +111,12 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     and end with the rule-12 report."
     (Sent 27 Nov 18:10 as instruction 13, amended for #15's answers, with the regfix fix first.)
   - `15.4`: done (stage 1, 18:40; D66).
-  - `15.7`: its reports while rerun2 runs: hold. Its result: for overseer, who checks the 15 pairs against
-    the pre-registered rule (with D82's M82 pairing) and then sends merge.2 if it passed.
+  - `15.7`: its reports while rerun2 (12481596) and the gallery (12481911) run: hold. The results: for
+    overseer, who checks the 15 pairs against the pre-registered rule (with D82's M82 pairing), sends
+    merge.2 if it passed, and answers #15's 0763120401 question in the same instruction: if its null
+    passes on the vetoed masks, nothing more; if it fails again, a login-node check of minutes (the
+    correlation between realisations at the same frequency, and a KS per realisation: are the 20 p-values
+    uniform?), not the red-noise record.
   - `15.6`: its reports while the vetoed gallery redraw (d63gal3) runs: hold. The redraw's result (verdict
     changes from the vetoes): for overseer, who puts the gallery to Alistair. The M82 pairing (Needs
     Alistair 1) and the validation rerun's result: for overseer.
