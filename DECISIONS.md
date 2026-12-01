@@ -473,6 +473,14 @@ The next overseer wake acts on them.
   improves in every selected field; both rising-leakage neighbours are inside the attribution check's 30".
   The overseer had recommended (B), dropping the joint fit from v1.0. 0763120401 needs nothing more;
   0093650201 stays HELD until Alistair decides.
+  - Second look (max-effort agent, 1 Dec 12:55, after the decision): also recommends (B). The leakage
+    failure is the rule's fault: the study predicted the rise for a faint masked neighbour at 25"
+    (fainter_nbr25: 0.0141 masked, 0.0247 joint fit, 0.0253 oracle), since masks hold leakage below even
+    the oracle's. The bright-field failure is real but rests on M82 alone, the hardest geometry (X-1 at
+    4.89", more CSC sources within 4", diffuse emission); no neighbour >= 1x at 10-25" was tested (study:
+    6-23%). The board's rule text says only "leakage falls". Overseer sent #15 report-only checks (rule
+    wording, harness definitions and errors, where D63 matters, the attribution check) and NGC 4631 X8,
+    which Alistair says is unresolved from X-2 in XMM but isn't in KNOWN_PAIRS. d63 is queued after them.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

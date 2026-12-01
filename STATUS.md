@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 12:45, by the overseer
+Updated: 1 Dec 2026 13:00, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -24,16 +24,23 @@ Updated: 1 Dec 2026 12:45, by the overseer
   #44's fresh test 12481671 (8.6). #44's K-plan asks were withdrawn by #44 (superseded by D85).
 
 ## Needs Alistair
-1. **0093650201 (NGC 5128 target, batch 2)**: flagged by the region tool (not detected, no clean annulus),
+1. **Second look on D63** (1 Dec 12:55): it also recommends (B), but finds the leakage failure is the rule's
+   fault (the study predicted the rise for faint masked neighbours; masks keep leakage below even perfect
+   labels), while the bright-field failure is real and rests on M82 alone. D86 stands unless you change it.
+   #15 does four report-only checks before queuing d63 (instruction 29).
+2. **NGC 4631 X8 and KNOWN_PAIRS** (raised 1 Dec): you've said X8 is unresolved from X-2 in XMM, like M82's
+   pair. It is in the fixed recovery set (0110900201, 0943790101) but not in KNOWN_PAIRS, so D63 leaves it
+   on the old two-way p. Add the pair? #15 reports the positions, separation and knock-ons first.
+3. **0093650201 (NGC 5128 target, batch 2)**: flagged by the region tool (not detected, no clean annulus),
    twice. Drop it from batch 2 (recommended: hand-placed regions break the automatic selection), or
    hand-place its regions?
-2. **The region gallery, now with the vetoes** (stats/region_review_gallery_d63/, store d63c): batch 1 PASS
+4. **The region gallery, now with the vetoes** (stats/region_review_gallery_d63/, store d63c): batch 1 PASS
    44, REVIEW 2, FAIL 2, HELD 1 (0504780101 NGC0703 FAIL -> REVIEW under the vetoes); tags PASS 21, REVIEW
    17, FAIL 5; the 6 swap PASS; batch 2 PASS 36, REVIEW 6, FAIL 5, 1 not drawn. With D63 adopted (D86), these
    are the regions v1.0 uses.
-3. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
+5. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
    that ObsID isn't searched.
-4. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
+6. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
 - #15's 0763120401 question: its null now passes (KS p 0.0129) on the vetoed section, so nothing more (plan
@@ -51,7 +58,7 @@ Updated: 1 Dec 2026 12:45, by the overseer
 | merge | merge session | root tree | high | idle | confirm46d on main (07f8d27, 829/0/3); wt_merge clean; waits for merge.2 | 30 Nov 20:04 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | told | D86: record the deviation, queue d63 for the combined merge; 0093650201 held | 1 Dec 12:45 |
+| 15 | survey intake | wt_intake15 | medium | told | D86: record the deviation; report-only checks (rule wording, harness errors, where D63 matters, NGC 4631 X8); queue d63 after | 1 Dec 13:00 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
@@ -115,8 +122,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     and end with the rule-12 report."
     (Sent 27 Nov 18:10 as instruction 13, amended for #15's answers, with the regfix fix first.)
   - `15.4`: done (stage 1, 18:40; D66).
-  - `15.8`: D86 sent (instruction 28). Its report that d63 is queued triggers merge.2. Anything else: for
-    overseer.
+  - `15.8`: D86 and checks sent (instruction 29, replacing 28). Its checks report: for overseer. Its later
+    report that d63 is queued triggers merge.2. Anything else: for overseer.
   - `15.7`: its reports while rerun2 (12481596) and the gallery (12481911) run: hold. The results: for
     overseer, who checks the 15 pairs against the pre-registered rule (with D82's M82 pairing), sends
     merge.2 if it passed, and answers #15's 0763120401 question in the same instruction: if its null
