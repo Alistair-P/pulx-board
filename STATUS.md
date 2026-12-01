@@ -139,7 +139,10 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
 - **37**:
   - `37.1`: while the golden jobs run, hold.
   - `37.2`: done (golden PASS; D41). Hold until 37.3's triggers are met.
-  - `37.3`: trigger: a merge report says D63 and cert13 are on main (D79). Then for overseer, who sends
+  - `37.3`: trigger: a merge report gives the combined trial-merge commit with its golden submitted, or says
+    D63 and cert13 are on main (D79). Then for overseer. To save a step, the rebuild can run from the
+    trial-merge commit while the golden runs: if the golden passes, main fast-forwards to that same commit
+    and the records match. If the golden fails, they are redone (about 2.5 core-h). The overseer sends
     #37 the records rebuild from that main (`ZSQW_A50_RED_DIR=red_records_<sha> sbatch --cpus-per-task=8
     --mem=48000M --time=01:00:00 slurm/submit_rednoise_records.sh`, about 2.5 core-h, on Alistair's yes),
     then a50 and the list as in D12. Send: "D12: rerun a50 --all --thresholds applied and survey_pipeline --list
