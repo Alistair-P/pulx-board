@@ -1,19 +1,20 @@
-seq: 23
+seq: 24
 state: needs-you
-date: 2026-12-01T18:49Z
+date: 2026-12-01T23:06Z
 host: login7c
 ---
-#46 D97 taken. INCIDENT, reported to Alistair: the study overwrote 3 files in the shared stats/ bank cache without approval. Fixed for the study's own code. Next jobs wait for his yes.
+#46 D99 done before any job: every study run now uses only stats/detmap46/ for banks and writes nothing under stats/ outside it; dry runs of all job types show it. Found on the way: the pipeline uses the frozen 16 ks bank at EVERY span, so the 100 ks model and the 100/75/50/30 ks nulls are superseded. Budget now ~78 > 75. Waits for Alistair.
 
-Jobs: none running. Core-h: 0 this step. Used 19.1; cap 75; priced ~63 (58-68).
-Files: pfmodel46.py (study banks -> stats/detmap46/banks/, --build-banks); slurm/submit_bank46.sh (new); summary 15.236 (7)(q), commit after 33b0298.
+Jobs: none. Core-h: 0 this step (login dry runs ~25 min, nice 10, 1 thread).
+Files: detmap46.py (install_isolation: bank redirect + write guard), pfmodel46.py (bank_n filter, pf<span>k16 outputs), slurm/submit_*.sh (PYTHONDONTWRITEBYTECODE, NUMBA_CACHE_DIR in stats/detmap46/); summary 15.236 (7)(r), 628e64a.
 
 SETTLED
-- What happened: OrbitGrid loaded banks through load_or_build_bank's default cache, the shared stats/. On a T/fingerprint mismatch that function rebuilds and saves. Overwritten: orbit_bank_He_0.425Hz_14ks (11:56), _12ks (16:31), _15ks (18:13, nulls job 12486601). Old contents not kept.
-- Untouched: _16ks (every 130 ks run read it) and the frozen banks in stats/orbit_nulls/banks/.
-- Correctness: every read checks stored T, f, m and code fingerprint, so no run gets a wrong bank. A survey run wanting other parameters rebuilds in seconds.
-- Fix: the study's banks now load from stats/detmap46/banks/ only, built serially by a one-CPU job. 10 ks bank: 7097 templates, 170 KB, 0.5 s to build; all six spans ~1.9 MB; the job ~0.03 core-h.
-- The pipeline's own noisy-check runs still read the shared cache as the survey would; with its current contents they write nothing.
+- Bank rule: orbit_arm takes the shortest frozen record covering T_eff, which is the 16 ks bank (21944 templates) at all spans 20-130 ks. The pipeline's own build reproduces it exactly. No 10 ks bank is needed.
+- Valid: 130 ks model and nulls. Superseded (kept on disk; the loaders reject them): 100 ks model (12486600) and the 100/75/50/30 ks nulls (14.3/15/12.5 ks banks).
+- Isolation: bank requests -> study folder only; an audit hook refuses writes under either tree's stats/ outside stats/detmap46/, checking the path as written and its symlink target. The first guard missed the symlinks; the dry run caught it, now fixed.
+- Dry runs, all 5 job types: exit 0; zero writes under stats/ outside detmap46; reads only of the pipeline's three threshold files; with numba redirected, no writes anywhere else.
+- Stage B's committed lambdas came from the superseded model; kept unchanged (lambda choice can't bias the test).
 
 OPEN
-- Alistair's yes to: Stage B noisy (~3.3), refinement report (~2.9); then the bank job (~0.03) and the 20 ks nulls.
+- Budget ~78 (72-82) vs cap 75. Trims for Alistair: fresh ends 120 draws (-1.9); skip the refinement report (-2.9).
+- Next jobs, each needing his yes: bank build (~0.03), then Stage B noisy (~3.3).
