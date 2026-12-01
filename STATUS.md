@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 11:45, by the overseer
+Updated: 1 Dec 2026 11:48, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -23,20 +23,12 @@ Updated: 1 Dec 2026 11:45, by the overseer
   test 12481671 finished (8.6 core-h, passed).
 
 ## Needs Alistair
-1. **The detectability map for the paper** (raised 1 Dec 11:35 by #44). The K-corrected 130 ks map passed its
-   fresh test (orbit -0.010, pooled +0.039; fig 180; 20.9 core-h so far). Flag: at 0.12 d the orbit arm
-   found 22/60 against 31.6 predicted (A2 found 31/60 there). No max-over-templates correction can explain a
-   deficit, since it only raises the prediction. Open: the short-period cells, Stage B (100 ks; K was fitted
-   at 130 ks only), and whether to replace the fitted K with the overseer's parameter-free model (the
-   maximum over the templates near the peak, with their noise covariance from the event weights).
-   Overseer: first a report-only diagnosis of the 0.12 d misses from the existing records; then the
-   parameter-free model, scored on all 480 noisy draws under a rule committed first, and used for both spans.
-2. **The D63 region gallery**: best left until the vetoed redraw (after rerun2 at #15's terminal). The
+1. **The D63 region gallery**: best left until the vetoed redraw (after rerun2 at #15's terminal). The
    current redraw (stats/region_review_gallery_d63/, no vetoes yet): batch 1 PASS 44, REVIEW 1, FAIL 3,
    HELD 1; tags PASS 21, REVIEW 17, FAIL 5; batch 2 (41) PASS 31, REVIEW 6, FAIL 4, one flagged.
-3. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
+2. **#30**: starts later, in a COSMA session. 0200670401's section has timing = 0, so as it stands
    that ObsID isn't searched.
-4. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
+3. **#35**: your edit of docs/research_note_frame_times_DRAFT.md, plus a venue.
 
 ## For overseer
 - #44's next instruction should say confirm46d is on main (07f8d27, 15.236 (merge 2), figure 178 indexed).
@@ -62,7 +54,7 @@ Updated: 1 Dec 2026 11:45, by the overseer
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | fresh test PASSED with K (fig 180, 8.6 core-h); detmap46 queued; 0.12 d flag; paper route with Alistair | 1 Dec 11:35 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | told | D85: diagnose the 0.12 d shortfall (report only), then the parameter-free model for both spans; jobs to Alistair's terminal | 1 Dec 11:45 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -202,9 +194,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     check (44.4) is still running, send this after it reports.
   - `44.6`: its report that longpext is queued: hold.
   - `44.7`: done. Alistair chose (ii) (D83).
-  - `44.8`: while 12481671 (the fresh-draw test) runs: hold. Its scored result: for overseer, who sends the
-    next step with three notes: confirm46d is on main (07f8d27); mark the 4 tested periods on fig 179 and
-    flag the extrapolated ends; Stage B stays Alistair's decision.
+  - `44.8`: done (fresh test passed with K; fig 180).
+  - `44.9`: D85 sent (instruction 20). Its diagnosis report and its pricing: for overseer. While its jobs
+    run: hold. Each scored result: for overseer, who checks it against the committed rule.
   - `44.4`: done (B NO-GO). Text kept for the record: "D36: B's futility check on batch 1. First write this
     rule into §15.225 and commit it, before looking at any B result: if, even with batch 2's 116
     draws falling as favourably as batch 1's 95% upper bound allows, the combined test couldn't
