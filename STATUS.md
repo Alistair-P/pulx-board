@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 18:22, by the overseer
+Updated: 1 Dec 2026 18:52, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -19,15 +19,18 @@ Updated: 1 Dec 2026 18:22, by the overseer
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-Shortest first. All recommended yes.
-- **#15** (window 15): the X8 redraw with D92, `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d63 ;
-  sbatch slurm/submit_d63gal5.sh` (1 CPU, 1 h, cap 1 core-h).
-- **#44** (window 44): the next map jobs, one or two at a time: the 100 ks model (~7-8 core-h), the 75/50/30 ks
-  nulls (~0.6), then the 10 ks orbit bank. #44 shows each command.
-- Done 1 Dec: d88prep 12485070 (~0.08 core-h); #44's 130 ks model 12484577 (8.11).
+- None now. Running: #44's 100 ks model 12486600 (~7-8 core-h). Next: #44's 10 ks bank build (priced first),
+  and the golden checks once d63 is queued.
+- Done 1 Dec: gal5 12486557 (~0.13 core-h); nulls 12486601 (0.47); 130 ks model (8.11); d88prep (~0.08).
 
 ## Needs Alistair
-1. **Your review file** (raised 1 Dec 16:48): stats/region_review_gallery_d63/REVIEW_VERDICTS.txt has 28 lines:
+1. **NGC 4631 X8's two epochs under D92** (raised 1 Dec 18:20), both in your review file. 0110900201: X8 fits
+   S = 491 against X-2's 1,406, FAILs the recovery set's 1,000-count check, and swings -76% to +94% when the
+   pair is shifted 1.5" (the boresight couldn't be corrected). 0943790101: X8 fits S = 7,955 against 2,476,
+   passes the counts, stable to about 23%, REVIEW only for diffuse emission. Overseer: no for 0110900201
+   (XMM can't split the pair there), yes for 0943790101. Dropping 0110900201 leaves the fixed recovery set
+   with 2 epochs; that is your call.
+2. **Your review file** (raised 1 Dec 16:48): stats/region_review_gallery_d63/REVIEW_VERDICTS.txt has 28 lines:
    NGC 253 (yes, D91) and 27 REVIEW targets with a blank yes/no column. Fill in yes or no, and add any other
    target to override the tool. Check it with `python3 region_review.py review-file check` (in wt_d63).
    7 of the REVIEW lines are D63-selected targets. Not needed for the merge (D96), but needed before #37's
@@ -79,14 +82,14 @@ Shortest first. All recommended yes.
 | merge | merge session | root tree | high | idle | confirm46d on main (07f8d27, 829/0/3); wt_merge clean; waits for merge.2 | 30 Nov 20:04 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | told | D92 coded (boresight unreliable); D88 prep done; REVIEW_VERDICTS.txt built; d63gal5 at Alistair's terminal; then X8 sections and queue d63 (D96) | 1 Dec 18:10 |
+| 15 | survey intake | wt_intake15 | medium | running | gal5 done: X8 0110900201 FAIL + shift flag, 0943790101 REVIEW (both to Alistair); full suite, then queue d63 | 1 Dec 18:20 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | told | instruction 23: D95 + D97 (20 ks kept, private 10 ks bank, cap 75); 100 ks model and nulls at Alistair's terminal | 1 Dec 18:20 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | running | 100 ks model 12486600 running; nulls 75/50/30 done (0.47 core-h); instruction 23 next | 1 Dec 18:16 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -185,7 +188,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     cert13's automatic 'manifest:' field can't be changed (#13), so go by this list. Show Alistair the
     exact sbatch commands first; ADOPTED lines go to him after it passes. The golden also accepts every hashed
     module and gated input that #15's d63 queue entry lists. Report the trial-merge commit as soon as it
-    exists, so #37's records rebuild can run alongside the golden (37.3)." Otherwise: for overseer.
+    exists, so #37's records rebuild can run alongside the golden (37.3). d63 changes 3 orbit-golden
+    modules (radial_weighting, run_template_pipeline, pipeline_config), so run the orbit golden on the merged
+    tree as well." Otherwise: for overseer.
 - **25**:
   - `25.1`: hold idle reports while p14a-calib is queued.
   - `25.2`: trigger: a merge report says p14a-calib is on main. Send: "p14a-calib is on main.
