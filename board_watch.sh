@@ -11,8 +11,9 @@
 #      nudges the same instruction at most 3 times, 30 minutes apart, then logs that Alistair is needed.
 #   2. Otherwise, compaction (WATCH_COMPACT=1): if the window's screen hasn't changed for
 #      WATCH_COMPACT_IDLE minutes, the session isn't working, isn't showing a question or waiting for
-#      Alistair's yes, and it has posted a board report since its last compaction, it types /compact
-#      with a note of what to keep. That makes the next wake-up cheap. Once per report.
+#      Alistair's yes (an ask in the last 40 lines), and it has posted a board report since its last
+#      compaction, it types /compact with a note of what to keep, including the rule to report after
+#      each sbatch and each job's end. That makes the next wake-up cheap. Once per report.
 # It never types into a window that is working or showing a question.
 #
 # Usage: bash ~/pulx-board/board_watch.sh [--once] [--dry-run]
@@ -32,7 +33,8 @@ CIDLE=${WATCH_COMPACT_IDLE:-40}
 MAXNUDGE=3
 GAP=1800
 QUESTION='Do you want to|❯ *1\.|[0-9]\. Yes|Yes, and don.t ask'
-ASKING='yes to|your yes|in this terminal|Alistair[,:]|sbatch .*\?|\? *\(recommend'
+ASKING='yes to|your yes|in this terminal|Alistair[,:]|Alistair.s (yes|choice|call|answer)|NEEDS YOU|sbatch .*\?|\? *\(recommend'
+ASKLINES=40                       # how far up the screen to look for an ask waiting for Alistair
 once=0; dry=0
 for a in "$@"; do
     case $a in --once) once=1 ;; --dry-run) dry=1 ;; *) echo "unknown option $a"; exit 1 ;; esac
@@ -88,12 +90,12 @@ maybe_compact() {  # maybe_compact <id> <target> <screen>
     (( now - since >= CIDLE * 60 )) || return
     grep -qiE 'esc to interrupt' <<<"$screen" && return
     grep -qE "$QUESTION" <<<"$screen" && return
-    tail -n 25 <<<"$screen" | grep -qiE "$ASKING" && return           # waiting for Alistair's answer
+    tail -n "$ASKLINES" <<<"$screen" | grep -qiE "$ASKING" && return  # waiting for Alistair's answer
     rep=$(git -C "$B" log -1 --format=%ct HEAD -- "items/$id/report.md" 2>/dev/null)
     lastc=$(cat "$B/.local/compacted_$id" 2>/dev/null || echo 0)
     [[ -n $rep ]] && (( rep > lastc )) || return                        # nothing new since the last compaction
     pane_has_claude "$tgt" || return
-    local msg="/compact Keep what you need to carry on: your board ID and item, the latest board instruction and how far you got, anything waiting for Alistair (with exact commands), open questions, running job IDs, and the paths and commits in use."
+    local msg="/compact Keep what you need to carry on: your board ID and item, the latest board instruction and how far you got, anything waiting for Alistair (with exact commands), open questions, running job IDs, and the paths and commits in use. Also keep this rule: post a board report (board.sh post) right after each sbatch, and again when each job ends, so the board never lags."
     if (( dry )); then
         log "$id: WOULD COMPACT (idle $(( (now - since) / 60 )) min, report newer than last compaction)"
     else
