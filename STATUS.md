@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 13:10, by the overseer
+Updated: 1 Dec 2026 13:15, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -35,8 +35,7 @@ Updated: 1 Dec 2026 13:10, by the overseer
    44, REVIEW 2, FAIL 2, HELD 1 (0504780101 NGC0703 FAIL -> REVIEW under the vetoes); tags PASS 21, REVIEW
    17, FAIL 5; the 6 swap PASS; batch 2 PASS 36, REVIEW 6, FAIL 5, 1 not drawn. With D63 adopted (D86), these
    are the regions v1.0 uses.
-4. **0401360301**: in the same state as 0200670401 was (skip = 1, no QA record). Stage it too, under D88?
-5. **#35**: the frame-alignment research note (docs/research_note_frame_times_DRAFT.md, on main since 1 Nov,
+4. **#35**: the frame-alignment research note (docs/research_note_frame_times_DRAFT.md, on main since 1 Nov,
    "not for circulation"): your edit and a venue. Nothing waits on it; the methods paper uses the same content.
 
 ## For overseer
@@ -120,8 +119,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     (Sent 27 Nov 18:10 as instruction 13, amended for #15's answers, with the regfix fix first.)
   - `15.4`: done (stage 1, 18:40; D66).
   - `15.8`: D86 and checks sent (instruction 29, replacing 28). Its checks report: for overseer, who then
-    sends one instruction with D87 (drop 0093650201), D88 (stage 0200670401: QA, then timing = 1 and
-    skip = 0 on d63), Alistair's NGC 4631 X8 and 0401360301 answers, and the go-ahead to queue d63. Its later
+    sends one instruction with D87 (drop 0093650201), D88 (stage 0200670401 and 0401360301 as ordinary
+    blind targets, not known pulsars: QA, then timing = 1 and skip = 0 on d63), Alistair's NGC 4631 X8
+    answer, and the go-ahead to queue d63. Its later
     report that d63 is queued triggers merge.2. Anything else: for overseer.
   - `15.7`: its reports while rerun2 (12481596) and the gallery (12481911) run: hold. The results: for
     overseer, who checks the 15 pairs against the pre-registered rule (with D82's M82 pairing), sends

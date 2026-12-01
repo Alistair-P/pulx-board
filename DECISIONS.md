@@ -18,6 +18,8 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 1 Dec 12:55: stage 0401360301 too (D88). Both were set aside only so they wouldn't be grouped with the
+  known pulsators.
 - 1 Dec 12:47: drop the NGC 5128 target 0093650201 (D87); remove 0200670401's timing = 0 (D88); the
   watch window is restarted (D84 live). Asked what #35 is.
 - 1 Dec 12:39: "I think I want to go with option A, as it does seem to perform better" (D86): adopt D63
@@ -488,7 +490,9 @@ The next overseer wake acts on them.
 - **D88** (1 Dec 12:47, Alistair): 0200670401 (PrimeFullWindow, span 19.3 ks; skip = 1, timing = 0,
   products only, no CONFIG entry) is staged for the search like any batch target: region tool and QA,
   then timing = 1 and skip = 0 on d63, so it reaches the survey list under the a95 cut. Its link to #30
-  stays off the board. 0401360301 is in the same state (skip = 1, no QA record); asked whether to stage it.
+  stays off the board. 0401360301 likewise (Alistair, 12:55). Both were set aside only so they wouldn't be
+  grouped with the known pulsators: they are staged as ordinary blind targets, not known pulsars, with no
+  spin-band exclusion and outside the recovery set.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
