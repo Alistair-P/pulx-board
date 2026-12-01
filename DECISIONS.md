@@ -493,6 +493,12 @@ The next overseer wake acts on them.
   stays off the board. 0401360301 likewise (Alistair, 12:55). Both were set aside only so they wouldn't be
   grouped with the known pulsators: they are staged as ordinary blind targets, not known pulsars, with no
   spin-band exclusion and outside the recovery set.
+- **D89** (1 Dec 14:35, overseer, bug fixes): post_search.py on d63 selects the target by section key, not
+  ObsID alone (4 ObsIDs have a bare target and a tag), and doesn't use a non-converged fit. Found by #15's
+  checks. #15's checks also confirmed: COSMA's rule says "leakage into the target falls in every neighbour
+  field"; all a95 and leakage shifts are outside their bootstrap noise (a95 0670950101 [-1.32,-1.02]%,
+  0884030101 [-1.52,-1.14]%); only one of 14 selected targets has a neighbour >= 1x within 25" (tag
+  0504780101, FAIL, not staged).
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

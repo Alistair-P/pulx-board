@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 13:50, by the dispatcher
+Updated: 1 Dec 2026 14:35, by the overseer
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -24,17 +24,23 @@ Updated: 1 Dec 2026 13:50, by the dispatcher
   #44's fresh test 12481671 (8.6). #44's K-plan asks were withdrawn by #44 (superseded by D85).
 
 ## Needs Alistair
-1. **Second look on D63** (1 Dec 12:55): it also recommends (B), but finds the leakage failure is the rule's
-   fault (the study predicted the rise for faint masked neighbours; masks keep leakage below even perfect
-   labels), while the bright-field failure is real and rests on M82 alone. D86 stands unless you change it.
-   #15 does four report-only checks before queuing d63 (instruction 29).
-2. **NGC 4631 X8 and KNOWN_PAIRS** (raised 1 Dec): you've said X8 is unresolved from X-2 in XMM, like M82's
-   pair. It is in the fixed recovery set (0110900201, 0943790101) but not in KNOWN_PAIRS, so D63 leaves it
-   on the old two-way p. Add the pair? #15 reports the positions, separation and knock-ons first.
-3. **The region gallery, now with the vetoes** (stats/region_review_gallery_d63/, store d63c): batch 1 PASS
-   44, REVIEW 2, FAIL 2, HELD 1 (0504780101 NGC0703 FAIL -> REVIEW under the vetoes); tags PASS 21, REVIEW
-   17, FAIL 5; the 6 swap PASS; batch 2 PASS 36, REVIEW 6, FAIL 5, 1 not drawn. With D63 adopted (D86), these
-   are the regions v1.0 uses.
+1. **#44's detectability model: budget and a finding** (raised 1 Dec 13:10). The model is partly built and
+   matches the pipeline cell for cell. The 0.12 d shortfall's mechanism: the noisy orbit search refines
+   around its own noisy coarse proposals and misses the peak. In 12 of 12 test draws its statistic is
+   below the best reachable cell, by 2-55 (e.g. 82.3 against 114.0, threshold 114.4).
+   - Budget: ~33-38 core-h in all, over D85's 30. Approve ~38 (recommended), or cut (5 orbits per period at
+     100 ks). Ready now, each needing your yes in #44's window: nulls (~2 core-h) and the ends draws (~2.2).
+   - The finding is a real sensitivity loss in v1.0's orbit search at short periods. (a) Keep the search as
+     it is for v1.0 and model it honestly (recommended: a better refinement changes the null maxima, so the
+     thresholds, certificate and golden would all be redone). (b) Ask #44 to estimate, report only, what a
+     wider refinement would recover and cost, before the tag.
+2. **NGC 4631 X8 and KNOWN_PAIRS**: which source is "X-2"? #15 finds no second bright source within 30" of
+   X8: eboxdetect (0110900201) lists 0.07x at 45" and 0.50x at 58"; CSC 2.1 has one bright source (X8 itself,
+   production src about 1" from it) and only faint ones (<= 7.9e-15) within 30". #15 checks the second epoch
+   (0943790101) for a transient. Adding the pair would move p, a50 and the recovery calibrations.
+3. **The region gallery, with the vetoes** (stats/region_review_gallery_d63/, store d63c): batch 1 PASS 44,
+   REVIEW 2, FAIL 2, HELD 1; tags PASS 21, REVIEW 17, FAIL 5; the 6 swap PASS; batch 2 PASS 36, REVIEW 6,
+   FAIL 5. These are the regions v1.0 uses (D86).
 4. **#35**: the frame-alignment research note (docs/research_note_frame_times_DRAFT.md, on main since 1 Nov,
    "not for circulation"): your edit and a venue. Nothing waits on it; the methods paper uses the same content.
 
@@ -65,14 +71,14 @@ Updated: 1 Dec 2026 13:50, by the dispatcher
 | merge | merge session | root tree | high | idle | confirm46d on main (07f8d27, 829/0/3); wt_merge clean; waits for merge.2 | 30 Nov 20:04 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | checks 5-8 reported; waits for Alistair on X8/KNOWN_PAIRS and the post_search defects; d63 not queued | 1 Dec 12:55 |
+| 15 | survey intake | wt_intake15 | medium | told | checks done (D89); now D87, D88 staging, post_search fixes, X8 second epoch; then queue d63 | 1 Dec 14:35 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | D85 step 2 partly built; priced ~33-38 core-h (over 30); waits for Alistair's choice; nulls and ends draws ready | 1 Dec 13:10 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | model partly built, matches the pipeline; refinement finding; ~33-38 core-h, over 30, with Alistair | 1 Dec 13:10 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -129,11 +135,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     and end with the rule-12 report."
     (Sent 27 Nov 18:10 as instruction 13, amended for #15's answers, with the regfix fix first.)
   - `15.4`: done (stage 1, 18:40; D66).
-  - `15.8`: D86 and checks sent (instruction 29, replacing 28). Its checks report: for overseer, who then
-    sends one instruction with D87 (drop 0093650201), D88 (stage 0200670401 and 0401360301 as ordinary
-    blind targets, not known pulsars: QA, then timing = 1 and skip = 0 on d63), Alistair's NGC 4631 X8
-    answer, and the go-ahead to queue d63. Its later
-    report that d63 is queued triggers merge.2. Anything else: for overseer.
+  - `15.8`: done (checks reported).
+  - `15.9`: D87, D88, D89 and the X8 epoch check sent (instruction 30). Its report: for overseer, who sends
+    Alistair's KNOWN_PAIRS answer and the go-ahead to queue d63 (which triggers merge.2).
   - `15.7`: its reports while rerun2 (12481596) and the gallery (12481911) run: hold. The results: for
     overseer, who checks the 15 pairs against the pre-registered rule (with D82's M82 pairing), sends
     merge.2 if it passed, and answers #15's 0763120401 question in the same instruction: if its null
