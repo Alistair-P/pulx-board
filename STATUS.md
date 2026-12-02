@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 2 Dec 2026 12:08, by the overseer
+Updated: 2 Dec 2026 12:38, by the overseer
 
 ## Overnight (1 Dec 22:35 to 2 Dec 09:50)
 - **merge:** the trial merge 8861261 (main + d63 + cert13) passed the suite, 905/0/5. But d63's tests rewrote two
@@ -23,6 +23,11 @@ Updated: 2 Dec 2026 12:08, by the overseer
 - Also: `pulx reopen 42` (or the manual window) for D101's flow charts.
 
 ## Needs Alistair
+0. **#42's flow charts** (2 Dec 12:27): 8 Mermaid charts in flowcharts/, renders in #42's scratchpad (to be
+   copied into the repo). Your yes in #42's terminal for the CLAUDE.md fixes (QA/a95 order, the floor-model
+   file name) and for deleting the rendering tool (5,690 files) once you've looked. Open question: should
+   the review-file check warn when your "yes" overrides a tool FAIL? Overseer: yes, a warning, in a small
+   follow-up after the merge. The "ULX Pipeline Tuning Reference" page (2 Oct) still has the old charts.
 1. **The gallery v2 examples** (#15, 1 Dec 22:44): stats/region_review_gallery_d63/v2_examples/v2_0405090101.png
    (NGC 1313 X-2, bright), v2_0670950101.png (NGC 891, D63-selected) and v2_0870930101.png (Holmberg IX X-1,
    Small Window). If they're right, say yes to the full redraw in #15's window.
@@ -115,7 +120,7 @@ Updated: 2 Dec 2026 12:08, by the overseer
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
-| 42 | methods paper (#43, #45) | root tree | medium | told | D101: update the pipeline flow charts to c6fd425 (instruction 12); needs `pulx reopen 42` | 2 Dec 11:40 |
+| 42 | methods paper (#43, #45) | root tree | medium | told | 8 Mermaid charts updated to c6fd425 (flowcharts/); docs fixes, renders into the repo, tool deletion on Alistair's yes (instruction 13) | 2 Dec 12:35 |
 | 44 | long-period part (#44, #46) | wt_longpext | medium | running | nulls 12491912 on the 16 ks bank, then the 100 ks model (approved); ~22.2 of 82 | 2 Dec 12:03 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
