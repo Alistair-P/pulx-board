@@ -18,6 +18,7 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 2 Dec 12:41: yes to the board route for an interactive pipeline page with a quiz (D102).
 - 2 Dec 11:35: asked for a session to update the pipeline flow charts to the current pipeline (D101).
 - 2 Dec 09:51: raise #44's cap to 82 and go ahead with the reruns (D100). Will review the gallery and fill in the
   review file.
@@ -564,6 +565,12 @@ The next overseer wake acts on them.
 - **D101** (2 Dec 11:35, Alistair's request): #42 (reopened) finds the repo's pipeline flow charts and updates
   them to v1.0's pipeline as on the trial merge c6fd425, checked against the code, marking what isn't on main
   yet. Docs only, its own branch, rendered for Alistair to check, queued after the combined merge.
+- **D102** (2 Dec 12:41, Alistair): an interactive pipeline page (artifact): the 8 flow charts, each box
+  clickable for what it does, the decisions and the tests behind it, plus a quiz. #42 writes the content
+  (the Mermaid sources and an evidence file, checked against the code and summary.txt) into the board's
+  docs/flow42/ through a new `board.sh doc 42` (text files only, size-capped, secret patterns refused). The
+  board's CLAUDE.md lists the exception: docs only, never data or real-data search outputs. The overseer
+  writes the quiz from the evidence file and builds the page.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

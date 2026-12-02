@@ -11,6 +11,11 @@ studies/ (code and simulated results only, added at Alistair's request on 27 Nov
 - Secrets, keys, tokens or personal details.
 A report that would need any of these points to a file path on COSMA instead.
 
+One exception (D102, Alistair, 2 Dec): docs/flow42/ holds #42's pipeline flow charts (Mermaid sources) and
+their evidence notes, written only through `board.sh doc 42 FILE...`. They describe the code, the decisions
+and the tests (simulation, injection, null and test results with their numbers). Never data, and never
+anything from a search on real data.
+
 ## Who writes what
 | File | Written by |
 |---|---|
@@ -22,6 +27,7 @@ A report that would need any of these points to a file path on COSMA instead.
 | BRIEF.md, POLICY.md, DISPATCHER.md, OVERSEER.md, DECISIONS.md, RULE15.md | the overseer (Alistair's answers go in DECISIONS.md too) |
 | board.sh, board_watch.sh, pulx_asks.sh, pulx_bashrc.sh, pulx_window.sh, lrun.py, CLAUDE.md, .claude/ | the overseer, with Alistair's agreement |
 | studies/* | the overseer. Sessions read them and run them only from outside the board clone |
+| docs/flow42/* | #42 only, through `board.sh doc 42` (D102) |
 | wake/overseer, wake/fired | the overseer (its wake's ID); the dispatcher (a line each time it fires it) |
 
 Use `board.sh` for every message. Never edit report.md or next.md by hand.

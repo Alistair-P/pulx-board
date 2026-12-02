@@ -13,6 +13,8 @@
 #   board.sh jobwait JOBID [MINUTES]  wait in the background for a Slurm job to leave the queue (default
 #                                     600 min), then print its state. One wake-up per job.
 #   board.sh show ID                  print your latest instruction (use after a restart)
+#   board.sh doc ID FILE...           put docs-only text files (.mmd .json .md .txt) in your item's board
+#                                     docs folder (D102: 42 -> docs/flow42/). Never data or search outputs.
 # Manager commands (dispatcher, overseer):
 #   board.sh pending                  items whose latest report hasn't been dealt with
 #   board.sh send ID AUTHORITY FILE|- write the next instruction for ID. Needs BOARD_ROLE.
@@ -33,6 +35,7 @@ B=${BOARD_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}
 POLL=${BOARD_POLL:-180}
 MAXBODY=12000
 STATES="running done blocked needs-you idle"
+DOCS_ALLOWED="42:flow42"          # item:folder pairs allowed under docs/ (D102); CLAUDE.md lists them
 
 die() { echo "board.sh: $*" >&2; exit 1; }
 g() { git -C "$B" "$@"; }
@@ -100,6 +103,36 @@ do_post() {
     echo "Next: nothing. Don't start a board wait (D78): board_watch types into this window when an"
     echo "instruction arrives. If you're waiting for a Slurm job, start 'bash $B/board.sh jobwait JOBID'"
     echo "in the background, so the job's end wakes you once."
+}
+
+do_doc() {  # do_doc ID FILE...  -> copy docs-only text files into docs/<folder>/ and push
+    local id=$1; shift
+    checkid "$id"
+    local dir="" pair f base size total=0
+    for pair in $DOCS_ALLOWED; do [[ ${pair%%:*} == "$id" ]] && dir=${pair#*:}; done
+    [[ -n $dir ]] || die "item $id has no docs folder on the board (CLAUDE.md lists who may write under docs/)"
+    (( $# >= 1 )) || die "usage: board.sh doc ID FILE..."
+    for f in "$@"; do
+        [[ -f $f ]] || die "no such file: $f"
+        base=$(basename -- "$f")
+        [[ $base =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.(mmd|json|md|txt)$ ]] || die "$base: only .mmd .json .md .txt files with plain names"
+        size=$(wc -c < "$f")
+        (( size <= 200000 )) || die "$base is $size bytes (limit 200000)"
+        total=$(( total + size ))
+        grep -Iq . "$f" || die "$base is empty or not plain text"
+        if grep -qE 'BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}' "$f"; then
+            die "$base looks like it holds a secret"
+        fi
+    done
+    (( total <= 1000000 )) || die "the files total $total bytes (limit 1000000)"
+    pull || die "cannot reach GitHub"
+    mkdir -p "$B/docs/$dir"
+    for f in "$@"; do cp -- "$f" "$B/docs/$dir/$(basename -- "$f")"; done
+    g add "docs/$dir"
+    if g diff --cached --quiet; then echo "No change: docs/$dir already holds these files."; return 0; fi
+    commit "$id: docs/$dir ($# file(s))"
+    push
+    echo "Put $# file(s) in docs/$dir on the board."
 }
 
 do_wait_fetch() { g fetch -q origin main 2>/dev/null; }
@@ -281,6 +314,7 @@ case $cmd in
     post)    (( $# == 3 )) || die "usage: board.sh post ID STATE FILE|-"; locked do_post "$@" ;;
     wait)    (( $# >= 1 )) || die "usage: board.sh wait ID [MINUTES]"; do_wait "$@" ;;
     show)    (( $# == 1 )) || die "usage: board.sh show ID"; locked do_show "$1" ;;
+    doc)     (( $# >= 2 )) || die "usage: board.sh doc ID FILE..."; locked do_doc "$@" ;;
     pending) locked do_pending ;;
     send)    (( $# == 3 )) || die "usage: board.sh send ID AUTHORITY FILE|-"; locked do_send "$@" ;;
     hold)    (( $# >= 1 )) || die "usage: board.sh hold ID [NOTE]"; locked do_hold "$1" "${2:-}" ;;
@@ -290,5 +324,5 @@ case $cmd in
     sync)    locked pull && echo "Board up to date." ;;
     jobwait) (( $# >= 1 )) || die "usage: board.sh jobwait JOBID [MINUTES]"; do_jobwait "$@" ;;
     gate)    locked do_gate "${1:-}" ;;
-    *)       sed -n '2,25p' "${BASH_SOURCE[0]}"; exit 1 ;;
+    *)       sed -n '2,27p' "${BASH_SOURCE[0]}"; exit 1 ;;
 esac
