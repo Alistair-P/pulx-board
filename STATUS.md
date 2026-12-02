@@ -28,14 +28,11 @@ Updated: 2 Dec 2026 17:15, by the overseer
   and preview_130ks_2dec_lam50.png.
 
 ## Needs Alistair
-- **#15's panel (c) check** (seq 34, 2 Dec 14:11). In flare-dominated fields (0401360301, 0200670401) the
-  classifier's S, which p uses, is about 1.7x what the data support; the panel also has two bugs of its own.
-  Separately, the QA three-part background clips sky to 0 in 92 of 151 targets (QA only). Overseer: yes to the
-  panel fixes on galv2 (login, no job) and a redraw of the ~20 affected targets later. Make the S/background
-  disagreement its own item after v1.0, starting with #15's cheap check (corner rate against background-circle
-  rate in quiet bins). Not blocking: a fixed wrong weight leaves the null at chi2_2, so significance is unbiased.
-  A 1.7x S costs about 1% of N_eff (King model, this field's S and b), and a95 is measured by injection, so the
-  inclusion cut already sees the real sensitivity.
+- **#15's S check** (seq 34; Alistair 17:51: look into it properly). In flare-dominated fields (0401360301,
+  0200670401) the classifier's S, which p uses, is about 1.7x what the data support. Weights: significance
+  unbiased, about 1% of N_eff lost. The open risk is a95 and the upper limits, if the injector scales with S.
+  Instruction 35 (15.15) asks where S goes, a core-radius S for all 151, the cause in the two fields, the
+  three-part clipping, panel (c) fixes on galv2, and a review aid for REVIEW_VERDICTS.txt.
 - **Aperture shape** (Alistair, 2 Dec 13:56): asked whether ellipses would beat circles. Overseer: no for the
   weighted search (N_eff = int s^2/(s+b) can only grow with the region); offered a model-only check of the
   loss outside each circle (well under 1 core-h), for #15 after the panel work. Waiting for his answer.
@@ -158,7 +155,7 @@ Updated: 2 Dec 2026 17:15, by the overseer
 | merge | merge session | root tree | high | needs-you | golden on c6fd425 PASSED (17.7 core-h); ADOPTED lines at Alistair's terminal | 2 Dec 15:14 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | panel (c) check done: classifier S ~1.7x high in flare-dominated fields, panel defects, sky clipped 92/151; asks panel fixes + redraw, new item? | 2 Dec 14:11 |
+| 15 | survey intake | wt_intake15 | medium | told | instruction 35: the S investigation (15.15), panel (c) fixes, review aid | 2 Dec 18:05 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
@@ -225,6 +222,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `15.8`: done (checks reported).
   - `15.9`: done (D87, D89 done; d63 ab43a17; d63gal4 at Alistair's terminal).
   - `15.10`: done (d63gal4 failed on packed tars).
+  - `15.15`: instruction 35 (S consumers and the injector's dependence on S; S_core at 10"/20" for 151;
+    the two flare fields; three-part clipping; panel (c) fixes; review aid). Its report: for overseer, who
+    judges whether S needs a fix before #37's a50 (37.3) and tells Alistair.
   - `15.14`: instruction 33 (D98 verdicts, D94 gallery v2 examples, SUPERSEDED note). Its report: for overseer,
     who shows Alistair the examples and the redraw price.
   - `15.12`: done (sent as instruction 33). Was: trigger: its report that d63 is queued. Then for overseer, who sends D98 (write Alistair's no for X8
@@ -285,7 +285,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `37.1`: while the golden jobs run, hold.
   - `37.2`: done (golden PASS; D41). Hold until 37.3's triggers are met.
   - `37.3`: trigger: a merge report says D63 and cert13 are on main (D79), AND #15 reports Alistair's review
-    answers staged into params.conf (D96, D99: a50 checks params.conf's hash). Then for overseer, who sends
+    answers staged into params.conf (D96, D99: a50 checks params.conf's hash), AND the overseer has closed 15.15
+    (whether a95 inherits S's error). Then for overseer, who sends
     #37 the records rebuild from that main (`ZSQW_A50_RED_DIR=red_records_<sha> sbatch --cpus-per-task=8
     --mem=48000M --time=01:00:00 slurm/submit_rednoise_records.sh`, about 2.5 core-h, on Alistair's yes),
     then a50 and the list as in D12. Send: "D12: rerun a50 --all --thresholds applied and survey_pipeline --list
