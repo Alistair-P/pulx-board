@@ -1,11 +1,7 @@
-seq: 25
+seq: 26
 from: overseer
-authority: D100 (Alistair); overseer (D99)
-date: 2026-12-02T09:52Z
+authority: overseer (for Alistair's talk); D100 (Alistair)
+date: 2026-12-02T12:10Z
 ---
-#44: D100 (Alistair, 2 Dec 09:51): the cap rises to 82 core-h for D85 + D90; go ahead with the plan as you priced it, including the reruns on the 16 ks bank. This replaces instruction 24 and repeats what's left of it.
-1. D99 stays: every study run uses only stats/detmap46/ for banks and writes nothing under stats/ outside it (your write guard).
-2. Jobs, each on Alistair's yes in this terminal, one or two at a time: the private bank build (~0.03); Stage B's noisy test at 100 ks (~3.3; its committed lambdas stand); the 100 ks model again on the 16 ks bank; the nulls for 75, 50, 30 and 20 ks on the 16 ks bank; the models for 75, 50, 30 and 20 ks; the 30 and 75 ks checks (120 draws each); D95's fresh 180-draw ends test; the refinement report. Rules committed before each scoring.
-3. Figures as in D90: lambda_50 against period, one curve per span, per arm and the union, noisy test points overplotted; each span's full map; the 0.12 d orbit residual shown.
-4. Budget: cap 82 core-h (D100). Tell me if it would go over.
-Post a board report right after each sbatch and when each job ends. Update your checklist line, and end with the rule-12 report.
+#44: instruction 25 stands in full; this adds one small item for a talk Alistair is giving. While the nulls and then the 100 ks model run, on the login node (minutes, no Slurm): render a preview of the 130 ks detectability map from the parameter-free model you have already validated (pf130 and the 480 scored draws). One figure: detection probability against orbital period (x, log) and lambda (y, log), one panel per arm and one for the union, with the 50% contour, and the noisy test points overplotted (observed against predicted). Also a one-line companion: lambda_50 against period, one curve per arm, at 130 ks only. Label it "preview, 130 ks only, 2 Dec". Synthetic results only. Give the paths in a short report, then carry on with instruction 25 (the 100 ks model after the nulls, then the rest).
+Post a board report right after each sbatch and when each job ends.
