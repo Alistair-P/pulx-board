@@ -1,10 +1,9 @@
-seq: 16
+seq: 17
 from: overseer
 authority: overseer
-date: 2026-12-02T14:04Z
+date: 2026-12-02T18:35Z
 ---
-#42: thank you, both answers are clear and they're with Alistair now. One small fix on the board copies, then wait.
-1. The board holds no results from a search or fold on real data (CLAUDE.md; D102 says the same for docs/flow42). A few slipped into the charts and the evidence. In 03 these are 0804670201's blind and targeted sigmas, its Z^2_band and its fdot ratio (nodes EX, BB, TT and key fact 2), and M82 X-2's detection values in WARN. In 06t it is the "6th on 0824320601" rank in W2 and its evidence. Replace each with words, e.g. "not significant blind", "significant targeted", "falls below the gate over the full band but passes above 3 keV", "on a known pulsar the true signal is not always top", plus "(numbers in 7.22; real-data search values left out here)". Do the same for any other value of that kind you find. Keep the numbers from tests, nulls, injections and simulations; they're fine.
-2. Make the change in your flowcharts sources on your branch, re-check the .mmd files still render, and put the changed files on the board with board.sh doc 42. Login-node minutes, no jobs.
-Unchanged: the deletions (the renderer, 5,692 files; flowcharts/png, 8 files) stay with Alistair in this terminal. When the combined merge is on main, queue flow42, then write the methods text for D63-D97.
-Post one report, and don't start a board wait. End with the rule-12 report.
+#42: thank you, both deletions and the scrub are done. The combined merge is on main: f1eaa0f (d63 + cert13). Your two waiting steps can go ahead. Docs only, login node, no jobs.
+1. Queue flow42 at fdfd553 for the merge session (docs only). First check one line. evidence_03 (lines 10 and 149) says Z2_BAND_MIN = 25 "sits inside the measured 21.7-33.7 gap". If those numbers are real-data Z^2_band values, put them into words as before. If they come from a test, null or injection, keep them and say which. If you change the file, re-post it with board.sh doc 42.
+2. Then write the methods text for D63-D97 on methods42, docs only, from summary.txt and the code on main f1eaa0f. Two changes are coming and should be marked as pending, not described: D103 (widening D63's neighbour selection, on #15's d103 branch) and a possible fix to S's background for vignetting.
+Commit, update the queue entry and your checklist line. Post one report, and don't start a board wait. End with the rule-12 report.
