@@ -1,7 +1,8 @@
 seq: 33
-state: running
-date: 2026-12-02T12:52Z
+state: needs-you
+date: 2026-12-02T13:19Z
 host: login7c
 ---
-#15: galv2A2 12492124 SUBMITTED (Alistair yes; wt_galv2 f15fff3; cosma5 1 CPU 6000M 2 h, cap 2 core-h) -- gallery v2 in his chosen layout A2 (v1 field + zoom with p, light curves, spectra, profile, K(r), numbers) for all 151 targets; v2/ links repointed.
-Out: stats/new_obs_regions_d63c/galv2A2_12492124.out/.err. Stop: scancel 12492124.
+#15: galv2A2 12492124 ended rc 1 (21.7 min, ~0.36 core-h): 149/151 drawn; 2 D63-selected targets with >6 fitted neighbours (0400560301 tag, 0800840201) hit a colour-list bug. Fixed (galv2 ea398ea), both redrawn on the login node: all 151 v2/ links now point at layout A2.
+Recorded on galv2 (summary (galv2 2)). Not resubmitted.
+NEEDS YOU (Alistair): look at stats/region_review_gallery_d63/v2/; say if galv2 should be queued. REVIEW_VERDICTS.txt: 26 blank.
