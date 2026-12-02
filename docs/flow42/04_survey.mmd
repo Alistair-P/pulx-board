@@ -1,0 +1,129 @@
+%% The assembled blind survey (survey_pipeline.py), one observation, as v1.0 will run it:
+%% the trial merge c6fd425 (main 07f8d27 + d63 cbbea48 + cert13 325eb1b), checked against that code.
+%% A label tagged [c6fd425 only] is on the trial merge but NOT yet on main.  Redrawn for D101, summary 15.227 (16).
+%% Run line: slurm/submit_survey_full.sh = --arms coherent,stacked --orbit-fmax 1.7 --orbit-tseg rule
+%%   --orbit-nudot --orbit-refine 20 --orbit-long-period --max-gb 7.5 --max-hours 46
+flowchart TD
+    LIST{{"survey_list() &sect;15.226, in code order:<br/>CONFIG entry and a50 row, else PENDING;<br/>a95_template_ref &lt; 0.25, else OUT;<br/>then the QA record (none = PENDING, fail = OUT)"}}:::gate
+    LISTX["a50_template_ref &le; 0.4 (&sect;15.155 (8)):<br/>REPLACED by the a95 cut &sect;15.226. EXCLUDE<br/>never touches the survey list &sect;15.183"]:::rej
+    LIST -.-> LISTX
+    CERT{{"B7 HASH GATE &sect;15.234 [c6fd425 only]<br/>a run for RESULTS refuses unless a stamped certificate<br/>matches the sha256 of every manifest module, model,<br/>threshold file and frozen bank the code requires"}}:::gate
+    CERTX["the old gate read only validated: true &mdash;<br/>a gate that never compares hashes does not<br/>gate &sect;15.187 (b). --unvalidated-diagnostic<br/>output is tagged and kept out of the summary"]:::rej
+    LIST -->|"IN"| CERT
+    CERT -.-> CERTX
+
+    OBS[/"one observation: events + pⁱ from load_observation<br/>(two-way, or the D63 three-way fit: see 02)"/]:::io
+    CERT -->|"certificate matches"| OBS
+    WGT["w = pⁱ &middot; g(E)^0.75  (TEMPLATE_BETA via template_weight)<br/>&sect;15.197; Z² is invariant under w &rarr; c&middot;w"]:::step
+    OBS --> WGT
+
+    CFG{{"search_config(T), T = event span &sect;15.204/15.209<br/>T &ge; FLOOR_T_MIN = 17 ks: fmin 0.00664 Hz, torque floor,<br/>rf_model_torque_z1common.json. T &lt; 17 ks: fmin 0.01 Hz,<br/>no floor, rf_model.json. ONE configuration per observation"}}:::gate
+    WGT --> CFG
+    CFGX["mixing configurations across arms, or<br/>reading PR.FMIN directly: the band rule is<br/>resolved once per observation &sect;15.204"]:::rej
+    CFG -.-> CFGX
+
+    ORB{{"a PUBLISHED orbit in ORBITS?<br/>(M82 X-2, M51 ULX-7)"}}:::gate
+    CFG --> ORB
+    ORB -->|"yes"| DEMOD["demodulate the events AND the GTI edges<br/>with one orbital_delay (demodulate_gti &sect;15.206)"]:::dec
+    ORB -->|"no"| RAW["barycentred, frame-aligned times"]:::step
+    GTI["the SOURCE CCD's GTI table &sect;15.51"]:::step
+    DEMOD --> GTI
+    RAW --> GTI
+
+    NYQ{{"FRAME-NYQUIST CAP &sect;15.102<br/>fmax = the largest octave top &le; 1/(2 &times; frame time):<br/>6.8 Hz in FF, LW, SW; 1.7 Hz in Extended Full Frame"}}:::gate
+    GTI --> NYQ
+
+    GUARD{{"COST GUARD &sect;15.75: memory and hours<br/>against --max-gb 7.5 / --max-hours 46"}}:::gate
+    NYQ --> GUARD
+    D1["in order of least science lost:<br/>1. drop Z₃ (the T³ accumulator; memory)<br/>2. lower the orbit ceiling one octave at a time<br/>(the orbit arm is ~99% of the compute)<br/>3. narrow the band, never below 1.7 Hz"]:::dec
+    GUARD -->|"too big"| D1
+    D3(["4. REFUSE before searching (SystemExit): the reason<br/>is printed to the job log and NO JSON is written<br/>for that observation; the run moves to the next"]):::stop
+    D1 -->|"still too big"| D3
+
+    OCT["OCTAVES 6.8/2^k Hz down to fmin, each with its<br/>fdot range sized at its OWN top &sect;15.53<br/>(orbital term; torque cap below ~0.053 Hz)"]:::step
+    GUARD -->|"fits"| OCT
+    D1 -->|"fits"| OCT
+    WHY["one band-wide fdot range: a 0.011 Hz template<br/>carried ~700&times; any physical fdot and a chirp<br/>through ZERO frequency collected the red<br/>noise; on P13 0804670501 it BURIED the pulsar"]:::rej
+    OCT -.-> WHY
+
+    RN["RED-NOISE PROFILE per octave &sect;15.201/15.232<br/>c = median Z²/(2 ln 2) at random frequencies;<br/>every threshold is scaled by max(c, 1)"]:::step
+    OCT --> RN
+
+    COMB{{"octave top &le; COMB_BELOW_HZ = 0.2125?"}}:::gate
+    RN --> COMB
+    FILL["GAP-ONLY comb fill at the LOCAL rate<br/>on the search's own grid &sect;15.51/61/67/92"]:::dec
+    NOFILL["no fill: above 0.2 Hz both fill forms<br/>OVER-subtract a clean band"]:::dec
+    COMB -->|"yes"| FILL
+    COMB -->|"no"| NOFILL
+
+    ARMS["THE ARMS, per octave, each at its OWN threshold"]:::step
+    FILL --> ARMS
+    NOFILL --> ARMS
+    Z1["COHERENT Z₁<br/>full span"]:::step
+    Z3["COHERENT Z₃<br/>matched (kf, k fdot)"]:::step
+    MSEL{{"stacked arm:<br/>M = ceil(T / 30 ks)"}}:::gate
+    ST["STACK-SLIDE, M = 2-4 (RF_M_STACKED)<br/>judged on its SUM OF MAXIMA (row st).<br/>Its coherent follow-up is recorded, but<br/>verdict() reads only the judged rows"]:::step
+    WIN["(d)'s WINDOW, T &gt; 120 ks (#46, &sect;15.236, D33):<br/>the FIRST or LAST 120 ks, whichever has the larger<br/>Σp² (phase-blind, fixed before the search, tie = first),<br/>searched at M = 4, judged on row stw"]:::dec
+    WINX["the full-span M = 5 arm: M = 4 was validated<br/>at 120 ks, M = 5 FAILED its validation at<br/>136 ks, so above 120 ks it is not run"]:::rej
+    ORBA["ORBIT ARM to 1.7 Hz, P_orb 0.05-0.7 d<br/>FROZEN 16 ks bank (sha256-checked) at EVERY span<br/>(D100, &sect;15.236 (7)(r)); intrinsic ν̇<br/>(--orbit-nudot); a span &gt; 128 ks is cut to its<br/>128 ks window of largest Σp²; gap-only comb fill<br/>in octaves &le; 0.2125 Hz, like the other arms"]:::step
+    LONGP["LONG-PERIOD PART, 57.5 &lt; T &le; 80 ks<br/>0.2125-0.85 Hz, stage (iii) thresholds &sect;15.211 (13);<br/>match its candidates only through longp_window"]:::step
+    ARMS --> Z1
+    ARMS --> Z3
+    ARMS --> MSEL
+    ARMS --> ORBA
+    MSEL -->|"M = 1: no stacked arm,<br/>Z₁ is the full span"| Z1
+    MSEL -->|"M = 2-4"| ST
+    MSEL -->|"M &gt; 4 and T &gt; 120 ks"| WIN
+    WIN -.-> WINX
+    ORBA --> LONGP
+
+    THR{{"per-octave THRESHOLDS, α = 0.01 per observation<br/>RF tail model &sect;15.108: P(max &gt; z) = 1 &minus; exp(&minus;A z^p e^(&minus;z/2)),<br/>p = 1 (Z₁), 3 (Z₃), 2M&minus;1 (stacked); outside its validated<br/>range a row is NaN = UNUSABLE"}}:::gate
+    Z1 --> THR
+    Z3 --> THR
+    ST --> THR
+    WIN --> THR
+    ALLOC["ALLOCATION &sect;15.125<br/>R0 + margin 1.4 where the stacked arm is judged:<br/>Z₁ and stack 0.90&times;0.95&times;α/2 each, Z₃ 0.10&times;0.95&times;α.<br/>R1 + margin 1.1 elsewhere (no stack: Z₁ 0.90, Z₃ 0.10).<br/>R1W above 120 ks: R1's shares &times; 0.6897, so Z₁ + Z₃<br/>+ the window's stack sum to R1's total &sect;15.236 (1)"]:::step
+    THR --- ALLOC
+    MAXR["Z₁/Z₃ MAX RULE, 120 &lt; T &le; 136 ks [c6fd425 only]<br/>&sect;15.234 (1)(a), D66 (built in (6)): per octave &ge; 0.053 Hz the threshold<br/>is max(transfer, the direct 136 ks fit of &sect;15.133) at<br/>R1W's α, then R1's margin; it can only RAISE one"]:::step
+    ALLOC --> MAXR
+    ORBT["orbit: MEASURED thresholds, 5% of α split<br/>over its octaves &sect;15.89; long part: its<br/>stage (iii) file. NaN = unusable"]:::meas
+    ORBA --> ORBT
+    LONGP --> ORBT
+
+    TRAP["NOTHING BUILT BY MAXIMISING IS &chi;&sup2;: the FFT<br/>Z² is maximised over fdot, the stack-slide is a sum<br/>of M maxima. Every threshold here is a measured<br/>null or a fit to one, never a table"]:::rej
+    THR -.-> TRAP
+
+    REF["REFINE the top N_REFINE = 20 per octave: Z₁ and Z₃ by<br/>DIRECT FOLD, exact phases &sect;15.88/15.93, nharm of the arm;<br/>stacked and window arms judged on their sweep statistic;<br/>orbit arm on its own refinement (--orbit-refine 20).<br/>A deep list of N_KEEP = 200 is kept and never judged"]:::step
+    THR --> REF
+    ORBT -->|"orbit: own refinement"| REF
+
+    USE{{"RED-NOISE USABILITY per octave below 1 Hz &sect;15.232<br/>one-sided KS for an EXCESS of high values<br/>over max(c, 1)&middot;&chi;²₂, at α = 0.01 per observation"}}:::gate
+    REF --> USE
+    USEX["the two-sided test of z/c (kept as usable_c2s,<br/>reported only), and any TAIL-statistic gate:<br/>one condemned the octave holding<br/>NGC 300's own pulsar"]:::rej
+    USE -.-> USEX
+    USE1["why only below 1 Hz: red noise lives low &mdash; on three<br/>sources the weighted null was χ²₂ and the excess sat in<br/>0.002-0.05 Hz, source by source (&sect;15.46 addendum).<br/>The record gives NO measurement behind the value 1 Hz"]:::meas
+    USE -.-> USE1
+    VERD(["per-observation JSON: refined candidates, thresholds<br/>and rule tags, usability, the certificate.<br/>An UNUSABLE octave never counts as over"]):::out
+    USE --> VERD
+
+    BAT["ARTEFACT BATTERY rev3 = rev2 + (k) &sect;15.228:<br/>(a) readout lines (b) comb (c) octave edge (d) halves<br/>(e) frame centre vs TIME_RAND (f) background region<br/>(g) EFF alias (h) energy halves (i) spatial (j) neighbour<br/>(k) frame lattice. Until #27 signs: flags only"]:::step
+    VERD --> BAT
+    POST["post_search.py ATTRIBUTION [c6fd425 only], D63 targets:<br/>fold Z₁² at the candidate's own (f, fdot, epoch) with the<br/>target's and each neighbour's joint-fit weights &times; g^0.75:<br/>TARGET if ≥ 2&times; every neighbour, NEIGHBOUR j if j ≥ 2&times;<br/>the target, else BLENDED (2.0 is provisional).<br/>Refuses without --policy-passed"]:::step
+    BAT --> POL
+
+    POL{{"DECISION LAYER: docs/DETECTION_POLICY_v1.md<br/>DRAFT REV. 3, NOT SIGNED, NOT IN FORCE.<br/>Signing waits for C1-C4 (#23-#26)"}}:::gate
+    BLIND(["BLINDED until the policy is signed:<br/>no survey candidate is read (rule 1)"]):::stop
+    POL -->|"not signed (now)"| BLIND
+    POL -->|"once signed: a candidate that<br/>PASSED the policy"| POST
+
+    SENS["SENSITIVITY: survey_sensitivity.py injects into the<br/>real photons on the survey's own time axis &rarr; a_min per<br/>octave; never reads a survey JSON &sect;15.207"]:::step
+    VERD -.->|"same job, separate output"| SENS
+
+    classDef step fill:#eaf2fb,stroke:#3a6ea5,stroke-width:1.5px,color:#13293d
+    classDef gate fill:#fdf1dc,stroke:#9a5b00,stroke-width:1.8px,color:#4a2c00
+    classDef io fill:#f2eefa,stroke:#5b3a9a,stroke-width:1.5px,color:#2b1a4a
+    classDef dec fill:#e4f2ea,stroke:#1d6b45,stroke-width:1.5px,color:#0d3b26
+    classDef rej fill:#fbe7e8,stroke:#a32b36,stroke-width:1.5px,color:#5a1218
+    classDef out fill:#fff6e5,stroke:#9a5b00,stroke-width:2px,color:#4a2c00
+    classDef meas fill:#eef1f4,stroke:#56636f,stroke-width:1.4px,color:#263038
+    classDef stop fill:#fbe7e8,stroke:#a32b36,stroke-width:2px,color:#5a1218

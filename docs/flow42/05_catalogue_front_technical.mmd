@@ -1,0 +1,113 @@
+%% THE CATALOGUE, PART 1 OF 2 (technical): one XMM observation from its catalogue entry, through the
+%% region tool and staging, to the products both search tracks share.  Continues in
+%% 06_catalogue_search_technical.mmd at the nodes marked "-> 06".  As on the trial merge c6fd425
+%% (main 07f8d27 + d63 cbbea48 + cert13 325eb1b), checked against that code; a label tagged
+%% [c6fd425 only] is not yet on main.  Redrawn for D101, summary 15.227 (16).
+flowchart TD
+    CAT[/"catalogue entry: data/xmm_pulx_archive.tsv<br/>obsid, name, RA/Dec (the SEED position);<br/>extra targets: --target obsid:tag --radec<br/>or a tid,name,ra,dec CSV (targets18)"/]:::io
+
+    subgraph LOGIN["LOGIN NODE for downloads (compute nodes cannot reach the XSA); prep_events.sh here or as a Slurm prep job"]
+        direction TB
+        DL["xsa_download.sh: ODF tarballs for archive<br/>rows not yet in the sample (or seed_existing.sh<br/>links an old reduction into the same layout)"]:::step
+        PREP["prep_events.sh &mdash; the REGION-INDEPENDENT half,<br/>with preprocess.sh's own functions: unpack_odf,<br/>cifbuild, odfingest, epproc, resolve_pn_events,<br/>then the same pn_clean.fits run_analysis builds:<br/>#XMMEA_EP, PATTERN &le; 4, PI band; FLARES KEPT;<br/>barycen DE200; frame_align_fits.py &rarr; prep_events.done"]:::step
+        DL --> PREP
+    end
+    CAT --> DL
+
+    MULTI{{"resolve_pn_events &sect;15.84: more than one pn exposure?<br/>pick_pn_events --merge-set: same FILTER, SUBMODE,<br/>DATAMODE; pointing + roll within 2&quot;; LIVE &ge; 5 ks;<br/>gap &le; 10 ks; no overlap &rarr; SAS merge in time order,<br/>keeping TIME_RAW; merge_pn_events --verify"}}:::gate
+    PREP -.-> MULTI
+    LONG["none passes: the PICK alone (never Closed/CalClosed<br/>while an open filter exists, D54). Merging is REJECTED<br/>for such secondaries: 5 of 9 in the sample were<br/>filter-Closed calibration runs with NO source photons"]:::dec
+    MULTI -.-> LONG
+
+    subgraph RT["THE REGION TOOL &mdash; new_obs_regions.py + validation/background_regions/ulxregions"]
+        direction TB
+        EVL["event list (D75) [c6fd425 only]: the prep's OWN<br/>choice &mdash; pn_merged_evts.ds, else pick_pn_events"]:::dec
+        EBOX["eboxdetect usemap=no likemin=10 withexpimage=yes<br/>(sources read back at LIKE &ge; 15) on a flare-filtered image (10-12 keV &le; 0.4 c/s; if that<br/>keeps &lt; 30% of bins, median + 3σ)"]:::step
+        RC{{"exactly ONE eboxdetect source within 10&quot;<br/>and &gt; 2&quot; from the seed?"}}:::gate
+        RCY["re-centre the regions on it, flag REVIEW.<br/>A KNOWN_PAIRS target is never re-centred<br/>[c6fd425 only, D92]"]:::dec
+        VETO{{"NEIGHBOUR VETOES [c6fd425 only] (nbveto.py)<br/>EDGE: &gt; 50% of the 0.5-7 keV events within 10&quot; on<br/>edge pixels (RAWX &le; 1 or &ge; 62, RAWY &le; 12 or &ge; 198), &ge; 5 events.<br/>WING: 25-150&quot; out, counts &lt; 2&times; the target's ELLBETA PSF<br/>wing there and z &lt; 3. Never within 10&quot; of a 4XMM-DR13,<br/>CSC 2.1 or listed source. A vetoed source makes no mask,<br/>no exclusion and no D63 fit"}}:::gate
+        REG["regions: src circle, aperture (r_min 60&quot;), masks on<br/>contaminants, background circles; contam_tol 0.05,<br/>vign_tol 0.2; background/source area from EXPOSED<br/>areas against bkg_min_factor [c6fd425 only]"]:::step
+        D63S{{"D63 selection [c6fd425 only] &sect;15.229 (34):<br/>neighbour within 30&quot; at &ge; 0.1&times; the target's counts,<br/>or KNOWN_PAIRS (M82 X-2/X-1, NGC 4631 X8/X-2)"}}:::gate
+        D63Y["aperture r_ext = max(60&quot;, aperture), masks inside it<br/>dropped; joint_nbrs = every source within r_ext + 10&quot;<br/>+ the partner (boresight-shifted where reliable);<br/>joint_shift = 0 for pairs (D69's free shift dropped, D70)"]:::dec
+        EVL --> EBOX --> RC
+        RC -->|"yes"| RCY
+        RC -->|"no"| VETO
+        RCY --> VETO
+        VETO --> REG --> D63S
+        D63S -->|"yes"| D63Y
+    end
+    PREP --> EVL
+    LONGEV["the longest-ONTIME exposure (the tool's old choice):<br/>0150280101 took a CalClosed exposure; 0803990401 took<br/>U002 alone, half of the merged list pn_clean is made<br/>from (D75; agrees with pn_clean on 106 of 107)"]:::rej
+    EVL -.-> LONGEV
+
+    subgraph QA["QA &mdash; region_review.py: PASS / REVIEW / FAIL per target"]
+        direction TB
+        Q1["fov: each BACKGROUND circle &ge; 95% exposed<br/>[c6fd425 only; main still tests every circle]"]:::step
+        Q2["detect: an eboxdetect source within 10&quot; (D62)<br/>p30: no other listed target inside a background circle"]:::step
+        Q3["counts (D74): net / f_ap &ge; MIN_COUNTS = 1000 with<br/>EXPOSED areas; for a D63 target the gate is the joint<br/>fit's S &ge; 1000 (no converged fit = FAIL) [c6fd425 only]"]:::step
+        Q4["D77 [c6fd425 only]: f_ap = the share of the target's<br/>ELLBETA PSF counts (1.5 keV, its off-axis angle) in the<br/>aperture, masks out, on EXPOSED pixels; REVIEW &lt; 0.90"]:::step
+        Q5["D76 three-part background, QA only [c6fd425 only]:<br/>particles from out-of-FOV corners (default 0.51), soft<br/>protons from the flare excess (v_sp = 1 &minus; 0.5(1 &minus; v_x)),<br/>sky with CCF vignetting; p is NOT changed"]:::step
+        QV{{"FAIL if any check fails; REVIEW if a flag<br/>(not detected, outshines, contamination,<br/>diffuse, shrunk &lt; 60&quot;, aperture &lt; 90%<br/>[c6fd425 only]); else PASS"}}:::gate
+        Q1 --> QV
+        Q2 --> QV
+        Q3 --> QV
+        Q4 --> QV
+        Q5 --> QV
+    end
+    D63S -->|"no"| Q1
+    D63Y --> Q1
+    FAPX["f_ap as an AREA fraction (ZSQW_FAP_PSF=0): the five<br/>Holmberg IX X-1 Small Window epochs read 0.85-0.87<br/>by area but 0.99 by counts, so were wrongly REVIEW (D77)"]:::rej
+    Q4 -.-> FAPX
+
+    REV{{"REVIEW_VERDICTS.txt (D93) [c6fd425 only]<br/>SECTION_KEY | yes/no/blank | note | ...<br/>seeded with every REVIEW target; a redraw only appends.<br/>staging_decision: tool verdict, then a user row<br/>(review &rarr; pass), then the file: yes stages, no blocks;<br/>no entry: PASS stages, REVIEW or FAIL does not"}}:::gate
+    QV --> REV
+    REVX(["NOT STAGED &rarr; data/params_new_obs_verdict.tsv<br/>(section_key, name, why) [c6fd425 only]"]):::stop
+    REV -->|"no; or blank on REVIEW / FAIL"| REVX
+    OVR["OVERRIDE, intended (D93): Alistair's line wins over the<br/>tool EITHER WAY &mdash; yes stages even a FAIL, no blocks<br/>even a PASS. Whether a yes on a FAIL should warn is<br/>open with him; the code does not warn"]:::dec
+    REV -.->|"yes on FAIL / no on PASS"| OVR
+
+    STG{{"stage() gates, in order: HOLD lists; the verdict<br/>gate above; counts on the full exposure, flares<br/>kept, &ge; 1000 (else params_new_obs_lowcounts.tsv)"}}:::gate
+    REV -->|"yes; or blank on PASS"| STG
+    OVR -.->|"yes"| STG
+    OVR -.->|"no"| REVX
+    STAGED[("data/params_new_obs.conf (bare targets) and<br/>params_new_targets.conf ([obsid:tag], analysis_only = 1);<br/>D63 targets carry joint_nbrs / joint_shift")]:::file
+    STG --> STAGED
+
+    SEC["params.conf section, MERGED BY HAND (no code<br/>writes params.conf): name = stacking key, src, aperture,<br/>bkg circles, mask, accel_fmin/fmax, joint_nbrs"]:::step
+    STAGED --> SEC
+    PRE{{"params_preflight.py &sect;15.80<br/>duplicate / commented headers, per-source keys<br/>in DEFAULT, regions vs pn_clean.fits"}}:::gate
+    SEC --> PRE
+    PRE -->|"error"| STOPP(["REFUSE &mdash; the run never starts;<br/>-y does not skip it, -P does"]):::stop
+
+    subgraph ANA["COMPUTE NODE &mdash; preprocess.sh -n: finds the epproc output, runs run_analysis"]
+        direction TB
+        GTIR{{"gti_rate set?"}}:::gate
+        KEEPF["empty &mdash; ADOPTED: flares KEPT; the weights<br/>time-model them. The region gallery only SHADES<br/>them (100 s bins over its threshold, 'flares are<br/>kept in the search; shaded here')"]:::dec
+        CUTF["a rate: tabgtigen RATE &le; gti_rate cuts<br/>the exposure the flare model exists to use"]:::rej
+        GTIR -->|"empty"| KEEPF
+        GTIR -->|"a rate"| CUTF
+        CLEAN["pn_clean.fits rebuilt identically: #XMMEA_EP,<br/>PATTERN &le; 4, PI 200-15000"]:::step
+        BARY["barycen DE200 at RA_OBJ/DEC_OBJ; a tagged target<br/>[obsid:tag] at its OWN position, stamped ZSQBRA/ZSQBDEC<br/>(P32, fatal on failure)"]:::step
+        FRAME["frame_align_fits.py &sect;15.57: TIME = the nearest EXPOSU<br/>frame CENTRE, written into the file; TIME_RAND kept"]:::step
+        EXT["src_spec (large aperture, masks out), src_spec_small<br/>(shape s(E)), bkg_spec (union of circles), backscale x3,<br/>atthkgen, eexpmap field + FINE map (0.5&quot;/px)"]:::step
+        KEEPF --> CLEAN --> BARY --> FRAME --> EXT
+    end
+    PRE -->|"clean"| GTIR
+
+    PIJ[("pipeline_inputs.json: src_xy, aperture_xy_r,<br/>mask_circles_xy, bkg_circles_xy, ccds, band, files;<br/>joint_nbrs_xy and joint_shift_arcsec when set [c6fd425 only]")]:::file
+    EXT --> PIJ
+
+    TOA(["&rarr; 06  TRACK A  HENDRICS<br/>src_region_events.fits: the whole aperture,<br/>masks out (timing_radius is empty)"]):::out
+    TOB(["&rarr; 06  TRACK B  the weighted pipeline<br/>pn_clean.fits, the three spectra, the fine<br/>exposure map, pipeline_inputs.json"]):::out
+    PIJ --> TOA
+    PIJ --> TOB
+
+    classDef step fill:#eaf2fb,stroke:#3a6ea5,stroke-width:1.5px,color:#13293d
+    classDef gate fill:#fdf1dc,stroke:#9a5b00,stroke-width:1.8px,color:#4a2c00
+    classDef file fill:#e9f5ee,stroke:#1d6b45,stroke-width:1.5px,color:#0d3b26
+    classDef io fill:#f2eefa,stroke:#5b3a9a,stroke-width:1.5px,color:#2b1a4a
+    classDef dec fill:#e4f2ea,stroke:#1d6b45,stroke-width:1.5px,color:#0d3b26
+    classDef rej fill:#fbe7e8,stroke:#a32b36,stroke-width:1.5px,color:#5a1218
+    classDef out fill:#fff6e5,stroke:#9a5b00,stroke-width:2px,color:#4a2c00
+    classDef meas fill:#eef1f4,stroke:#56636f,stroke-width:1.4px,color:#263038
+    classDef stop fill:#fbe7e8,stroke:#a32b36,stroke-width:2px,color:#5a1218

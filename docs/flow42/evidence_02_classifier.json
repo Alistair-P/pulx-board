@@ -1,0 +1,952 @@
+{
+ "chart": {
+  "id": "02_classifier",
+  "title": "How one photon gets its weight",
+  "kind": "technical",
+  "file": "flowcharts/02_classifier.mmd",
+  "summary": "Each photon's source probability p_i comes from the PSF, source and background spectra, the footprint and a flare-aware background; the weight is p_i times the energy template to a power beta. On c6fd425, crowded targets get a joint fit with their neighbours (D63).",
+  "key_facts": [
+   {
+    "fact": "FLARE_MODEL two_component was chosen over phi because phi is biased when the flare is harder than the quiet background.",
+    "source": "summary 7.8"
+   },
+   {
+    "fact": "MONITOR_TBINS = 60 is insensitive over 10-400 bins (+/-0.07% in Z^2).",
+    "source": "summary 15.82"
+   },
+   {
+    "fact": "A radial PSF ellipse keeps only 0.562 of Z^2 at 15', worse than ignoring theta (0.811).",
+    "source": "summary 15.85"
+   },
+   {
+    "fact": "The blind survey uses beta = 0.75; the gate and production weighted_search use beta = 1.",
+    "source": "survey_pipeline.TEMPLATE_BETA; summary 15.197"
+   },
+   {
+    "fact": "D63 selects a target if an eboxdetect neighbour within 30\" has >= 0.1x its counts, or it is a KNOWN_PAIRS target.",
+    "source": "new_obs_regions.d63_select; summary 15.229 (34)"
+   },
+   {
+    "fact": "psi(E) uses p_i only because it is invariant under any positive c(E).",
+    "source": "summary 14.5"
+   }
+  ],
+  "rejected_paths": [
+   {
+    "node": "XYN",
+    "path": "USE_XY False (radial posterior)",
+    "reason": "f_src over pi R^2 vs f_bkg over live area: p_i biased low on a chip gap (7.1)."
+   },
+   {
+    "node": "UTN",
+    "path": "USE_TIME False (static background)",
+    "reason": "A flare photon counts as much as a quiet one (7.8)."
+   },
+   {
+    "node": "FMN",
+    "path": "FLARE_MODEL phi",
+    "reason": "Biased for hard soft-proton flares (7.8)."
+   },
+   {
+    "node": "OFFR",
+    "path": "Elliptical PSF with radial major axis",
+    "reason": "0.562 of Z^2 at 15'; data say tangential (15.85)."
+   },
+   {
+    "node": "OFFP",
+    "path": "theta from the pointing",
+    "reason": "Target sits ~1.15' off the optical axis (15.54)."
+   },
+   {
+    "node": "SHIFT",
+    "path": "Free common astrometric shift in the joint fit (D69)",
+    "reason": "Dropped by D70: in M82 it absorbed unresolved CSC sources (15.229 (37)-(38))."
+   },
+   {
+    "node": "SN",
+    "path": "--no-template as a mode",
+    "reason": "Kept only as a control; runs under different weights are not comparable (15.80)."
+   },
+   {
+    "node": "OFFY",
+    "path": "Image-based f_src from CCF images",
+    "reason": "Not adopted yet; open item (15.85)."
+   }
+  ]
+ },
+ "nodes": {
+  "02_classifier:EV": {
+   "title": "One photon",
+   "what": "Each event carries sky position x, y, energy E and time t.",
+   "why": [],
+   "tests": [],
+   "open": "none",
+   "code": "radial_weighting.build_pulse_arrays_from_events",
+   "status": "main"
+  },
+  "02_classifier:FSRC": {
+   "title": "f_src(x,y,E)",
+   "what": "Source spatial density: an elliptical King PSF at the source's off-axis angle theta, major axis tangential.",
+   "why": [
+    {
+     "decision": "15.85",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Off-axis PSF wired in: theta from the pn optical axis, tangential major axis, bilinear in theta."
+    }
+   ],
+   "tests": [
+    {
+     "name": "test_offaxis",
+     "what": "off-axis geometry and PSF",
+     "result": "recorded with 15.85",
+     "outcome": "pass",
+     "section": "15.85",
+     "on_main": true
+    }
+   ],
+   "open": "An image-based f_src (CCF images fit slightly better beyond 9') is open, not adopted (15.85).",
+   "code": "radial_weighting.build_classifier_model, build_fsrc_2d, _ellbeta_params_at",
+   "status": "main"
+  },
+  "02_classifier:SE": {
+   "title": "s(E) source spectrum",
+   "what": "The source energy spectrum, from src_spec_small.fits.",
+   "why": [],
+   "tests": [],
+   "open": "none",
+   "code": "radial_weighting.build_classifier_model (src_spec_path)",
+   "status": "main"
+  },
+  "02_classifier:FBKG": {
+   "title": "f_bkg(x,y)",
+   "what": "Background spatial density, flat over the BACKSCAL live area.",
+   "why": [
+    {
+     "decision": "7.1/7.2",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "f_bkg and B use the BACKSCAL live area."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "radial_weighting.build_classifier_model",
+   "status": "main"
+  },
+  "02_classifier:BE": {
+   "title": "b(E) background spectrum",
+   "what": "The background energy spectrum, from bkg_spec.fits.",
+   "why": [
+    {
+     "decision": "15.86",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "bkg_spec.fits covers the union of circles but records only the first."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "radial_weighting.build_classifier_model (bkg_spec_path)",
+   "status": "main"
+  },
+  "02_classifier:PI": {
+   "title": "p_i",
+   "what": "The probability the photon is from the source: S f_src s / (S f_src s + B f_bkg b).",
+   "why": [
+    {
+     "decision": "summary 1",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Per-photon probability replaces a hard aperture cut."
+    }
+   ],
+   "tests": [
+    {
+     "name": "what the weighting buys",
+     "what": "five arms folded at the same ephemeris, 30 observations",
+     "result": "P_stat 1.14x, P_time 1.17x, P_time*g 1.36x vs a 20\" cut",
+     "outcome": "pass",
+     "section": "7.8",
+     "on_main": true
+    },
+    {
+     "name": "fair baseline",
+     "what": "flagship vs a pre-registered optimised hard cut",
+     "result": "1.24x (a50 x0.897) on today's pipeline",
+     "outcome": "pass",
+     "section": "15.220",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "radial_weighting.build_pulse_arrays_from_events",
+   "status": "main"
+  },
+  "02_classifier:XY": {
+   "title": "USE_XY",
+   "what": "Chooses the 2-D footprint-corrected posterior over the radial one.",
+   "why": [
+    {
+     "decision": "7.1",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Radial f_src is normalised over pi R^2 while f_bkg uses the live area."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "run_template_pipeline.USE_XY",
+   "status": "main"
+  },
+  "02_classifier:XYY": {
+   "title": "USE_XY = True (adopted)",
+   "what": "The 2-D posterior P_of_xy_E handles chip gaps, bad pixels and masks consistently with BACKSCAL.",
+   "why": [
+    {
+     "decision": "7.1",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Consistent bookkeeping with BACKSCAL; automatic fallback to radial when there is no expmap or mask."
+    }
+   ],
+   "tests": [
+    {
+     "name": "chip-edge check",
+     "what": "f_src normalisation over-count at a CCD edge",
+     "result": "0.43% (0.42-0.46% over 0.5-8 keV)",
+     "outcome": "pass",
+     "section": "7.2",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "radial_weighting P_of_xy_E; run_template_pipeline.USE_XY",
+   "status": "main"
+  },
+  "02_classifier:XYN": {
+   "title": "USE_XY = False (rejected)",
+   "what": "Radial P(r,E) normalises f_src over pi R^2 while f_bkg uses the live area, so p_i is biased low on a chip gap.",
+   "why": [
+    {
+     "decision": "7.1",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The two terms describe different regions."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "radial_weighting P_of_r_E",
+   "status": "main"
+  },
+  "02_classifier:UT": {
+   "title": "USE_TIME",
+   "what": "Makes the background term follow the soft-proton flare in time.",
+   "why": [
+    {
+     "decision": "7.8 wiring",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Wired for every stage through _model_kw so all stages weight photons alike."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "run_template_pipeline.USE_TIME, _model_kw",
+   "status": "main"
+  },
+  "02_classifier:UTY": {
+   "title": "USE_TIME = True (adopted)",
+   "what": "The background breathes with the flare; the flare profile has mean 1 so total B is preserved. The hard-band boost spans 0.35-6.2 and 0.09-10.7 on two real observations.",
+   "why": [
+    {
+     "decision": "7.8",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Flares are kept (gti_rate empty); the weighting does what a rate cut would, without losing time."
+    }
+   ],
+   "tests": [
+    {
+     "name": "live vs static background",
+     "what": "compare arms at the same ephemeris",
+     "result": "1.011x overall; flaring 1.026x, quiet 1.000x",
+     "outcome": "pass",
+     "section": "7.8",
+     "on_main": true
+    },
+    {
+     "name": "time-weighting worth",
+     "what": "fullfield vs no time weighting, known ephemerides",
+     "result": "median 1.016, up to +21% on a flaring observation",
+     "outcome": "pass",
+     "section": "15.85",
+     "on_main": true
+    }
+   ],
+   "open": "7.8: whether to gate USE_TIME on source fraction is open.",
+   "code": "run_template_pipeline.USE_TIME",
+   "status": "main"
+  },
+  "02_classifier:MON": {
+   "title": "FLARE_MONITOR",
+   "what": "Where the flare's time profile is measured: full field or background region.",
+   "why": [
+    {
+     "decision": "15.85",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Both options built and measured."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "run_template_pipeline.FLARE_MONITOR (env ZSQW_FLARE_MONITOR)",
+   "status": "main"
+  },
+  "02_classifier:MONF": {
+   "title": "fullfield (default)",
+   "what": "10-12 keV light curve over the whole field, each CCD's counts over its own GTI live time. A proxy, but 20-40x the counts per bin.",
+   "why": [
+    {
+     "decision": "15.85",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Equivalent in Z^2 and far more counts, so it stays the default."
+    },
+    {
+     "decision": "15.194",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Per-CCD live time for full-field rates."
+    }
+   ],
+   "tests": [
+    {
+     "name": "test_gti_monitor",
+     "what": "monitor uses per-CCD GTI live time",
+     "result": "in run_all_tests",
+     "outcome": "pass",
+     "section": "15.194",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "radial_weighting.background_flare_decomposition",
+   "status": "main"
+  },
+  "02_classifier:MONB": {
+   "title": "bkgregion (measured equivalent)",
+   "what": "The background region in the analysis band, literally the B(t) of the denominator. Available but not default.",
+   "why": [
+    {
+     "decision": "15.85",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Measured equivalent to fullfield, with fewer counts."
+    }
+   ],
+   "tests": [
+    {
+     "name": "bkgregion vs fullfield",
+     "what": "Z^2 at known ephemerides, 11 detections",
+     "result": "median ratio 1.000 (0.975-1.013); flare curves correlate at 0.88-0.99",
+     "outcome": "pass",
+     "section": "15.85",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "run_template_pipeline.FLARE_MONITOR = 'bkgregion'",
+   "status": "main"
+  },
+  "02_classifier:MONS": {
+   "title": "Flare and quiet spectra from every circle",
+   "what": "b_q(E) and b_f(E) come from the union of all background circles minus masks, carried as bkg_circles_xy because SAS records only the first circle.",
+   "why": [
+    {
+     "decision": "15.86",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Strictly more photons and no dependence on circle order; not biased before, only wasteful."
+    }
+   ],
+   "tests": [
+    {
+     "name": "first circle vs every circle",
+     "what": "Z^2 at known ephemerides, 30 detections",
+     "result": "median 1.0004 (0.991-1.007)",
+     "outcome": "pass",
+     "section": "15.86",
+     "on_main": true
+    },
+    {
+     "name": "test_offaxis",
+     "what": "B_q equals the union's count",
+     "result": "added with 15.86",
+     "outcome": "pass",
+     "section": "15.86",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "radial_weighting.background_flare_decomposition; pipeline_config bkg_circles_xy",
+   "status": "main"
+  },
+  "02_classifier:UTN": {
+   "title": "USE_TIME = False (rejected)",
+   "what": "Static background: a flare photon counts as much as a quiet one.",
+   "why": [
+    {
+     "decision": "7.8",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Static weighting cannot down-weight flare intervals."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "run_template_pipeline.USE_TIME",
+   "status": "main"
+  },
+  "02_classifier:FM": {
+   "title": "FLARE_MODEL",
+   "what": "How the flare enters the background term; only reached when USE_TIME is on.",
+   "why": [
+    {
+     "decision": "7.8",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Two models were considered."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "run_template_pipeline.FLARE_MODEL",
+   "status": "main"
+  },
+  "02_classifier:FMY": {
+   "title": "two_component (adopted)",
+   "what": "The flare gets its own spectrum b_f(E); the hard band supplies only its time profile.",
+   "why": [
+    {
+     "decision": "7.8",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "'phi' is biased whenever the flare is harder than the quiescent background."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "run_template_pipeline.FLARE_MODEL = 'two_component'",
+   "status": "main"
+  },
+  "02_classifier:FMN": {
+   "title": "phi (rejected)",
+   "what": "One hard-band boost on the whole background.",
+   "why": [
+    {
+     "decision": "7.8",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Biased for the usual soft-proton case, where the flare is harder."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "radial_weighting (phi option)",
+   "status": "main"
+  },
+  "02_classifier:MT": {
+   "title": "MONITOR_TBINS = 60",
+   "what": "The flare monitor uses 60 time bins.",
+   "why": [
+    {
+     "decision": "15.82",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The flare does not vary near 667 s; 60 bins already resolve it."
+    }
+   ],
+   "tests": [
+    {
+     "name": "MONITOR_TBINS sweep",
+     "what": "Z^2 at known ephemerides, three observations, 10-400 bins",
+     "result": "+/-0.07% over a 40x range, no trend",
+     "outcome": "pass",
+     "section": "15.82",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "run_template_pipeline.MONITOR_TBINS",
+   "status": "main"
+  },
+  "02_classifier:OFFAX": {
+   "title": "USE_OFFAXIS",
+   "what": "Whether and how the PSF depends on off-axis angle.",
+   "why": [
+    {
+     "decision": "15.85",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "A survey puts targets at the field edge where theta cannot be ignored."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "run_template_pipeline.USE_OFFAXIS (env ZSQW_OFFAXIS)",
+   "status": "main"
+  },
+  "02_classifier:OFFY": {
+   "title": "Off-axis ON (adopted)",
+   "what": "theta from the pn optical axis (CCD 4, RAWX 23, RAWY 183), fitted per observation; elliptical King at theta, major axis tangential.",
+   "why": [
+    {
+     "decision": "15.85",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Tangential ellipse is the best analytic model; at 15' it keeps 0.918 of Z^2 for a faint source."
+    }
+   ],
+   "tests": [
+    {
+     "name": "efficiency vs CCF images",
+     "what": "exact weight efficiency, source fraction 0.05",
+     "result": "15': on-axis 0.811, tangential 0.918, radial 0.562",
+     "outcome": "pass",
+     "section": "15.85",
+     "on_main": true
+    },
+    {
+     "name": "axis fit",
+     "what": "vs direct method on 77 observations",
+     "result": "median +0.11\", rms 0.62\", worst 2.0\"",
+     "outcome": "pass",
+     "section": "15.85",
+     "on_main": true
+    },
+    {
+     "name": "field sources",
+     "what": "374 sources fitted, 0.2-16'",
+     "result": "major axes 79-86 deg from radial beyond 6'",
+     "outcome": "pass",
+     "section": "15.85",
+     "on_main": true
+    }
+   ],
+   "open": "CCF images fit slightly better than the ellipse beyond 9'; image-based f_src open.",
+   "code": "radial_weighting.pn_optical_axis_xy, offaxis_geometry",
+   "status": "main"
+  },
+  "02_classifier:OFFR": {
+   "title": "Major axis radial (rejected)",
+   "what": "The old unused path's orientation; worse than ignoring theta.",
+   "why": [
+    {
+     "decision": "15.54, 15.85",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "CCF images and measured sources say tangential."
+    }
+   ],
+   "tests": [
+    {
+     "name": "efficiency",
+     "what": "source fraction 0.05 at 15'",
+     "result": "0.562 vs 0.811 on-axis",
+     "outcome": "fail",
+     "section": "15.85",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "radial_weighting (old source_offaxis_geometry)",
+   "status": "main"
+  },
+  "02_classifier:OFFP": {
+   "title": "theta from the pointing (rejected)",
+   "what": "The pn target sits about 1.15' off the optical axis, so near-axis sources would read about 1.75'.",
+   "why": [
+    {
+     "decision": "15.54",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The optical axis, not RA_PNT, is the PSF centre."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "radial_weighting (old source_offaxis_geometry)",
+   "status": "main"
+  },
+  "02_classifier:OFFS": {
+   "title": "Sample targets: no change",
+   "what": "On the sample's own targets (theta 0.8-4.1') the off-axis PSF changes nothing; it is for edge-of-field survey targets.",
+   "why": [
+    {
+     "decision": "15.85",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Reproduces 15.54's result that theta does not matter below about 6'."
+    }
+   ],
+   "tests": [
+    {
+     "name": "on vs off",
+     "what": "Z^2 at known ephemerides, 30 detections",
+     "result": "median 0.9998 (0.978-1.001)",
+     "outcome": "pass",
+     "section": "15.85",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "radial_weighting (USE_OFFAXIS)",
+   "status": "main"
+  },
+  "02_classifier:D63": {
+   "title": "D63 three-way joint fit?",
+   "what": "Selects a target for the joint target + neighbours fit if an eboxdetect neighbour lies within 30\" with at least 0.1x its counts, or it is in KNOWN_PAIRS (M82 X-2 / X-1; NGC 4631 X8 / X-2).",
+   "why": [
+    {
+     "decision": "D63, 15.229 (34)",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "Rule written in new_obs_regions.py before it was applied."
+    },
+    {
+     "decision": "D66",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "Scope (ii)."
+    },
+    {
+     "decision": "D92, 15.229 (51)",
+     "date": "2026-12-01",
+     "by": "Alistair",
+     "reason": "NGC 4631 X8 added to KNOWN_PAIRS: unresolved from X-2 in XMM."
+    },
+    {
+     "decision": "D74, 15.229 (40)",
+     "date": "2026-11-30",
+     "by": "overseer",
+     "reason": "A selected target's count check uses the fitted S >= 1000."
+    }
+   ],
+   "tests": [
+    {
+     "name": "test_d63",
+     "what": "selection and fit",
+     "result": "14/0/0 at D74",
+     "outcome": "pass",
+     "section": "15.229 (40)",
+     "on_main": false
+    }
+   ],
+   "open": "none",
+   "code": "new_obs_regions.d63_select",
+   "status": "trial merge"
+  },
+  "02_classifier:TWO": {
+   "title": "No: two-way p_i",
+   "what": "An unselected target keeps its p, aperture and masks exactly.",
+   "why": [
+    {
+     "decision": "D63, 15.229 (34)",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "Everyone else unchanged."
+    }
+   ],
+   "tests": [
+    {
+     "name": "bit-identical",
+     "what": "neighbours_xy absent leaves p unchanged",
+     "result": "bit-for-bit on 0110900201; later pinned on 0804670201",
+     "outcome": "pass",
+     "section": "15.229 (34), (51)",
+     "on_main": false
+    }
+   ],
+   "open": "none",
+   "code": "radial_weighting.build_pulse_arrays_from_events (neighbours_xy empty)",
+   "status": "main"
+  },
+  "02_classifier:JNT": {
+   "title": "Yes: joint EM fit",
+   "what": "Aperture r_ext = max(60\", r_src); masks inside dropped; neighbours within r_ext + 10\" and the pair partner fitted with their own off-axis ELLBETA PSFs, background held at the model's flare-aware B, S and N_j free by EM.",
+   "why": [
+    {
+     "decision": "D63, 15.229 (34)",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "Fit the neighbours instead of masking them."
+    },
+    {
+     "decision": "15.229 (37)",
+     "date": "2026-11-29",
+     "by": "not in the record",
+     "reason": "Every PDF renormalised over the target's exposure grid (1% fix)."
+    }
+   ],
+   "tests": [
+    {
+     "name": "synthetic pair",
+     "what": "8 seeds, 4.9\" pair, neighbour 3x target, zero true shift",
+     "result": "S +2 +/- 14%",
+     "outcome": "pass",
+     "section": "15.229 (37)",
+     "on_main": false
+    },
+    {
+     "name": "test_d63_validation",
+     "what": "suite",
+     "result": "13/0/0",
+     "outcome": "pass",
+     "section": "15.229 (37)",
+     "on_main": false
+    }
+   ],
+   "open": "post_search.py picks the CONFIG entry by ObsID alone and does not check the fit's converged flag (defects reported, not fixed, 15.229 (47)(7)).",
+   "code": "radial_weighting.joint_neighbour_fit (JOINT_MAX_ITER 500, JOINT_TOL 1e-7)",
+   "status": "trial merge"
+  },
+  "02_classifier:BORE": {
+   "title": "Boresight for pair partners",
+   "what": "A KNOWN_PAIRS partner sits at its CSC 2.1 position moved into the epoch's XMM frame by eposcorr boresight tables, where the epoch's correction is reliable; else uncorrected and flagged.",
+   "why": [
+    {
+     "decision": "D70, 15.229 (38)",
+     "date": "2026-11-30",
+     "by": "overseer",
+     "reason": "Replace the free shift with a fixed per-epoch correction from field sources, rule committed before any epoch was processed."
+    },
+    {
+     "decision": "D92",
+     "date": "2026-12-01",
+     "by": "Alistair",
+     "reason": "Same rule applied to NGC 4631."
+    }
+   ],
+   "tests": [
+    {
+     "name": "M82 validation epochs",
+     "what": "eposcorr reliability rule",
+     "result": "1 of 3 reliable (0206080101); 2 no solution",
+     "outcome": "mixed",
+     "section": "15.229 (38)",
+     "on_main": false
+    },
+    {
+     "name": "NGC 4631 epochs",
+     "what": "same rule",
+     "result": "both unreliable, uncorrected and flagged",
+     "outcome": "mixed",
+     "section": "15.229 (51)",
+     "on_main": false
+    }
+   ],
+   "open": "The other 13 M82 production epochs were not processed at (38).",
+   "code": "new_obs_regions.pair_frame; logs/d63/m82_boresight.py",
+   "status": "trial merge"
+  },
+  "02_classifier:SHIFT": {
+   "title": "Free common shift (rejected)",
+   "what": "D69 fitted one free position shift of target and neighbours within +/-3\". D70 dropped it; joint_shift = 0.",
+   "why": [
+    {
+     "decision": "D69, 15.229 (37)",
+     "date": "2026-11-29",
+     "by": "overseer",
+     "reason": "Pointing errors of 1-2\" are a third of the pair separation."
+    },
+    {
+     "decision": "D70, 15.229 (38)",
+     "date": "2026-11-30",
+     "by": "overseer",
+     "reason": "In M82 the shift absorbed unresolved CSC sources near X-2."
+    }
+   ],
+   "tests": [
+    {
+     "name": "synthetic shift recovery",
+     "what": "8 seeds, true 1.5\" shift",
+     "result": "error +0.36 +/- 0.26\" along the axis; a 1% PDF error moved it 0.8\"",
+     "outcome": "mixed",
+     "section": "15.229 (37)",
+     "on_main": false
+    }
+   ],
+   "open": "none",
+   "code": "new_obs_regions.D69_SHIFT_ARCSEC = 0.0",
+   "status": "trial merge"
+  },
+  "02_classifier:D86": {
+   "title": "D86: adopted despite 2 of 5 rules",
+   "what": "D63 adopted for v1.0 though it fails the bright-field and leakage rules of its pre-registered test; controls, nulls and the 5%-worse rule pass.",
+   "why": [
+    {
+     "decision": "D86, 15.229 (47)",
+     "date": "2026-12-01",
+     "by": "Alistair",
+     "reason": "a95 improves in every selected field; M82 leakage falls; the fields where leakage rises have the neighbour inside post_search's 30\" attribution check."
+    }
+   ],
+   "tests": [
+    {
+     "name": "D63 stage-1 validation (job 12481596)",
+     "what": "additive injections, 200 per pair",
+     "result": "bright-field median a95 -3.4% vs required <= -5%; leakage up in 0670950101 and 0884030101; controls exactly 0",
+     "outcome": "mixed",
+     "section": "15.229 (45), (47)",
+     "on_main": false
+    }
+   ],
+   "open": "Recorded deviation from a pre-registered rule.",
+   "code": "d63_validation.py",
+   "status": "trial merge"
+  },
+  "02_classifier:GE": {
+   "title": "x g(E)^beta",
+   "what": "Multiplies by the population energy template from stats/template.npz.",
+   "why": [
+    {
+     "decision": "15.80 part 1",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The survey used p_i alone for no reason; g(E) is the designed statistic."
+    }
+   ],
+   "tests": [
+    {
+     "name": "p vs p g",
+     "what": "Z^2 at known ephemerides, 5 observations",
+     "result": "median 1.200, 5/5 improved",
+     "outcome": "pass",
+     "section": "15.80",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "survey_pipeline.template_weight; pulse_stack",
+   "status": "main"
+  },
+  "02_classifier:W": {
+   "title": "w_i = p_i g(E)^beta",
+   "what": "The weight in the search statistic.",
+   "why": [],
+   "tests": [],
+   "open": "none",
+   "code": "survey_pipeline.template_weight",
+   "status": "main"
+  },
+  "02_classifier:SURV": {
+   "title": "Which beta?",
+   "what": "The exponent on g differs between the blind survey and production/gate.",
+   "why": [
+    {
+     "decision": "15.197",
+     "date": "2026-11-03",
+     "by": "Alistair",
+     "reason": "beta = 0.75 minimises the maximum a50 regret over measured shapes."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "survey_pipeline.TEMPLATE_BETA",
+   "status": "main"
+  },
+  "02_classifier:SY": {
+   "title": "Survey: beta = 0.75",
+   "what": "TEMPLATE_BETA = 0.75, always via template_weight(). The null stays chi^2_2 for any fixed weight and Z^2 ignores w -> c w, so only g's shape matters.",
+   "why": [
+    {
+     "decision": "15.197 (1),(3)",
+     "date": "2026-11-03",
+     "by": "Alistair",
+     "reason": "Max regret 2.27% (median field) and 4.92% (worst P13/M51 epoch) at 0.75, lowest of the three betas; one source of the weights."
+    }
+   ],
+   "tests": [
+    {
+     "name": "test_template_beta",
+     "what": "beta 1 byte-identical; 0.75 = g^0.75; refusals",
+     "result": "8/8",
+     "outcome": "pass",
+     "section": "15.197 (3)",
+     "on_main": true
+    },
+    {
+     "name": "golden prediction",
+     "what": "pre-registered ratio per real input",
+     "result": "fails on 0693760401 (+1.73% vs 1% tolerance); other parts pass",
+     "outcome": "fail",
+     "section": "15.197 (5)",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "survey_pipeline.TEMPLATE_BETA, template_weight",
+   "status": "main"
+  },
+  "02_classifier:SB": {
+   "title": "Gate and production: beta = 1",
+   "what": "The significance gate and production weighted_search stay at beta = 1.",
+   "why": [
+    {
+     "decision": "15.197 (2)",
+     "date": "2026-11-03",
+     "by": "Alistair",
+     "reason": "They serve known-pulsar ephemerides, the template and the lags."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "weighted_search.py; ephemeris_gate.py",
+   "status": "main"
+  },
+  "02_classifier:SN": {
+   "title": "--no-template (control)",
+   "what": "p_i alone, kept as a control; the row records which weights were used.",
+   "why": [
+    {
+     "decision": "15.80 part 1",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Two runs under different weights are not comparable."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "survey_pipeline --no-template",
+   "status": "main"
+  },
+  "02_classifier:LAG": {
+   "title": "psi(E) uses p_i only",
+   "what": "psi is exactly invariant under any positive c(E), so g(E) cannot move a lag; it would set precision, not value.",
+   "why": [
+    {
+     "decision": "14.5",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Dilution correction is exactly zero: R -> cR leaves arg(R) unchanged."
+    }
+   ],
+   "tests": [
+    {
+     "name": "flat and energy-dependent c(E)",
+     "what": "slope change on real data",
+     "result": "0.0000 for flat c, <= 0.010 rad/dec for strong c(E)",
+     "outcome": "pass",
+     "section": "14.5",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "phase_energy_survey.py",
+   "status": "main"
+  }
+ }
+}

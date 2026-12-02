@@ -1,0 +1,115 @@
+%% THE CATALOGUE, PART 2 OF 2: the two search tracks.  Starts from the "-> 06" nodes of
+%% 05_catalogue_front.mmd.  Track A is HENDRICS on unweighted photons; Track B is the
+%% weighted pipeline -- the classifier, then the production weighted search and the
+%% assembled blind survey (summarised here; 04_survey has it in full).  The tracks never exchange numbers.
+%% As on the trial merge c6fd425 (main + d63 + cert13); a label tagged [c6fd425 only] is not yet on main.
+flowchart TB
+    FROM05(["from 05_catalogue_front: pn_clean.fits, the three spectra,<br/>fine exposure map, pipeline_inputs.json"]):::io
+
+    subgraph TA["TRACK A &mdash; HENDRICS, unweighted (preprocess.sh stage 4)"]
+        direction TB
+        A1["WHOLE APERTURE: src_region_events.fits, masks out.<br/>timing_radius is EMPTY in every section, so the 400 px<br/>= 20&quot; circle that &sect;7.11 measured as better for an<br/>unweighted search is NOT applied"]:::step
+        A2["evselect &rarr; timing_events.fits: PI 1000-12000 only<br/>(#XMMEA_EP and PATTERN &le; 4 already applied in pn_clean;<br/>frame-aligned times inherited)"]:::step
+        A3["HENreadevents --ignore-detectors"]:::step
+        A4["HENaccelsearch accel_fmin-accel_fmax,<br/>zmax = 100: binned light curve, Fourier<br/>acceleration search over (f, fdot)"]:::step
+        A5["take the best accel candidate &rarr; accel_frequency,<br/>accel_fdot, accel_power. Below 0.2125 Hz (hen_lowband<br/>= yes, &sect;15.105): on comb-FILLED events, ranked by exact<br/>re-folded Z² / the octave's red-noise scale c"]:::step
+        A6["HENzsearch --fast around it, &plusmn;zsearch_width:<br/>Z²_1, zsearch_nbin = 16 phase bins<br/>(sinc² loss 0.988), mean fdot from accel"]:::step
+        A7["best Z²: f, fdot, EPOCH = event midpoint,<br/>errors, pulsed amplitude or upper limit,<br/>detected = yes / no"]:::step
+        A1 --> A2 --> A3 --> A4 --> A5 --> A6 --> A7
+    end
+    FROM05 -->|"TRACK A"| A1
+
+    subgraph CL["TRACK B, part 1 &mdash; the CLASSIFIER: one weight per photon"]
+        direction TB
+        B1["photons: pn_clean.fits inside the LARGE aperture<br/>about src_xy; masks removed; 0.2-12 keV"]:::step
+        B2["f_src(x,y,E): CCF elliptical King at theta from the<br/>pn OPTICAL AXIS (CCD 4, RAWX 23, RAWY 183, fitted),<br/>major axis TANGENTIAL &sect;15.85; convolved with a 1&quot;<br/>position error; x fine exposure map (chip gaps,<br/>bad pixels, masks); renormalised over the LIVE footprint"]:::step
+        B3["s(E): small-region spectrum, background-<br/>subtracted, rescaled to R_ap by the King EEF.<br/>S, B, live area: from BACKSCAL"]:::step
+        B4["b(E): background spectrum shape (with USE_TIME<br/>on, p uses the quiet and flare spectra b_q, b_f instead)"]:::step
+        FL1["FLARE TIMING: 10-12 keV over the WHOLE<br/>field, 60 live-time-aware bins (bins under 30%<br/>live are left out of the quiet-baseline fit)"]:::step
+        FL2["iterative Poisson sigma-clip &rarr; quiet<br/>baseline mu; bins > mu + 4 sigma = FLARE;<br/>psi(t) = excess over mu, live-time mean 1"]:::step
+        FL3["background events in EVERY bkg circle minus<br/>masks &sect;15.86, split by those flare bins:<br/>quiet spectrum b_q(E); flare spectrum<br/>b_f(E) = flare - quiet x live ratio"]:::step
+        FL4["B_q, B_f from BACKSCAL, rescaled so<br/>B_q + B_f = the spectra's B"]:::step
+        FL1 --> FL2 --> FL3 --> FL4
+        P1["p_i = S f_src s(E) / [ S f_src s(E)<br/>+ f_bkg ( B_q b_q(E) + B_f b_f(E) psi(t) ) ]"]:::out
+        B2 --> P1
+        B3 --> P1
+        B4 --> P1
+        FL4 --> P1
+        PJ{{"D63 joint fit? [c6fd425 only] joint_nbrs_xy set<br/>(neighbour within 30&quot; at &ge; 0.1&times;, or KNOWN_PAIRS)"}}:::gate
+        PJY["EM fit of target + neighbours (each its own CCF<br/>ELLBETA PSF at its own theta, the target's s(E))<br/>+ the fixed flare-aware background: p_i = p_target"]:::dec
+        P1 --> PJ
+        PJ -->|"yes"| PJY
+        P2["w_i = p_i &middot; g(E_i)^β: population template,<br/>stats/template.npz &mdash; only its SHAPE acts,<br/>Z² is invariant under w &rarr; c w. β = 0.75 in the<br/>survey, β = 1 in weighted_search and the gate &sect;15.197"]:::out
+        PJ -->|"no: two-way"| P2
+        PJY --> P2
+        B1 --> B2
+    end
+    TBIN["TRACK B inputs"]:::io
+    FROM05 -->|"TRACK B"| TBIN
+    TBIN --> B1
+    TBIN --> B3
+    TBIN --> B4
+    TBIN --> FL1
+
+    subgraph WS["TRACK B, part 2 &mdash; weighted_search.py (production)"]
+        direction TB
+        W1["chirp-demodulated FFT sweep on w over<br/>wsearch fmin-fmax, fdot grid"]:::step
+        W2["fold-ZOOM the top 8 candidates by direct<br/>fold (8, not 1: on 0824320601 the pulsar<br/>ranks 6th) &rarr; best (f, fdot, epoch)"]:::step
+        W3["blind noise floor + trials &rarr; p_global<br/>(check mc_limited; use log10 p_chi2)"]:::step
+        W1 --> W2 --> W3
+    end
+    P2 -->|"β = 1"| W1
+
+    SUMM[("signal_summary.csv  ONE ROW:<br/>HENDRICS f, fdot, epoch, z2, detected<br/>+ ten w_* columns (reporting only)")]:::file
+    A7 --> SUMM
+    W3 --> SUMM
+
+    subgraph SV["TRACK B, part 3 &mdash; the BLIND SURVEY (survey_pipeline.py; full detail in 04_survey)"]
+        direction TB
+        SL{{"survey_list: a95_template_ref &lt; 0.25 &sect;15.226, then QA;<br/>at run start the B7 hash gate checks the certificate<br/>(require_validated_thresholds) [c6fd425 only]"}}:::gate
+        S0["search_config(T) (17 ks switch), published orbit<br/>demodulated with its GTIs, source CCD GTI,<br/>frame-Nyquist cap, cost guard, octaves, red-noise<br/>profile c, gap-only comb fill below 0.2125 Hz"]:::step
+        SL --> S0
+    end
+    P2 -->|"β = 0.75"| SL
+
+    subgraph AR["the ARMS, per octave, each at its OWN threshold"]
+        direction LR
+        AC["COHERENT Z₁ and Z₃<br/>z_n_fft_harmonic, Z₃ at<br/>MATCHED (kf, k fdot)"]:::step
+        AS["STACK-SLIDE M = ceil(T/30 ks) = 2-4,<br/>judged on the sum of maxima;<br/>T &gt; 120 ks: (d)'s 120 ks WINDOW<br/>(first or last, larger Σp²) at M = 4"]:::step
+        AO["ORBIT ARM to 1.7 Hz on the FROZEN<br/>16 ks bank at every span (D100), P_orb 0.05-0.7 d, with ν̇;<br/>LONG-PERIOD part at 57.5-80 ks,<br/>0.2125-0.85 Hz"]:::step
+    end
+    S0 --> AC
+    S0 --> AS
+    S0 --> AO
+
+    TH{{"THRESHOLDS, α = 0.01 per observation: RF tail model<br/>&sect;15.108; R0 + 1.4 where the stack is judged, R1 + 1.1<br/>elsewhere, R1W above 120 ks; Z₁/Z₃ = max(transfer,<br/>direct 136 ks) at 120-136 ks [c6fd425 only];<br/>orbit and long part: measured null thresholds"}}:::gate
+    AC --> TH
+    AS --> TH
+    AO --> TH
+    THX["the stacked threshold from a Monte Carlo that<br/>could not reach its 1e-8 tail and omitted the<br/>per-segment fdot cells: half of 40 noise realisations<br/>crossed it at 0.425-0.85 Hz and all 16 at 3.4-6.8 Hz<br/>(&sect;15.87); replaced by the RF model &sect;15.108"]:::rej
+    TH -.-> THX
+
+    RF["REFINE the top N_REFINE = 20 per octave per arm<br/>by DIRECT FOLD, exact phases, nharm of the arm"]:::step
+    TH --> RF
+    VD{{"red-noise USABILITY below 1 Hz (&sect;15.46: red noise lives low;<br/>no measurement behind 1 Hz itself; one-sided KS excess<br/>over max(c,1)&middot;chi²_2 &sect;15.232); any arm over its<br/>OWN octave's threshold in a usable octave?"}}:::gate
+    RF --> VD
+    SJ[("per-task JSON &rarr; survey_pipeline --collect<br/>&rarr; survey_summary.csv (never a shared CSV<br/>from an array &sect;15.69); rule tags, certificate")]:::file
+    VD --> SJ
+    PS["AFTER THE SEARCH: artefact battery rev3 (a)-(k),<br/>flags only until #27 signs; post_search.py attribution<br/>for D63 targets (TARGET / NEIGHBOUR / BLENDED at 2&times;)<br/>[c6fd425 only], refuses without --policy-passed"]:::step
+    SJ --> PS
+    DEC(["DECISION LAYER: DETECTION_POLICY_v1 DRAFT REV. 3,<br/>NOT SIGNED &mdash; BLINDED: no survey candidate<br/>is read until it is signed"]):::stop
+    PS --> DEC
+    SENS["SENSITIVITY &sect;15.207: survey_sensitivity.py injects<br/>into the REAL photons on the survey's own time axis;<br/>default --method calib (one-point calibration, &sect;15.125 (5);<br/>bisect is an option) &rarr; a_min per octave; an observation<br/>with no detection becomes an upper limit"]:::step
+    SJ -.-> SENS
+    NEXT(["production row only: &rarr; 03_gates: check_ephemeris, wcandidates, Z2_BAND_MIN;<br/>&rarr; 01: ephemeris_triple, stages A/B/C, psi(E)"]):::out
+    SUMM --> NEXT
+
+    classDef step fill:#eaf2fb,stroke:#3a6ea5,stroke-width:1.5px,color:#13293d
+    classDef gate fill:#fdf1dc,stroke:#9a5b00,stroke-width:1.8px,color:#4a2c00
+    classDef file fill:#e9f5ee,stroke:#1d6b45,stroke-width:1.5px,color:#0d3b26
+    classDef io fill:#f2eefa,stroke:#5b3a9a,stroke-width:1.5px,color:#2b1a4a
+    classDef dec fill:#e4f2ea,stroke:#1d6b45,stroke-width:1.5px,color:#0d3b26
+    classDef rej fill:#fbe7e8,stroke:#a32b36,stroke-width:1.5px,color:#5a1218
+    classDef out fill:#fff6e5,stroke:#9a5b00,stroke-width:2px,color:#4a2c00
+    classDef meas fill:#eef1f4,stroke:#56636f,stroke-width:1.4px,color:#263038
+    classDef stop fill:#fbe7e8,stroke:#a32b36,stroke-width:2px,color:#5a1218

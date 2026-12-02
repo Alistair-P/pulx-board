@@ -1,0 +1,53 @@
+%% The gates.  Three checks answer DIFFERENT questions and can disagree;
+%% then a chain of five decides what reaches the lag analysis.
+flowchart TD
+    CAND[/"a candidate frequency from PRODUCTION<br/>(HENDRICS or weighted_search) or a target ephemeris"/]:::io
+    SURVD["NOT the blind survey's decision: a survey candidate<br/>is judged by docs/DETECTION_POLICY_v1.md (DRAFT REV. 3,<br/>NOT SIGNED), the artefact battery rev3 and post_search<br/>attribution &mdash; chart 04. These three checks predate it"]:::meas
+    CAND -.-> SURVD
+
+    subgraph THREE["Is the signal real?  Three checks, three questions"]
+        direction LR
+        CE{{"check_ephemeris<br/>is the FREQUENCY plausible<br/>for this source?"}}:::gate
+        WC{{"wcandidates<br/>is the PEAK significant,<br/>against this observation's<br/>own blind noise floor?"}}:::gate
+        ZB{{"Z2_BAND_MIN = 25<br/>does the FOLD produce<br/>a pulse?"}}:::gate
+    end
+    CAND --> CE
+    CAND --> WC
+    CAND --> ZB
+
+    EX["0804670201: all three fire differently<br/>and all three are RIGHT.<br/>Right frequency (0.83&times; the source's max fdot),<br/>not significant blind (2.51&sigma;),<br/>no pulse in the fold (Z&sup2;_band = 3.4)"]:::meas
+    CE -.-> EX
+    WC -.-> EX
+    ZB -.-> EX
+
+    BT{{"blind or TARGETED?"}}:::gate
+    WC --> BT
+    BT -->|"blind: ~10⁵-10⁷ cells"| BB["2.51&sigma; on 0804670201"]:::dec
+    BT -->|"targeted: ~10-10&sup3; cells"| TT["5.01&sigma; &mdash; but the window must be<br/>fixed IN ADVANCE from independent data,<br/>which is why check_ephemeris builds it<br/>from the OTHER epochs"]:::dec
+
+    subgraph CHAIN["What reaches the lag analysis &mdash; all seven, in order"]
+        direction TB
+        G1["1. usable status and frequency"]:::step
+        G2["2. products on disk"]:::step
+        G3["3. not in EXCLUDE<br/>(TEMPLATE_EXCLUDE is a DIFFERENT list:<br/>'should not define g(E)' vs 'not what<br/>it claims to be')"]:::step
+        GG["4. admitted by the significance GATE<br/>(gate.json, &sect;15.91; KAPPA 17, α 1e-3)"]:::step
+        G4["5. not auto-excluded by Z2_BAND_MIN<br/>&mdash; automatic, so never hand-list<br/>an observation for being faint"]:::step
+        G5["6. stage-A npz exists, non-zero weight"]:::step
+        G6{{"7. &ge;3 energy bins with Z&sup2;_bin &gt; 10<br/>THE OPERATIVE GATE"}}:::gate
+        G1 --> G2 --> G3 --> GG --> G4 --> G5 --> G6
+    end
+    ZB --> G1
+
+    G6 -->|"pass"| INCL(["&psi;(E) measured for this observation"]):::out
+    G6 -->|"fail"| EXCL(["EXCLUDED &mdash; statistics-limited.<br/>Under 3 bins cannot fit a slope at all, let<br/>alone test the curvature &mdash; and &psi;(E) IS curved,<br/>so a 2-bin 'slope' would be a straight line<br/>through a bend"]):::rej
+
+    WARN["Z2_BAND_MIN is a FULL-BAND gate, and for a<br/>contaminated source it measures the wrong thing:<br/>M82 X-2's three real detections are 18-25 over<br/>0.2-12 keV but 33-54 above 3 keV, so the gate<br/>excludes them while passing a known null"]:::meas
+    ZB -.-> WARN
+
+    classDef step fill:#eaf2fb,stroke:#3a6ea5,stroke-width:1.5px,color:#13293d
+    classDef gate fill:#fdf1dc,stroke:#9a5b00,stroke-width:1.8px,color:#4a2c00
+    classDef io fill:#f2eefa,stroke:#5b3a9a,stroke-width:1.5px,color:#2b1a4a
+    classDef dec fill:#e4f2ea,stroke:#1d6b45,stroke-width:1.5px,color:#0d3b26
+    classDef rej fill:#fbe7e8,stroke:#a32b36,stroke-width:1.5px,color:#5a1218
+    classDef out fill:#fff6e5,stroke:#9a5b00,stroke-width:2px,color:#4a2c00
+    classDef meas fill:#eef1f4,stroke:#56636f,stroke-width:1.4px,color:#263038

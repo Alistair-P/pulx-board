@@ -1,0 +1,1128 @@
+{
+ "chart": {
+  "id": "06_catalogue_search_technical",
+  "title": "The catalogue, part 2: the two search tracks (technical)",
+  "kind": "technical",
+  "file": "flowcharts/06_catalogue_search_technical.mmd",
+  "summary": "Track A runs HENDRICS on unweighted photons and writes the production row. Track B builds a source probability for every photon, then runs the production weighted search and the blind survey. The tracks never exchange numbers.",
+  "key_facts": [
+   {
+    "fact": "timing_radius is empty for every section at c6fd425, so HENDRICS searches the whole aperture.",
+    "source": "params.conf; summary 15.229 (c) item 4"
+   },
+   {
+    "fact": "beta = 0.75 in the survey; the gate and weighted_search stay at beta = 1.",
+    "source": "summary 15.197"
+   },
+   {
+    "fact": "Thresholds allow 1% false alarms per observation; the orbit arm gets 5% of that.",
+    "source": "octave_thresholds ALPHA_TOTAL, ORBIT_SHARE; summary 15.89"
+   },
+   {
+    "fact": "The top 20 candidates per octave per arm are refined by exact folds.",
+    "source": "survey_pipeline N_REFINE; summary 15.88"
+   },
+   {
+    "fact": "Above 120 ks the stacked arm uses the first or last 120 ks, whichever has the larger sum p^2, at M = 4.",
+    "source": "survey_pipeline.stacked_window; summary 15.236"
+   },
+   {
+    "fact": "An octave is unusable only on a one-sided excess over max(c, 1) chi^2_2, tested below 1 Hz.",
+    "source": "red_noise_floor; summary 15.232"
+   }
+  ],
+  "rejected_paths": [
+   {
+    "node": "THX",
+    "path": "Monte Carlo stacked threshold",
+    "reason": "Could not reach its tail and omitted fdot cells; pure noise crossed it (15.87); replaced by the RF model (15.108)."
+   },
+   {
+    "node": "FL2",
+    "path": "FLARE_MODEL = phi (one hard-band boost on the whole background)",
+    "reason": "Biased when the flare spectrum is harder than the quiet background."
+   },
+   {
+    "node": "B2",
+    "path": "Radial ellipse / theta from the pointing",
+    "reason": "Wrong twice (15.54); a radial ellipse is worse than ignoring theta (15.85)."
+   },
+   {
+    "node": "RF",
+    "path": "Refine the top 8 across the band",
+    "reason": "Whole octaves could get no refined candidate (15.88)."
+   },
+   {
+    "node": "VD",
+    "path": "Two-sided KS of z/c",
+    "reason": "Could condemn an octave quieter than chi^2_2 (15.232)."
+   },
+   {
+    "node": "SJ",
+    "path": "Array tasks appending to one CSV",
+    "reason": "No lock; rows corrupt silently (15.69)."
+   },
+   {
+    "node": "AS",
+    "path": "Full-span stacked arm at M = 5",
+    "reason": "RF model FAILED validation at 136 ks; replaced by the 120 ks window (15.236)."
+   }
+  ]
+ },
+ "nodes": {
+  "06_catalogue_search_technical:FROM05": {
+   "title": "Products from part 1",
+   "what": "The cleaned, barycentred, frame-aligned pn event list, the source and background spectra, the fine exposure map and pipeline_inputs.json (regions, centre, masks, CCF, cuts).",
+   "why": [],
+   "tests": [],
+   "open": "none",
+   "code": "preprocess.sh stages 1-3",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:A1": {
+   "title": "Tight HENDRICS circle (timing_radius)",
+   "what": "If timing_radius is set, preprocess.sh cuts a circle of that radius about the SOURCE centre (read back from pipeline_inputs.json) for the HENDRICS chain only. At c6fd425 it is empty in every section, so HENDRICS searches the whole aperture list.",
+   "why": [
+    {
+     "decision": "summary 7.11 (timing_radius)",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "For an UNWEIGHTED search the 60-70\" weighting aperture is pure added background; a 400 px (20\") circle on the source was measured on known-pulsar observations to raise Z^2 and to remove diffuse red noise from the top of the candidate list."
+    },
+    {
+     "decision": "summary 15.229 (c) item 4",
+     "date": "not in the record",
+     "by": "a session",
+     "reason": "Records from the code that timing_radius is EMPTY in params.conf for every section, so HENDRICS and the weighted search both take the whole aperture list; the 20\" circle drawn on review PNGs is a drawing constant applied by no search."
+    }
+   ],
+   "tests": [
+    {
+     "name": "7.11 radius comparison",
+     "what": "Peak unweighted Z^2 at a published ephemeris versus extraction radius, ten NGC 5907 ULX-1 observations, everything else fixed",
+     "result": "Tighter radius better in most observations, gain concentrated in the observations HENDRICS had missed (numbers are real-data folds and are left out here)",
+     "outcome": "pass",
+     "section": "7.11",
+     "on_main": true
+    }
+   ],
+   "open": "timing_radius is empty in [DEFAULT] and in all sections at c6fd425 (and on main), so no 20\" cut is applied; whether to set 400 px is not decided in the record.",
+   "code": "preprocess.sh run_timing (timing_radius)",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:A2": {
+   "title": "Timing event list",
+   "what": "evselect writes timing_events.fits from src_region_events.fits in PI 1000-12000 (timing_emin/emax), plus the optional circle. #XMMEA_EP and PATTERN <= 4 were applied earlier (BASECUTS on pn_clean.fits); the frame-aligned times come with it.",
+   "why": [
+    {
+     "decision": "15.57 frame alignment at file level",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "HENDRICS reads the event file directly and never touches python, so the frame-centre time snap has to be in the file."
+    }
+   ],
+   "tests": [],
+   "open": "The label lists #XMMEA_EP and PATTERN as if this evselect applied them; they come from the earlier cuts.",
+   "code": "preprocess.sh run_timing (evselect)",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:A3": {
+   "title": "HENDRICS event file",
+   "what": "HENreadevents converts timing_events.fits into a HENDRICS .nc event file, ignoring detector ids.",
+   "why": [
+    {
+     "decision": "--ignore-detectors",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "not in the record"
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "preprocess.sh run_timing (HENreadevents)",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:A4": {
+   "title": "Acceleration search",
+   "what": "HENaccelsearch over accel_fmin-accel_fmax (default 0.01-6.8 Hz, narrowed per source where set) with zmax = 100 bins of drift, capped at the frame Nyquist. With hen_lowband = yes ([DEFAULT]) the band below 0.2125 Hz runs on a comb-filled copy of the events.",
+   "why": [
+    {
+     "decision": "15.105 / 15.108 (3) hen_lowband = yes",
+     "date": "2026-10-13",
+     "by": "Alistair",
+     "reason": "stingray fills dead bins with one constant, which removes only ~40% of the pn dropout comb (15.51); below 0.2125 Hz HENaccelsearch runs on a local-rate comb-filled copy and candidates are ranked by exact re-folded Z^2 / max(c, 1)."
+    },
+    {
+     "decision": "15.102 frame-Nyquist cap",
+     "date": "2026-10-12",
+     "by": "Alistair",
+     "reason": "Extended Full Frame aliases above 2.51 Hz."
+    },
+    {
+     "decision": "accel_zmax = 100",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "not in the record"
+    }
+   ],
+   "tests": [
+    {
+     "name": "15.105 validation on a P13 observation",
+     "what": "Does binned HENaccelsearch power rank artefacts above a known pulsar?",
+     "result": "A frame-lattice artefact (15.93) out-ranked the known pulsar on binned power; an exact unbinned fold showed it has no power, so the exact re-fold of the top 200 was added",
+     "outcome": "n/a",
+     "section": "15.105",
+     "on_main": true
+    }
+   ],
+   "open": "The label does not mention the low-band comb fill (adopted).",
+   "code": "preprocess.sh run_timing / hen_lowband_search",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:A5": {
+   "title": "Pick one accel candidate",
+   "what": "One row of the candidate table goes forward: the largest z2_exact_white (exact re-folded Z^2 / max(c, 1)) when hen_lowband is on, which it is by default; otherwise the largest raw power.",
+   "why": [
+    {
+     "decision": "15.105 / 15.108 (3) hen_lowband = yes",
+     "date": "2026-10-13",
+     "by": "Alistair",
+     "reason": "stingray fills dead bins with one constant, which removes only ~40% of the pn dropout comb (15.51); below 0.2125 Hz HENaccelsearch runs on a local-rate comb-filled copy and candidates are ranked by exact re-folded Z^2 / max(c, 1)."
+    }
+   ],
+   "tests": [],
+   "open": "The label says STRONGEST; with hen_lowband = yes the ranking is exact Z^2 / c, not raw power.",
+   "code": "preprocess.sh run_timing (candidate picker)",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:A6": {
+   "title": "Z^2 refinement",
+   "what": "HENzsearch --fast in f(1 +/- 5e-3) around the candidate: Z^2_1 with 16 phase bins and the accel fdot as mean fdot.",
+   "why": [
+    {
+     "decision": "15.82 (1) zsearch_nbin = 16 kept",
+     "date": "not in the record",
+     "by": "a session",
+     "reason": "16 phase bins keep about 0.988 of Z^2 (sinc^2(pi/16) = 0.987); the loss attenuates signal only, so the value stands."
+    }
+   ],
+   "tests": [
+    {
+     "name": "15.82 (1) phase-binning sweep",
+     "what": "Binned versus exact Z^2 at nbin 8-256, survey weights",
+     "result": "The median ratio tracks sinc^2(pi/nbin) to better than 1%; nbin 16 loses 1.2% of Z^2",
+     "outcome": "pass",
+     "section": "15.82 (1)",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "preprocess.sh run_timing (HENzsearch)",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:A7": {
+   "title": "HENDRICS result",
+   "what": "The best Z^2 row gives f, fdot, errors, the epoch (event-list midpoint), pulsed amplitude or its upper limit, and detected = yes when HENDRICS returns a finite pulsed amplitude.",
+   "why": [
+    {
+     "decision": "7.17 epoch with every (f, fdot)",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "An ephemeris is a triple from one search; without the epoch fdot cannot be folded and the two searches could be mixed."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "preprocess.sh run_timing + summary_append",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:TBIN": {
+   "title": "Track B inputs",
+   "what": "The same products, read by the python half through pipeline_inputs.json and signal_summary.csv.",
+   "why": [],
+   "tests": [],
+   "open": "none",
+   "code": "pipeline_config.build_config",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:B1": {
+   "title": "Photons in the large aperture",
+   "what": "pn_clean.fits events inside the 60-70\" weighting aperture about src_xy, mask circles removed, 0.2-12 keV, XMMEA_EP flag selection.",
+   "why": [
+    {
+     "decision": "wide aperture (params.conf, CLAUDE.md)",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "p_i separates the PSF wings from the background, so a wide aperture costs nothing for the weighted analysis."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "inject_recover.load_observation / radial_weighting.load_aperture_events",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:B2": {
+   "title": "Source spatial model f_src",
+   "what": "The CCF elliptical King PSF at the source's angle from the pn optical axis (fitted per observation), major axis tangential, convolved with a 1\" position error, times the fine exposure map, renormalised over the live footprint (USE_XY).",
+   "why": [
+    {
+     "decision": "15.85 USE_OFFAXIS",
+     "date": "not in the record",
+     "by": "a session",
+     "reason": "Survey targets sit near the field edge, where the PSF is broader and elliptical; theta is measured from the pn optical axis and the CCF ellipse is turned TANGENTIAL, since a radial ellipse is worse than ignoring theta."
+    },
+    {
+     "decision": "1\" position error",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "not in the record"
+    }
+   ],
+   "tests": [
+    {
+     "name": "15.85 offaxis_impact (exact efficiency against CCF calibration images)",
+     "what": "Weight efficiency of each PSF model, source fraction 0.05",
+     "result": "At 15': tangential ellipse 0.918, on-axis 0.811, radial ellipse 0.562; at theta <= 6' all >= 0.98",
+     "outcome": "pass",
+     "section": "15.85",
+     "on_main": true
+    },
+    {
+     "name": "15.85 field check on 374 bright serendipitous sources, 73 observations",
+     "what": "Which PSF model fits real source images (2-D Poisson likelihood)",
+     "result": "Major axes sit 79-86 deg from radial beyond 6' (tangential); the CCF images fit slightly better than the ellipse beyond 9'",
+     "outcome": "mixed",
+     "section": "15.85",
+     "on_main": true
+    },
+    {
+     "name": "15.85 optical-axis fit",
+     "what": "Affine RAW -> sky fit of (CCD 4, RAWX 23, RAWY 183) against the direct method, 77 observations",
+     "result": "theta differs by median +0.11\", rms 0.62\", worst 2.0\"",
+     "outcome": "pass",
+     "section": "15.85",
+     "on_main": true
+    },
+    {
+     "name": "tests/test_offaxis.py",
+     "what": "Off-axis geometry and the background-circle union",
+     "result": "registered suite",
+     "outcome": "pass",
+     "section": "15.85, 15.86",
+     "on_main": true
+    }
+   ],
+   "open": "Image-based f_src (better beyond 9') not adopted (15.85).",
+   "code": "radial_weighting.build_fsrc_2d, offaxis_geometry; run_template_pipeline._model_kw",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:B3": {
+   "title": "Source spectrum s(E)",
+   "what": "Shape of the small-region background-subtracted source spectrum, corrected to the aperture radius by the King encircled-energy ratio. S, B and the live area come from the spectra's BACKSCAL.",
+   "why": [],
+   "tests": [],
+   "open": "none",
+   "code": "radial_weighting.compute_spectral_weights, eef_correct_shape, source_background_totals",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:B4": {
+   "title": "Background spectrum b(E)",
+   "what": "Shape of the background spectrum on the PSF energy nodes.",
+   "why": [],
+   "tests": [],
+   "open": "With USE_TIME on (default) the time-dependent p_i uses the quiet and flare spectra b_q, b_f; the static b(E) enters only the static model.",
+   "code": "radial_weighting.bkg_spectral_shape",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:FL1": {
+   "title": "Flare monitor light curve",
+   "what": "10-12 keV events over the whole field, 60 time bins, each CCD's counts over its own GTI live time. In the two-component model a bin under 30% live is left out of the baseline and treated as quiet.",
+   "why": [
+    {
+     "decision": "15.85 FLARE_MONITOR = fullfield",
+     "date": "not in the record",
+     "by": "a session",
+     "reason": "The 10-12 keV full-field curve tracks the in-band background where a flare exists and has 20-40x the counts per bin of the background region; the two monitors were equivalent on known pulsars, so full field stays default."
+    },
+    {
+     "decision": "15.82 (2) MONITOR_TBINS = 60",
+     "date": "not in the record",
+     "by": "a session",
+     "reason": "Results are insensitive to the bin count from 10 to 400 bins."
+    },
+    {
+     "decision": "15.194 per-CCD live time",
+     "date": "2026-11-03",
+     "by": "Alistair",
+     "reason": "Each CCD's counts are divided by that CCD's own GTI live time (option A, user-approved)."
+    }
+   ],
+   "tests": [
+    {
+     "name": "15.82 (2) MONITOR_TBINS sweep",
+     "what": "Z^2 at known ephemerides with p_i rebuilt at 10-400 time bins",
+     "result": "Median within +/-0.07% over a 40x range, no trend",
+     "outcome": "pass",
+     "section": "15.82 (2)",
+     "on_main": true
+    }
+   ],
+   "open": "The label's 'held at the mean' is the rule of the single-boost (phi) path; in two_component such a bin gets psi = 0.",
+   "code": "radial_weighting.background_flare_decomposition; run_template_pipeline MONITOR_*",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:FL2": {
+   "title": "Quiet baseline and flare bins",
+   "what": "Iterative Poisson sigma-clip (3 sigma) gives the quiet rate mu; bins above mu + 4 sigma are flare bins. psi(t) is the excess over mu in flare bins, normalised to live-time mean 1.",
+   "why": [
+    {
+     "decision": "FLARE_MODEL = two_component",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "A single hard-band boost on the whole background over-suppresses flare-time photons whenever the flare spectrum is harder than the quiet background, the usual soft-proton case; the flare gets its own spectrum b_f(E) and the hard band sets only its time profile."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "radial_weighting.background_flare_decomposition",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:FL3": {
+   "title": "Quiet and flare spectra",
+   "what": "Background events in every background circle minus masks are split by the flare bins: b_q(E) from quiet time, b_f(E) = flare minus quiet x live-time ratio, clipped.",
+   "why": [
+    {
+     "decision": "15.86 every background circle",
+     "date": "not in the record",
+     "by": "a session",
+     "reason": "SAS records only the FIRST circle of a multi-circle background in bkg_spec.fits, so the quiet/flare split used about half the background photons; the circles now travel in pipeline_inputs.json (bkg_circles_xy)."
+    }
+   ],
+   "tests": [
+    {
+     "name": "15.86 backfill check",
+     "what": "params.conf's first circle equals the circle SAS recorded, before writing bkg_circles_xy",
+     "result": "77 of 77 passed",
+     "outcome": "pass",
+     "section": "15.86",
+     "on_main": true
+    },
+    {
+     "name": "tests/test_offaxis.py (15.86 case)",
+     "what": "B_q equals the first circle's count before the fix and the union's after",
+     "result": "registered suite",
+     "outcome": "pass",
+     "section": "15.86",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "radial_weighting.background_flare_decomposition",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:FL4": {
+   "title": "Quiet and flare totals",
+   "what": "B_q and B_f are scaled by BACKSCAL from the same split, then rescaled together so B_q + B_f equals the spectra's B.",
+   "why": [
+    {
+     "decision": "closure",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Keeps the sum of p anchored to the spectra; only the ratio and the shapes come from the split counts (15.86)."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "radial_weighting.background_flare_decomposition",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:P1": {
+   "title": "Source probability p_i",
+   "what": "p_i = S f_src s / [S f_src s + f_bkg (B_q b_q + B_f b_f psi(t))] for each photon from its position, energy and time.",
+   "why": [
+    {
+     "decision": "FLARE_MODEL = two_component",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "A single hard-band boost on the whole background over-suppresses flare-time photons whenever the flare spectrum is harder than the quiet background, the usual soft-proton case; the flare gets its own spectrum b_f(E) and the hard band sets only its time profile."
+    },
+    {
+     "decision": "USE_TIME = True",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "A photon arriving during a flare is worth less; the total B is preserved."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "radial_weighting.build_model_from_events (P_of_xy_E_t)",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:PJ": {
+   "title": "D63 joint-fit gate",
+   "what": "If the section has joint_nbrs_xy (a neighbour within 30\" at >= 0.1x the counts, or a KNOWN_PAIRS entry), p_i comes from the joint fit; otherwise the two-way p_i is used.",
+   "why": [
+    {
+     "decision": "D63",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "A target with a catalogued neighbour gets a three-way probability from a joint fit of target, neighbours and background, like emldetect's multi-source fit."
+    },
+    {
+     "decision": "D63 selection (new_obs_regions.d63_select)",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "eboxdetect neighbour within 30\" with counts >= 0.1x the target, or a KNOWN_PAIRS entry (M82 X-2 with M82 X-1; NGC 4631 X8 with NGC 4631 X-2, D92)."
+    },
+    {
+     "decision": "D74, 15.229 (40)",
+     "date": "2026-11-30",
+     "by": "overseer",
+     "reason": "The D63 target is gated on a fitted S >= 1000."
+    },
+    {
+     "decision": "D70 (D69 shift dropped)",
+     "date": "not in the record",
+     "by": "overseer",
+     "reason": "joint_shift is 0: the common astrometric shift is not used."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "new_obs_regions.d63_select; run_template_pipeline._model_kw (joint_nbrs_xy)",
+   "status": "trial merge"
+  },
+  "06_catalogue_search_technical:PJY": {
+   "title": "Joint target + neighbour fit",
+   "what": "EM fit of free target and neighbour amplitudes, each source with its own CCF ELLBETA PSF at its own theta and the target's s(E), plus the fixed flare-aware background; p_i is the target's share. JOINT_MAX_ITER 500, JOINT_TOL 1e-7.",
+   "why": [
+    {
+     "decision": "D63",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "A target with a catalogued neighbour gets a three-way probability from a joint fit of target, neighbours and background, like emldetect's multi-source fit."
+    },
+    {
+     "decision": "D63 selection (new_obs_regions.d63_select)",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "eboxdetect neighbour within 30\" with counts >= 0.1x the target, or a KNOWN_PAIRS entry (M82 X-2 with M82 X-1; NGC 4631 X8 with NGC 4631 X-2, D92)."
+    },
+    {
+     "decision": "D74, 15.229 (40)",
+     "date": "2026-11-30",
+     "by": "overseer",
+     "reason": "The D63 target is gated on a fitted S >= 1000."
+    },
+    {
+     "decision": "D70 (D69 shift dropped)",
+     "date": "not in the record",
+     "by": "overseer",
+     "reason": "joint_shift is 0: the common astrometric shift is not used."
+    }
+   ],
+   "tests": [
+    {
+     "name": "tests/test_d63.py",
+     "what": "Synthetic field (CCF King PSF; target 2,000 + neighbour 6,000 at 15\" + background 3,000); bit-identity without neighbours; selection rule edges; attribution refusal",
+     "result": "11/0/0 at stage 2 (S and N recovered within 6% and 4%); 25/0/0 later",
+     "outcome": "pass",
+     "section": "15.229 (34)(e), 15.229 (later items)",
+     "on_main": false
+    },
+    {
+     "name": "D63 validation by additive injection (d63_validation.py)",
+     "what": "Five pre-registered rules: controls within +/-2% in a95; bright-field median a95 better by >= 5%; no target >5% worse; leakage falls in every neighbour field; nulls",
+     "result": "a95 better in all 5 selected fields, but bright-field median -3.4% (required <= -5%): FAIL; leakage rose in two fields: FAIL; controls, none-worse and nulls PASS. Adopted anyway by D86 (Alistair, 2026-12-01)",
+     "outcome": "mixed",
+     "section": "15.229 (45), (47)",
+     "on_main": false
+    }
+   ],
+   "open": "ATTRIB_RATIO and the leakage rise in two fields are carried to post_search (15.229 (47)).",
+   "code": "radial_weighting.joint_neighbour_fit",
+   "status": "trial merge"
+  },
+  "06_catalogue_search_technical:P2": {
+   "title": "Photon weight",
+   "what": "w_i = p_i g(E_i)^beta with g the population template in stats/template.npz. beta = 0.75 in the survey (template_weight); beta = 1 in weighted_search.py and the gate.",
+   "why": [
+    {
+     "decision": "15.197 beta = 0.75 (B1b)",
+     "date": "2026-11-03",
+     "by": "Alistair",
+     "reason": "beta = 0.75 minimises the maximum a50 regret over the measured pulse shapes (median field 2.27% vs 5.35% at beta 1 and 3.41% at beta 0.5)."
+    },
+    {
+     "decision": "15.197 (2) gate stays at beta = 1",
+     "date": "2026-11-03",
+     "by": "Alistair",
+     "reason": "The gate serves known-pulsar ephemerides, the template and the lags, not the survey; weighted_search.py is not patched."
+    },
+    {
+     "decision": "15.199 template kept",
+     "date": "2026-11-03",
+     "by": "Alistair",
+     "reason": "stats/template.npz is kept unless theta0 or tau0 moves by more than 0.5 sigma; Z^2 is invariant under w -> c w, so only g's shape acts."
+    }
+   ],
+   "tests": [
+    {
+     "name": "tests/test_template_beta.py",
+     "what": "beta 1 weights byte-identical; 0.75 = g^0.75; refusals; every survey site uses template_weight",
+     "result": "8/8",
+     "outcome": "pass",
+     "section": "15.197 (3)",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "survey_pipeline.template_weight (TEMPLATE_BETA); weighted_search.build_weights",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:W1": {
+   "title": "Weighted FFT sweep",
+   "what": "A blind chirp-demodulated FFT sweep of w over wsearch_fmin-fmax (default the accel band) and an fdot grid, returning a ranked candidate list well below any threshold.",
+   "why": [
+    {
+     "decision": "15.108 (1) A3w sweep",
+     "date": "2026-10-13",
+     "by": "Alistair",
+     "reason": "The faster FFT sweep level was adopted after it matched the reference sweep and the golden set."
+    }
+   ],
+   "tests": [
+    {
+     "name": "15.108 (1) A3w checks",
+     "what": "Sweep against the reference sweep and the golden set",
+     "result": "Spectrum matches the reference to 3.3e-15 relative; test_zn_search 45/45; golden 19/19",
+     "outcome": "pass",
+     "section": "15.108 (1)",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "weighted_search.blind_then_zoom (zn_search.z_n_fft_search)",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:W2": {
+   "title": "Fold-zoom the top 8",
+   "what": "Each of the top 8 sweep candidates is zoomed by an exact direct fold; the best gives (f, fdot, epoch).",
+   "why": [
+    {
+     "decision": "7.10 the list, not the ranking",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The real pulsation is not always the top sweep candidate (6th on 0824320601), so 8 are zoomed."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "weighted_search.blind_then_zoom (wsearch_ncand 8)",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:W3": {
+   "title": "Blind significance",
+   "what": "The zoom is charged the full blind trials count; p_global from search_pvalue, using the chi^2 value when the Monte Carlo cannot resolve it (mc_limited).",
+   "why": [
+    {
+     "decision": "15.217 (12) seeded MC, advisory p",
+     "date": "2026-11-10",
+     "by": "Alistair",
+     "reason": "A reported p must reproduce (crc32 seed); significance for the survey comes from the octave thresholds, this p is advisory."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "weighted_search.main (ps.search_pvalue, mc_seed)",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:SUMM": {
+   "title": "signal_summary.csv row",
+   "what": "One row per target: the HENDRICS f, fdot, epoch, Z^2 and detected flag, plus the weighted search's w_* columns, which report only.",
+   "why": [
+    {
+     "decision": "w_* report only (CLAUDE.md)",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "frequency_hz and everything downstream come from HENDRICS; promoting a weighted candidate is a hand decision via OVERRIDES."
+    }
+   ],
+   "tests": [],
+   "open": "The header has ten w_* columns (incl. w_status and w_epoch_mjd), not nine.",
+   "code": "preprocess.sh summary_append",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:SL": {
+   "title": "Survey list and certificate gate",
+   "what": "survey_list marks every section IN, OUT or PENDING: a95_template_ref < 0.25, then QA. A run for results also checks the stamped certificate's hashes (B7).",
+   "why": [
+    {
+     "decision": "15.226 inclusion cut a95_template_ref < 0.25",
+     "date": "2026-11-10",
+     "by": "Alistair",
+     "reason": "The survey list is cut on a95, the amplitude detected 95% of the time, computed with exactly a50's machinery; it replaced a50 <= 0.4."
+    },
+    {
+     "decision": "P31 QA thresholds",
+     "date": "2026-10-26",
+     "by": "Alistair",
+     "reason": "Observations failing QA are OUT, with the reason."
+    },
+    {
+     "decision": "15.234 B7 hash gate",
+     "date": "2026-11-25",
+     "by": "Alistair",
+     "reason": "A run for results refuses unless the stamped certificate's module and input hashes match; the 19 Oct stamp was retired."
+    }
+   ],
+   "tests": [
+    {
+     "name": "15.226 (12) a95 validation by injection",
+     "what": "200 injections at a95 in each of 10 observations",
+     "result": "Pooled 1886/2000 = 0.943 (95% interval 0.932-0.953, contains 0.95); no observation rejected",
+     "outcome": "pass",
+     "section": "15.226 (12)",
+     "on_main": true
+    },
+    {
+     "name": "tests/test_certificate.py",
+     "what": "Required inputs and modules, refusals of a stale or unsigned certificate",
+     "result": "9 passed / 2 skipped (the 2 wait for the stamped file)",
+     "outcome": "pass",
+     "section": "15.234",
+     "on_main": false
+    }
+   ],
+   "open": "The list rule is on main; the hash gate is c6fd425 only and sits in require_validated_thresholds at run start, not in survey_list. v1.0 certificate not yet stamped.",
+   "code": "survey_pipeline.survey_list, require_validated_thresholds",
+   "status": "trial merge"
+  },
+  "06_catalogue_search_technical:S0": {
+   "title": "Per-observation preamble",
+   "what": "search_config(T) picks the configuration (17 ks switch); a published orbit is demodulated with its GTIs; the source CCD's GTI, the frame-Nyquist cap, the cost guard, the octaves, the red-noise profile c and the gap-only comb fill below 0.2125 Hz are set up.",
+   "why": [
+    {
+     "decision": "15.204 P11 search configuration by span",
+     "date": "2026-11-04",
+     "by": "Alistair",
+     "reason": "One configuration per observation, switched by span; never mix configurations across arms."
+    },
+    {
+     "decision": "15.209 switch at FLOOR_T_MIN = 17 ks",
+     "date": "2026-11-06",
+     "by": "not in the record",
+     "reason": "Below 17 ks the search starts at 0.01 Hz with the floor off."
+    },
+    {
+     "decision": "15.214 (21)-(28) floor model rf_model_torque_z1common.json",
+     "date": "2026-11-09",
+     "by": "Alistair",
+     "reason": "Route (a), a common Z1 factor, pre-registered as the third look; CONFIG_MODEL['floor'] moved from rf_model_torque20.json."
+    },
+    {
+     "decision": "15.206 demodulated GTIs",
+     "date": "2026-11-04",
+     "by": "a session",
+     "reason": "Demodulated events had been paired with raw-axis GTIs for published-orbit sources."
+    },
+    {
+     "decision": "15.102 frame-Nyquist cap",
+     "date": "2026-10-12",
+     "by": "Alistair",
+     "reason": "Extended Full Frame aliases above 2.51 Hz."
+    },
+    {
+     "decision": "15.201 scale floored at 1",
+     "date": "2026-11-03",
+     "by": "Alistair",
+     "reason": "A measured c below 1 must never LOWER a threshold."
+    }
+   ],
+   "tests": [],
+   "open": "CLAUDE.md still names rf_model_torque20.json; the code uses rf_model_torque_z1common.json.",
+   "code": "survey_pipeline.run_one; pulx_recovery.search_config",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:AC": {
+   "title": "Coherent Z1 and Z3",
+   "what": "Weighted Z^2_1 and Z^2_3 over the whole span per octave via z_n_fft_harmonic, with Z3 taken at matched (kf, k fdot).",
+   "why": [
+    {
+     "decision": "15.53 harmonic sum",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Summing the FFT spectrum at f, 2f, 3f is not Z3; z_n_fft_harmonic is used."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "pulx_recovery.coherent_arm",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:AS": {
+   "title": "Stack-slide",
+   "what": "M = ceil(T / 30 ks) segments, judged where M = 2-4 on the sum of segment maxima; above 120 ks one 120 ks window (first or last, larger sum p^2) at M = 4.",
+   "why": [
+    {
+     "decision": "15.125 R0: stacked arm restored",
+     "date": "2026-10-20",
+     "by": "Alistair",
+     "reason": "\"lets restore the stacked arm\"; judged only where M = 2-4 is validated."
+    },
+    {
+     "decision": "D33, 15.236 option (d)",
+     "date": "2026-11-26",
+     "by": "Alistair",
+     "reason": "Above 120 ks the stacked arm runs on ONE 120 ks window, the first or last, whichever has the larger sum p^2 (the flare monitor's score), fixed before any search; it uses the existing 120 ks calibration. Post-hoc, not a pre-registered outcome."
+    }
+   ],
+   "tests": [
+    {
+     "name": "15.236 (5) union (K_eff) check",
+     "what": "400 null realisations at 136 ks against the R1W table",
+     "result": "2 of 400 crossings against 3.80 expected, P(>= 2) = 0.89: PASS (rule k <= 7)",
+     "outcome": "pass",
+     "section": "15.236 (5)",
+     "on_main": true
+    },
+    {
+     "name": "tests/test_stacked_window.py",
+     "what": "Window only above 120 ks; share scale keeps the total; window follows the flare monitor; judged on stw",
+     "result": "7/0/0",
+     "outcome": "pass",
+     "section": "15.236 (3)",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "pulx_recovery.stack_slide; survey_pipeline.stacked_window",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:AO": {
+   "title": "Orbit arm",
+   "what": "Circular-orbit templates on the frozen 16 ks-segment bank to 1.7 Hz, P_orb 0.05-0.7 d, with the spin-up (nudot) grid on in the survey job; the long-period part at spans 57.5-80 ks, 0.2125-0.85 Hz.",
+   "why": [
+    {
+     "decision": "15.89 orbit share 5%",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The arm had applied its whole 1% share to every octave (about 8% in total); 5% is now split over the octaves it searches."
+    },
+    {
+     "decision": "frozen 16 ks bank",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Do not rebuild or re-freeze the bank without re-measuring the nulls (CLAUDE.md); the 16 ks segment applies at every span (ORBIT_RULE_SEG_S). D100 is cited by the chart; it is on branch detmap46, not in the c6fd425 record."
+    },
+    {
+     "decision": "15.211 (13) long-period part ON",
+     "date": "2026-11-06",
+     "by": "Alistair",
+     "reason": "Checklist #8: the long-period extension is in v1.0, a recorded deviation from 15.210's rule."
+    }
+   ],
+   "tests": [
+    {
+     "name": "orbit golden (15.213)",
+     "what": "Frozen orbit-arm golden cases (P13, synthetic 0.2 d orbit, M82 X-2 demodulated, long part)",
+     "result": "PASS on re-freeze and after the red-noise change",
+     "outcome": "pass",
+     "section": "15.213, 15.232 (8), (10)",
+     "on_main": true
+    }
+   ],
+   "open": "D100 is not in the c6fd425 record (branch detmap46).",
+   "code": "pulx_recovery.orbit_arm; orbit_search",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:TH": {
+   "title": "Per-octave thresholds",
+   "what": "alpha = 0.01 per observation split over arms and octaves (orbit 5%). RF tail model; R0 + 1.4 where the stack is judged, R1 + 1.1 elsewhere, R1W above 120 ks; Z1/Z3 = max(transfer, direct) at 120-136 ks; measured null thresholds for the orbit arm and long part.",
+   "why": [
+    {
+     "decision": "15.108 (4) RF tail model",
+     "date": "2026-10-13",
+     "by": "Alistair",
+     "reason": "The old max-of-n chi^2 table was too low on the nulls; the validated random-field model replaces it, and a row outside its validated range is NaN, never extrapolated."
+    },
+    {
+     "decision": "15.125 R0 margin +1.4",
+     "date": "2026-10-21",
+     "by": "Alistair",
+     "reason": "+1.4 brought both fresh null sets within budget for +0.3 in Z^2."
+    },
+    {
+     "decision": "15.123 R1 margin +1.1",
+     "date": "2026-10-14",
+     "by": "Alistair",
+     "reason": "Signed post-validation margin for Z1/Z3 where the stack is not judged."
+    },
+    {
+     "decision": "15.236 R1W above 120 ks",
+     "date": "2026-11-26",
+     "by": "Alistair",
+     "reason": "The window's share joins R1's budget; every non-orbit share x 0.6897 so the total stays 0.01."
+    },
+    {
+     "decision": "D66, 15.234 (1)(a) and (6): Z1/Z3 = max(transfer, direct) at 120-136 ks",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "The Z3 transfer leans anti-conservative; the held-out-validated direct fit at 136 ks guards it."
+    }
+   ],
+   "tests": [
+    {
+     "name": "RF model validation (15.97 addenda; octave_thresholds notes)",
+     "what": "Fresh nulls against the model",
+     "result": "PASSED at 40 / 75 ks (C2), 20 ks and 1000 photons (C3), stacked M 4 (120 ks); FAILED stacked M 5 (136 ks)",
+     "outcome": "mixed",
+     "section": "15.108 (4)",
+     "on_main": true
+    },
+    {
+     "name": "15.125 (2) R0 union on fresh nulls",
+     "what": "Crossings of 2000 realisations, budget 19",
+     "result": "At +1.4: 19 at 40 ks, 17 at 75 ks",
+     "outcome": "pass",
+     "section": "15.125 (2)",
+     "on_main": true
+    },
+    {
+     "name": "tests/test_direct_max.py",
+     "what": "The max rule equals max(transfer, direct) with the direct recomputed",
+     "result": "7 tests",
+     "outcome": "pass",
+     "section": "15.234 (6)",
+     "on_main": false
+    }
+   ],
+   "open": "The max rule is c6fd425 only.",
+   "code": "octave_thresholds.applied_table / rf_table; survey_pipeline.thresholds_for",
+   "status": "trial merge"
+  },
+  "06_catalogue_search_technical:THX": {
+   "title": "Rejected: old stacked threshold",
+   "what": "The stacked threshold came from a Monte Carlo that could not reach its ~1e-8 tail and left out the per-segment fdot cells, so it was too low. In 15.87, half of 40 noise realisations crossed it at 0.425-0.85 Hz and all 16 crossed at 3.4-6.8 Hz.",
+   "why": [
+    {
+     "decision": "15.87 then 15.108 (4)",
+     "date": "not in the record",
+     "by": "a session",
+     "reason": "Replaced by the validated RF model."
+    }
+   ],
+   "tests": [
+    {
+     "name": "15.87 pure-noise check of the old stacked threshold",
+     "what": "Pure-noise photons (40 ks, M = 2) through the real stack_slide",
+     "result": "0.425-0.85 Hz: half of 40 realisations crossed; 3.4-6.8 Hz: all 16 crossed",
+     "outcome": "fail",
+     "section": "15.87",
+     "on_main": true
+    }
+   ],
+   "open": "The label says noise crossed 'in half the octaves'; 15.87 says half the realisations crossed in 0.425-0.85 Hz and all crossed in 3.4-6.8 Hz.",
+   "code": "octave_thresholds.stack_arm_threshold (old)",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:RF": {
+   "title": "Refinement",
+   "what": "The top 20 candidates per octave per arm are re-folded with exact phases at the arm's number of harmonics.",
+   "why": [
+    {
+     "decision": "15.88 N_REFINE = 20 per octave",
+     "date": "not in the record",
+     "by": "a session",
+     "reason": "The old top 8 across the whole band could leave whole octaves unrefined, and an unrefined candidate is never compared with a threshold; a direct-fold refinement costs 0.02-0.03 s per candidate."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "survey_pipeline (N_REFINE = 20)",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:VD": {
+   "title": "Usability and verdict",
+   "what": "Below 1 Hz an octave is unusable on a one-sided KS excess over max(c, 1) chi^2_2. The verdict is yes if any arm has a refined candidate over its own octave's threshold.",
+   "why": [
+    {
+     "decision": "15.201 scale floored at 1",
+     "date": "2026-11-03",
+     "by": "Alistair",
+     "reason": "A measured c below 1 must never LOWER a threshold."
+    },
+    {
+     "decision": "15.232 one-sided KS usability",
+     "date": "2026-11-19",
+     "by": "Alistair",
+     "reason": "A deficit cannot raise a false alarm at a threshold that is never lowered; only an EXCESS of high values over max(c, 1) x chi^2_2 makes an octave unusable."
+    },
+    {
+     "decision": "TEST_BELOW_HZ = 1.0 (15.46 addendum)",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Red noise lives at low frequency; above 1 Hz chi^2_2 is assumed. No measurement stands behind the 1 Hz value itself."
+    }
+   ],
+   "tests": [
+    {
+     "name": "tests/test_red_floor.py",
+     "what": "Direction test: a sample with an excess of high values fails, a quieter one passes",
+     "result": "6 -> 11 tests, all pass; old fields unchanged on 4 synthetic sets x 6 octaves",
+     "outcome": "pass",
+     "section": "15.232 (9)",
+     "on_main": true
+    },
+    {
+     "name": "orbit golden re-freeze",
+     "what": "Orbit golden after the red-noise change",
+     "result": "PASS with an empty accept list",
+     "outcome": "pass",
+     "section": "15.232 (8), (10)",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "red_noise_floor.profile / judge; survey_pipeline.verdict",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:SJ": {
+   "title": "Per-observation JSON",
+   "what": "Each task writes one JSON; --collect builds survey_summary.csv; the JSON carries rule tags and the certificate record.",
+   "why": [
+    {
+     "decision": "15.69 no shared CSV from an array",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Without a lock, interleaved appends corrupt rows silently."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "survey_pipeline.main / --collect",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:PS": {
+   "title": "After the search",
+   "what": "Artefact battery rev3, checks (a)-(k), records flags only until #27 signs; post_search.py names the source of a D63 target's candidate and refuses without --policy-passed.",
+   "why": [
+    {
+     "decision": "15.228 rule set rev3 = rev2 + (k)",
+     "date": "not in the record",
+     "by": "Alistair",
+     "reason": "Adds the fixed-frequency frame-lattice check; C3 calibration accepted 20 Nov."
+    },
+    {
+     "decision": "15.228 (12) flags only",
+     "date": "not in the record",
+     "by": "Alistair",
+     "reason": "Until #27 signs, a FAIL is recorded as a flag and no code acts on it."
+    },
+    {
+     "decision": "D63 (3) / D66 post_search attribution",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "For a D63 target, fold the candidate with the target's and each neighbour's weights; TARGET / NEIGHBOUR / BLENDED at ATTRIB_RATIO 2.0 (provisional)."
+    },
+    {
+     "decision": "D89 (a), (b)",
+     "date": "2026-12-01",
+     "by": "not in the record",
+     "reason": "Select the target by section key, not ObsID; a non-converged joint fit is not used."
+    }
+   ],
+   "tests": [
+    {
+     "name": "check (k) calibration (DETECTION_POLICY_v1 section 7)",
+     "what": "Catch rate of frame-lattice forgeries at Z^2 >= 30",
+     "result": "84-95.6% at 95% confidence; false vetoes 0/480",
+     "outcome": "pass",
+     "section": "15.228 (11)",
+     "on_main": true
+    },
+    {
+     "name": "tests/test_d63.py attribution cases",
+     "what": "Attribution and the --policy-passed refusal",
+     "result": "pass in 11/0/0",
+     "outcome": "pass",
+     "section": "15.229 (34)(e)",
+     "on_main": false
+    }
+   ],
+   "open": "ATTRIB_RATIO 2.0 is provisional until the D63 injection validation fixes it; O11 (which fold per arm) is open.",
+   "code": "p14a_artefact_checks.py; post_search.py",
+   "status": "trial merge"
+  },
+  "06_catalogue_search_technical:DEC": {
+   "title": "Decision layer (blinded)",
+   "what": "DETECTION_POLICY_v1 is DRAFT REV. 3, not signed; no survey candidate is read until it is signed.",
+   "why": [
+    {
+     "decision": "DETECTION_POLICY_v1 REV. 3",
+     "date": "2026-11-26",
+     "by": "Alistair",
+     "reason": "Provisional choices for REV. 3; nothing is signed until C1-C4 (#23-#26) are in."
+    }
+   ],
+   "tests": [],
+   "open": "O3, O4, O11, O14, O15, O16 open; signature waits for C1-C4.",
+   "code": "docs/DETECTION_POLICY_v1.md",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:SENS": {
+   "title": "Sensitivity",
+   "what": "survey_sensitivity.py injects pulsations into the real photons on the survey's own time axis and thresholds, giving a_min per octave; a non-detection becomes an upper limit. The default method is calib, the one-point calibration of 15.125 (5); bisection is an option.",
+   "why": [
+    {
+     "decision": "15.207 survey's own axis",
+     "date": "2026-11-05",
+     "by": "Alistair",
+     "reason": "Inject on the survey's own time axis (orbit demodulated, GTIs too) and take thresholds and usability from thresholds_for, never from a survey JSON."
+    },
+    {
+     "decision": "15.125 (5) one-point calibration",
+     "date": "2026-10-20",
+     "by": "not in the record",
+     "reason": "a_min from one amplitude and a measured efficiency eta replaces the bisection: 12 sweeps per octave instead of about 108."
+    },
+    {
+     "decision": "15.199 (22) / 15.226 (13) adaptive count",
+     "date": "2026-11-18",
+     "by": "Alistair",
+     "reason": "12 injections, 48 where the reference a95 is within 20% of the 0.25 cut."
+    }
+   ],
+   "tests": [
+    {
+     "name": "tests/test_sens_axis.py",
+     "what": "Thresholds equal run_one's octave by octave; orbit case demodulates events and GTIs; synthetic M82-like orbit",
+     "result": "5/5; synthetic recovered Z^2 478 on the demodulated axis vs 130 raw",
+     "outcome": "pass",
+     "section": "15.207 (3)",
+     "on_main": true
+    },
+    {
+     "name": "calib vs bisection",
+     "what": "a_min from one-point calibration against the bisection, 27 octaves",
+     "result": "Median ratio 1.01, rms 6%",
+     "outcome": "pass",
+     "section": "15.125 (5) (survey_sensitivity.py notes)",
+     "on_main": true
+    }
+   ],
+   "open": "The label says it bisects; the default is the one-point calibration (bisection is an option). Open under #37: thinning injector, low-band eta.",
+   "code": "survey_sensitivity.run_one / survey_axis",
+   "status": "main"
+  },
+  "06_catalogue_search_technical:NEXT": {
+   "title": "Hand-off of the production row",
+   "what": "The HENDRICS row goes to the gates (check_ephemeris, wcandidates, Z2_BAND_MIN) and then to ephemeris_triple, stages A/B/C and psi(E).",
+   "why": [],
+   "tests": [],
+   "open": "none",
+   "code": "03_gates / 01_pipeline",
+   "status": "main"
+  }
+ }
+}

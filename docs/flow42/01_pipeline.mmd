@@ -1,0 +1,81 @@
+%% The pipeline end to end, one XMM observation (production half; the blind survey is chart 04).
+%% As on the trial merge c6fd425; a label tagged [c6fd425 only] is not yet on main.
+%% Decisions are diamonds and carry the summary section that settled them.
+%% Edit this file directly, or paste it into https://mermaid.live
+flowchart TD
+    INTAKE["intake and the REGION TOOL (chart 05):<br/>download, prep_events.sh, eboxdetect, neighbour<br/>vetoes, QA, REVIEW_VERDICTS.txt, staging;<br/>sections merged into params.conf BY HAND"]:::step
+    CONF[/"params.conf<br/>regions, bands, paths;<br/>joint_nbrs for D63 targets [c6fd425 only]"/]:::io
+    INTAKE --> CONF
+    PRE{{"params_preflight.py<br/>duplicated sections, regions vs data<br/>ABORTS the run on an error"}}:::gate
+    CONF --> PRE
+    PRE -->|"error"| STOP(["REFUSE &mdash; the run never starts.<br/>An error in params.conf is not a question,<br/>so -y does NOT skip this. -P does"]):::stop
+    PRE -->|"clean"| S12
+
+    subgraph SAS["preprocess.sh &mdash; the SAS / HENDRICS half"]
+        direction TB
+        S12["STAGE 1-2  ODF &rarr; events<br/>cifbuild, odfingest, epproc<br/>ONE event list per pn EXPOSURE"]:::step
+        PICK{{"resolve_pn_events &sect;15.84<br/>more than one exposure?"}}:::gate
+        S3["STAGE 3  products<br/>clean, barycen DE200, spectra,<br/>BACKSCAL, fine exposure map"]:::step
+        FRAME["frame_align_fits.py<br/>snap TIME to pn frame CENTRES<br/>written INTO the file"]:::step
+        S4["STAGE 4  the two blind searches"]:::step
+        S12 --> PICK
+        PICK --> S3
+        S3 --> FRAME --> S4
+    end
+
+    MGATE{{"same FILTER, SUBMODE, DATAMODE,<br/>INSTRUME and POINTING?  &ge; merge_min_ks LIVE?<br/>gap &le; merge_max_gap_ks?  no overlap?"}}:::gate
+    PICK -.->|"yes"| MGATE
+    MGATE -->|"all pass"| MERGE["SAS merge, columns=TIME_RAW<br/>then merge_pn_events.py --verify.<br/>The GAP stays a hole in the STDGTI,<br/>so it IS a pn dropout and comb_fill<br/>&sect;15.51/61/67 already handles it"]:::dec
+    MGATE -->|"any fails"| LONGEST["the PRIMARY alone (pick_pn_events: never a<br/>Closed/CalClosed one while an open filter exists,<br/>D54). Merging is REJECTED for such secondaries:<br/>5 of this sample's 9 were filter-Closed calibration<br/>runs with NO source photons &mdash; pure dilution"]:::dec
+    WCS["merge REPROJECTS sky X,Y and<br/>src/bkg/mask are SKY PIXELS, so a<br/>repointing would move every region in<br/>params.conf &mdash; &sect;15.64 by another road.<br/>--verify demands the primary's WCS exactly"]:::meas
+    MGATE -.-> WCS
+
+    FLARE{{"gti_rate empty?"}}:::gate
+    S3 -.-> FLARE
+    FLARE -->|"yes &mdash; adopted"| KEEP["flares KEPT<br/>the python half time-weights them"]:::dec
+    FLARE -->|"no"| CUT["flares cut by tabgtigen<br/>throws away the exposure<br/>USE_TIME exists to use"]:::rej
+
+    WS["weighted_search.py<br/>w = pⁱ &middot; g(E), β = 1 (&sect;15.197)<br/>sweep, then fold-zoom top 8"]:::step
+    HEN["HENaccelsearch + HENzsearch<br/>UNWEIGHTED light curve of the whole aperture<br/>(src_region_events.fits; timing_radius is empty)<br/>weights are invisible to it"]:::step
+    S4 --> WS
+    S4 --> HEN
+    NEITHER{{"neither overrides the other<br/>they fail differently"}}:::gate
+    WS --> NEITHER
+    HEN --> NEITHER
+
+    SUM[("signal_summary.csv<br/>f, fdot, EPOCH + ten w_* columns")]:::file
+    INPUTS[("pipeline_inputs.json<br/>regions, masks, CCF, cuts")]:::file
+    NEITHER --> SUM
+    S3 --> INPUTS
+
+    TRIPLE{{"ephemeris_triple: f, fdot and epoch from ONE<br/>search, never mixed. The significance GATE's route<br/>first (&sect;15.91); else the weighted triple when<br/>w_status is OK (&sect;15.59); else HENDRICS"}}:::gate
+    SUM --> TRIPLE
+    INPUTS --> TRIPLE
+
+    subgraph PY["run_template_pipeline.py &mdash; the python half"]
+        direction TB
+        A["STAGE A  accumulate<br/>events &rarr; stats/&lt;src&gt;__&lt;obs&gt;.npz<br/>per-energy-bin R and S2 from pⁱ"]:::step
+        B["STAGE B  stack<br/>a(E) per source"]:::step
+        C["STAGE C  template<br/>population g(E) &rarr; stats/template.npz"]:::step
+        A --> B --> C
+    end
+    TRIPLE --> A
+
+    PSI["phase_energy_survey.py<br/>&psi;(E) = arg(&Sigma; pⁱ e^i&phi;) per bin<br/>d&psi;/dlog E &lt; 0 means SOFT LAGS HARD"]:::out
+    C --> PSI
+    SURV(["the BLIND SURVEY is separate from all of this:<br/>survey_pipeline.py, β = 0.75, its own list, arms,<br/>thresholds and decision layer (chart 04). It never<br/>touches weighted_search or signal_summary.csv"]):::out
+    INPUTS -.-> SURV
+
+    ONEWAY{{"A &rarr; B &rarr; C is ONE-WAY<br/>stage A never reads the template"}}:::gate
+    A -.-> ONEWAY
+    ONEWAY -.->|"so re-accumulating does NOT<br/>update g(E) &mdash; run B and C after"| C
+
+    classDef step fill:#eaf2fb,stroke:#3a6ea5,stroke-width:1.5px,color:#13293d
+    classDef gate fill:#fdf1dc,stroke:#9a5b00,stroke-width:1.8px,color:#4a2c00
+    classDef file fill:#e9f5ee,stroke:#1d6b45,stroke-width:1.5px,color:#0d3b26
+    classDef io fill:#f2eefa,stroke:#5b3a9a,stroke-width:1.5px,color:#2b1a4a
+    classDef dec fill:#e4f2ea,stroke:#1d6b45,stroke-width:1.5px,color:#0d3b26
+    classDef rej fill:#fbe7e8,stroke:#a32b36,stroke-width:1.5px,color:#5a1218
+    classDef out fill:#fff6e5,stroke:#9a5b00,stroke-width:2px,color:#4a2c00
+    classDef stop fill:#fbe7e8,stroke:#a32b36,stroke-width:2px,color:#5a1218
+    classDef meas fill:#eef1f4,stroke:#56636f,stroke-width:1.4px,color:#263038

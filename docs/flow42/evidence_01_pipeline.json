@@ -1,0 +1,827 @@
+{
+ "chart": {
+  "id": "01_pipeline",
+  "title": "The pipeline end to end",
+  "kind": "technical",
+  "file": "flowcharts/01_pipeline.mmd",
+  "summary": "One XMM observation from intake to psi(E): params.conf is checked, SAS makes the events and products, two independent blind searches write a summary row, and the python half builds the template and the lags. The blind survey is a separate path (chart 04).",
+  "key_facts": [
+   {
+    "fact": "params_preflight errors abort the run; -y does not skip it, -P does.",
+    "source": "summary 15.80 part 2"
+   },
+   {
+    "fact": "A secondary pn exposure is merged only through gates (same filter/mode/pointing, >= 5 ks live, gap <= 10 ks, no overlap); 5 of 9 secondaries in the sample were filter-closed.",
+    "source": "summary 15.84"
+   },
+   {
+    "fact": "gti_rate is left empty, so flares are kept and time-weighted.",
+    "source": "summary 7.8"
+   },
+   {
+    "fact": "weighted_search zooms on the top 8 sweep candidates because the candidate list matters more than its ranking.",
+    "source": "weighted_search.N_CAND; summary 7.10"
+   },
+   {
+    "fact": "ephemeris_triple takes f, fdot and epoch from one search, never mixed.",
+    "source": "pipeline_config.ephemeris_triple; summary 7.17"
+   },
+   {
+    "fact": "Stage A never reads the template, so g(E) only updates when stack and template are re-run.",
+    "source": "summary 15.79"
+   }
+  ],
+  "rejected_paths": [
+   {
+    "node": "LONGEST",
+    "path": "merging a secondary that fails the gates (most are filter-closed calibration runs)",
+    "reason": "Secondaries are mostly filter-closed calibration runs: merging them is pure dilution. Longest alone remains the fallback when a gate fails (15.84)."
+   },
+   {
+    "node": "CUT",
+    "path": "Cut flares with tabgtigen (gti_rate set)",
+    "reason": "Throws away the exposure the flare-aware background exists to use (7.8)."
+   },
+   {
+    "node": "TRIPLE",
+    "path": "Mixed ephemeris: f from one search, fdot and epoch from the other",
+    "reason": "Winds the phase off; the 7.17 bug. Option (a), demoting the weighted search, was not chosen."
+   }
+  ]
+ },
+ "nodes": {
+  "01_pipeline:INTAKE": {
+   "title": "Intake and the region tool",
+   "what": "New observations are downloaded and prepped, sources found with eboxdetect, neighbours vetoed, and each target QA'd and reviewed. The tool stages sections in separate files (params_new_obs.conf, params_new_targets.conf); they reach params.conf only by hand.",
+   "why": [
+    {
+     "decision": "15.99",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The region tool stages sections in params_new_obs.conf, NOT params.conf."
+    },
+    {
+     "decision": "D93, 15.229 (51)",
+     "date": "2026-12-01",
+     "by": "Alistair",
+     "reason": "REVIEW_VERDICTS.txt and staging_decision: PASS is staged, REVIEW waits for a yes/no, FAIL is not staged; a recorded yes/no overrides the tool either way."
+    },
+    {
+     "decision": "D75, 15.229 (42a)",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The region tool uses prep's own event list."
+    },
+    {
+     "decision": "D77, 15.229 (42d)",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Counts-weighted PSF f_ap; a target below 0.90 goes to REVIEW."
+    }
+   ],
+   "tests": [
+    {
+     "name": "test_regfix / test_region_review",
+     "what": "region tool staging and review rules",
+     "result": "test_region_review 7/0/0 and test_regfix 15/0/0 recorded at D74",
+     "outcome": "pass",
+     "section": "15.229 (40)",
+     "on_main": false
+    }
+   ],
+   "open": "Chart 05 has the detail. The step that copies staged sections into params.conf has no tool of its own in the record.",
+   "code": "new_obs_regions.stage, region_review.staging_decision, prep_events.sh, nbveto.py",
+   "status": "trial merge"
+  },
+  "01_pipeline:CONF": {
+   "title": "params.conf",
+   "what": "One section per observation (or per extra target) with regions, bands and paths; [DEFAULT] merges into every section. On c6fd425 a D63-selected target can also carry joint_nbrs, the sky positions of neighbours fitted jointly.",
+   "why": [
+    {
+     "decision": "CLAUDE.md params.conf",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "gti_rate empty and a 60-70\" aperture are deliberate and load-bearing."
+    },
+    {
+     "decision": "D63, 15.229 (34)",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "joint_nbrs is written only when set, so every other target's file is byte-identical."
+    }
+   ],
+   "tests": [
+    {
+     "name": "joint_nbrs wiring",
+     "what": "preprocess.sh -> pipeline_inputs.json joint_nbrs_xy only when set",
+     "result": "neighbours_xy absent: p unchanged, tested bit-for-bit on 0110900201",
+     "outcome": "pass",
+     "section": "15.229 (34)",
+     "on_main": false
+    }
+   ],
+   "open": "none",
+   "code": "params.conf; preprocess.sh (joint_nbrs block)",
+   "status": "main"
+  },
+  "01_pipeline:PRE": {
+   "title": "params_preflight.py",
+   "what": "Checks params.conf before any work: duplicated or commented headers, per-source keys in [DEFAULT], malformed regions, and (where events exist) whether there is a source at src. preprocess.sh aborts on an error.",
+   "why": [
+    {
+     "decision": "15.80 part 2",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "A duplicated section silently won and put one observation 27.5\" off source for weeks; nothing checked."
+    },
+    {
+     "decision": "15.64",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Five duplicated [OBSID] sections were found; the last copy read wins."
+    }
+   ],
+   "tests": [
+    {
+     "name": "reconstruction of the 15.64 bug",
+     "what": "give a section its neighbour's src (27.4\" away)",
+     "result": "the data check fires at -70.1 sigma",
+     "outcome": "pass",
+     "section": "15.80 part 2",
+     "on_main": true
+    },
+    {
+     "name": "real params.conf",
+     "what": "run on the live file",
+     "result": "0 errors, 4 warnings",
+     "outcome": "pass",
+     "section": "15.80 part 2",
+     "on_main": true
+    },
+    {
+     "name": "test_params_preflight",
+     "what": "the shell's awk and the preflight agree on section parsing",
+     "result": "recorded as passing",
+     "outcome": "pass",
+     "section": "15.92",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "params_preflight.py; preprocess.sh params_preflight()",
+   "status": "main"
+  },
+  "01_pipeline:STOP": {
+   "title": "Refuse",
+   "what": "On a preflight error the run never starts. -y does not skip it because an error is not a question; only -P skips it.",
+   "why": [
+    {
+     "decision": "15.80 part 2",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "-P skips it; -y does NOT, because an error here is not a question."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "preprocess.sh params_preflight() (SKIP_PREFLIGHT via -P)",
+   "status": "main"
+  },
+  "01_pipeline:S12": {
+   "title": "Stages 1-2: ODF to events",
+   "what": "cifbuild, odfingest and epproc turn the ODF into calibrated event lists, one per pn exposure.",
+   "why": [
+    {
+     "decision": "15.84",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "epproc writes one event list per pn exposure, so the pipeline must choose or merge."
+    }
+   ],
+   "tests": [],
+   "open": "SAS seeds its RNG from the clock; parallel epproc runs collide unless staggered (15.72).",
+   "code": "preprocess.sh stages 1-2",
+   "status": "main"
+  },
+  "01_pipeline:PICK": {
+   "title": "resolve_pn_events",
+   "what": "When there is more than one pn exposure, picks the primary and asks pick_pn_events --merge-set whether any other exposure is worth merging.",
+   "why": [
+    {
+     "decision": "15.84",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Only one observation in the sample had a second substantial science exposure; the filter, not the length, made 'take the longest' nearly right."
+    },
+    {
+     "decision": "D43/D44, 15.229 (25)(c)",
+     "date": "2026-11-27",
+     "by": "not in the record",
+     "reason": "Header times count only if valid; GTI live time comes before span."
+    },
+    {
+     "decision": "D54",
+     "date": "2026-11-27",
+     "by": "not in the record",
+     "reason": "A Closed/CalClosed exposure is never the primary while an open-filter one exists."
+    }
+   ],
+   "tests": [
+    {
+     "name": "test_pick_pn_events",
+     "what": "primary choice and merge-set gates",
+     "result": "21 tests at 15.84; 32/0/0 at the pf merge",
+     "outcome": "pass",
+     "section": "15.84; 15.229 (33)-(34) area",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "preprocess.sh resolve_pn_events; pick_pn_events.py",
+   "status": "main"
+  },
+  "01_pipeline:S3": {
+   "title": "Stage 3: products",
+   "what": "Cleans events, barycentres them (DE200), and makes spectra, BACKSCALs and a fine exposure map. New targets are barycentred at their own position (P32).",
+   "why": [
+    {
+     "decision": "P32, 15.155 (7)",
+     "date": "2026-10-26",
+     "by": "not in the record",
+     "reason": "A new target is barycentred at its own position, not RA_OBJ."
+    },
+    {
+     "decision": "LESSONS group 4",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "XMM lists here use DE200 (PLEPHEM 200); the NuSTAR branch matches it."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "preprocess.sh stage 3 (barycen, spectra, expmap)",
+   "status": "main"
+  },
+  "01_pipeline:FRAME": {
+   "title": "frame_align_fits.py",
+   "what": "Replaces each pn event time by its frame centre, undoing epproc's random time within the frame. The result is written into the event file and stamped ZSQWFRAM; --undo restores it from TIME_RAND.",
+   "why": [
+    {
+     "decision": "15.57",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The random within-frame time is pure added phase noise and is invertible."
+    },
+    {
+     "decision": "15.192",
+     "date": "2026-11-01",
+     "by": "Alistair (asked for the check)",
+     "reason": "It is the stock SAS option: equal to barycentred TIME_RAW bit for bit; what is new is the measured cost."
+    }
+   ],
+   "tests": [
+    {
+     "name": "injection test",
+     "what": "synthetic times inverted with the same convention",
+     "result": "could not see the error; an injection cannot validate a time transform",
+     "outcome": "n/a",
+     "section": "15.57",
+     "on_main": true
+    },
+    {
+     "name": "known pulsations",
+     "what": "each detected epoch folded at its own ephemeris with and without alignment",
+     "result": "median gain 1.09-1.10 against 1.096 predicted",
+     "outcome": "pass",
+     "section": "15.57",
+     "on_main": true
+    },
+    {
+     "name": "test_frame_raw_equiv / test_frame_times",
+     "what": "frame-aligned TIME equals barycentred TIME_RAW",
+     "result": "recorded as added",
+     "outcome": "pass",
+     "section": "15.192",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "frame_align_fits.py; frame_times.py",
+   "status": "main"
+  },
+  "01_pipeline:S4": {
+   "title": "Stage 4: the two blind searches",
+   "what": "Runs weighted_search.py first, then the HENDRICS chain, on the same observation. Both always run.",
+   "why": [
+    {
+     "decision": "7.9 / 7.10",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "HENaccelsearch cannot see weights, so a pulsation detectable only with weighting was never in the candidate list."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "preprocess.sh stage 4",
+   "status": "main"
+  },
+  "01_pipeline:MGATE": {
+   "title": "Merge gates",
+   "what": "A secondary exposure is merged only if FILTER, SUBMODE, DATAMODE and INSTRUME match, the pointing agrees within 2\" including roll, live time is at least merge_min_ks (5), the gap is at most merge_max_gap_ks (10), and nothing overlaps.",
+   "why": [
+    {
+     "decision": "15.84",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "5 of 9 secondaries are filter-closed with no source photons; live time buys photons, span does not; merge miscalculates ONTIME/LIVETIME on overlaps."
+    }
+   ],
+   "tests": [
+    {
+     "name": "test_pick_pn_events",
+     "what": "each gate",
+     "result": "21 tests",
+     "outcome": "pass",
+     "section": "15.84",
+     "on_main": true
+    }
+   ],
+   "open": "Live time cannot see that a secondary is flare-dominated; only the classifier can (15.84 verdict).",
+   "code": "pick_pn_events.py --merge-set; preprocess.sh resolve_pn_events",
+   "status": "main"
+  },
+  "01_pipeline:MERGE": {
+   "title": "SAS merge, verified",
+   "what": "Merges the qualifying exposures pairwise in time order, keeping TIME_RAW, then merge_pn_events.py --verify checks WCS, columns, sorted EXPOSU and summed counts. The gap stays a hole in the GTI, so the comb fill treats it as a pn dropout.",
+   "why": [
+    {
+     "decision": "15.84",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "merge_exposures = 1 adopted: safe by construction (gates, --verify, fallback) and free on single exposures."
+    }
+   ],
+   "tests": [
+    {
+     "name": "control on 0971800101",
+     "what": "merge OFF in a scratch tree vs production",
+     "result": "every summary column identical",
+     "outcome": "pass",
+     "section": "15.84",
+     "on_main": true
+    },
+    {
+     "name": "phase coherence across the gap",
+     "what": "phase of the two exposures at the merged ephemeris",
+     "result": "+0.23 rad, +0.04 after refining; bridging the gap works",
+     "outcome": "pass",
+     "section": "15.84",
+     "on_main": true
+    },
+    {
+     "name": "merge bookkeeping",
+     "what": "events, LIVETIME and GTI equal the input sums; EXPOSU sorted on 12 CCDs",
+     "result": "all equal",
+     "outcome": "pass",
+     "section": "15.84",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "preprocess.sh resolve_pn_events; merge_pn_events.py --verify",
+   "status": "main"
+  },
+  "01_pipeline:LONGEST": {
+   "title": "Longest exposure alone",
+   "what": "When any merge gate fails, the primary exposure is used alone, as before 15.84; pick_pn_events never takes a Closed/CalClosed exposure while an open filter exists (D54). This is the adopted fallback; what was rejected is merging such secondaries, most of which are filter-closed calibration runs.",
+   "why": [
+    {
+     "decision": "15.84",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Merging a filter-closed run adds sum p^2 with no signal: pure dilution."
+    },
+    {
+     "decision": "D54",
+     "date": "2026-11-27",
+     "by": "not in the record",
+     "reason": "The primary itself is never a closed-filter exposure while an open one exists."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "pick_pn_events.py (primary); preprocess.sh fallback",
+   "status": "main"
+  },
+  "01_pipeline:WCS": {
+   "title": "Merge reprojects sky X,Y",
+   "what": "SAS merge reprojects sky coordinates, and the regions are sky pixels, so a repointing would silently move every region. --verify demands the primary's WCS exactly.",
+   "why": [
+    {
+     "decision": "15.84 trap 1",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "15.64 by another road: regions would move without a line of params.conf changing."
+    }
+   ],
+   "tests": [
+    {
+     "name": "reprojection on the real pair",
+     "what": "source centroid before and after merge",
+     "result": "moved 0.15\"; a no-op",
+     "outcome": "pass",
+     "section": "15.84",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "merge_pn_events.py --verify",
+   "status": "main"
+  },
+  "01_pipeline:FLARE": {
+   "title": "gti_rate empty?",
+   "what": "preprocess.sh cuts flares with tabgtigen only if gti_rate is set. It is left empty.",
+   "why": [
+    {
+     "decision": "7.8",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Flares are kept so the flare-aware background (USE_TIME) can weight them."
+    }
+   ],
+   "tests": [
+    {
+     "name": "GTI audit",
+     "what": "which GTIs exist across the sample",
+     "result": "no gti.fits anywhere; STDGTI keeps 88.6-100% of the span, median 100%",
+     "outcome": "pass",
+     "section": "7.8",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "preprocess.sh (gti_rate / tabgtigen block)",
+   "status": "main"
+  },
+  "01_pipeline:KEEP": {
+   "title": "Flares kept",
+   "what": "All flare intervals stay in the event list; the python half lowers their weight through the time-varying background.",
+   "why": [
+    {
+     "decision": "7.8",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The weighting does the job a rate cut would do, without throwing the interval away."
+    }
+   ],
+   "tests": [
+    {
+     "name": "live vs static background",
+     "what": "five-arm compare at the same ephemeris",
+     "result": "flaring observations 1.026x, quiet 1.000x",
+     "outcome": "pass",
+     "section": "7.8",
+     "on_main": true
+    }
+   ],
+   "open": "7.8 left open whether to gate USE_TIME on source fraction.",
+   "code": "preprocess.sh; run_template_pipeline.USE_TIME",
+   "status": "main"
+  },
+  "01_pipeline:CUT": {
+   "title": "Flares cut (rejected)",
+   "what": "Setting gti_rate would cut flares with tabgtigen before the weighting sees them.",
+   "why": [
+    {
+     "decision": "7.8",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "If gti_rate is ever set, P_stat and P_time converge and the exposure USE_TIME exists to use is lost."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "preprocess.sh (gti_rate)",
+   "status": "main"
+  },
+  "01_pipeline:WS": {
+   "title": "weighted_search.py",
+   "what": "A blind weighted search with w = p g(E) at beta 1: an FFT sweep over the band, then a fold-zoom on the top 8 candidates. It writes the ten w_* columns.",
+   "why": [
+    {
+     "decision": "7.9/7.10",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The candidate list matters more than the ranking, so N_CAND = 8 and the zoom runs on all."
+    },
+    {
+     "decision": "15.197 (2)",
+     "date": "2026-11-03",
+     "by": "Alistair",
+     "reason": "Production weighted_search stays at beta = 1; it serves known-pulsar ephemerides, the template and the lags."
+    },
+    {
+     "decision": "7.17",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "It now records its own epoch (w_epoch_mjd) so its triple is whole."
+    }
+   ],
+   "tests": [
+    {
+     "name": "chirp sign convention",
+     "what": "synthetic signal at fdot = -3e-8",
+     "result": "Z^2 1607 at the matching sign vs 44 opposite",
+     "outcome": "pass",
+     "section": "7.9",
+     "on_main": true
+    },
+    {
+     "name": "test_weighted_search",
+     "what": "suite",
+     "result": "in run_all_tests",
+     "outcome": "pass",
+     "section": "not in the record",
+     "on_main": true
+    }
+   ],
+   "open": "Blind p-values from the zoom are optimistic by about kappa until recalibrated (7.10 note, 15.87/15.88).",
+   "code": "weighted_search.py blind_then_zoom (N_CAND = 8)",
+   "status": "main"
+  },
+  "01_pipeline:HEN": {
+   "title": "HENaccelsearch + HENzsearch",
+   "what": "HENDRICS acceleration search on the unweighted light curve, refined with HENzsearch. It reads src_region_events.fits, the whole aperture with masks removed: timing_radius is empty in every section, so the tighter circle that 7.11 measured as better is not applied. Below 0.2125 Hz (hen_lowband = yes, 15.105) it runs on comb-filled events and ranks by exact re-folded Z^2 over the red-noise scale.",
+   "why": [
+    {
+     "decision": "7.11",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Wide aperture is free for the weighted search but pure background unweighted; 400 px is better."
+    },
+    {
+     "decision": "15.108 (3)",
+     "date": "2026-10-13",
+     "by": "Alistair",
+     "reason": "hen_lowband = yes adopted in params.conf [DEFAULT]: low band on comb-filled events."
+    }
+   ],
+   "tests": [
+    {
+     "name": "radius study",
+     "what": "unweighted Z^2 near a published ephemeris vs extraction radius, ten NGC 5907 ULX-1 epochs",
+     "result": "400 px measured better than the full aperture (numbers in 7.11; real-data search values left out here)",
+     "outcome": "pass",
+     "section": "7.11",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "preprocess.sh stage 4 (HENaccelsearch, HENzsearch, timing_radius, hen_lowband.py)",
+   "status": "main"
+  },
+  "01_pipeline:NEITHER": {
+   "title": "Neither overrides the other",
+   "what": "Both searches write to the same summary row: HENDRICS in frequency_hz, the weighted search in w_*. Neither replaces the other's result in that row.",
+   "why": [
+    {
+     "decision": "7.10",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "They fail differently, so a candidate either one proposes reaches the summary."
+    },
+    {
+     "decision": "Appendix B, LESSONS",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Two blind searches, deliberately independent."
+    }
+   ],
+   "tests": [],
+   "open": "Downstream choice between them is made by ephemeris_triple and the 15.91 gate, not here (see the label note in the report).",
+   "code": "preprocess.sh stage 4; signal_summary.csv",
+   "status": "main"
+  },
+  "01_pipeline:SUM": {
+   "title": "signal_summary.csv",
+   "what": "One row per run: HENDRICS f, fdot and epoch plus ten w_* columns from the weighted search, the last being w_epoch_mjd. preprocess.sh appends; it never rewrites.",
+   "why": [
+    {
+     "decision": "7.17",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "w_epoch_mjd added so the weighted triple has its own epoch."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "preprocess.sh summary_append (flock)",
+   "status": "main"
+  },
+  "01_pipeline:INPUTS": {
+   "title": "pipeline_inputs.json",
+   "what": "Per-target file of regions, centre, masks, CCF, cuts, background circles, and (c6fd425) joint_nbrs_xy. The python half reads it to build CONFIG.",
+   "why": [
+    {
+     "decision": "15.86",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Background circles travel here (bkg_circles_xy) because SAS records only the first circle."
+    }
+   ],
+   "tests": [
+    {
+     "name": "backfill check",
+     "what": "params.conf first circle equals the SAS-recorded one before writing",
+     "result": "77 of 77 passed",
+     "outcome": "pass",
+     "section": "15.86",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "preprocess.sh (pipeline_inputs.json writer); pipeline_config.build_config",
+   "status": "main"
+  },
+  "01_pipeline:TRIPLE": {
+   "title": "ephemeris_triple",
+   "what": "Gives the fold ephemeris (f, fdot, epoch) from one search, never mixed. A gate.json route comes first; else the weighted triple if w_status is OK and all three are present; else HENDRICS.",
+   "why": [
+    {
+     "decision": "7.17",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "f from one search and fdot/epoch from another winds the phase off; option (b), use the weighted search properly, was chosen."
+    },
+    {
+     "decision": "15.91",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "An epoch enters only if a route of the significance gate passes; its triple is that route's."
+    },
+    {
+     "decision": "15.59",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Rows with w_status OK switched to the weighted triple; it folds better."
+    }
+   ],
+   "tests": [
+    {
+     "name": "162 tests after the fix",
+     "what": "suite after the 7.17 change",
+     "result": "all 162 pass",
+     "outcome": "pass",
+     "section": "7.17",
+     "on_main": true
+    },
+    {
+     "name": "weighted vs HENDRICS triple",
+     "what": "same aligned events folded at both triples, P13 epochs",
+     "result": "the weighted triple folds better (numbers in 15.59; real-data search values left out here)",
+     "outcome": "pass",
+     "section": "15.59",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "pipeline_config.ephemeris_triple, gate_entry",
+   "status": "main"
+  },
+  "01_pipeline:A": {
+   "title": "Stage A: accumulate",
+   "what": "Reads the events at the triple and stores per-energy-bin R and S2 built from p_i alone in stats/<src>__<obs>.npz.",
+   "why": [
+    {
+     "decision": "15.79 part 2",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "stage_accumulate does not read template.npz, so the chain has no circularity."
+    }
+   ],
+   "tests": [
+    {
+     "name": "determinism",
+     "what": "an accidental re-accumulation of 0693760401, then B and C",
+     "result": "template reproduced to six decimals",
+     "outcome": "pass",
+     "section": "15.80",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "run_template_pipeline.stage_accumulate",
+   "status": "main"
+  },
+  "01_pipeline:B": {
+   "title": "Stage B: stack",
+   "what": "Stacks the stage-A npz files per source into a pulsed amplitude a(E).",
+   "why": [
+    {
+     "decision": "CLAUDE.md params.conf",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "name is the stacking key; every observation of a source must spell it the same."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "run_template_pipeline.stage_stack, _load_by_source",
+   "status": "main"
+  },
+  "01_pipeline:C": {
+   "title": "Stage C: template",
+   "what": "Fits the population energy template g(E) across the known pulsars and writes stats/template.npz.",
+   "why": [
+    {
+     "decision": "15.199",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "template.npz is kept unless theta0 or tau0 moves by more than 0.5 sigma."
+    },
+    {
+     "decision": "15.86",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The normalisation is a bistable fit with no physical content; only the shape reaches a result."
+    }
+   ],
+   "tests": [
+    {
+     "name": "leave-one-out crossval",
+     "what": "template transfer to an unseen source",
+     "result": "+15.9% median, 42/45, 6/6 sources",
+     "outcome": "pass",
+     "section": "15.86",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "run_template_pipeline.stage_template",
+   "status": "main"
+  },
+  "01_pipeline:PSI": {
+   "title": "phase_energy_survey.py",
+   "what": "Measures pulse phase against energy, psi(E) = arg(sum p_i e^{i phi}) per bin. dpsi/dlogE < 0 means soft lags hard.",
+   "why": [
+    {
+     "decision": "14.5",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "psi is exactly invariant under any positive c(E), so it uses p_i only."
+    }
+   ],
+   "tests": [
+    {
+     "name": "test_phase_energy_survey",
+     "what": "suite",
+     "result": "in run_all_tests",
+     "outcome": "pass",
+     "section": "not in the record",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "phase_energy_survey.py fit_unit, psi_of",
+   "status": "main"
+  },
+  "01_pipeline:SURV": {
+   "title": "The blind survey is separate",
+   "what": "survey_pipeline.py runs its own arms, thresholds and decisions at beta 0.75 with its own list. It never touches weighted_search or signal_summary.csv.",
+   "why": [
+    {
+     "decision": "15.197",
+     "date": "2026-11-03",
+     "by": "Alistair",
+     "reason": "beta = 0.75 for the survey; the gate and production stay at beta 1."
+    },
+    {
+     "decision": "CLAUDE.md Architecture",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The survey is deliberately separate from production."
+    }
+   ],
+   "tests": [],
+   "open": "Detection policy v1 is DRAFT REV. 3, not signed.",
+   "code": "survey_pipeline.py (chart 04)",
+   "status": "main"
+  },
+  "01_pipeline:ONEWAY": {
+   "title": "A to B to C is one-way",
+   "what": "Stage A never reads the template, so re-accumulating does not update g(E). Run stack and template after any full accumulate.",
+   "why": [
+    {
+     "decision": "15.79 part 2",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "No circularity: load_template is called only by detect, search and diagnose."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "run_template_pipeline (load_template not called by stage_accumulate)",
+   "status": "main"
+  }
+ }
+}

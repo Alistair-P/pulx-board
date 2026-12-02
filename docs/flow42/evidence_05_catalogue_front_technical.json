@@ -1,0 +1,1103 @@
+{
+ "chart": {
+  "id": "05_catalogue_front_technical",
+  "title": "The catalogue, part 1 of 2 (technical)",
+  "kind": "technical",
+  "file": "flowcharts/05_catalogue_front_technical.mmd",
+  "summary": "One XMM observation from its catalogue entry to the products both search tracks share. Region-free reduction (prep_events.sh), the region tool with its re-centring, neighbour vetoes and D63 selection, QA and the by-eye staging verdict, the hand merge into params.conf with a pre-flight, then run_analysis with flares kept, barycentring, frame alignment and extraction.",
+  "key_facts": [
+   {
+    "fact": "A second pn exposure is merged only with the same filter, mode and pointing (2\"), >= 5 ks live, <= 10 ks gap and no overlap; 5 of 9 secondaries in the 15.84 sample were filter-closed.",
+    "source": "pick_pn_events.merge_set / summary 15.84"
+   },
+   {
+    "fact": "On the trial merge the region tool reads the prep's own event list (D75); it agrees with pn_clean on 106 of 107 ObsIDs.",
+    "source": "ulxregions/data.py find_full_eventlist / 15.229 (42)(a)"
+   },
+   {
+    "fact": "D63 selects a target with an eboxdetect neighbour within 30\" at >= 0.1x its counts, or a KNOWN_PAIRS target; r_ext = max(60\", aperture).",
+    "source": "new_obs_regions.d63_select / 15.229 (34)"
+   },
+   {
+    "fact": "D63 was adopted for v1.0 (D86) although it failed 2 of 5 pre-registered rules: bright-field median a95 -3.4% against <= -5%, and leakage rose in two fields.",
+    "source": "15.229 (45), (47)(1)"
+   },
+   {
+    "fact": "The aperture exposed fraction is counts-weighted from the ELLBETA PSF (D77); REVIEW below 0.90.",
+    "source": "region_review.psf_exposed_fraction / 15.229 (42)(d)"
+   },
+   {
+    "fact": "A yes or no in REVIEW_VERDICTS.txt overrides the tool either way (D93); no code writes params.conf.",
+    "source": "region_review.staging_decision / 15.229 (51)"
+   }
+  ],
+  "rejected_paths": [
+   {
+    "node": "LONG",
+    "path": "Merging a filter-closed or short secondary",
+    "reason": "5 of 9 secondaries were filter-closed calibration runs with no source photons: pure dilution (15.84). The node itself is the fallback that runs."
+   },
+   {
+    "node": "LONGEV",
+    "path": "Region tool on the longest-ONTIME exposure",
+    "reason": "Ignored the filter: CalClosed exposure for 0150280101; half the data for 0803990401 (D75)."
+   },
+   {
+    "node": "FAPX",
+    "path": "f_ap as an area fraction",
+    "reason": "Holmberg IX X-1 SW epochs 0.85-0.87 by area vs 0.99 by counts: wrongly REVIEW (D77)."
+   },
+   {
+    "node": "CUTF",
+    "path": "Cutting flares with gti_rate",
+    "reason": "Removes exposure the time-dependent flare model uses (7.8)."
+   },
+   {
+    "node": "D63Y",
+    "path": "A free common astrometric shift for known pairs (D69)",
+    "reason": "It absorbed unresolved CSC sources near M82 X-2; dropped by D70."
+   },
+   {
+    "node": "Q5",
+    "path": "Background scaled by area alone for QA counts",
+    "reason": "pn background is part unvignetted particles, part vignetted sky and soft protons (D76)."
+   }
+  ]
+ },
+ "nodes": {
+  "05_catalogue_front_technical:CAT": {
+   "title": "Catalogue entry",
+   "what": "One row of data/xmm_pulx_archive.tsv: ObsID, name and the catalogue (seed) position. Extra targets in one observation come from --target obsid:tag --radec or a tid,name,ra,dec CSV (#18).",
+   "why": [],
+   "tests": [],
+   "open": "none",
+   "code": "data/xmm_pulx_archive.tsv; new_obs_regions.py --target/--targets",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:DL": {
+   "title": "Download the ODF",
+   "what": "xsa_download.sh fetches the ODF tarball of every archive row not yet in the sample, one at a time, on the login node; a file is kept only if tar can read it (3 attempts). seed_existing.sh can instead link an old reduction.",
+   "why": [
+    {
+     "decision": "CLAUDE.md trap (cluster)",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Compute nodes reach neither the XSA nor HEASARC, so downloads happen on the login node."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "xsa_download.sh",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:PREP": {
+   "title": "prep_events.sh",
+   "what": "The region-independent half of preprocess.sh, using its own functions extracted at run time: unpack_odf, cifbuild, odfingest, epproc, resolve_pn_events, then pn_clean.fits with #XMMEA_EP, PATTERN <= 4, PI 200-15000, flares kept, barycen, frame_align_fits.py. Its header says to run it on the login node; the intake batches also ran it as Slurm jobs (slurm/submit_intake_prep.sh, submit_prep_one.sh).",
+   "why": [
+    {
+     "decision": "prep_events.sh header",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "run_analysis needs regions, but the regions are chosen from pn_clean.fits, so the region-free half runs first."
+    }
+   ],
+   "tests": [
+    {
+     "name": "Seeding test (prep_events.sh -o on two ObsIDs)",
+     "what": "a legacy ODF through prep end to end",
+     "result": "try 1 failed at cifbuild/odfingest (stale SUM.SAS); try 2 passed after cleaning: ZSQWFRAM True, PLEPHEM 200, TDB on both",
+     "outcome": "mixed",
+     "section": "15.229 (14)",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "prep_events.sh (functions from preprocess.sh)",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:MULTI": {
+   "title": "More than one pn exposure?",
+   "what": "resolve_pn_events: pick_pn_events --merge-set keeps a second exposure only with the same FILTER, SUBMODE, DATAMODE, INSTRUME; pointing and roll within 2\"; LIVE >= 5 ks; gap <= 10 ks; no time overlap. SAS merge runs pairwise in time order with columns=TIME_RAW kept, then merge_pn_events --verify (counts, LIVETIME, GTI live, sky WCS, TIME_RAW, sorted EXPOSU). The gap stays out of the GTIs, so it behaves like a pn dropout.",
+   "why": [
+    {
+     "decision": "15.84",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Most second pn exposures are filter-closed calibration runs with no source photons; only a same-filter, same-pointing, long, close exposure adds photons."
+    },
+    {
+     "decision": "merge_exposures = 1 (15.84 VERDICT)",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Safe by construction (gates, --verify, fallback) and costs nothing on single-exposure observations."
+    }
+   ],
+   "tests": [
+    {
+     "name": "test_pick_pn_events",
+     "what": "pick and merge-set rules on synthetic headers (gates, zero TSTART, closed filter, EXPOSU rule)",
+     "result": "32/0/0 at the pickfix merge (21 tests at 15.84)",
+     "outcome": "pass",
+     "section": "15.229 (merge 6); 15.84",
+     "on_main": true
+    },
+    {
+     "name": "Merge of the one qualifying pair (0971800101)",
+     "what": "whether SAS merge adds counts, live time and GTIs correctly and keeps EXPOSU time-sorted",
+     "result": "events 10,296,303 + 4,149,143 = 14,445,446; LIVETIME 64804.0 + 8185.4 = 72989.4 s; EXPOSU sorted on all 12 CCDs; sky WCS reprojection a measured no-op (0.15\")",
+     "outcome": "pass",
+     "section": "15.84",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "preprocess.sh resolve_pn_events; pick_pn_events.merge_set; merge_pn_events.verify",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:LONG": {
+   "title": "No merge: the pick alone",
+   "what": "When no second exposure passes (or --verify refuses the merge), the primary from pick_pn_events.pick is used alone: never Closed/CalClosed while an open filter exists, then an exposure with EXPOSU tables, then the longest. In the 15.84 sample 5 of 9 secondaries were filter-closed with no source photons. This is the fallback that runs, not an abandoned option.",
+   "why": [
+    {
+     "decision": "15.84",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Most second pn exposures are filter-closed calibration runs with no source photons; only a same-filter, same-pointing, long, close exposure adds photons."
+    },
+    {
+     "decision": "D54 (15.229 (27)(e))",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "0150280101 had been prepped from a CalClosed exposure (no sky); a Closed/CalClosed exposure is never the primary while an open-filter one exists."
+    },
+    {
+     "decision": "D44 (15.229 (26)(b))",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "A broken header (TSTART 0) let a 1.5 ks exposure outrank the 97.6 ks one; durations now come from LIVETIME/ONTIME/EXPOSURE, then GTI live time."
+    }
+   ],
+   "tests": [
+    {
+     "name": "Header replay of the pick",
+     "what": "old vs new pick on the 4 multi-exposure ObsIDs in the batch-1 tree",
+     "result": "only 0884030101 (S001 -> U002) and, with D54, 0150280101 (S011 -> S001) change; 0803990301 and 0803990401 unchanged",
+     "outcome": "pass",
+     "section": "15.229 (26)(b), (27)(e)",
+     "on_main": true
+    },
+    {
+     "name": "test_pick_pn_events",
+     "what": "pick and merge-set rules on synthetic headers (gates, zero TSTART, closed filter, EXPOSU rule)",
+     "result": "32/0/0 at the pickfix merge (21 tests at 15.84)",
+     "outcome": "pass",
+     "section": "15.229 (merge 6); 15.84",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "pick_pn_events.pick, _primary_pool",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:EVL": {
+   "title": "Region tool's event list (D75)",
+   "what": "The region tool now reads the prep's own choice: dir/pn_merged_evts.ds if the prep merged exposures, else pick_pn_events.pick. Main still takes the longest-ONTIME exposure.",
+   "why": [
+    {
+     "decision": "D75 (15.229 (42)(a))",
+     "date": "2026-11-30",
+     "by": "overseer",
+     "reason": "The region tool took the longest-ONTIME exposure whatever its filter, so 0150280101 used a CalClosed exposure with no sky."
+    }
+   ],
+   "tests": [
+    {
+     "name": "Region-tool list vs pn_clean",
+     "what": "whether the tool's new event-list choice matches the exposure pn_clean.fits was made from",
+     "result": "agrees on 106 of 107 prepped ObsIDs; the one difference (0870870301) is a prep from before pickfix, outside the gallery; 3 tests",
+     "outcome": "pass",
+     "section": "15.229 (42)(a)",
+     "on_main": false
+    }
+   ],
+   "open": "none",
+   "code": "ulxregions/data.py find_full_eventlist",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:EBOX": {
+   "title": "Source detection",
+   "what": "eboxdetect (usemap=no, likemin=10, withdetmask=no, withexpimage=yes) on an image inside a flare GTI: 10-12 keV rate <= 0.4 c/s, or, if that keeps < 30% of bins, a sigma-clipped median + 3 sigma. The source list is then read with LIKE >= 15 and exposure >= 20% of the maximum.",
+   "why": [
+    {
+     "decision": "ulxregions tool design",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "not in the record"
+    }
+   ],
+   "tests": [],
+   "open": "Why likemin 10 / read cut 15: not in the record.",
+   "code": "ulxregions/sas.py (srclist step, flare_threshold, read_sources)",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:RC": {
+   "title": "Re-centre test",
+   "what": "If exactly one eboxdetect source lies within the 10\" match radius and more than 2.0\" from the seed, the regions are rebuilt on it. Two or more: flagged, not moved. None: the tool's 'not detected' warning stands.",
+   "why": [
+    {
+     "decision": "15.141 (2)",
+     "date": "2026-10-22",
+     "by": "Alistair",
+     "reason": "If the catalogue position is off, use the eboxdetect position and flag the observation; 2.0\" is about 1.7x pn's ~1.2\" astrometry rms (DESIGN)."
+    }
+   ],
+   "tests": [
+    {
+     "name": "Re-centring test",
+     "what": "0804670601 with catalogue position 1.3\" from the source",
+     "result": "correctly not moved",
+     "outcome": "pass",
+     "section": "15.141 (2)",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "new_obs_regions.recentre_target (RECENTRE_ARCSEC 2.0; ZSQW_RECENTRE=0 off)",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:RCY": {
+   "title": "Re-centre and flag",
+   "what": "Regions rebuilt on the eboxdetect position with a REVIEW flag. A KNOWN_PAIRS target is never re-centred (trial merge only, D92); re-centring itself is on main.",
+   "why": [
+    {
+     "decision": "15.141 (2)",
+     "date": "2026-10-22",
+     "by": "Alistair",
+     "reason": "If the catalogue position is off, use the eboxdetect position and flag the observation; 2.0\" is about 1.7x pn's ~1.2\" astrometry rms (DESIGN)."
+    },
+    {
+     "decision": "D92 (15.229 (51))",
+     "date": "2026-12-01",
+     "by": "Alistair",
+     "reason": "NGC 4631 X8 is unresolved from X-2 in XMM; re-centring a KNOWN_PAIRS target would move it onto the blend."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "new_obs_regions.run_one",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:VETO": {
+   "title": "Neighbour vetoes",
+   "what": "A detection is dropped (no mask, no exclusion, no D63 fit) if > 50% of its 0.5-7 keV events within 10\" are on edge pixels (RAWX <= 1 or >= 62, RAWY <= 12 or >= 198; at least 5 events), or if at 25-150\" it is explained by the target's ELLBETA PSF wing (< 2x and z < 3). Never vetoed within 10\" of a 4XMM-DR13, CSC 2.1 or listed source; no keep file means no veto.",
+   "why": [
+    {
+     "decision": "nbveto (15.229 (43)(5))",
+     "date": "2026-11-30",
+     "by": "Alistair",
+     "reason": "eboxdetect runs without a detection mask: masks near CCD edges were 35.5% vs 10.4% for random placement, and some 'neighbours' were the target's own PSF wing."
+    }
+   ],
+   "tests": [
+    {
+     "name": "Spurious-neighbour study",
+     "what": "edge-pixel share of near-edge masks, and wing-consistent neighbours at 25-150\"",
+     "result": "near-edge masks' events a median 100% on edge pixels; edge veto drops 74/76 near-edge and 3/142 other masks; 20 of 615 neighbours wing-consistent, 14 of them in no catalogue",
+     "outcome": "n/a",
+     "section": "15.229 (42)(e)",
+     "on_main": false
+    },
+    {
+     "name": "Vetoes on the 12 region-tool validation fields",
+     "what": "what the vetoes change in staged sections",
+     "result": "8-114 sources vetoed per field (nearly all edge); the 2 neighbour fields' sections unchanged; 7 control sections change; test_d63 25/0/0",
+     "outcome": "pass",
+     "section": "15.229 (43)",
+     "on_main": false
+    }
+   ],
+   "open": "none",
+   "code": "ulxregions/nbveto.py veto (ZSQW_NBVETO=0 off)",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:REG": {
+   "title": "Regions",
+   "what": "The tool's src circle, aperture (60-100\", r_min 60\"), masks on contaminants (contam_tol 0.05), and background circles placed within +-20% of the source's vignetting. On the trial merge the background/source area check uses exposed areas against bkg_min_factor.",
+   "why": [
+    {
+     "decision": "D63 (2) (15.229 (34)(c))",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "Exposed areas (as BACKSCAL) for the area-ratio warnings; placement still on geometric totals."
+    },
+    {
+     "decision": "bkg = background A",
+     "date": "2026-10-12",
+     "by": "Alistair",
+     "reason": "Chosen after the A/B test (params_new_obs.conf header)."
+    }
+   ],
+   "tests": [],
+   "open": "Vignetting is not used in p's background scaling; the vignetted part is under-estimated at the source by a median 5.3% in batch 1 (15.229 (41)(d)); p unchanged for v1.0.",
+   "code": "ulxregions/regions.py build, Options",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:D63S": {
+   "title": "D63 selection",
+   "what": "Selected if the tool's eboxdetect list has a source within 30\" with counts >= 0.1x the target's, or the target is in KNOWN_PAIRS (M82-X2 with M82 X-1; NGC4631-X8 with NGC 4631 X-2).",
+   "why": [
+    {
+     "decision": "D63, D66 (15.229 (34))",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "Masking a bright neighbour inside the aperture loses photons; fitting target and neighbours together keeps them (simulator: -25% to 0% in a95 on 7 real geometries)."
+    },
+    {
+     "decision": "D92 (15.229 (51))",
+     "date": "2026-12-01",
+     "by": "Alistair",
+     "reason": "NGC 4631 X8 is unresolved from X-2 in XMM; re-centring a KNOWN_PAIRS target would move it onto the blend."
+    },
+    {
+     "decision": "D86 (15.229 (47)(1))",
+     "date": "2026-12-01",
+     "by": "Alistair",
+     "reason": "Adopted for v1.0 despite failing 2 of 5 pre-registered rules: a95 improves in every selected field, M82 leakage falls, and the rising-leakage fields have the neighbour inside the attribution check's 30\"."
+    }
+   ],
+   "tests": [
+    {
+     "name": "test_d63",
+     "what": "synthetic field (target 2,000, neighbour 6,000 at 15\", background 3,000) plus selection rule, section(), exposed-area counts, f_ap, fov",
+     "result": "S and N recovered within 6% and 4%; 27/0/0 at (48)",
+     "outcome": "pass",
+     "section": "15.229 (34)(e), (48)(3)",
+     "on_main": false
+    },
+    {
+     "name": "D63 pre-registered validation (job 12481596)",
+     "what": "a95 change and leakage by additive injection, controls and jitter nulls on 15 targets",
+     "result": "FAIL 2 of 5: bright-field median a95 -3.37% (needs <= -5%); leakage rises in both neighbour fields (e.g. 0.029 -> 0.040); controls exactly 0, none worse than 5%, nulls pass",
+     "outcome": "mixed",
+     "section": "15.229 (45), (47)",
+     "on_main": false
+    }
+   ],
+   "open": "none",
+   "code": "new_obs_regions.d63_select",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:D63Y": {
+   "title": "D63 section",
+   "what": "Extraction radius r_ext = max(60\", aperture); masks inside it dropped; joint_nbrs = every eboxdetect source within r_ext + 10\" plus the known partner (positions boresight-corrected where the epoch's correction is reliable); joint_shift = 0 for pairs.",
+   "why": [
+    {
+     "decision": "D63, D66 (15.229 (34))",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "Masking a bright neighbour inside the aperture loses photons; fitting target and neighbours together keeps them (simulator: -25% to 0% in a95 on 7 real geometries)."
+    },
+    {
+     "decision": "D69 (15.229 (37))",
+     "date": "2026-11-29",
+     "by": "overseer",
+     "reason": "Fit one common astrometric shift of a known pair within +-3\"."
+    },
+    {
+     "decision": "D70 (15.229 (38))",
+     "date": "2026-11-30",
+     "by": "overseer",
+     "reason": "The free shift absorbed unresolved CSC sources near M82 X-2; dropped (joint_shift = 0); positions boresight-corrected from field sources where reliable."
+    },
+    {
+     "decision": "D86 (15.229 (47)(1))",
+     "date": "2026-12-01",
+     "by": "Alistair",
+     "reason": "Adopted for v1.0 despite failing 2 of 5 pre-registered rules: a95 improves in every selected field, M82 leakage falls, and the rising-leakage fields have the neighbour inside the attribution check's 30\"."
+    }
+   ],
+   "tests": [
+    {
+     "name": "Common-shift recovery (synthetic, 8 seeds)",
+     "what": "whether a free pair shift can be fitted",
+     "result": "true 1.5\" shift recovered with +0.36 +- 0.26\" bias and S +31 +- 17%; a 1% PDF normalisation moved it by 0.8\": the pair is nearly degenerate along its axis",
+     "outcome": "mixed",
+     "section": "15.229 (37)",
+     "on_main": false
+    },
+    {
+     "name": "D63 pre-registered validation (job 12481596)",
+     "what": "a95 change and leakage by additive injection, controls and jitter nulls on 15 targets",
+     "result": "FAIL 2 of 5: bright-field median a95 -3.37% (needs <= -5%); leakage rises in both neighbour fields (e.g. 0.029 -> 0.040); controls exactly 0, none worse than 5%, nulls pass",
+     "outcome": "mixed",
+     "section": "15.229 (45), (47)",
+     "on_main": false
+    },
+    {
+     "name": "Boresight correction, M82 and NGC 4631 epochs",
+     "what": "eposcorr against CSC 2.1 with a fixed reliability rule",
+     "result": "M82: 1 of 3 validation epochs reliable (0206080101); NGC 4631: both epochs unreliable, left uncorrected",
+     "outcome": "mixed",
+     "section": "15.229 (38), (51)",
+     "on_main": false
+    }
+   ],
+   "open": "13 other M82 production epochs not boresight-processed (15.229 (38)).",
+   "code": "new_obs_regions.section, pair_frame (D69_SHIFT_ARCSEC 0)",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:LONGEV": {
+   "title": "Rejected: longest-ONTIME exposure",
+   "what": "The tool's old choice ignored the filter: 0150280101 took a CalClosed exposure (no sky, so 'not detected'); 0803990401 took U002 alone, half the merged list pn_clean is made from. Still main's behaviour until the merge.",
+   "why": [
+    {
+     "decision": "D75 (15.229 (42)(a))",
+     "date": "2026-11-30",
+     "by": "overseer",
+     "reason": "The region tool took the longest-ONTIME exposure whatever its filter, so 0150280101 used a CalClosed exposure with no sky."
+    }
+   ],
+   "tests": [
+    {
+     "name": "Region-tool list vs pn_clean",
+     "what": "whether the tool's new event-list choice matches the exposure pn_clean.fits was made from",
+     "result": "agrees on 106 of 107 prepped ObsIDs; the one difference (0870870301) is a prep from before pickfix, outside the gallery; 3 tests",
+     "outcome": "pass",
+     "section": "15.229 (42)(a)",
+     "on_main": false
+    },
+    {
+     "name": "Cause check, 0150280101",
+     "what": "tool's steps re-run on the open-filter exposure in scratch",
+     "result": "X-2 detected 0.8\" off once the right exposure was used",
+     "outcome": "pass",
+     "section": "15.229 (41)(a)",
+     "on_main": false
+    }
+   ],
+   "open": "none",
+   "code": "ulxregions/data.py find_full_eventlist (old branch)",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:Q1": {
+   "title": "fov check",
+   "what": "Each background circle (A and B) must be >= 95% on exposed pn pixels. Main still tests the aperture as well.",
+   "why": [
+    {
+     "decision": "D63 (2), D66 (15.229 (34)(c))",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "The aperture's exposed fraction is a correction of the count check, not a fail; only background circles must be on exposed pixels."
+    }
+   ],
+   "tests": [
+    {
+     "name": "QA rules (2) on batch 1",
+     "what": "fov on background circles only, aperture exposure as a REVIEW flag",
+     "result": "fov FAILs 6 -> 0; the same 6 become REVIEW at aperture exposure < 0.90; count FAILs unchanged",
+     "outcome": "pass",
+     "section": "15.229 (33)(c)",
+     "on_main": false
+    }
+   ],
+   "open": "none",
+   "code": "region_review.checks (FOV_MIN 0.95)",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:Q2": {
+   "title": "detect and p30 checks",
+   "what": "detect: an eboxdetect source within 10\" of the target (D62, a FAIL of its own; skipped in params-section mode). p30: no other listed target inside a background circle.",
+   "why": [
+    {
+     "decision": "D62 (15.229 (32)(a))",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "A target eboxdetect does not find within 10\" fails its own check; 'outshines' stays a REVIEW flag."
+    },
+    {
+     "decision": "P30 check (15.229 (24))",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "not in the record"
+    }
+   ],
+   "tests": [
+    {
+     "name": "test_region_review / test_regfix",
+     "what": "check list incl. detect, p30",
+     "result": "7/0/0 and 15/0/0",
+     "outcome": "pass",
+     "section": "15.229 (33)(a)",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "region_review.checks",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:Q3": {
+   "title": "counts check",
+   "what": "net / f_ap >= 1000 with exposed areas and three-part background. For a D63-selected target the gate is the joint fit's S >= 1000, and no converged fit is a FAIL.",
+   "why": [
+    {
+     "decision": "MIN_COUNTS = 1000",
+     "date": "2026-10-12",
+     "by": "Alistair",
+     "reason": "An observation with fewer ULX counts than this is not run at all."
+    },
+    {
+     "decision": "D74 (15.229 (40))",
+     "date": "2026-11-30",
+     "by": "overseer",
+     "reason": "The aperture net of a D63 target holds the fitted neighbours' photons, so the gate reads the joint fit's target counts S."
+    },
+    {
+     "decision": "D63 (2) (15.229 (34)(c))",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "Counts use exposed areas, as BACKSCAL does."
+    }
+   ],
+   "tests": [
+    {
+     "name": "D74 count check on a test redraw",
+     "what": "S gate vs aperture net on 0884030101 bare and tag",
+     "result": "both pass; test_d63 14/0/0 (+2) at that point",
+     "outcome": "pass",
+     "section": "15.229 (40)",
+     "on_main": false
+    },
+    {
+     "name": "test_d63",
+     "what": "synthetic field (target 2,000, neighbour 6,000 at 15\", background 3,000) plus selection rule, section(), exposed-area counts, f_ap, fov",
+     "result": "S and N recovered within 6% and 4%; 27/0/0 at (48)",
+     "outcome": "pass",
+     "section": "15.229 (34)(e), (48)(3)",
+     "on_main": false
+    }
+   ],
+   "open": "none",
+   "code": "region_review.counts, draw(counts_check); logs/d63/gallery_d63.d74_counts_check",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:Q4": {
+   "title": "Aperture exposed fraction (D77)",
+   "what": "f_ap = the share of the target's ELLBETA PSF counts (1.5 keV, its off-axis angle, tangential major axis) inside the aperture, masks removed, that land on exposed pixels. Below 0.90 adds the flag 'aperture<90%' (REVIEW). It also corrects the net.",
+   "why": [
+    {
+     "decision": "D77 (15.229 (42)(d))",
+     "date": "2026-11-30",
+     "by": "Alistair",
+     "reason": "An area fraction understates the source counts kept when the lost area is in the PSF wings; counts-weighted is the right measure."
+    },
+    {
+     "decision": "D63 (2), D66 (15.229 (34)(c))",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "The aperture's exposed fraction is a correction of the count check, not a fail; only background circles must be on exposed pixels."
+    }
+   ],
+   "tests": [
+    {
+     "name": "D77 verdicts",
+     "what": "PSF-counts f_ap vs area f_ap over the 94 gallery targets",
+     "result": "five Holmberg IX X-1 Small Window epochs read 0.85-0.87 by area, 0.99 by counts; no other verdict changes (D76 + D77 together)",
+     "outcome": "pass",
+     "section": "15.229 (42)(d)",
+     "on_main": false
+    }
+   ],
+   "open": "none",
+   "code": "region_review.psf_exposed_fraction (F_AP_REVIEW 0.90; ZSQW_FAP_PSF=0 = area)",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:Q5": {
+   "title": "Three-part background (QA only)",
+   "what": "Background A carried to the aperture in three parts: particles from out-of-FOV corners by exposed area (0.51 default with no corners), soft protons from the flare excess over quiet monitor bins with assumed flatter vignetting v_sp = 1 - 0.5(1 - v_x), and sky by CCF vignetting at 1.5 keV. p is not changed.",
+   "why": [
+    {
+     "decision": "D76 (b) (15.229 (42)(c))",
+     "date": "2026-11-30",
+     "by": "Alistair",
+     "reason": "pn background is particles (not vignetted) plus soft protons and sky (vignetted); area-only scaling is wrong at the source."
+    }
+   ],
+   "tests": [
+    {
+     "name": "Three-part background, batch 1 and 94 targets",
+     "what": "particle fraction from corners; effect on the count check",
+     "result": "particle fraction median 0.51 (0.11-0.80); soft-proton share median 0.54; no count check changes pass/fail; median net -0.9%; p's efficiency loss 0.01-0.26% if B were off by 5-22%",
+     "outcome": "pass",
+     "section": "15.229 (42)(c)",
+     "on_main": false
+    }
+   ],
+   "open": "Soft-proton vignetting scale 0.5 is ASSUMED, not measured.",
+   "code": "ulxregions/bkgscale.py three_part; region_review._three_part (ZSQW_BKG_TWO_PART=0 off)",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:QV": {
+   "title": "Verdict",
+   "what": "FAIL if any check fails; REVIEW if a QA flag is set (not detected, outshines, contamination, diffuse > 100%, shrunk < 60\", and on the trial merge aperture < 90%); else PASS.",
+   "why": [
+    {
+     "decision": "board seq 8, G (15.229 (28)(a))",
+     "date": "2026-11-27",
+     "by": "overseer",
+     "reason": "0400560301's PNG said ALL CHECKS PASS although the target was undetected and outshone; flags now make a REVIEW verdict."
+    },
+    {
+     "decision": "D62 (15.229 (32)(a))",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "A target eboxdetect does not find within 10\" fails its own check; 'outshines' stays a REVIEW flag."
+    }
+   ],
+   "tests": [
+    {
+     "name": "test_regfix",
+     "what": "verdict rule",
+     "result": "8/0/0 at seq 8; 15/0/0 now",
+     "outcome": "pass",
+     "section": "15.229 (28)(a), (33)(a)",
+     "on_main": true
+    }
+   ],
+   "open": "Whether 'not detected AND outshines' becomes a hard QA rule is open with Alistair (15.229 (30)).",
+   "code": "region_review.verdict_of, qa_flags",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:FAPX": {
+   "title": "Rejected: f_ap as an area fraction",
+   "what": "With ZSQW_FAP_PSF=0 the aperture fraction is exposed area / geometric area. The five Holmberg IX X-1 Small Window epochs read 0.85-0.87 by area but 0.99 by counts, so were wrongly REVIEW.",
+   "why": [
+    {
+     "decision": "D77 (15.229 (42)(d))",
+     "date": "2026-11-30",
+     "by": "Alistair",
+     "reason": "An area fraction understates the source counts kept when the lost area is in the PSF wings; counts-weighted is the right measure."
+    }
+   ],
+   "tests": [
+    {
+     "name": "D77 verdicts",
+     "what": "PSF-counts f_ap vs area f_ap over the 94 gallery targets",
+     "result": "five Holmberg IX X-1 Small Window epochs read 0.85-0.87 by area, 0.99 by counts; no other verdict changes (D76 + D77 together)",
+     "outcome": "pass",
+     "section": "15.229 (42)(d)",
+     "on_main": false
+    }
+   ],
+   "open": "none",
+   "code": "region_review.counts (f_ap_area)",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:REV": {
+   "title": "By-eye review file (D93)",
+   "what": "REVIEW_VERDICTS.txt, one line per target: SECTION_KEY | yes/no/blank | note | ... Seeded with every REVIEW target; a redraw only appends. staging_decision: tool verdict, then a recorded user row (review pass turns REVIEW into PASS), then the file: yes stages, no blocks; with no entry PASS stages and REVIEW or FAIL does not.",
+   "why": [
+    {
+     "decision": "D93 (15.229 (51))",
+     "date": "2026-12-01",
+     "by": "Alistair",
+     "reason": "Staging follows the tool verdict and the by-eye review file; a recorded yes or no wins either way."
+    },
+    {
+     "decision": "D61 (15.229 (32)(b))",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "A user can accept a REVIEW target (review pass) in data/region_verdicts.tsv."
+    }
+   ],
+   "tests": [
+    {
+     "name": "review-file check",
+     "what": "seeded file validated",
+     "result": "28 entries seeded; check 0 problems",
+     "outcome": "pass",
+     "section": "15.229 (51)",
+     "on_main": false
+    }
+   ],
+   "open": "none",
+   "code": "region_review.staging_decision, read_review_file, seed_review_file",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:REVX": {
+   "title": "Not staged",
+   "what": "The target gets no section; it is listed in data/params_new_obs_verdict.tsv with section key, name and reason.",
+   "why": [
+    {
+     "decision": "D93 (15.229 (51))",
+     "date": "2026-12-01",
+     "by": "Alistair",
+     "reason": "Staging follows the tool verdict and the by-eye review file; a recorded yes or no wins either way."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "new_obs_regions.stage (VHELD)",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:OVR": {
+   "title": "Override, intended",
+   "what": "A yes or no in the review file wins over the tool either way: yes stages even a FAIL, no blocks even a PASS. The code does not warn on a yes for a FAIL.",
+   "why": [
+    {
+     "decision": "D93 (15.229 (51))",
+     "date": "2026-12-01",
+     "by": "Alistair",
+     "reason": "Staging follows the tool verdict and the by-eye review file; a recorded yes or no wins either way."
+    },
+    {
+     "decision": "board seq 13",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The override in both directions is intended (as recorded with D93)."
+    }
+   ],
+   "tests": [],
+   "open": "Whether a yes on a FAIL should warn is open with Alistair.",
+   "code": "region_review.staging_decision",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:STG": {
+   "title": "stage() gates",
+   "what": "In order: HOLD lists (HOLD_SOURCES every epoch, HOLD_TARGETS one epoch); the verdict gate; then the ULX count on the full exposure with flares kept, >= 1000, else params_new_obs_lowcounts.tsv. A target never drawn keeps only the hold and count gates.",
+   "why": [
+    {
+     "decision": "D60 (15.229 (30))",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "One epoch can be held (HOLD_TARGETS) when its target is undetected and outshone."
+    },
+    {
+     "decision": "MIN_COUNTS = 1000",
+     "date": "2026-10-12",
+     "by": "Alistair",
+     "reason": "An observation with fewer ULX counts than this is not run at all."
+    },
+    {
+     "decision": "D93 (15.229 (51))",
+     "date": "2026-12-01",
+     "by": "Alistair",
+     "reason": "Staging follows the tool verdict and the by-eye review file; a recorded yes or no wins either way."
+    }
+   ],
+   "tests": [
+    {
+     "name": "test_regfix",
+     "what": "stage on a temporary tree: held, not staged",
+     "result": "15/0/0",
+     "outcome": "pass",
+     "section": "15.229 (30), (47)(3)",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "new_obs_regions.stage",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:STAGED": {
+   "title": "Staged sections",
+   "what": "data/params_new_obs.conf (bare targets) and data/params_new_targets.conf ([obsid:tag], analysis_only = 1). D63 targets carry joint_nbrs and joint_shift (trial merge only).",
+   "why": [
+    {
+     "decision": "#18, board D28/D30 (15.235)",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Extra targets stop after run_analysis until the v1.0 certificate."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "new_obs_regions.stage, section",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:SEC": {
+   "title": "params.conf section, by hand",
+   "what": "No code writes params.conf: staged sections are merged by hand after the user's #17 review. Keys: name (stacking key), src, aperture, bkg circles, mask, accel_fmin/fmax, joint_nbrs.",
+   "why": [
+    {
+     "decision": "15.229 (51) item 7; 15.235 step (iii)",
+     "date": "2026-12-01",
+     "by": "not in the record",
+     "reason": "Merging staged sections is a hand step after the user's review."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "params.conf",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:PRE": {
+   "title": "params pre-flight",
+   "what": "params_preflight.py: duplicate or commented headers, per-source keys in [DEFAULT] (now incl. joint_nbrs, joint_shift), malformed regions, tagged-section rules, and src counts against the data in pn_clean.fits. preprocess.sh aborts on any ERROR.",
+   "why": [
+    {
+     "decision": "15.80 part 2",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "A copied section header silently won and put an observation 27.5\" off source; nothing checked params.conf."
+    }
+   ],
+   "tests": [
+    {
+     "name": "Pre-flight reconstruction of 15.64",
+     "what": "give 0941150201 its neighbour's src (27.4\" away)",
+     "result": "the data check fires at -70.1 sigma; on the real file 0 errors, 4 warnings",
+     "outcome": "pass",
+     "section": "15.80",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "params_preflight.py; preprocess.sh params_preflight",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:STOPP": {
+   "title": "Refuse",
+   "what": "The run never starts. -y does not skip the pre-flight; -P does.",
+   "why": [
+    {
+     "decision": "15.80 part 2",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "An error here is not a question, so 'assume yes' must not pass it."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "preprocess.sh params_preflight",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:GTIR": {
+   "title": "gti_rate set?",
+   "what": "If gti_rate is set, tabgtigen cuts the 10-12 keV rate at that value; it is empty in params.conf.",
+   "why": [
+    {
+     "decision": "7.8 (wiring addendum); CLAUDE.md params.conf",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The python half time-weights flares (USE_TIME, two-component flare model); a rate cut would remove them before the weighting sees them."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "preprocess.sh run_analysis",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:KEEPF": {
+   "title": "Flares kept (adopted)",
+   "what": "gti_rate empty: flares stay in the event list and the weights model them in time. The region gallery only shades flares (100 s monitor bins over the tool's threshold).",
+   "why": [
+    {
+     "decision": "7.8 (wiring addendum); CLAUDE.md params.conf",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The python half time-weights flares (USE_TIME, two-component flare model); a rate cut would remove them before the weighting sees them."
+    },
+    {
+     "decision": "board seq 9 (15.229 (29))",
+     "date": "2026-11-27",
+     "by": "overseer",
+     "reason": "Light-curve panel: flares shaded, display only."
+    }
+   ],
+   "tests": [
+    {
+     "name": "Audit of the sample",
+     "what": "whether any rate GTI was applied",
+     "result": "no gti.fits for any observation; STDGTI keeps 88.6-100% of the span (median 100%)",
+     "outcome": "pass",
+     "section": "7.8",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "preprocess.sh run_analysis; region_review.draw_light_curves",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:CUTF": {
+   "title": "Rejected: a rate cut",
+   "what": "tabgtigen RATE <= gti_rate would cut the exposure the flare model exists to use.",
+   "why": [
+    {
+     "decision": "7.8 (wiring addendum); CLAUDE.md params.conf",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The python half time-weights flares (USE_TIME, two-component flare model); a rate cut would remove them before the weighting sees them."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "preprocess.sh run_analysis (gti_rate branch)",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:CLEAN": {
+   "title": "pn_clean.fits",
+   "what": "Rebuilt identically to the prep: #XMMEA_EP, PATTERN <= 4, PI 200-15000 (params emin, emax, pattern).",
+   "why": [],
+   "tests": [],
+   "open": "none",
+   "code": "preprocess.sh run_analysis (BASECUTS)",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:BARY": {
+   "title": "Barycentring",
+   "what": "barycen with DE200 at RA_OBJ/DEC_OBJ for a bare target. A tagged [obsid:tag] target gets its own pn_clean barycentred at its own src position, stamped ZSQBRA/ZSQBDEC/ZSQBTID; a failed barycen is fatal there.",
+   "why": [
+    {
+     "decision": "P32 (15.155 (7); 15.217 (3))",
+     "date": "2026-10-26",
+     "by": "Alistair",
+     "reason": "A tagged target's events, GTIs, frame times and flare monitor must sit on one TDB axis at its own position."
+    },
+    {
+     "decision": "P32 not for the 85 bare observations (15.217)",
+     "date": "not in the record",
+     "by": "Alistair",
+     "reason": "The barycentric Doppler change from a 10' offset is about 0.06 of a frequency cell over 130 ks; the search absorbs it."
+    }
+   ],
+   "tests": [
+    {
+     "name": "M82 rerun failure cause",
+     "what": "why no photons matched between a tagged and a bare section",
+     "result": "tagged at own src vs bare at RA_OBJ: TIME_RAW identical, TIME differs; fixed by giving both validation sections the same src",
+     "outcome": "pass",
+     "section": "15.229 (44)",
+     "on_main": false
+    }
+   ],
+   "open": "none",
+   "code": "preprocess.sh run_analysis (P32 branch)",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:FRAME": {
+   "title": "Frame alignment",
+   "what": "frame_align_fits.py sets TIME to the nearest EXPOSU frame centre of the event's own CCD, written into the file after barycen; the old times stay in TIME_RAND (--undo). Stamped ZSQWFRAM, idempotent.",
+   "why": [
+    {
+     "decision": "15.57 (ADOPTED); 15.192",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "epproc draws each time at random inside its 73 ms frame: pure phase noise, invertible from the EXPOSU frame-centre table."
+    }
+   ],
+   "tests": [
+    {
+     "name": "EXPOSU convention",
+     "what": "offsets of event times from the nearest EXPOSU time",
+     "result": "a clean top-hat |v| <= 0.46825 frame, identical on three observations: EXPOSU TIME is the frame centre",
+     "outcome": "pass",
+     "section": "15.57",
+     "on_main": true
+    },
+    {
+     "name": "Applied to the sample",
+     "what": "frame_align_fits.py on 74 pn_clean + 74 src_region_events",
+     "result": "148 files, 0 failures, every event moved, |shift| <= 34.35 ms",
+     "outcome": "pass",
+     "section": "15.57",
+     "on_main": true
+    },
+    {
+     "name": "TIME_RAW identity",
+     "what": "frame-aligned times vs barycentred SAS TIME_RAW",
+     "result": "equal bit for bit",
+     "outcome": "pass",
+     "section": "15.192 (as cited in 15.57)",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "frame_align_fits.py; frame_times.py",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:EXT": {
+   "title": "Extraction products",
+   "what": "src_spec (large aperture, masks out), src_spec_small (s(E) shape), bkg_spec (union of background circles), backscale on all three, atthkgen, eexpmap for the field and a fine source-windowed map at 0.5\"/px (expmap_bin 10).",
+   "why": [
+    {
+     "decision": "preprocess.sh comment (expmap_bin)",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "A 2.5\"/px map averages chip gaps away; 0.5\"/px resolves them."
+    },
+    {
+     "decision": "15.86",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "SAS writes only the first background circle into the REG extension; the circles must travel in pipeline_inputs.json."
+    }
+   ],
+   "tests": [
+    {
+     "name": "backfill check",
+     "what": "params.conf's first circle equals the one SAS recorded, before writing bkg_circles_xy",
+     "result": "77 of 77 passed",
+     "outcome": "pass",
+     "section": "15.86",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "preprocess.sh run_analysis",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:PIJ": {
+   "title": "pipeline_inputs.json",
+   "what": "The hand-off file: src_xy, aperture_xy_r, mask_circles_xy, bkg_circles_xy, ccds, band, file names; joint_nbrs_xy and joint_shift_arcsec only when set (trial merge), so other files are byte-identical.",
+   "why": [
+    {
+     "decision": "15.86",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "SAS writes only the first background circle into the REG extension; the circles must travel in pipeline_inputs.json."
+    },
+    {
+     "decision": "D63, D66 (15.229 (34))",
+     "date": "2026-11-27",
+     "by": "Alistair",
+     "reason": "Masking a bright neighbour inside the aperture loses photons; fitting target and neighbours together keeps them (simulator: -25% to 0% in a95 on 7 real geometries)."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "preprocess.sh run_analysis; pipeline_config.build_config",
+   "status": "trial merge"
+  },
+  "05_catalogue_front_technical:TOA": {
+   "title": "To 06: Track A (HENDRICS)",
+   "what": "HENDRICS reads timing_events.fits, cut from src_region_events.fits (the aperture with masks removed) and, only if timing_radius is set, a tighter circle on the source. timing_radius is empty in params.conf.",
+   "why": [
+    {
+     "decision": "CLAUDE.md params.conf; summary 7.11",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "HENaccelsearch sees the wide aperture unweighted, so a tighter timing_radius suits it (400 px measured better), but the key is empty by default."
+    },
+    {
+     "decision": "15.229 (32)(c)",
+     "date": "2026-11-27",
+     "by": "not in the record",
+     "reason": "Recorded from the code: timing_radius is empty for every section, so HENDRICS takes the whole aperture list."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "preprocess.sh run_timing",
+   "status": "main"
+  },
+  "05_catalogue_front_technical:TOB": {
+   "title": "To 06: Track B (weighted)",
+   "what": "The weighted pipeline reads pn_clean.fits, the three spectra, the fine exposure map and pipeline_inputs.json.",
+   "why": [],
+   "tests": [],
+   "open": "none",
+   "code": "pipeline_config.build_config; inject_recover.load_observation",
+   "status": "main"
+  }
+ }
+}

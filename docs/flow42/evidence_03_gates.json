@@ -1,0 +1,417 @@
+{
+ "chart": {
+  "id": "03_gates",
+  "title": "The gates",
+  "kind": "technical",
+  "file": "flowcharts/03_gates.mmd",
+  "summary": "Three checks answer different questions about a production candidate: is the frequency plausible, is the peak significant, does the fold give a pulse. A chain of checks then decides what reaches the lag analysis, ending at the >= 3 bins gate.",
+  "key_facts": [
+   {
+    "fact": "Z2_BAND_MIN = 25 sits inside the measured 21.7-33.7 gap and removes nothing the lag analysis could use.",
+    "source": "summary 7.19; run_template_pipeline.Z2_BAND_MIN"
+   },
+   {
+    "fact": "On 0804670201 the same peak is 2.51 sigma blind and 5.01 sigma targeted.",
+    "source": "summary 7.22"
+   },
+   {
+    "fact": "A targeted window must be fixed in advance from independent data (the other epochs).",
+    "source": "summary 7.22"
+   },
+   {
+    "fact": "psi(E) needs at least 3 energy bins with Z^2_bin > 10.",
+    "source": "phase_energy_survey.Z2_BIN_MIN"
+   },
+   {
+    "fact": "check_ephemeris is advisory and never fails a reduction.",
+    "source": "summary 7.20"
+   },
+   {
+    "fact": "Survey candidates are judged by DETECTION_POLICY_v1, still DRAFT REV. 3 and not signed.",
+    "source": "docs/DETECTION_POLICY_v1.md"
+   }
+  ],
+  "rejected_paths": [
+   {
+    "node": "EXCL",
+    "path": "Fit psi(E) on fewer than 3 bins",
+    "reason": "Cannot fit a slope or test curvature (7.19, 14.6)."
+   },
+   {
+    "node": "G6",
+    "path": "Drop the per-bin gate (gate 0)",
+    "reason": "Inflated false positives; never use gate 0 (7.15)."
+   },
+   {
+    "node": "TT",
+    "path": "Draw the targeted window round the peak",
+    "reason": "Makes the number meaningless (7.22)."
+   },
+   {
+    "node": "TT",
+    "path": "Old <= 1000-cell cap on targeted windows",
+    "reason": "Dropped in 15.91: the p-value already pays for the width."
+   },
+   {
+    "node": "CE",
+    "path": "Direction test on few anchors (first version)",
+    "reason": "Rejected real NGC 5907 ULX-1 candidates; guards added (7.20)."
+   }
+  ]
+ },
+ "nodes": {
+  "03_gates:CAND": {
+   "title": "A production candidate",
+   "what": "A frequency from HENDRICS or weighted_search, or a target ephemeris, to be judged.",
+   "why": [],
+   "tests": [],
+   "open": "none",
+   "code": "signal_summary.csv; pipeline_config.ephemeris_triple",
+   "status": "main"
+  },
+  "03_gates:SURVD": {
+   "title": "Not the survey's decision",
+   "what": "Survey candidates are judged by DETECTION_POLICY_v1 (DRAFT REV. 3, not signed), the artefact battery rev3 (flags only until #27 signs) and post_search attribution (c6fd425 only). The three checks here predate it.",
+   "why": [
+    {
+     "decision": "DETECTION_POLICY_v1 REV. 3",
+     "date": "2026-11-26",
+     "by": "Alistair (provisional picks)",
+     "reason": "Draft only; not signed, not in force."
+    },
+    {
+     "decision": "15.228",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Artefact battery rev3 = rev2 + (k)."
+    }
+   ],
+   "tests": [],
+   "open": "Policy unsigned; O3, O4, O11, O14, O15, O16 open until signing.",
+   "code": "docs/DETECTION_POLICY_v1.md; p14a_artefact_checks.py; post_search.py",
+   "status": "main"
+  },
+  "03_gates:CE": {
+   "title": "check_ephemeris",
+   "what": "Asks whether the candidate frequency is plausible for the source's spin history, by the fdot it would require and its direction.",
+   "why": [
+    {
+     "decision": "7.20",
+     "date": "2026-09-08 (correction)",
+     "by": "not in the record",
+     "reason": "A required fdot against the secular fdot; direction test for one-signed sources, with NON_MONOTONIC list and >= 8 intervals, >= 85% one-signed after a wrong rejection on NGC 5907 ULX-1."
+    }
+   ],
+   "tests": [
+    {
+     "name": "cross-check vs Z2_BAND_MIN",
+     "what": "flags vs the independent band gate, two tests sharing no inputs",
+     "result": "they agreed on which observations are junk, with no false positive among fittable units (counts in 7.20; real-data values left out here)",
+     "outcome": "pass",
+     "section": "7.20",
+     "on_main": true
+    }
+   ],
+   "open": "Advisory only; never fails a reduction.",
+   "code": "check_ephemeris.py (FLAG_FACTOR 5, NON_MONOTONIC, spin_direction)",
+   "status": "main"
+  },
+  "03_gates:WC": {
+   "title": "wcandidates",
+   "what": "Ranks the weighted candidates by Z^2 against this observation's own blind noise floor and prints a three-row verdict table; --promote writes a whole triple to overrides.json.",
+   "why": [
+    {
+     "decision": "7.18",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Z^2 alone is not comparable between observations; the floor varies by an order of magnitude."
+    },
+    {
+     "decision": "7.21",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The three checks are printed side by side so they are read together."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "wcandidates.py verdict_table, --promote",
+   "status": "main"
+  },
+  "03_gates:ZB": {
+   "title": "Z2_BAND_MIN = 25",
+   "what": "Drops a stage-A unit whose full-band fold Z^2 is below 25, automatically.",
+   "why": [
+    {
+     "decision": "7.19",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "stack/template read npz directly with no per-bin gate; 25 sits in the measured 21.7-33.7 gap."
+    }
+   ],
+   "tests": [
+    {
+     "name": "before/after",
+     "what": "lag fits with and without the gate",
+     "result": "every per-source number bit-identical; only the exclusion reasons changed",
+     "outcome": "pass",
+     "section": "7.19",
+     "on_main": true
+    }
+   ],
+   "open": "none",
+   "code": "run_template_pipeline.Z2_BAND_MIN, auto_exclude",
+   "status": "main"
+  },
+  "03_gates:EX": {
+   "title": "0804670201: all three right",
+   "what": "Right frequency (0.83x the source max fdot), not significant blind (2.51 sigma), no pulse in the fold (Z^2_band = 3.4).",
+   "why": [
+    {
+     "decision": "7.21",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Each check answers a different question; only the three together give the picture."
+    },
+    {
+     "decision": "7.22",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Promoting it was measured and NOT adopted; the promotion was reverted."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "check_ephemeris.py; wcandidates.py; run_template_pipeline.auto_exclude",
+   "status": "main"
+  },
+  "03_gates:BT": {
+   "title": "Blind or targeted?",
+   "what": "Significance depends on the trials: a blind search pays for every cell, a targeted one only for its window.",
+   "why": [
+    {
+     "decision": "7.22",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Prior knowledge enters as a smaller search volume; not a Bayesian question."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "check_ephemeris.targeted_significance; pulse_stack.search_pvalue",
+   "status": "main"
+  },
+  "03_gates:BB": {
+   "title": "Blind: 2.51 sigma",
+   "what": "The same peak judged against the blind cell count.",
+   "why": [
+    {
+     "decision": "7.22",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Blind trials over the 2.2-2.6 Hz band."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "pulse_stack.search_pvalue",
+   "status": "main"
+  },
+  "03_gates:TT": {
+   "title": "Targeted: 5.01 sigma",
+   "what": "The same peak in a window fixed in advance from the other epochs. Endorsed only when the plausibility test also passes.",
+   "why": [
+    {
+     "decision": "7.22",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The window must come from independent data, never from where the candidate sits."
+    },
+    {
+     "decision": "15.91 route 4",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Targeted windows use only route-1/2 anchors, one-sided for monotonic sources."
+    }
+   ],
+   "tests": [],
+   "open": "A wide window buys little (NGC 5907 units, 7.22).",
+   "code": "check_ephemeris.targeted_block",
+   "status": "main"
+  },
+  "03_gates:G1": {
+   "title": "1. Usable status and frequency",
+   "what": "The summary row must have a usable status and frequency.",
+   "why": [
+    {
+     "decision": "CLAUDE.md 'Deciding whether a production signal is real'",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "First link of the chain."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "pipeline_config (usable rows, ephemeris_triple)",
+   "status": "main"
+  },
+  "03_gates:G2": {
+   "title": "2. Products on disk",
+   "what": "The observation's event files and products must exist.",
+   "why": [
+    {
+     "decision": "CLAUDE.md",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Second link of the chain."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "pipeline_config.entry_from_row",
+   "status": "main"
+  },
+  "03_gates:G3": {
+   "title": "3. Not in EXCLUDE",
+   "what": "Hand-listed exclusions for rows that are not what they claim to be. TEMPLATE_EXCLUDE is a different list: it keeps a source out of g(E) only.",
+   "why": [
+    {
+     "decision": "7.19",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "EXCLUDE is still for a judgement no threshold can make."
+    },
+    {
+     "decision": "15.183",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "EXCLUDE applies to stage-A, template and lag readers only, not the survey list."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "run_template_pipeline.EXCLUDE, TEMPLATE_EXCLUDE",
+   "status": "main"
+  },
+  "03_gates:G4": {
+   "title": "5. Not auto-excluded by Z2_BAND_MIN",
+   "what": "The band gate removes signal-free folds automatically, so nobody hand-lists an observation for being faint.",
+   "why": [
+    {
+     "decision": "7.19",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Merged into both npz readers (_load_by_source and phase_energy_survey._excluded)."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "run_template_pipeline.auto_exclude",
+   "status": "main"
+  },
+  "03_gates:G5": {
+   "title": "6. Stage-A npz, non-zero weight",
+   "what": "A stage-A npz must exist, and its weights must not all be zero.",
+   "why": [
+    {
+     "decision": "phase_energy_survey.fit_unit",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "A unit with every p_i = 0 is named, not plotted."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "phase_energy_survey.fit_unit",
+   "status": "main"
+  },
+  "03_gates:G6": {
+   "title": "7. >= 3 bins with Z^2_bin > 10",
+   "what": "The operative gate: psi(E) is fitted only if at least 3 energy bins have Z^2_bin > 10.",
+   "why": [
+    {
+     "decision": "7.15",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Keep gate 10 as primary, quote gate 4 as robustness, never use gate 0."
+    }
+   ],
+   "tests": [
+    {
+     "name": "null calibration",
+     "what": "2000 flat-psi units per cell",
+     "result": "amp >= 0.10: 5.8-6.4% past 2 sigma at every gate (calibrated); amp 0.05: inflated at every gate",
+     "outcome": "mixed",
+     "section": "7.15",
+     "on_main": true
+    }
+   ],
+   "open": "Per-unit sigmas for faint epochs are optimistic (7.15).",
+   "code": "phase_energy_survey.Z2_BIN_MIN = 10, equal_s2_edges",
+   "status": "main"
+  },
+  "03_gates:INCL": {
+   "title": "psi(E) measured",
+   "what": "The observation enters the lag analysis.",
+   "why": [],
+   "tests": [],
+   "open": "none",
+   "code": "phase_energy_survey.fit_unit",
+   "status": "main"
+  },
+  "03_gates:EXCL": {
+   "title": "Excluded: statistics-limited",
+   "what": "Fewer than 3 bins cannot fit a slope, let alone test curvature, and psi(E) is curved.",
+   "why": [
+    {
+     "decision": "14.6 / 7.3",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "psi(E) is curved; a 2-bin slope is a line through a bend."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "phase_energy_survey.equal_s2_edges (needs >= 3 bins)",
+   "status": "main"
+  },
+  "03_gates:WARN": {
+   "title": "Z2_BAND_MIN is full-band",
+   "what": "For a contaminated source the gate measures the wrong thing: M82 X-2's three detections are 18-25 full band but 33-54 above 3 keV.",
+   "why": [
+    {
+     "decision": "15.8.2",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "The 0.2-3 keV photons are mostly X-1 and diffuse emission; but the gate is not the binding constraint, statistics are."
+    }
+   ],
+   "tests": [],
+   "open": "Which 'known null' the gate passes is not named in summary.txt (LESSONS group 9 only).",
+   "code": "run_template_pipeline.Z2_BAND_MIN",
+   "status": "main"
+  },
+  "03_gates:GG": {
+   "title": "4. Admitted by the significance gate",
+   "what": "The epoch must be admitted by the significance gate (stats/ephemeris_gate/gate.json), which routes in a fixed order. An epoch the gate rejects is dropped by auto_exclude before the template and lag analysis.",
+   "why": [
+    {
+     "decision": "15.91",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "An epoch should enter the template and lag analysis only if its ephemeris is significant by a fixed, pre-set routing."
+    },
+    {
+     "decision": "15.112",
+     "date": "not in the record",
+     "by": "not in the record",
+     "reason": "Sets the gate's KAPPA = 17 and alpha = 1e-3 (as CLAUDE.md records)."
+    }
+   ],
+   "tests": [],
+   "open": "none",
+   "code": "ephemeris_gate.py; run_template_pipeline.auto_exclude",
+   "status": "main"
+  }
+ }
+}

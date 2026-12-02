@@ -1,0 +1,118 @@
+%% THE CATALOGUE, PART 1 OF 2: one XMM-Newton EPIC-pn observation, from its catalogue
+%% entry to the cleaned event list and calibration products both searches share.
+%% Continues in 06_catalogue_search.mmd.  Written in astrophysics terms; the same chart
+%% with file names, settings and summary-section numbers is
+%% 05_catalogue_front_technical.mmd.  As on the trial merge c6fd425; "[trial merge]" marks what is not yet on main.
+flowchart TD
+    subgraph KEY["Key"]
+        direction LR
+        K1[/"Input"/]:::io
+        K2["Processing step"]:::step
+        K3{{"Decision or test"}}:::gate
+        K4["Option adopted"]:::dec
+        K5["Option rejected, with the reason"]:::rej
+        K6[("Stored result")]:::file
+        K7(["Hand-off or end point"]):::out
+        K8(["Run stops"]):::stop
+        K1 ~~~ K2 ~~~ K3 ~~~ K4 ~~~ K5 ~~~ K6 ~~~ K7 ~~~ K8
+    end
+
+    CAT[/"Catalogue entry: ULX position<br/>and XMM-Newton observation ID"/]:::io
+
+    subgraph LOGIN["Login node (the only node with internet access)"]
+        direction TB
+        DL["Download the Observation Data Files<br/>from the XMM-Newton Science Archive"]:::step
+    end
+    CAT --> DL
+
+    subgraph RED["Compute node: standard SAS reduction"]
+        direction TB
+        UNP["Unpack the ODF"]:::step
+        CAL["Select the calibration files valid for<br/>the observation date"]:::step
+        EPP["EPIC-pn event processing: an event list<br/>per exposure, with arrival time, sky position<br/>and energy (PI) for every photon"]:::step
+        UNP --> CAL --> EPP
+    end
+    DL --> UNP
+
+    MULTI{{"More than one pn exposure?"}}:::gate
+    EPP --> MULTI
+    MULTI -->|"no"| ONE["Single exposure"]:::step
+    MULTI -->|"yes"| SAME{{"Is the second exposure usable science data?<br/>Same filter, read-out mode and pointing;<br/>at least 5 ks of live time; separated by<br/>at most 10 ks; not overlapping in time"}}:::gate
+    SAME -->|"yes"| JOIN["Merge into one event list. The gap between<br/>exposures is left out of the good time<br/>intervals, so it behaves like an ordinary<br/>pn read-out dropout"]:::dec
+    SAME -->|"no"| LONG["Keep one exposure: an open-filter one first,<br/>then the longest. Merging is REJECTED here: most<br/>second exposures are closed-filter calibration<br/>runs with no source photons, which would only<br/>add background"]:::dec
+    CHECKJ{{"Verify the merge: event counts and live time<br/>add up, sky coordinates unchanged,<br/>frame timing tables intact"}}:::gate
+    JOIN --> CHECKJ
+    CHECKJ -->|"fails"| LONG
+    EVTS["Event list for analysis"]:::step
+    CHECKJ -->|"passes"| EVTS
+    ONE --> EVTS
+    LONG --> EVTS
+
+    subgraph ANA["Cleaning and timing corrections"]
+        direction TB
+        FLC["10-12 keV light curve over the whole<br/>detector: at these energies the count rate<br/>is dominated by soft-proton flares"]:::step
+        CUTQ{{"Remove flaring intervals with a<br/>count-rate threshold?"}}:::gate
+        FLC --> CUTQ
+        CUTQ -->|"no: adopted"| KEEP["Keep the flares. The time-variable<br/>background is modelled per photon in<br/>the weighting stage instead"]:::dec
+        CUTQ -->|"yes"| CUT["A rate cut discards exposure that still<br/>contains source photons"]:::rej
+        CLEAN["Standard event screening: good-event flags,<br/>single and double events only,<br/>0.2-15 keV"]:::step
+        KEEP --> CLEAN
+        BARY["Barycentric correction of every arrival<br/>time (DE200 solar-system ephemeris)"]:::step
+        FRAME["Frame-time correction: event processing<br/>assigns each photon a random time within its<br/>73 ms pn frame; replace it with the frame<br/>centre, recovering pulsed power at high<br/>frequency (about 9% at 2.4 Hz)"]:::step
+        CLEAN --> BARY --> FRAME
+    end
+    EVTS --> FLC
+
+    subgraph EXT["Spectra, areas and exposure"]
+        direction TB
+        BIG["Spectrum of the ~1 arcmin extraction circle:<br/>source plus background, used for the total<br/>source and background counts"]:::step
+        SMALL["Spectrum of a ~20 arcsec core circle:<br/>the source's spectral shape"]:::step
+        BKG["Background spectrum from all the<br/>source-free circles combined"]:::step
+        AREA["Effective area of each region (BACKSCAL),<br/>excluding chip gaps and bad pixels"]:::step
+        BIG --> AREA
+        SMALL --> AREA
+        BKG --> AREA
+        EXPM["High-resolution exposure map (0.5 arcsec<br/>pixels) around the source: chip gaps, bad<br/>columns and vignetting"]:::step
+    end
+    subgraph REGS["Choosing the regions, from the cleaned events (the reduction above runs first without them)"]
+        direction TB
+        DET["Detect the X-ray sources in the field, and<br/>re-centre on the ULX if exactly one detection<br/>lies within 10 arcsec and more than 2 arcsec<br/>from the catalogue position"]:::step
+        VET{{"Is a nearby detection real?<br/>[on the trial merge only] Reject detections made<br/>of events on the CCD edge pixels, and faint ones<br/>that are only the ULX's own PSF wing. Anything<br/>in the 4XMM or Chandra catalogues is kept"}}:::gate
+        RG["Regions: source position, the ~1 arcmin<br/>extraction circle, source-free background<br/>circles, masks over neighbouring sources"]:::step
+        NB{{"A neighbour at least a tenth as bright<br/>within 30 arcsec, or a known unresolved pair?<br/>[trial merge only]"}}:::gate
+        NBY["No masks near the target: the neighbours<br/>are fitted together with it in the weighting<br/>stage, in a circle of at least 60 arcsec"]:::dec
+        QAC["QUALITY CHECKS: background circles fully on<br/>the detector; ULX detected; no other target in<br/>the background; at least 1000 source counts,<br/>corrected for the share of the PSF that falls<br/>on exposed pixels; background split into<br/>particles, soft protons and sky [trial merge]"]:::step
+        VER{{"PASS, REVIEW or FAIL; then the by-eye review file<br/>[trial merge]: a recorded yes or no OVERRIDES the<br/>tool either way (a yes can stage even a FAIL);<br/>with no entry, only a PASS goes ahead"}}:::gate
+        DET --> VET --> RG --> NB
+        NB -->|"yes"| NBY --> QAC
+        NB -->|"no"| QAC
+        QAC --> VER
+    end
+    FRAME --> DET
+    VSTOP(["Not staged: the reason is recorded, and the<br/>observation is not searched until it is fixed"]):::stop
+    VER -->|"no; or no entry on REVIEW / FAIL"| VSTOP
+    PRE{{"Regions added to the run configuration by hand,<br/>then checked against the data before any run"}}:::gate
+    VER -->|"yes; or no entry on PASS"| PRE
+    PRE --> BIG
+    PRE --> SMALL
+    PRE --> BKG
+    PRE --> EXPM
+
+    REC[("Region definitions and products recorded<br/>for the search stage")]:::file
+    AREA --> REC
+    EXPM --> REC
+
+    TOA(["To part 2, Track A:<br/>HENDRICS search"]):::out
+    TOB(["To part 2, Track B:<br/>weighted search"]):::out
+    REC --> TOA
+    REC --> TOB
+
+    classDef step fill:#eaf2fb,stroke:#3a6ea5,stroke-width:1.5px,color:#13293d
+    classDef gate fill:#fdf1dc,stroke:#9a5b00,stroke-width:1.8px,color:#4a2c00
+    classDef file fill:#e9f5ee,stroke:#1d6b45,stroke-width:1.5px,color:#0d3b26
+    classDef io fill:#f2eefa,stroke:#5b3a9a,stroke-width:1.5px,color:#2b1a4a
+    classDef dec fill:#e4f2ea,stroke:#1d6b45,stroke-width:1.5px,color:#0d3b26
+    classDef rej fill:#fbe7e8,stroke:#a32b36,stroke-width:1.5px,color:#5a1218
+    classDef out fill:#fff6e5,stroke:#9a5b00,stroke-width:2px,color:#4a2c00
+    classDef meas fill:#eef1f4,stroke:#56636f,stroke-width:1.4px,color:#263038
+    classDef stop fill:#fbe7e8,stroke:#a32b36,stroke-width:2px,color:#5a1218

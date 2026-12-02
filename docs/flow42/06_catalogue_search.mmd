@@ -1,0 +1,132 @@
+%% THE CATALOGUE, PART 2 OF 2: the two pulsation searches, side by side.  Starts where
+%% 05_catalogue_front.mmd ends.  Track A is HENDRICS on unweighted events; Track B
+%% weights every photon by its probability of coming from the ULX and runs the blind
+%% survey.  Written in astrophysics terms; the same chart with file names, settings
+%% and summary-section numbers is 06_catalogue_search_technical.mmd.
+flowchart TB
+    subgraph KEY["Key"]
+        direction LR
+        K1[/"Input"/]:::io
+        K2["Processing step"]:::step
+        K3{{"Decision or test"}}:::gate
+        K4["Option adopted"]:::dec
+        K5["Option rejected, or a known problem"]:::rej
+        K6[("Stored result")]:::file
+        K7(["Hand-off or end point"]):::out
+        K1 ~~~ K2 ~~~ K3 ~~~ K4 ~~~ K5 ~~~ K6 ~~~ K7
+    end
+
+    FROM05(["From part 1: barycentred, frame-corrected<br/>event list, spectra, exposure map, regions"]):::io
+
+    subgraph TA["TRACK A: HENDRICS, unweighted events"]
+        direction TB
+        A1["Use every event in the ~1 arcmin aperture.<br/>A 20 arcsec circle was measured to be better<br/>for an unweighted search, but it is not<br/>switched on for any observation"]:::step
+        A2["Bin the arrival times into a light curve"]:::step
+        A3["FOURIER: acceleration search of the power<br/>spectrum over frequency and frequency<br/>derivative (fdot), up to 100 Fourier bins<br/>of drift"]:::step
+        A4["Best Fourier candidate (below 0.2 Hz: on<br/>gap-filled events, ranked by an exact re-fold<br/>against the local noise level)"]:::step
+        A5["Z²: unweighted Z²₁ by epoch folding (16 phase<br/>bins) in a narrow window around that<br/>candidate, refining f and fdot"]:::step
+        A6["Best f, fdot and reference epoch, Z², pulsed<br/>fraction or upper limit, detection flag"]:::step
+        A1 --> A2 --> A3 --> A4 --> A5 --> A6
+    end
+    FROM05 -->|"Track A"| A1
+
+    TBIN["Track B inputs"]:::io
+    FROM05 -->|"Track B"| TBIN
+
+    subgraph CL["TRACK B, part 1: a source probability for every photon"]
+        direction TB
+        B1["All events within ~1 arcmin of the source,<br/>with neighbouring sources masked"]:::step
+        B2["SPATIAL: the PSF at the source's off-axis<br/>angle (elliptical King profile, elongated<br/>tangentially), convolved with the position<br/>error and multiplied by the exposure map;<br/>background taken as spatially flat"]:::step
+        B3["SPECTRAL: source spectrum shape against<br/>background spectrum shape"]:::step
+        F1["TEMPORAL: the 10-12 keV light curve marks<br/>when soft-proton flares occur"]:::step
+        F2["Background spectrum measured separately<br/>in quiet and flaring intervals from the<br/>background circles, giving the flare's own<br/>(harder) spectrum and time profile"]:::step
+        F1 --> F2
+        P1["Source probability p for each photon from its<br/>position, energy and arrival time: low near<br/>the aperture edge, at background-dominated<br/>energies, and during flares"]:::out
+        PN{{"A neighbouring source at least a tenth as bright<br/>within 30 arcsec, or a known unresolved pair<br/>(M82 X-2 and X-1; NGC 4631 X8 and X-2)?<br/>[on the trial merge, not yet on main]"}}:::gate
+        PNY["Fit the target, its neighbours (each with its own<br/>PSF) and the background TOGETHER, in a wider<br/>aperture (at least 60 arcsec) with no masks inside<br/>it: p is the share belonging to the target alone"]:::dec
+        P2["Photon weight w = p × g(E)^0.75, where g(E) is the<br/>pulsed-fraction spectrum averaged over the<br/>known pulsing ULXs: energies that carry more<br/>pulsed flux count for more. The power 0.75<br/>softens the template slightly"]:::out
+        B1 --> B2 --> P1
+        B3 --> P1
+        F2 --> P1
+        P1 --> PN
+        PN -->|"yes"| PNY
+        PN -->|"no"| P2
+        PNY --> P2
+    end
+    TBIN --> B1
+    TBIN --> B3
+    TBIN --> F1
+
+    ROW[("HENDRICS result for every observation")]:::file
+    %% layout only: start Track A level with Track B and keep it beside the classifier
+    A1 ~~~ B1
+    A6 ~~~ S0
+    A6 --> ROW
+
+    subgraph SV["TRACK B, part 2: the blind survey (one cluster job per observation)"]
+        direction TB
+        S0{{"Known binary orbit for this ULX?"}}:::gate
+        S0 -->|"yes"| S0Y["Remove the orbital light-travel-time<br/>delay from every arrival time first"]:::dec
+        S0 -->|"no"| S0N["Search the barycentred times directly"]:::step
+        OCT["Split 0.0066-6.8 Hz into octaves (from 0.01 Hz<br/>for exposures under 17 ks). Each allows the<br/>fdot an orbiting pulsar could show at that<br/>frequency (orbital Doppler acceleration for up<br/>to 25 lt-s at a 1 day period), so faster<br/>octaves search a wider fdot range; below<br/>~0.05 Hz the accretion-torque limit sets it"]:::step
+        S0Y --> OCT
+        S0N --> OCT
+        RN["RED NOISE: measure the noise level of Z²<br/>at random trial frequencies in this observation<br/>(the shape test is made below 1 Hz)"]:::step
+        RNY["Noise is a scaled version of pure Poisson<br/>noise: raise that octave's threshold by<br/>the measured factor"]:::dec
+        RNN["Too many high values for scaled Poisson noise:<br/>no threshold can be trusted, so the octave is not<br/>used (only an EXCESS counts, not a deficit)"]:::rej
+        OCT --> RN
+        RN --> RNY
+        RN --> RNN
+        CB{{"Octave below 0.2 Hz?"}}:::gate
+        RNY --> CB
+        CF["READ-OUT DROPOUT CORRECTION: the pn drops<br/>out occasionally during observations, and the semi regular<br/>gaps produce spurious low-frequency power.<br/>Fill each gap with the local count rate<br/>(smoothed over 300 s) before searching"]:::dec
+        CN["No correction: the dropout pattern only<br/>affects low frequencies, and filling<br/>over-corrects above 0.2 Hz"]:::step
+        CB -->|"yes"| CF
+        CB -->|"no"| CN
+    end
+    P2 --> S0
+
+    subgraph AR["Three search methods per octave, each with its own threshold"]
+        direction LR
+        AC["COHERENT, whole exposure<br/>Weighted Z²₁ and Z²₃ (for narrow pulses),<br/>evaluated with an FFT on a grid of f and<br/>fdot. Most sensitive, but fails when a short<br/>orbit makes the phase drift faster than<br/>a constant fdot can follow"]:::step
+        AS["SEGMENTED (incoherent)<br/>Split into ~8 hour segments; weighted Z²₁<br/>by FFT in each, with its own fdot; sum the<br/>segments' Z², allowing the frequency to<br/>shift by up to the maximum orbital Doppler<br/>shift between segments. 2-4 segments; an<br/>exposure longer than 120 ks uses only its first<br/>or last 120 ks, whichever is less flare-affected"]:::step
+        AO["ORBIT TEMPLATES<br/>For tight binaries (orbital periods 1-17 h):<br/>remove each of thousands of trial circular<br/>orbits from the arrival times, then compute<br/>weighted Z²₁ by FFT. Costly, so only<br/>up to 1.7 Hz. The set of trial orbits is fixed<br/>in advance; exposures of 57.5-80 ks also try<br/>longer orbits at 0.2-0.85 Hz"]:::step
+    end
+    CF --> AC
+    CN --> AC
+    CF --> AS
+    CN --> AS
+    RNY -->|"dropout correction below 0.2 Hz here too"| AO
+
+    TH{{"Threshold per octave, set for a 1% chance of<br/>any false detection per observation. It rises<br/>with frequency because faster octaves contain<br/>more independent f and fdot trials"}}:::gate
+    AC --> TH
+    AS --> TH
+    AO --> TH
+    THX["REPLACED: an earlier threshold for the<br/>segmented search was too low, so pure noise<br/>exceeded it in the higher-frequency octaves;<br/>every threshold now comes from a model fitted<br/>to thousands of simulated noise-only searches"]:::rej
+    TH -.-> THX
+
+    RF["Z² BY DIRECT FOLDING: re-fold the best<br/>candidates photon by photon (no FFT binning<br/>loss), refining f and fdot"]:::step
+    TH --> RF
+    VD{{"Any candidate above its octave's threshold?"}}:::gate
+    RF --> VD
+    SJ[("Survey result for every observation")]:::file
+    VD --> SJ
+    SENS["Sensitivity: inject pulsations of known<br/>amplitude into the real events and find the<br/>faintest one recovered half the time, giving<br/>an upper limit on the pulsed fraction"]:::step
+    SJ --> SENS
+    CHK["Checks on every candidate: a fixed battery of<br/>instrumental-artefact tests (read-out lines, frame<br/>timing, energy and time halves, background region,<br/>neighbours...), and for a target fitted with its<br/>neighbours, which source the pulsation belongs to<br/>[the attribution check is on the trial merge only]"]:::step
+    SJ --> CHK
+    BL(["BLIND until the detection policy is signed:<br/>no survey candidate is looked at before then"]):::stop
+    CHK --> BL
+
+    NEXT(["Next, for the standard result only: is a detection real? (chart 03);<br/>then pulse phase against energy (chart 01)"]):::out
+    ROW --> NEXT
+
+    classDef step fill:#eaf2fb,stroke:#3a6ea5,stroke-width:1.5px,color:#13293d
+    classDef gate fill:#fdf1dc,stroke:#9a5b00,stroke-width:1.8px,color:#4a2c00
+    classDef file fill:#e9f5ee,stroke:#1d6b45,stroke-width:1.5px,color:#0d3b26
+    classDef io fill:#f2eefa,stroke:#5b3a9a,stroke-width:1.5px,color:#2b1a4a
+    classDef dec fill:#e4f2ea,stroke:#1d6b45,stroke-width:1.5px,color:#0d3b26
+    classDef rej fill:#fbe7e8,stroke:#a32b36,stroke-width:1.5px,color:#5a1218
+    classDef out fill:#fff6e5,stroke:#9a5b00,stroke-width:2px,color:#4a2c00
+    classDef meas fill:#eef1f4,stroke:#56636f,stroke-width:1.4px,color:#263038
+    classDef stop fill:#fbe7e8,stroke:#a32b36,stroke-width:2px,color:#5a1218

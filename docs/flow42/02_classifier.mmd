@@ -1,0 +1,87 @@
+%% How one photon gets its weight, as on the trial merge c6fd425 (main + d63 + cert13).  Every branch here is a
+%% recorded decision; a label tagged [c6fd425 only] is not yet on main.
+flowchart LR
+    EV[/"one photon<br/>x, y, E, t"/]:::io
+
+    subgraph NUM["numerator &mdash; the source term"]
+        FSRC["f_src(x,y,E)<br/>elliptical King at theta, tangential"]:::step
+        SE["s(E)  source spectrum<br/>from src_spec_small.fits"]:::step
+    end
+    subgraph DEN["denominator adds the background term"]
+        FBKG["f_bkg(x,y)<br/>BACKSCAL live area"]:::step
+        BE["b(E)  background spectrum<br/>from bkg_spec.fits"]:::step
+    end
+
+    EV --> FSRC --> PI
+    EV --> SE --> PI
+    EV --> FBKG --> PI
+    EV --> BE --> PI
+    PI["pⁱ = S f_src s / (S f_src s + B f_bkg b)"]:::out
+
+    XY{{"USE_XY<br/>run_template_pipeline.py"}}:::gate
+    XY -->|"True &mdash; ADOPTED<br/>2-D footprint-corrected posterior"| XYY["chip gaps, bad pixels, masks<br/>handled consistently with BACKSCAL"]:::dec
+    XY -->|"False"| XYN["radial P(r,E): f_src normalised over &pi;R&sup2;<br/>while f_bkg uses the LIVE area<br/>&rarr; pⁱ biased low on a chip gap"]:::rej
+    FSRC -.-> XY
+
+    UT{{"USE_TIME<br/>flare-aware background"}}:::gate
+    UT -->|"True &mdash; ADOPTED"| UTY["background breathes with the<br/>flare; &lt;&phi;&gt; = 1 so total B<br/>is preserved. The hard-band boost (the FULL<br/>flare amplitude) spans 0.35-6.2 and 0.09-10.7<br/>on two real observations (&sect;7.8)"]:::dec
+    MON{{"where is the flare's TIME profile<br/>measured?  FLARE_MONITOR &sect;15.85"}}:::gate
+    UTY --> MON
+    MON -->|"fullfield &mdash; DEFAULT"| MONF["10-12 keV over the whole field.<br/>A proxy, but 20-40x the counts per bin"]:::dec
+    MON -->|"bkgregion"| MONB["the background region in the ANALYSIS band:<br/>literally the B(t) in the denominator.<br/>MEASURED EQUIVALENT: median Z&sup2; ratio<br/>1.000 over 11 detections (0.975-1.013);<br/>flare curves correlate at 0.88-0.99"]:::meas
+    MONS["the quiet and flare SPECTRA b_q(E), b_f(E)<br/>come from EVERY background circle &sect;15.86<br/>(SAS records only the first in bkg_spec.fits,<br/>so they travel as bkg_circles_xy)"]:::meas
+    MON -.-> MONS
+    UT -->|"False"| UTN["static background<br/>a flare photon counts as much<br/>as a quiet one"]:::rej
+    BE -.-> UT
+
+    FM{{"FLARE_MODEL<br/>only reached when USE_TIME is on"}}:::gate
+    UTY --> FM
+    FM -->|"two_component &mdash; ADOPTED"| FMY["the flare gets its OWN spectrum b_f(E);<br/>the hard band gives only its TIME profile"]:::dec
+    FM -->|"phi"| FMN["one hard-band boost on the whole<br/>background &mdash; biased whenever the flare<br/>is harder than the quiescent background,<br/>i.e. the usual soft-proton case"]:::rej
+
+    MT["MONITOR_TBINS = 60<br/>&sect;15.82: insensitive over 10-400,<br/>&plusmn;0.07% in Z&sup2;"]:::meas
+    UTY -.-> MT
+
+    OFFAX{{"off-axis PSF &sect;15.85<br/>USE_OFFAXIS"}}:::gate
+    FSRC -.-> OFFAX
+    OFFAX -->|"ON &mdash; ADOPTED"| OFFY["theta from the pn OPTICAL AXIS<br/>(CCD 4, RAWX 23, RAWY 183, fitted per obs),<br/>elliptical King at theta, major axis<br/>TANGENTIAL. At 15' it keeps 0.918 of Z&sup2;<br/>for a faint source, against 0.811 on-axis"]:::dec
+    OFFAX -->|"major axis RADIAL"| OFFR["the orientation the old unused path had.<br/>WORSE than ignoring theta: 0.562 of Z&sup2;<br/>at 15' against 0.811 on-axis. The CCF images<br/>and every measured source say tangential"]:::rej
+    OFFAX -->|"theta from the POINTING"| OFFP["the pn target sits ~1.15' off the optical<br/>axis on purpose, so every near-axis<br/>source would read ~1.75' off-axis"]:::rej
+    OFFS["on the sample's own targets (theta 0.8-4.1')<br/>median Z&sup2; ratio 0.9998 over 30 detections:<br/>it is for the SURVEY's edge-of-field targets"]:::meas
+    OFFY -.-> OFFS
+
+    D63{{"D63 THREE-WAY JOINT FIT? [c6fd425 only]<br/>new_obs_regions.d63_select &sect;15.229 (34):<br/>an eboxdetect neighbour within 30&quot; with &ge; 0.1&times; the<br/>target's counts, OR the target is in KNOWN_PAIRS<br/>(M82 X-2 / M82 X-1; NGC 4631 X8 / X-2, D92)"}}:::gate
+    PI --> D63
+    TWO["no: TWO-WAY pⁱ as above, masks punched<br/>out of the aperture (every other target<br/>keeps its p, aperture and masks exactly)"]:::dec
+    D63 -->|"no"| TWO
+    JNT["yes: aperture r_ext = max(60&quot;, r_src); count gate on<br/>the FITTED S &ge; 1000 (D74); masks inside<br/>it dropped; every eboxdetect source within r_ext + 10&quot;<br/>and the pair partner FITTED (joint_nbrs). EM fit<br/>(joint_neighbour_fit): each neighbour's CCF ELLBETA PSF<br/>at its own off-axis angle, the target's s(E), background<br/>held at the model's flare-aware B:<br/>p_target = S f_t s / (S f_t s + Σ N_j f_j s + bkg)"]:::dec
+    D63 -->|"yes"| JNT
+    BORE["a KNOWN_PAIRS partner sits at its Chandra (CSC 2.1)<br/>position moved into that epoch's XMM frame by the<br/>boresight tables (data/m82_boresight.tsv,<br/>n4631_boresight.tsv) where the epoch is reliable"]:::meas
+    JNT -.-> BORE
+    SHIFT["a free common position shift in the fit (D69):<br/>DROPPED under D70, joint_shift = 0 for pairs"]:::rej
+    JNT -.-> SHIFT
+    D86["D86: adopted for v1.0 although it fails 2 of<br/>its 5 pre-registered pass rules (bright-field<br/>median a95 &minus;3.4% against &le; &minus;5%; leakage up in two<br/>fields); controls, nulls and the 5%-worse rule pass"]:::meas
+    JNT -.-> D86
+
+    GE["&times; g(E)^β  the population energy template<br/>stats/template.npz, fitted across the PULXs"]:::step
+    TWO --> GE
+    JNT --> GE
+    W["wⁱ = pⁱ &middot; g(E)^β<br/>the search statistic's weight"]:::out
+    GE --> W
+
+    SURV{{"which β?  &sect;15.197"}}:::gate
+    W --> SURV
+    SURV -->|"BLIND SURVEY: β = 0.75<br/>TEMPLATE_BETA, always via template_weight()"| SY["null stays &chi;&sup2;₂ for any FIXED weight,<br/>and Z&sup2; is invariant under w &rarr; c&middot;w,<br/>so only g's SHAPE matters"]:::dec
+    SURV -->|"significance gate and production<br/>weighted_search: β = 1"| SB["kept at β = 1: they serve known-pulsar<br/>ephemerides, the template and the lags,<br/>not the survey &sect;15.197"]:::dec
+    SURV -->|"--no-template"| SN["pⁱ alone &mdash; the CONTROL, not a mode.<br/>Two runs under different weights are not<br/>comparable, so the row records which<br/>were used"]:::rej
+
+    LAG["&psi;(E) uses pⁱ ONLY<br/>&psi; is exactly invariant under any positive c(E),<br/>so g(E) cannot move a lag &mdash; it sets the<br/>PRECISION, never the value"]:::meas
+    PI --> LAG
+
+    classDef step fill:#eaf2fb,stroke:#3a6ea5,stroke-width:1.5px,color:#13293d
+    classDef gate fill:#fdf1dc,stroke:#9a5b00,stroke-width:1.8px,color:#4a2c00
+    classDef io fill:#f2eefa,stroke:#5b3a9a,stroke-width:1.5px,color:#2b1a4a
+    classDef dec fill:#e4f2ea,stroke:#1d6b45,stroke-width:1.5px,color:#0d3b26
+    classDef rej fill:#fbe7e8,stroke:#a32b36,stroke-width:1.5px,color:#5a1218
+    classDef out fill:#fff6e5,stroke:#9a5b00,stroke-width:2px,color:#4a2c00
+    classDef meas fill:#eef1f4,stroke:#56636f,stroke-width:1.4px,color:#263038
