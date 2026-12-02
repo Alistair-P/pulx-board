@@ -1,45 +1,44 @@
 # PULX status
 
-Updated: 2 Dec 2026 07:50, by the dispatcher
+Updated: 2 Dec 2026 09:55, by the overseer
 
-## Overnight (30 Nov 18:00 to 1 Dec 09:45)
-- **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
-  and the M82 pairs didn't match. Cause: the bare 29 Sep section is barycentred at RA_OBJ, the tagged
-  sections at their own src, so TIME differs by 0.116 s with TIME_RAW identical. Harmless for the search.
-  On your yes (D82), M82 "current" is now fresh [obsid:d63cur] sections. Tests pass; d63 at de58c55.
-  rerun2 is ready at its terminal.
-- **#44:** Stage A done, 12.3 core-h (A2 12479693, 240/240). The shortcut FAILS its committed test on the
-  orbit arm: offset +0.103, 95% [0.051, 0.156], against a limit of 0.10 and 0.15. Z1 +0.035, window
-  +0.054 and pooled +0.064 pass. Every arm under-predicts: the noisy maximum over neighbouring templates
-  beats the single-template prediction by a median of about 6 in Z^2, worth 5-10% in lambda. So the map
-  is a lower bound. Its shape: below about 2 d only the orbit search detects at modest strength; Z1 is
-  strongest above about 8 d; the (d) window helps from about 1.5 d. Lambda for 50% detection by any
-  search is 52-143. Figure 179 (validation/179_detmap46.png). Per the rule, no Stage B without your choice.
-- **merge:** confirm46d on main (07f8d27, 30 Nov 20:04).
+## Overnight (1 Dec 22:35 to 2 Dec 09:50)
+- **merge:** the trial merge 8861261 (main + d63 + cert13) passed the suite, 905/0/5. But d63's tests rewrote two
+  tracked staging files in wt_trial. #15 found the same leak and fixed it at cbbea48, after 8861261 was built.
+  So the trial merge is redone on d63 cbbea48 (merge instruction 18), with a restore of the two files on your
+  yes first. The golden (4 jobs, ~17.5 core-h) then runs on the new commit. The orbit golden reads only the
+  frozen banks in stats/orbit_nulls/banks/, untouched since 22 Oct.
+- **#15:** your X8 answers are in the review file (recovery set now 2 epochs). Gallery v2 is built on galv2,
+  with 3 examples to look at (below). 26 review lines are still blank.
+- **#44:** D99 done: every study run uses only stats/detmap46/, with a write guard, and dry runs of all 5 job
+  types are clean. Found on the way: the pipeline's orbit search uses the frozen 16 ks bank at every span, so
+  no 10 ks bank is needed, and the 100 ks model and 100/75/50/30 ks nulls (about 8 core-h) used the wrong
+  banks and are superseded. The total is now about 78 core-h (72-82), over the 75 cap.
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#44** (window 44): the bank build (~0.03 core-h), then Stage B noisy (~3.3). D99 fix done (seq 24). Exact
-  commands not in the report. Budget now ~78 vs cap 75: the overseer/you choose a trim first (seq 24).
-- **#15** (window 15): `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_galv2 ; sbatch slurm/submit_galv2.sh`
-  (cosma5, 1 CPU, 6000M, 2 h cap; expected 0.4-0.8 billed core-h): gallery v2 full redraw, ~150 targets (D94).
-  Examples first: stats/region_review_gallery_d63/v2_examples/.
-- **merge** (window merge): four jobs on trial merge 8861261, from wt_trial, scripts in
-  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/logs/mergeq/golden_cd/ (PREREG.txt there):
-  `sbatch .../golden_cd/syn.sh` (19 CPUs, 60G, 1:00, ~8.9), `sbatch .../golden_cd/real.sh` (4 CPUs, 20G, 1:15, ~2.4),
-  `sbatch .../golden_cd/window.sh` (2 CPUs, 11000M, 4:00, ~6.1), `sbatch .../golden_cd/orbit.sh` (1 CPU, 6000M, 2:30,
-  ~0.2). Total ~17.5 billed core-h (caps sum 34.5). Also asks your OK to restore 2 tracked files in wt_trial that
-  the suite rewrote (data/params_new_obs_verdict.tsv, data/params_new_targets.conf); the golden needs a clean tree.
-  Overseer to check first: #15 says the trial merge needs d63's test fix (now cbbea48, seq 33).
-- Done 1 Dec: #44's 100 ks model 12486600; gal5; nulls; 130 ks model; d88prep.
+Shortest first. All recommended yes.
+- **merge** (window merge): restore the two rewritten tracked files in wt_trial, `git -C
+  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_trial restore -- data/params_new_obs_verdict.tsv
+  data/params_new_targets.conf` (0 core-h). Then it redoes the trial merge and suite, and asks for the golden.
+- **#44** (window 44): the private bank build (~0.03 core-h), then Stage B's noisy test at 100 ks (~3.3).
+- **#15** (window 15), after you've looked at the examples: the gallery v2 redraw, `cd
+  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_galv2 ; sbatch slurm/submit_galv2.sh` (1 CPU, 2 h cap,
+  0.4-0.8 core-h), about 150 targets, linked from stats/region_review_gallery_d63/v2/.
+- Later today, **merge**: the golden on the new trial commit, 4 jobs (fast golden syn ~8.9, real ~2.4, window
+  ~6.1; orbit golden ~0.2), ~17.5 core-h in all.
 
 ## Needs Alistair
-1. **Your review file** (raised 1 Dec 16:48): stats/region_review_gallery_d63/REVIEW_VERDICTS.txt has 28 lines:
-   NGC 253 (yes, D91) and 27 REVIEW targets with a blank yes/no column. Fill in yes or no, and add any other
-   target to override the tool. Check it with `python3 region_review.py review-file check` (in wt_d63).
-   7 of the REVIEW lines are D63-selected targets. Not needed for the merge (D96), but needed before #37's
-   a50 and the survey list. The version 2 plots (D94) come after d63 is queued, if you'd rather review on
-   those.
+1. **The gallery v2 examples** (#15, 1 Dec 22:44): stats/region_review_gallery_d63/v2_examples/v2_0405090101.png
+   (NGC 1313 X-2, bright), v2_0670950101.png (NGC 891, D63-selected) and v2_0870930101.png (Holmberg IX X-1,
+   Small Window). If they're right, say yes to the full redraw in #15's window.
+2. **#44's budget**: about 78 core-h (72-82) against the 75 cap, because about 8 core-h of runs used the wrong
+   banks. (a) Raise the cap to 82 (recommended: the refinement report informs the pre-tag decision, and the
+   180-draw ends test is what makes the test decisive). (b) Trim: 120 ends draws (-1.9) and/or skip the
+   refinement report (-2.9).
+3. **Your review file**, stats/region_review_gallery_d63/REVIEW_VERDICTS.txt: 26 lines blank. Needed before
+   #37's records rebuild, a50 and the list (D96, D99), so it is now on the path to the tag. Best done on the
+   v2 plots.
 
 ## For overseer
 - ALERT (dispatcher 07:50): #44 quote overrun (seq 24): budget ~78 (72-82) vs cap 75 (D97). Also the 100 ks model
@@ -117,17 +116,17 @@ Updated: 2 Dec 2026 07:50, by the dispatcher
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | needs-you | suite on 8861261 passes 905/0/5; golden + orbit golden (4 jobs, ~17.5) and a tracked-file restore at Alistair's terminal | 1 Dec 22:36 |
+| merge | merge session | root tree | high | told | 8861261 suite 905/0/5 but built before d63's test fix; redo on cbbea48 (instruction 18), then golden ~17.5 core-h | 2 Dec 09:50 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | D98 written; d63 test leak fixed (cbbea48); gallery v2 examples done, full redraw (~0.4-0.8) at Alistair's terminal | 1 Dec 22:44 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | D98 written; test leak fixed (d63 cbbea48); gallery v2 examples; full redraw at Alistair's terminal | 1 Dec 22:44 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | D99 isolation done; budget ~78 > cap 75, trims for Alistair; bank build then Stage B noisy | 1 Dec 23:06 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | D99 done; 16 ks bank at every span (100 ks model and nulls superseded); ~78 vs cap 75; bank job and Stage B at Alistair's terminal | 1 Dec 23:06 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -224,6 +223,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     is over 1" and it asks something new, then for overseer. While the validation job runs: hold.
     The validation result: for overseer.
 - **merge** (combined merge):
+  - `merge.3`: instruction 18 (restore on Alistair's yes, redo the trial merge on d63 cbbea48, suite, then the
+    golden commands at his terminal). Its golden result: for overseer (ADOPTED lines go to Alistair).
   - `merge.2`: when #15 reports d63 queued (D86 adopted D63 despite the failed validation), send: "D65/D66: one trial merge
     of main + d63 + cert13, then one golden. The golden accepts survey_pipeline.py,
     octave_thresholds.py and the new gated input stats/thresholds_15.106/rf_direct_136ks.json (D67).

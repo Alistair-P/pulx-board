@@ -91,6 +91,8 @@ Keep this short. Remove items once they're settled.
   rerun reused old products for want of -f, 30 Nov).
 
 ### Last wake
+- 2 Dec 07:47 (morning; read 09:47). Fallback to 5 Dec 09:00. Trial merge to be redone on d63 cbbea48 (test
+  leak). #44: 16 ks bank at every span; budget ~78 vs 75 to Alistair. Gallery v2 examples to Alistair.
 - 1 Dec 21:47 (fired: merge's trial merge and golden ask; the 19:47 wake was missed). D99 (study banks
   private; #37 waits for the review staging). Instructions: #44 24, merge 17, #15 33. Push sent.
 - 1 Dec 17:47 (fired: #15's gal5 ask and review file; #44's 130 ks result). Model passes on 480 draws; ends test
