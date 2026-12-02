@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 2 Dec 2026 12:40, by the overseer
+Updated: 2 Dec 2026 12:52, by the overseer
 
 ## Overnight (1 Dec 22:35 to 2 Dec 09:50)
 - **merge:** the trial merge 8861261 (main + d63 + cert13) passed the suite, 905/0/5. But d63's tests rewrote two
@@ -17,10 +17,13 @@ Updated: 2 Dec 2026 12:40, by the overseer
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- None. Running since about 12:00 on 2 Dec: the golden (gcdsyn 12491907, gcdreal 12491908, gcdwin 12491909,
-  gcdorb 12491910, ~17.5 core-h; the window job sets the pace, about 3 h); gallery v2 galv2all 12491906 (cap 2);
-  #44's nulls 12491912 (~1.0), then the 100 ks model (~8, approved).
-- Also: `pulx reopen 42` (or the manual window) for D101's flow charts.
+- **#42** (window 42), once you've looked at the renders (flowcharts/rendered/ in wt_flow42): delete the
+  rendering tool, `rm -rf /cosma5/data/durham/dc-paga3/tmp/claude-22935/-cosma5-data-durham-dc-paga3-ODFs-z-sq-weighting/615b52a3-9593-49aa-b8ac-0cf0ce15b56f/scratchpad/mmdc`
+  (5,692 files, 195 MB), and the old flowcharts/png/ renders. Recommended yes.
+- **#44** (window 44): the 75 and 50 ks models (~7-8 core-h each). The 100 ks model is done.
+- Running: the golden on c6fd425 (12491907-10, ~17.5 core-h).
+- #44's preview for your talk: /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_detmap46/stats/detmap46/preview_130ks_2dec.png
+  and preview_130ks_2dec_lam50.png.
 
 ## Needs Alistair
 0. **#42's flow charts** (2 Dec 12:27): 8 Mermaid charts in flowcharts/, renders in #42's scratchpad (to be
@@ -120,8 +123,8 @@ Updated: 2 Dec 2026 12:40, by the overseer
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
-| 42 | methods paper (#43, #45) | root tree | medium | told | 8 Mermaid charts updated to c6fd425 (flowcharts/); docs fixes, renders into the repo, tool deletion on Alistair's yes (instruction 13) | 2 Dec 12:35 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | running | nulls done (1.14 core-h); 100 ks model 12491969 running (~8); preview for the talk asked (instruction 26) | 2 Dec 12:14 |
+| 42 | methods paper (#43, #45) | root tree | medium | told | flow42 ready at 4408d90 (CLAUDE.md fixes on Alistair's yes); D102 evidence file for the interactive page (instruction 14) | 2 Dec 12:50 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | 100 ks model done; 130 ks preview rendered; 75 and 50 ks models at Alistair's terminal | 2 Dec 12:41 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -268,6 +271,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `41.1`: hold idle reports while quota41b is queued.
   - `41.2`: done (D21, 18:05). #41 is settled once its addendum 26cca25 merges; hold its reports.
 - **42**:
+  - `42.4`: instruction 14 (D102 evidence file, posted with board.sh doc 42). Its report: for overseer, who
+    builds the interactive page from docs/flow42/.
   - `42.3`: instruction 12 (D101, flow charts). Its report with the rendered charts: for overseer, who shows
     Alistair. After the combined merge is on main: the methods text for D63-D97 (overseer sends).
   - `42.1`: when it reports a subsection committed and the queue entry updated, with no new NEEDS YOU,
