@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 2 Dec 2026 12:52, by the overseer
+Updated: 2 Dec 2026 14:00, by the overseer
 
 ## Overnight (1 Dec 22:35 to 2 Dec 09:50)
 - **merge:** the trial merge 8861261 (main + d63 + cert13) passed the suite, 905/0/5. But d63's tests rewrote two
@@ -26,6 +26,15 @@ Updated: 2 Dec 2026 12:52, by the overseer
   and preview_130ks_2dec_lam50.png.
 
 ## Needs Alistair
+- **The stacked arm's coherent follow-up** (#42, 2 Dec 13:53): the recorded intent (§15.69) is report-only, since
+  judging a coherent refold against the stacked threshold "compares the wrong statistic with the wrong number".
+  Count it in verdict() or keep it as information? Overseer: keep it report-only for v1.0 (counting it adds
+  trials outside the budget, and a true Z1 crossing should be the coherent arm's own); #27 can give it a role
+  as supporting evidence. Not blocking the tag.
+- **HENDRICS's timing_radius** (#42): §7.11 measured 400 px (20") as better for the unweighted search, but it has
+  been empty since it was introduced; nobody ever set it. HENDRICS is production, outside the tag's freeze.
+  Overseer: correct CLAUDE.md and tuning_reference.md:69 to say it is empty now; decide the setting separately,
+  before any rerun of stage 4. Not blocking the tag.
 0. **#42's flow charts** (2 Dec 12:27): 8 Mermaid charts in flowcharts/, renders in #42's scratchpad (to be
    copied into the repo). Your yes in #42's terminal for the CLAUDE.md fixes (QA/a95 order, the floor-model
    file name) and for deleting the rendering tool (5,690 files) once you've looked. Open question: should
