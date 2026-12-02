@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 2 Dec 2026 12:38, by the overseer
+Updated: 2 Dec 2026 12:40, by the overseer
 
 ## Overnight (1 Dec 22:35 to 2 Dec 09:50)
 - **merge:** the trial merge 8861261 (main + d63 + cert13) passed the suite, 905/0/5. But d63's tests rewrote two
@@ -28,9 +28,9 @@ Updated: 2 Dec 2026 12:38, by the overseer
    file name) and for deleting the rendering tool (5,690 files) once you've looked. Open question: should
    the review-file check warn when your "yes" overrides a tool FAIL? Overseer: yes, a warning, in a small
    follow-up after the merge. The "ULX Pipeline Tuning Reference" page (2 Oct) still has the old charts.
-1. **The gallery v2 examples** (#15, 1 Dec 22:44): stats/region_review_gallery_d63/v2_examples/v2_0405090101.png
-   (NGC 1313 X-2, bright), v2_0670950101.png (NGC 891, D63-selected) and v2_0870930101.png (Holmberg IX X-1,
-   Small Window). If they're right, say yes to the full redraw in #15's window.
+1. **The gallery v2 is drawn** (#15, 2 Dec 12:25): 151 PNGs, 0 failed (12491906, ~0.37 core-h), linked in
+   stats/region_review_gallery_d63/v2/. Look through it, fill in REVIEW_VERDICTS.txt (26 blank), and tell #15
+   whether to queue galv2.
 2. **Your review file**, stats/region_review_gallery_d63/REVIEW_VERDICTS.txt: 26 lines blank. Needed before
    #37's records rebuild, a50 and the list (D96, D99), so it is now on the path to the tag. Best done on the
    v2 plots.
@@ -114,14 +114,14 @@ Updated: 2 Dec 2026 12:38, by the overseer
 | merge | merge session | root tree | high | running | golden on c6fd425 running (12491907-10, ~17.5 core-h) | 2 Dec 12:03 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | running | gallery v2 redraw galv2all 12491906 running | 2 Dec 12:02 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | gallery v2 drawn (151 PNGs, ~0.37 core-h); waits for Alistair's review and the galv2 queue OK | 2 Dec 12:25 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | told | 8 Mermaid charts updated to c6fd425 (flowcharts/); docs fixes, renders into the repo, tool deletion on Alistair's yes (instruction 13) | 2 Dec 12:35 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | running | nulls 12491912 on the 16 ks bank, then the 100 ks model (approved); ~22.2 of 82 | 2 Dec 12:03 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | running | nulls done (1.14 core-h); 100 ks model 12491969 running (~8); preview for the talk asked (instruction 26) | 2 Dec 12:14 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
