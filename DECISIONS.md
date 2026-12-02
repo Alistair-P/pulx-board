@@ -18,6 +18,7 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 2 Dec 11:35: asked for a session to update the pipeline flow charts to the current pipeline (D101).
 - 2 Dec 09:51: raise #44's cap to 82 and go ahead with the reruns (D100). Will review the gallery and fill in the
   review file.
 - 1 Dec 18:45: "I agree, no then yes": no for X8 0110900201, yes for X8 0943790101 (D98).
@@ -560,6 +561,9 @@ The next overseer wake acts on them.
 - **D100** (2 Dec 09:51, Alistair): #44's cap for D85 + D90 rises to 82 core-h, covering the reruns on the
   frozen 16 ks bank (the pipeline's orbit search uses it at every span; the earlier 100 ks model and nulls
   used the wrong banks). No 10 ks bank is needed.
+- **D101** (2 Dec 11:35, Alistair's request): #42 (reopened) finds the repo's pipeline flow charts and updates
+  them to v1.0's pipeline as on the trial merge c6fd425, checked against the code, marking what isn't on main
+  yet. Docs only, its own branch, rendered for Alistair to check, queued after the combined merge.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

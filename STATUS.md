@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 2 Dec 2026 10:38, by the overseer
+Updated: 2 Dec 2026 11:42, by the overseer
 
 ## Overnight (1 Dec 22:35 to 2 Dec 09:50)
 - **merge:** the trial merge 8861261 (main + d63 + cert13) passed the suite, 905/0/5. But d63's tests rewrote two
@@ -121,7 +121,7 @@ Shortest first. All recommended yes.
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
-| 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
+| 42 | methods paper (#43, #45) | root tree | medium | told | D101: update the pipeline flow charts to c6fd425 (instruction 12); needs `pulx reopen 42` | 2 Dec 11:40 |
 | 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | Stage B noisy done (3.08 core-h); nulls and 100 ks model at Alistair's terminal; ~22.2 of 82 | 2 Dec 10:10 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
@@ -269,6 +269,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `41.1`: hold idle reports while quota41b is queued.
   - `41.2`: done (D21, 18:05). #41 is settled once its addendum 26cca25 merges; hold its reports.
 - **42**:
+  - `42.3`: instruction 12 (D101, flow charts). Its report with the rendered charts: for overseer, who shows
+    Alistair. After the combined merge is on main: the methods text for D63-D97 (overseer sends).
   - `42.1`: when it reports a subsection committed and the queue entry updated, with no new NEEDS YOU,
     send the next one from this list, in order: "Weighted search statistic", "The blind survey",
     "Sensitivity", "Validation". Say: "Go ahead with <subsection>, on methods42, docs only. Commit,
