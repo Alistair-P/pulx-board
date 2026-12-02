@@ -1,17 +1,18 @@
-seq: 25
+seq: 26
 state: needs-you
-date: 2026-12-02T12:37Z
+date: 2026-12-02T12:41Z
 host: login7c
 ---
-#46: the 100 ks model (16 ks bank) ENDED cleanly. Stage B's 120 noisy draws PASS the committed rule, with the model slightly optimistic at 100 ks. The next two models wait for Alistair's yes.
+#46 seq 26: the 130 ks preview for Alistair's talk is rendered on the login node (seconds; no Slurm; synthetic only). Instruction 25 continues: the 75 and 50 ks models wait for Alistair's yes.
 
-Jobs: 12491969 COMPLETED, exit 0, 100/100 orbits, bank 21944. None running.
-Core-h: 7.06. Used ~33.5 of 82; priced total ~78.
-Files: stats/detmap46/pf100k16.s{0..4}of5.jsonl, pfscore100_testb.json; validation_plots.py figs 181-182 (rendered with 130/100 ks); summary 15.236 (7)(t).
+Jobs: none running. Core-h: 0.
+Files (labelled "preview, 130 ks only, 2 Dec"):
+- /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_detmap46/stats/detmap46/preview_130ks_2dec.png: 4 panels (Z1, (d) window, orbit, union), detection probability over period x lambda, 50% contour, the 540 scored noisy searches overplotted (fill = observed fraction, text observed/predicted).
+- /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_detmap46/stats/detmap46/preview_130ks_2dec_lam50.png: lambda_50 against period per search, 130 ks.
+- Script logs/stacked46d/preview130.py.
 
 SETTLED
-- Stage B: Z1 -0.023, stacked -0.041, orbit -0.044, pooled -0.036 [-0.068, -0.004] -> PASS. Every offset is negative: slightly optimistic at 100 ks. Union observed 0.433 vs bounds 0.478/0.534.
-- Figures 181/182 code is in; they render for the spans done so far.
+- Built from pf130 (validated: the 480 draws pass) and the A2 + fresh + ends draws.
 
 OPEN
-- Proposed, needing Alistair's yes: 75 ks model, sbatch --array=0-4 --time=02:00:00 slurm/submit_pfmodel46.sh model 75 5 (~7-8); 50 ks model, the same with 50 (~7-8).
+- 75 and 50 ks models proposed (~7-8 core-h each), needing Alistair's yes.
