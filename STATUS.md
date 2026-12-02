@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 2 Dec 2026 09:58, by the overseer
+Updated: 2 Dec 2026 10:38, by the overseer
 
 ## Overnight (1 Dec 22:35 to 2 Dec 09:50)
 - **merge:** the trial merge 8861261 (main + d63 + cert13) passed the suite, 905/0/5. But d63's tests rewrote two
@@ -18,15 +18,15 @@ Updated: 2 Dec 2026 09:58, by the overseer
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 Shortest first. All recommended yes.
-- **merge** (window merge): restore the two rewritten tracked files in wt_trial, `git -C
-  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_trial restore -- data/params_new_obs_verdict.tsv
-  data/params_new_targets.conf` (0 core-h). Then it redoes the trial merge and suite, and asks for the golden.
-- **#44** (window 44): the private bank build (~0.03 core-h), then Stage B's noisy test at 100 ks (~3.3).
+- **#44** (window 44): the nulls for 100/75/50/30/20 ks on the 16 ks bank (~1.0 core-h), then the 100 ks model
+  (~8). Stage B's 120 noisy draws are done (12491411, 3.08 core-h), scored once the model runs. ~22.2 of 82 used.
 - **#15** (window 15), after you've looked at the examples: the gallery v2 redraw, `cd
-  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_galv2 ; sbatch slurm/submit_galv2.sh` (1 CPU, 2 h cap,
-  0.4-0.8 core-h), about 150 targets, linked from stats/region_review_gallery_d63/v2/.
-- Later today, **merge**: the golden on the new trial commit, 4 jobs (fast golden syn ~8.9, real ~2.4, window
-  ~6.1; orbit golden ~0.2), ~17.5 core-h in all.
+  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_galv2 ; sbatch slurm/submit_galv2.sh` (0.4-0.8 core-h).
+- **merge** (window merge): the four golden jobs on the redone trial merge c6fd425 (main 07f8d27 + d63 cbbea48
+  + cert13 325eb1b; suite 905/0/5, tree clean afterwards). Scripts in
+  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/logs/mergeq/golden_cd/, run from wt_trial:
+  gcdsyn syn.sh (19 CPUs, 60G, 1 h cap, ~8.9 core-h), gcdreal real.sh (4 CPUs, 20G, 1:15, ~2.4), gcdwin
+  window.sh (2 CPUs, 11000M, 4 h, ~6.1), gcdorb orbit.sh (1 CPU, 6000M, 2:30, ~0.2). ~17.5 core-h in all.
 
 ## Needs Alistair
 1. **The gallery v2 examples** (#15, 1 Dec 22:44): stats/region_review_gallery_d63/v2_examples/v2_0405090101.png
@@ -112,7 +112,7 @@ Shortest first. All recommended yes.
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | told | 8861261 suite 905/0/5 but built before d63's test fix; redo on cbbea48 (instruction 18), then golden ~17.5 core-h | 2 Dec 09:50 |
+| merge | merge session | root tree | high | needs-you | trial merge redone, c6fd425, suite 905/0/5, tree clean; golden (4 jobs, ~17.5 core-h) at Alistair's terminal | 2 Dec 10:29 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_intake15 | medium | needs-you | D98 written; test leak fixed (d63 cbbea48); gallery v2 examples; full redraw at Alistair's terminal | 1 Dec 22:44 |
@@ -122,7 +122,7 @@ Shortest first. All recommended yes.
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | told | D100: cap 82, reruns on the 16 ks bank; bank job and Stage B at Alistair's terminal | 2 Dec 09:55 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | Stage B noisy done (3.08 core-h); nulls and 100 ks model at Alistair's terminal; ~22.2 of 82 | 2 Dec 10:10 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
