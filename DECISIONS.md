@@ -18,6 +18,8 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 2 Dec 18:37: look into S's background vignetting (D104). Yes to the stacked follow-up staying report-only
+  (D105), the timing_radius docs fix (D106) and a warning when a yes overrides a FAIL (D107).
 - 2 Dec 18:31: widen D63's neighbour selection in v1 (D103). REVIEW_VERDICTS.txt is filled in. Earlier today:
   ADOPTED lines approved in the merge window (main f1eaa0f); yes in #42's window to both deletions.
 - 2 Dec 12:41: yes to the board route for an interactive pipeline page with a quiz (D102).
@@ -579,6 +581,17 @@ The next overseer wake acts on them.
   at the aperture edge. A King-model estimate puts the loss at 5-7% of N_eff (about 3% in a95); a 60" joint fit
   recovers it and drops the mask's leakage. #15 proposes the exact rule from the newly selected targets and a
   per-target N_eff check, with a small pre-registered validation. Extended neighbours may keep their masks.
+- **D104** (2 Dec 18:37, Alistair): look into making S's background vignetting-aware (#15 seq 35 (b)). #15
+  scopes 2-3 ways with predicted S and a95 changes (instruction 36 item 6); Alistair decides from that whether
+  it goes in v1. If it does, it goes with D103 on one branch and one golden.
+- **D105** (2 Dec 18:37, Alistair): the stacked arm's coherent follow-up stays report-only in v1.0, as §15.69
+  records: verdict() reads only the judged rows. #27 may give it a role as supporting evidence in the policy.
+- **D106** (2 Dec 18:37, Alistair): HENDRICS's timing_radius is empty (never set). Fix CLAUDE.md's params.conf
+  paragraph and docs/tuning_reference.md:69 to say so, citing §7.11 for the 400 px measurement. Whether to
+  set it is a separate decision, before any rerun of stage 4. CLAUDE.md's edit needs Alistair's yes in that
+  session's terminal (rule 15c).
+- **D107** (2 Dec 18:37, Alistair): `region_review.py review-file check` warns when a yes overrides a tool
+  FAIL (and when a no overrides a PASS). A warning only: Alistair's line still wins (D93).
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

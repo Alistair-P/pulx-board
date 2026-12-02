@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 2 Dec 2026 18:45, by the overseer
+Updated: 2 Dec 2026 18:55, by the overseer
 
 ## Today (2 Dec)
 - **merge:** done. main is f1eaa0f (d63 + cert13), golden passed as pre-registered, ADOPTED lines written, suite
@@ -23,18 +23,11 @@ Updated: 2 Dec 2026 18:45, by the overseer
 - Later, not yet: #15's galv2c redraw (0.7-1.7 core-h) is held until D103 and (b) are in, so it is drawn once.
 
 ## Needs Alistair
-- **(b) S's background and vignetting** (#15 seq 35). Make S's background vignetting-aware in v1 (a change to p;
-  needs a pre-registered golden prediction), or only flag the large-background, off-axis-mismatched fields before
-  #37's a50? #15 is scoping 2-3 ways with predicted S and a95 changes (instruction 36 item 6). Overseer: fix it
-  in v1, together with D103, on one branch and one golden, once the scoping is in.
+- **(b) S's background and vignetting** (D104: look into it). #15 is scoping 2-3 ways with predicted S and a95
+  changes (instruction 36 item 6). Then you decide whether it goes in v1. Overseer: yes, with D103, one golden.
 - **The root tree's signal_summary.csv** has an uncommitted change that isn't the merge's. Do you know whose it
   is? Commit or drop it, then the merge session parks the root tree at main.
-- **The stacked arm's coherent follow-up** (#42): recorded as report-only (§15.69). Overseer: keep it so for v1.0;
-  #27 can give it a role as supporting evidence. Not blocking.
-- **HENDRICS's timing_radius** (#42): empty since it was introduced; §7.11 measured 400 px as better. Overseer: fix
-  CLAUDE.md and tuning_reference.md:69 to say it is empty; decide the setting separately. Not blocking.
-- **Review-file warning:** should the check warn when your yes overrides a tool FAIL? Overseer: yes, a small
-  follow-up.
+- Answered 18:37: D105 (follow-up report-only), D106 (timing_radius docs), D107 (review-file warning).
 
 ## For overseer
 - Everything up to 2 Dec 18:45 has been dealt with by the overseer.
@@ -113,6 +106,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `15.8`: done (checks reported).
   - `15.9`: done (D87, D89 done; d63 ab43a17; d63gal4 at Alistair's terminal).
   - `15.10`: done (d63gal4 failed on packed tars).
+  - `15.17`: trigger: 15.16's report. For overseer, who adds D107 (warn when a yes overrides a FAIL, or a no a
+    PASS) to #15's next instruction, on d103.
   - `15.16`: instruction 36 (D103 rule and code on d103; per-target N_eff check; pre-registered validation;
     golden question; REVIEW_VERDICTS check and one params.conf update prepared; scope (b); corner fix (c);
     galv2c redraw held). Its report: for overseer, who takes the rule, the validation price and (b) to Alistair.
@@ -207,6 +202,10 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `41.1`: hold idle reports while quota41b is queued.
   - `41.2`: done (D21, 18:05). #41 is settled once its addendum 26cca25 merges; hold its reports.
 - **42**:
+  - `42.7`: trigger: 42.6's report with no new NEEDS YOU. Send D106: "Fix CLAUDE.md's params.conf paragraph and
+    docs/tuning_reference.md:69 to say timing_radius is empty (never set), citing §7.11 for the 400 px
+    measurement. The CLAUDE.md edit needs Alistair's yes in this terminal (rule 15c). Docs only, then go on
+    with 42.1's list."
   - `42.6`: instruction 17 (queue flow42 at fdfd553 after a check of evidence_03's 21.7-33.7; then the methods
     text for D63-D97 on methods42, D103 and (b) marked pending). Its report: for overseer; then 42.1's list.
   - `42.5`: done. Was: instruction 16 (scrub real-data search values from docs/flow42: 03 EX/BB/TT/key fact 2/WARN,
