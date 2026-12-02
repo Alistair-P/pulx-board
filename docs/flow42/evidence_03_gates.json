@@ -7,7 +7,7 @@
   "summary": "Three checks answer different questions about a production candidate: is the frequency plausible, is the peak significant, does the fold give a pulse. A chain of checks then decides what reaches the lag analysis, ending at the >= 3 bins gate.",
   "key_facts": [
    {
-    "fact": "Z2_BAND_MIN = 25 sits inside the measured 21.7-33.7 gap and removes nothing the lag analysis could use.",
+    "fact": "Z2_BAND_MIN = 25 (p = 3.7e-6 single-trial under the chi^2_2 null) sits inside the empty gap measured across the sample between units that can never give a psi(E) fit and units that always can, so it removes nothing the lag analysis could use (real-data Z^2_band values left out here; numbers in 7.19).",
     "source": "summary 7.19; run_template_pipeline.Z2_BAND_MIN"
    },
    {
@@ -146,7 +146,7 @@
      "decision": "7.19",
      "date": "not in the record",
      "by": "not in the record",
-     "reason": "stack/template read npz directly with no per-bin gate; 25 sits in the measured 21.7-33.7 gap."
+     "reason": "stack/template read npz directly with no per-bin gate; 25 sits in the empty gap, measured across the sample, between never-fittable and always-fittable units (real-data values in 7.19)."
     }
    ],
    "tests": [
