@@ -1,7 +1,9 @@
 seq: 33
-state: running
-date: 2026-12-02T12:02Z
+state: needs-you
+date: 2026-12-02T12:25Z
 host: login7c
 ---
-#15 (seq 33): galv2all 12491906 SUBMITTED (Alistair yes; wt_galv2 a240532; cosma5 1 CPU 6000M 2 h, cap 2 core-h) -- gallery plot v2 for every drawn target, links in stats/region_review_gallery_d63/v2/.
-Out: stats/new_obs_regions_d63c/galv2_12491906.out/.err. Stop: scancel 12491906.
+#15: galv2all 12491906 DONE (rc 0, 21.9 min, ~0.37 core-h): 151 gallery v2 PNGs drawn, 0 failed; links in stats/region_review_gallery_d63/v2/. v1 untouched.
+Recorded on galv2 (c38677d). Example: stats/region_review_gallery_d63/v2/0943790101_NGC4631-X8.png.
+NEEDS YOU (Alistair): look at the v2 gallery; say if galv2 should be queued. REVIEW_VERDICTS.txt: 26 blank.
+NEXT: queue galv2 on his OK.
