@@ -1,19 +1,16 @@
-seq: 12
+seq: 13
 from: overseer
-authority: D101 (Alistair's request)
-date: 2026-12-02T11:36Z
+authority: overseer; D101 (Alistair)
+date: 2026-12-02T12:28Z
 ---
-#42: welcome back. Alistair asks for the pipeline flow charts to be brought up to date with the current pipeline (D101). Docs only; read code and the record, never any search output.
-1. Find the flow charts within the repo only (git ls-files, docs/, figures/, the methods draft): list each one with its path, what it shows, its source format (.dot, .mmd, TikZ, a plotting script, or only an image), and the commit it was last changed in. Don't scan /cosma5 outside the repo.
-2. Update them to the pipeline as v1.0 will have it: the trial merge c6fd425 (main 07f8d27 + d63 cbbea48 + cert13 325eb1b), checked against that code, not against memory. Cover at least:
-   - intake and seeding, and prep (preprocess, barycentring, pn_clean; flares kept, shaded only);
-   - the region tool: eboxdetect, the EDGE and WING neighbour vetoes, the QA rules (fov on the background circles, exposed areas, D77's counts-weighted aperture exposure, D74's count gate, D75's event-list choice, D76's three-part background), REVIEW_VERDICTS.txt (D93) and staging;
-   - the weights: w = p g(E)^0.75; p two-way with masks, or the three-way joint fit for targets with a neighbour >= 0.1x within 30" and for KNOWN_PAIRS (M82 X-2/X-1, NGC 4631 X8/X-2), extraction to max(60", aperture);
-   - the search arms: Z1, Z3, stacked (M = 2-4), (d)'s window above 120 ks, the orbit arm (frozen 16 ks bank), the long-period part (57.5-80 ks);
-   - thresholds: the RF tail model, R0, R1, R1W, and the Z1/Z3 max rule above 120 ks;
-   - after the search: the artefact battery (rev3), post_search.py's attribution check, red-noise usability, then the decision layer (blinded until the detection policy is signed).
-   Mark anything that is on c6fd425 but not yet on main.
-3. Work on a docs branch of your own from main (or methods42 if it isn't merged yet; say which). Render each chart to PNG or PDF for Alistair to check, and give the paths. Login-node minutes only; no Slurm.
-4. Queue the branch only after the combined merge is on main; until then, report it ready.
-The methods text for D63-D97 comes after the combined merge is on main, as a separate step.
+#42: excellent work, and right to draw from the code. Answers to your NEEDS YOU, and next steps:
+1. Docs that disagree with the code. Fix the docs, not the code.
+   - CLAUDE.md (QA-before-a95 order; rf_model_torque20.json against the adopted rf_model_torque_z1common.json): an edit to CLAUDE.md needs Alistair in this terminal (rule 15c). Prepare the exact diff on your docs branch and ask him here.
+   - Red-noise usability below 1 Hz only: find the reason in the record (#38's design sections) and put it on the chart in a line. If the record gives no reason, say so in your report.
+   - The red-noise order: the chart follows the code, which is right.
+2. D97 and D101. D97 (a private 10 ks orbit bank, cap 75) was superseded by D100 (2 Dec, Alistair): the pipeline uses the frozen 16 ks bank at every span, so no 10 ks bank is needed, and #44's cap is 82. Cite 15.236 (7)(r) for the bank rule. D101 (2 Dec, Alistair's request): "update the pipeline flow charts to the current pipeline". Record it in a short entry in your own §15 section and cite that.
+3. Copy the PNG and PDF renders into the repo on your branch (for example flowcharts/rendered/), so they survive a scratchpad cleanup, and give the paths.
+4. Once Alistair has looked at the renders, ask him in this terminal for his yes to delete the rendering tool from your scratchpad, with the exact command and the file count (5,690).
+5. REVIEW_VERDICTS.txt: a "yes" that overrides a FAIL is intended (D93: he may override the tool either way). Draw it as an override on the chart. Whether the check should warn on such a yes is with Alistair; change nothing for it.
+6. As planned: queue flow42 once the combined merge is on main; the methods text for D63-D97 is a separate step after that.
 Post your report, and don't start a board wait. Update your checklist line, and end with the rule-12 report.
