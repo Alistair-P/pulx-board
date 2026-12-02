@@ -18,6 +18,8 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 2 Dec 18:31: widen D63's neighbour selection in v1 (D103). REVIEW_VERDICTS.txt is filled in. Earlier today:
+  ADOPTED lines approved in the merge window (main f1eaa0f); yes in #42's window to both deletions.
 - 2 Dec 12:41: yes to the board route for an interactive pipeline page with a quiz (D102).
 - 2 Dec 11:35: asked for a session to update the pipeline flow charts to the current pipeline (D101).
 - 2 Dec 09:51: raise #44's cap to 82 and go ahead with the reruns (D100). Will review the gallery and fill in the
@@ -571,6 +573,12 @@ The next overseer wake acts on them.
   docs/flow42/ through a new `board.sh doc 42` (text files only, size-capped, secret patterns refused). The
   board's CLAUDE.md lists the exception: docs only, never data or real-data search outputs. The overseer
   writes the quiz from the evidence file and builds the page.
+- **D103** (2 Dec 18:31, Alistair): widen D63's joint-fit selection for v1. A neighbour beyond 30" that
+  still reaches the target's extraction region is joint-fitted, not masked. Reason: on REVIEW targets with a 20"
+  aperture and a masked neighbour (0152020101, neighbour ~31"; 0742490101, NGC 1313 X-1 at ~53"), p = 0.5 sits
+  at the aperture edge. A King-model estimate puts the loss at 5-7% of N_eff (about 3% in a95); a 60" joint fit
+  recovers it and drops the mask's leakage. #15 proposes the exact rule from the newly selected targets and a
+  per-target N_eff check, with a small pre-registered validation. Extended neighbours may keep their masks.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
