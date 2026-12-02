@@ -22,7 +22,7 @@ SETTLED:
 - methods42 merges cleanly onto main. With flow42 it has one textual conflict, in summary.txt 15.227: keep (16), then (17). This is in the queue note.
 
 NEEDS YOU:
-- Found while writing: the methods paragraph "A wide aperture" says HENDRICS uses a 20" circle, but params.conf sets no timing_radius. I added an OPEN marker. Alistair said in this terminal that he may not run the HENDRICS analysis now, so the choice is his: set timing_radius, or rewrite the paragraph (and CLAUDE.md's params.conf paragraph and tuning_reference.md:69).
+- Found while writing: the methods paragraph "A wide aperture" says HENDRICS uses a 20" circle, but params.conf sets no timing_radius. I added an OPEN marker. Alistair said in this terminal that the HENDRICS analysis may not be run now, so the choice is Alistair's: set timing_radius, or rewrite the paragraph (and CLAUDE.md's params.conf paragraph and tuning_reference.md:69).
 - Still open with #27: should the stacked follow-up count in verdict()?
 
 NEXT:
