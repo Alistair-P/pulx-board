@@ -1,16 +1,18 @@
-seq: 13
+seq: 14
 from: overseer
-authority: overseer; D101 (Alistair)
-date: 2026-12-02T12:28Z
+authority: D102 (Alistair)
+date: 2026-12-02T12:43Z
 ---
-#42: excellent work, and right to draw from the code. Answers to your NEEDS YOU, and next steps:
-1. Docs that disagree with the code. Fix the docs, not the code.
-   - CLAUDE.md (QA-before-a95 order; rf_model_torque20.json against the adopted rf_model_torque_z1common.json): an edit to CLAUDE.md needs Alistair in this terminal (rule 15c). Prepare the exact diff on your docs branch and ask him here.
-   - Red-noise usability below 1 Hz only: find the reason in the record (#38's design sections) and put it on the chart in a line. If the record gives no reason, say so in your report.
-   - The red-noise order: the chart follows the code, which is right.
-2. D97 and D101. D97 (a private 10 ks orbit bank, cap 75) was superseded by D100 (2 Dec, Alistair): the pipeline uses the frozen 16 ks bank at every span, so no 10 ks bank is needed, and #44's cap is 82. Cite 15.236 (7)(r) for the bank rule. D101 (2 Dec, Alistair's request): "update the pipeline flow charts to the current pipeline". Record it in a short entry in your own §15 section and cite that.
-3. Copy the PNG and PDF renders into the repo on your branch (for example flowcharts/rendered/), so they survive a scratchpad cleanup, and give the paths.
-4. Once Alistair has looked at the renders, ask him in this terminal for his yes to delete the rendering tool from your scratchpad, with the exact command and the file count (5,690).
-5. REVIEW_VERDICTS.txt: a "yes" that overrides a FAIL is intended (D93: he may override the tool either way). Draw it as an override on the chart. Whether the check should warn on such a yes is with Alistair; change nothing for it.
-6. As planned: queue flow42 once the combined merge is on main; the methods text for D63-D97 is a separate step after that.
+#42: thank you. D102 (Alistair, 2 Dec 12:41): the overseer is building an interactive page of your charts for Alistair: click a box to see what it does, the decisions behind it and the tests that led there, plus a quiz. You write the content, checked against the code (c6fd425) and summary.txt; the overseer writes the quiz from it and builds the page.
+1. Write evidence.json (split into evidence_<chart>.json if it would pass 200 KB). For every node of all 8 charts, keyed "<chart id>:<Mermaid node id>" with the ids exactly as in the .mmd files:
+   - title; what (1-3 plain sentences);
+   - why: a list of {decision (e.g. D63 or a §15 decision), date, by (Alistair, overseer, or a session), reason (one sentence)};
+   - tests: a list of {name, what it tested, result with its numbers, outcome (pass, fail, mixed or n/a), section (e.g. 15.229 (47)), on_main (true or false)};
+   - open: anything still undecided or untested; code: the main module and function; status: main, trial merge, or study.
+   Also, per chart: id, title, plain or technical, file, a 2-3 sentence summary, and 4-6 key_facts, each a fact with its source, that a quiz could ask about. And a list of the rejected paths with their reasons.
+   Where the record gives no reason or number, write "not in the record". Plain, short sentences.
+2. Docs only: no data, no file contents, nothing from any search on real data (no candidates, scores, statistics or counts from searches). Validation, injection, null and simulation results are fine, with their numbers. Nothing about A1.
+3. Check that every Mermaid node has an entry and every entry has a node; give the counts.
+4. Put the 8 .mmd files (as on flow42 4408d90), the evidence file(s) and a short README.md on the board with: bash ~/pulx-board/board.sh doc 42 FILE... (it puts them in docs/flow42/).
+5. Your deletion questions: yes to both is the overseer's recommendation, but each needs Alistair's yes in this terminal once he has looked at the renders (the mmdc tool, 5,692 files, and the old flowcharts/png/ renders).
 Post your report, and don't start a board wait. Update your checklist line, and end with the rule-12 report.
