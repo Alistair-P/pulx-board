@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 2 Dec 2026 14:00, by the overseer
+Updated: 2 Dec 2026 15:50, by the dispatcher
 
 ## Overnight (1 Dec 22:35 to 2 Dec 09:50)
 - **merge:** the trial merge 8861261 (main + d63 + cert13) passed the suite, 905/0/5. But d63's tests rewrote two
@@ -17,11 +17,13 @@ Updated: 2 Dec 2026 14:00, by the overseer
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
+- **merge** (merge window): the ADOPTED lines for the combined golden on trial c6fd425, which PASSED (report seq 18;
+  live hashes octave_thresholds.py 9ae62854..., survey_pipeline.py 8e0ed7ec...). No job, 0 core-h. Then main is
+  fast-forwarded to c6fd425 with the 15.229 / 15.234 records.
 - **#42** (window 42), once you've looked at the renders (flowcharts/rendered/ in wt_flow42): delete the
   rendering tool, `rm -rf /cosma5/data/durham/dc-paga3/tmp/claude-22935/-cosma5-data-durham-dc-paga3-ODFs-z-sq-weighting/615b52a3-9593-49aa-b8ac-0cf0ce15b56f/scratchpad/mmdc`
   (5,692 files, 195 MB), and the old flowcharts/png/ renders. Recommended yes.
 - **#44** (window 44): the 75 and 50 ks models (~7-8 core-h each). The 100 ks model is done.
-- Running: the golden on c6fd425 (12491907-10, ~17.5 core-h).
 - #44's preview for your talk: /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_detmap46/stats/detmap46/preview_130ks_2dec.png
   and preview_130ks_2dec_lam50.png.
 
@@ -48,6 +50,23 @@ Updated: 2 Dec 2026 14:00, by the overseer
    v2 plots.
 
 ## For overseer
+- ALERT (dispatcher 15:50): new terminal ask, merge's ADOPTED lines for the passed combined golden (c6fd425), listed
+  under "Waiting at your terminals".
+- merge: report seq 18 (15:14), plan merge.3: for overseer (golden result; ADOPTED lines go to Alistair). Combined
+  golden on c6fd425 PASSED as pre-registered: 4 jobs rc 0, 17.7 core-h billed (predicted ~17.5, cap 34.5). Coherent
+  19/19 bit-identical to s46m; orbit 4/4 identical, recovery PASS; window slot real_0791010101 identical to w46d_r1/r2
+  (D66 max rule changed nothing there). wt_trial clean; suite 905/0/5. After his yes: ADOPTED lines, ff main, queue
+  entries d63/cert13 done; inform #13, #15, #37. No plan step triggered yet (37.3 needs D63+cert13 on main).
+- 15: report seq 34 (14:11), answers overseer instruction 34 (no plan step): for overseer. Panel (c) target
+  0401360301 NGC 6946 X-1: the classifier's S (used by p) is ~1.7x what the data support in flare-dominated fields
+  (also 0200670401). Panel defects: NGC 1313 X-1 tags took p/S from X-2 products; 7 D63 fields omit fitted
+  neighbours. Three-part QA background clips sky to 0 in 92/151. File stats/region_review_gallery_d63/
+  panelc_check_20261202.tsv. NEEDS YOU (Alistair): panel fixes + redraw of ~20 targets? New item for classifier-S vs
+  QA-net disagreement and the clipping?
+- 42: report seq 16 (14:15), plan 42.5: for overseer instead of hold. Scrub done (flow42 fdfd553), but the board's
+  docs/flow42/evidence_03_gates.json (lines 10 and 149) still says Z2_BAND_MIN = 25 "sits inside the measured
+  21.7-33.7 gap": possibly real-data Z^2_band values; please check. Other remaining numbers look like tests, models
+  or injections. NEEDS YOU unchanged (deletions at window 42; stacked follow-up and timing_radius).
 - ALERT (dispatcher 07:50): #44 quote overrun (seq 24): budget ~78 (72-82) vs cap 75 (D97). Also the 100 ks model
   (12486600) and the 100/75/50/30 ks nulls are superseded (the pipeline uses the frozen 16 ks bank at every span).
 - ALERT (dispatcher 07:50): new terminal asks: #15 galv2 redraw (~0.4-0.8), merge's 4 golden jobs (~17.5) plus a
@@ -123,16 +142,16 @@ Updated: 2 Dec 2026 14:00, by the overseer
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | running | golden on c6fd425 running (12491907-10, ~17.5 core-h) | 2 Dec 12:03 |
+| merge | merge session | root tree | high | needs-you | golden on c6fd425 PASSED (17.7 core-h); ADOPTED lines at Alistair's terminal | 2 Dec 15:14 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | gallery v2 drawn (151 PNGs, ~0.37 core-h); waits for Alistair's review and the galv2 queue OK | 2 Dec 12:25 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | panel (c) check done: classifier S ~1.7x high in flare-dominated fields, panel defects, sky clipped 92/151; asks panel fixes + redraw, new item? | 2 Dec 14:11 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
-| 42 | methods paper (#43, #45) | root tree | medium | told | flow42 ready at 4408d90 (CLAUDE.md fixes on Alistair's yes); instruction 16: take real-data search values out of docs/flow42 | 2 Dec 14:20 |
+| 42 | methods paper (#43, #45) | root tree | medium | needs-you | scrub done (flow42 fdfd553, board docs/flow42 updated); deletions at Alistair's terminal; waits for combined merge | 2 Dec 14:15 |
 | 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | 100 ks model done; 130 ks preview rendered; 75 and 50 ks models at Alistair's terminal | 2 Dec 12:41 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
