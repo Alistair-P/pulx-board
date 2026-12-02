@@ -43,7 +43,7 @@ Updated: 2 Dec 2026 18:45, by the overseer
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | needs-you | golden on c6fd425 PASSED (17.7 core-h); ADOPTED lines at Alistair's terminal | 2 Dec 15:14 |
+| merge | merge session | root tree | high | done | main = f1eaa0f (d63 + cert13); next: flow42 when #42 queues it; root tree parked until signal_summary.csv is settled | 2 Dec 18:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_intake15 | medium | told | instruction 36: D103 (d103 branch), verdict staging, scope (b), corner fix | 2 Dec 18:40 |
