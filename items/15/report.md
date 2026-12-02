@@ -1,208 +1,185 @@
-seq: 35
+seq: 36
 state: needs-you
-date: 2026-12-02T18:16Z
+date: 2026-12-02T18:58Z
 host: login7c
 ---
-# #15 board seq 35: the S disagreement (report only)
+# #15 board seq 36: D103, the params.conf update, the S fix design
 
-#15 executor. **The classifier's S is wrong where the background is large and its circles sit at a different off-axis
-angle from the source.** BACKSCAL scales the background by area only, so the sky's vignetting is ignored. In NGC 6946 X-1
-that leaves B about 10% low, and in a 100" aperture that is 79% background, S comes out 1.8x high. The effect on a95 is much
-smaller: 10% optimistic there. Separately, the three-part QA background zeroes the sky because the corner particle rate
-counts the flare twice. Panel (c) is fixed on galv2 (533d014); the redraw waits for Alistair's yes.
+#15 executor. **D103 is implemented on branch d103 (8999b72, from main f1eaa0f): 14 targets are newly selected, 12 of them
+staged.** The validation and gallery jobs are written and priced; neither is submitted. The params.conf update is ready for
+Alistair's hand merge; params.conf is untouched. Login node only, about 10 CPU-min. No golden rerun is needed. For the S fix
+I recommend option (ii), fitting S with a flat background: it matches the core S on all 10 testable targets.
+Record: summary 15.229 (55) on d103.
 
-Login node only, about 25 CPU-min on 1 thread. No pipeline code and no params.conf changed. Nothing from any search output.
-Record: summary (galv2 4) on galv2. Tables: stats/region_review_gallery_d63/s_core_check_20261202.tsv (151 rows).
+## 1. The rule
 
-## 1. Where S goes, and what an S error does to a95
+**Census:** all 151 targets, King model with the tool's counts, background and per-source PSF.
+stats/d103/d103_rules_20261202.tsv. N_eff is given as a fraction of the ideal ∫s²/(s+b) (no neighbours):
+- **Current:** the aperture minus its masks, weights s/(s+b); the neighbours' light counts as noise.
+- **60" joint fit:** the D63 extraction, weights s/(s+b+n_fit).
 
-The classifier's S is the aperture counts minus the BACKSCAL-area-scaled background spectrum, 0.2-12 keV
-(`source_background_totals`). Production sets a separate shape spectrum, so S is not the clipped-net sum. **S reaches
-everything only through p**, p_i = S f s / (S f s + B f_b b(t)):
+**Who each candidate rule newly selects** (neighbour ≥0.1×, not already D63):
 
-- **The searches' weights:** every search, the gate, psi(E) and stage A.
-- **The D63 joint fit:** S is its starting value, and B is held fixed at the model's B, so the fit inherits a B error.
-- **survey_sensitivity:**
-  - S2 = sum p^2.
-  - The thinning injector keeps photon i with probability K_i = (1 - p_i) + p_i (1 + a cos phi)/(1 + a).
-  - So it pulses a fraction a of the sum-p "source" photons that p defines. It does not pulse S, nor the photons inside a radius.
-- **a50/a95:** the S2_eff variants of p. From these come the a95 inclusion cut and every upper limit.
+| rule | newly selected | median N_eff gain | problem |
+|---|---|---|---|
+| within 45" | 6 | — | misses NGC 1313 X-1 at 53", D103's own example |
+| within 60" | 25 | 0.020 | 11 gain < 0.01, M51 ULX-7 among them |
+| mask circle meets r_ext | 52 | 0.002 | up to 24 neighbours in M31's bulge |
 
-**Not consumers:**
-- **The 1000-count gate:** it uses the tool's eboxdetect counts × the full-exposure time ratio (`target_counts_full`).
-- **The D63 selection:** it uses eboxdetect counts.
-- **The QA net.**
+**Extended neighbours:**
+- eboxdetect lists no extent: it is a box detector with no EXT column.
+- So I measure each candidate's concentration from the tool's events: the net counts inside 5" over those inside 20",
+  against the King prediction.
+- Point sources score 0.84-1.33; NGC 253's nucleus scores 0.62.
 
-**a95:**
-- **Formula:** matching the noncentrality gives a95_true / a95_reported = sum p^2 / sum p q.
-  - q is the true source probability: q = p / (K (1 - p) + p), where K is the error in the odds.
-  - The ratio lies between 1 (bright core, p near 1) and k = S/S_true (background-dominated, p << 1). **So a95 is not simply divided by k.**
-- **Measured on the real p:**
+**Proposed and implemented:** a target D63 does not select is selected when both hold:
+- a point-like neighbour (concentration ≥0.7, or too faint to measure) at ≥0.1× lies within 60";
+- the 60" joint fit gains at least 0.01 of the ideal N_eff.
 
-| target | S error | a95 error |
-|---|---|---|
-| 0401360301 | 1.80× too high | 10% too optimistic (8% if B is right) |
-| 0405090101 X-2 | 0.56× | 6% too conservative |
+Extended neighbours are not fitted and keep their masks. An unmasked extended neighbour that falls inside the wider extraction
+gets a mask at the tool's own radius. D63's own selections are unchanged, bit for bit.
 
-- **Check:** sum q reproduces the core S (7075 vs 7078).
-- **Faint targets near the 0.25 cut:** the bias moves toward 1/k. Not measured there.
+**Reason:** 60" is exactly D63's extraction, so this targets the masks the joint fit would drop. The gain floor keeps out fields
+where nothing is lost, and the concentration test answers "extended" from the data.
 
-## 2. Core S, S_core(r) = [N(<r) - B A_exp(<r)] / EEF(r), at 10" and 20"
+**The 14 newly selected** (N_eff current → joint):
+- 10 NGC 1313 J031818.4 epochs, with X-1 at 49-53": 0.87-0.92 → 0.90-0.96.
+- 0742590301 J031820.9: 0.928 → 0.966.
+- 0864810101 NGC55-ULX2: 0.964 → 0.977.
+- 0883960201 NGC4559 J123557.7: 0.912 → 0.964.
+- 0863890201 NGC5128: 0.51 → 0.76 (tool FAIL, so not staged).
+- 0657802201 NGC3031 J095531.5: 0.705 → 0.761 (tool FAIL, so not staged).
 
-- **Gallery data, all 151** (0.5-7 keV, whole exposure). For the 122 with apertures over 20", core / aperture net:
+**0152020101 (NGC 253) is not selected:** its neighbour is extended (0.62), so the mask stays. Say if you want it fitted anyway.
 
-| radius | three-part B (median) | area-only B (median) |
-|---|---|---|
-| 10" | 0.98 | 0.96 |
-| 20" | 0.96 | 0.95 |
+**Where S is off (seq 35 item 3):** these numbers use eboxdetect counts, not the classifier's S, so they are unaffected.
 
-  17 are off by more than 20% at 10". The other 29 have a 20" aperture, so they give no test at 20".
-- **PSF:** core(10")/core(20") has median 1.013 (IQR 0.995-1.044). The PSF core holds, so **seq 34's 0.92 came from S and the panel, not from the PSF.**
-- **Classifier's own inputs:** only 26 targets have pipeline products; 125 have none yet. Same band, events, time range and background as the classifier:
+## 2. Implementation
 
-| target | core / classifier S | background share of the aperture |
-|---|---|---|
-| NGC 6946 X-1, 0401360301 / 0200670401 | 0.55 / 0.65 | 0.79 / 0.73 |
-| NGC 5195 J132953.7 (0830191401) | 0.73 | 0.48 |
-| NGC 5194 J132939.8 (0830191401) | 0.85 | 0.46 |
-| NGC 1313 X-1 tags (3 epochs) | 0.87-0.93 | 0.12-0.25 |
-| NGC 1313 X-2 0693850501 / 0693851201 | 0.99 / 1.05 | 0.33 / 0.39 |
-| NGC 1313 X-2 0405090101 | **1.80** | 0.63 |
+- **Code:** `new_obs_regions.d103_select`, `d103_neff` and `d103_concentration`.
+- **Tests:** 5 new; test_d63 36/0/0, test_region_review 7, test_regfix 15, test_targets18 11, all pass.
+- **Staging:** re-run from the d63 store into d103's own staging files only.
+  - 125 sections: 86 bare, 39 tagged.
+  - REVIEW_VERDICTS is answered and applied by the D93 gate.
+  - 12 sections carry D103 joint fits.
+- **Gallery:** needs prep products for the 14 joint fits, so it is a job, not quick.
+  - **Directory:** /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d103
+  - **Command:** `sbatch slurm/submit_d103gal.sh`
+  - **Resources:** cosma5, 1 CPU, 6000M, 3 h cap (3 core-h); expected 65-95 min, 1.1-1.6 core-h. Covers 37 targets in 13 ObsIDs, all unpacked.
+  - **Writes:** a new store, stats/new_obs_regions_d103, and a new gallery, stats/region_review_gallery_d103. The d63 store, gallery and REVIEW_VERDICTS.txt are not touched.
 
-- **D63-selected (16):** their classifier S is the 60" extraction's S *including the neighbours*, so it is not comparable. Fitted S against the 10" core:
-  - 0.98-1.08 for 7.
-  - 0.82-0.91 for 2.
-  - 0.19-1.36 for 6 where a fitted neighbour lies within about 20" (0400560301 ×2, 0800840201, 0883960201, 0110900201, 0674210601).
-  - 0504780101's core is negative.
-- **Gallery targets off by more than 20% at 10"** (area-only aperture net, the classifier's method):
-  - **Below 0.8, net too high:**
-    - 0504780101 NGC0703 (background 92%);
-    - 0830191401 NGC5195;
-    - 0884030101 NGC3621 J111815.2;
-    - 0110900201 X8 (FAIL);
-    - 0780760201 NGC0891;
-    - 0824450801 NGC4449 (diffuse);
-    - 0943790101 X8;
-    - 0401360301 NGC6946-X1.
-  - **Above 1.25, net too low:**
-    - 0763120401 and 0402560901, 0600660501, 0674210601 (M31);
-    - 0028740101 NGC0055;
-    - 0150280101 NGC1313;
-    - 0657801601 and 0657802001 Holmberg IX X-1;
-    - 0657802201 NGC3031.
+## 3. Validation (pre-registered, not run)
 
-  The low-side cause is a candidate, not verified: background circles on bulge or diffuse emission over-subtract.
+**Rules:** recorded before any run in logs/d103/validation_set_d103.py. The harness is D63's: additive injection, 200 per truth,
+jitter null 20, judged by `verdict_d103`.
 
-## 3. NGC 6946 X-1 (0401360301, 0200670401): which number is wrong
+**Set:**
+- 6 D103 fields: 3 J031818.4 epochs chosen by crc32, J031820.9, NGC55-ULX2 and J123557.7.
+- 3 controls, taken from D63's set.
 
-**B is too low; the count, band and time range are right.**
-- **Band, selection, time range: excluded.** Aperture events = spectrum counts exactly (61355, 36219), and EXPOSURE matches the event list.
-- **BACKSCAL with masks and chip gaps: within 3%** of the pipeline's 0.5" exposure map.
-- **The net beyond 20" is a flat excess:**
-  - The surface density is 9-10% above the background circles'.
-  - It is the same in quiet and flare time (0200670401).
-  - It is softer than the background:
+**PASS requires all of:**
+- controls: |a95 change| ≤2%;
+- no field worse than +5%;
+- median a95 change over the D103 fields ≤ -1%. The N_eff model predicts -0.9% to -2.6%;
+- leakage from the selecting neighbour in the new variant ≤0.05. This is a bound, not "leakage falls": masking always wins on
+  leakage, which is why D63's "falls" rule failed in both its neighbour fields;
+- the null passes for every target.
 
-| band | excess over the background circles |
-|---|---|
-| 0.2-0.5 keV | ×1.21-1.23 |
-| 0.5-2 keV | ×1.17-1.19 |
-| 2-7 keV | ×1.05-1.06 |
-| 7-12 keV | ×1.03-1.04 |
+**Preflight:** 0 errors. One expected warning: the two 0742590301 targets are each other's fitted neighbour.
 
-- **Cause:**
-  - The background circles sit 3.6-4.7' off-axis, the source 1.3'. The tool's vignetted exposure there is 0.83× the aperture's.
-  - Area-only scaling ignores the sky's vignetting.
-  - With 73-79% background in a 100" aperture, a 9-12% B deficit becomes a 55-80% S excess.
-- **Across the 10 unselected targets, core/S tracks the vignetting ratio V_ap/V_bkg:**
+**Job:**
+- **Directory:** /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d103
+- **Command:** `sbatch slurm/submit_d103val.sh`
+- **Resources:** cosma5, 2 CPUs, 12000M, 3 h cap (6 core-h); expected 35-100 min, 1.2-3.3 core-h.
+- **Output:** stats/d103_validation/ only.
 
-| V_ap/V_bkg | core/S |
-|---|---|
-| 1.20 | 0.55-0.65 |
-| 1.18 | 0.73 |
-| 1.07-1.15 | 0.87-0.93 |
-| 0.97-0.98 | 0.99-1.05 |
+## 4. Golden
 
-- **The flare's spatial pattern is not the cause:** the excess is the same in flare and quiet time.
-- **The exception, 0405090101 X-2** (old hand-made bare section): one of its 6 background circles, (32240,16680) r 600, sits on soft 0.2-0.5 keV detector noise. Its density is 60× the other circles'. That makes B too high and S 1.8× too low.
+D103 changes four modules: new_obs_regions.py (the region tool), region_review.py and bkgscale.py (QA), and d63_validation.py
+(the validation harness).
+- None of the four is in MANIFEST or ADOPTED, the orbit golden's MODULES, or a50's ROW_INPUTS. **No golden rerun is needed.**
+- No D103 ObsID is a calibration or golden input.
+- params.conf is an a50 ROW_INPUT, so once the update is merged every red record is refused until rebuilt. That rebuild is already
+  planned under #37.
 
-## 4. Three-part clipping (0401360301, 0142830101 NGC4395, 0655050101 NGC0055)
+## 5. REVIEW_VERDICTS and the params.conf update
 
-**Neither candidate.** The corners do not over-predict, and the quiet level is not too low:
-- No quiet bin is empty.
-- Live-time and bin-count scalings agree.
-- Corner spans and pixel counts are consistent.
-- In quiet bins the corners run at 0.55, 0.39 and 0.63 of the background circles' rate, as they should.
+**Check:** `review-file check` finds 29 entries (25 yes, 4 no) and **0 problems**.
 
-**The fault:** the corners rise in flares (whole exposure / quiet = ×15.5, ×4.0, ×3.3). `particle_density` measures rho over the
-*whole* exposure, but the code compares it with the *quiescent* part N_b - SP_b. **So the flare is counted twice.**
+**The update:** data/params_update_d103_20261202.conf on d103, built by logs/d103/params_update.py. NOT merged.
+- **A. [0943790101] replaced by D92's X8 section:**
+  - X-2 fitted, 100" extraction; identical to the gallery fit's inputs.
+  - No `skip`: X8 is in the recovery set (D98).
+  - The ObsID is in the pinned calibration list. Its measured record is unchanged; only a recomputation would see the new regions.
+- **B. [0405090101] X-2:** background without the noisy circle (32240,16680) r 600. Every other line is unchanged.
+- **C. D88's two:** already on main; no change.
+- **D. 125 new sections:** 8 D63 joint fits, 12 D103.
 
-**With the quiet-bin corner rate:**
+**Preflight of params.conf plus the update** (a scratch copy): 2 errors, both already on main, in skipped P42 QPO sections
+0093641701 and 0093641501 (source not detected).
 
-| target | particles / quiescent | sky share (not 0) |
-|---|---|---|
-| 0401360301 | 1851 / 3352 | 45% |
-| 0142830101 | 3811 / 9647 | 60% |
-| 0655050101 | 7817 / 12394 | 37% |
+## 6. The S background fix (design only)
 
-0401360301's 45% matches the roughly 43% sky share implied by the vignetting excess in item 3.
+Tested on the 10 unselected targets with products. Today classifier S / core S = 0.56-1.80.
 
-**Proposed fix (QA only, not made):** rho from quiet bins, scaled by live time.
+**(i) Sky part by vignetted exposure, plus the corner fix**
+- **Code:** radial_weighting `source_background_totals` (+ b(E) per part).
+- **Predicted core/S:** B changes by ×0.98-1.18, giving core/S 0.56-1.81. It depends on the unmeasured soft-proton vignetting: for NGC 6946 X-1, 0.56 / 0.81 / 1.81 with flat / half / photon-like protons. M51 and 0405090101 are unchanged.
+- **Golden:** pre-registered prediction needed.
 
-## 5. Panel (c) fixed on galv2 (533d014; script 86f93e1)
+**(ii) Fit S and a flat background together in the aperture**
+- **Code:** radial_weighting (`build_pulse_arrays` model; B free in an EM like `joint_neighbour_fit`).
+- **Predicted core/S:** fitted S / core = 0.94-1.03 on all 10, including the noisy circle (1.03) and NGC 5195 (0.94).
+- **Golden:** pre-registered prediction needed.
 
-**The three fixes:**
-- **Tag targets:** they read target.json's tid. The NGC 1313 X-1 tags now draw their own section's p.
-- **Fitted neighbours:** the model is S f_t + sum N_j f_j, each source with its own off-axis PSF.
-  - Each PSF is normalised over the exposed, unmasked aperture, as the joint fit does.
-  - Each is averaged over the same annulus pixels as the data.
-- **Band:** S × the 0.5-7 keV share of the classifier's net spectrum (0.81-0.92 in the smoke test).
+**(iii) Tighten the circles' vignetting match from ±20%**
+- **Code:** ulxregions regions (vign_tol).
+- **Predicted core/S:** only for new tool regions. Fixes neither M51, the flare part, nor a noisy circle.
+- **Golden:** no golden (the region tool only); a restage is needed.
 
-**Checks:**
-- Smoke test on 4 targets, drawn to scratch only: 0884030101's neighbour peak at 27" is now reproduced.
-- Tests: test_region_review 7, test_d63 30, test_regfix 15, test_targets18 11, all pass.
-- **Caveat:** galv2 predates the test-leak fix, so the run rewrote galv2's own tracked data/params_new_targets.conf and
-  data/params_new_obs_verdict.tsv. They are not committed. The d63 and root copies are untouched.
+**a95:** it moves by Σp²/Σpq. Measured in seq 35: +10% for NGC 6946 X-1 (S 1.8× high), -6% for 0405090101. Under 2% where S is
+within 10%.
 
-**Redraw, for Alistair's yes:**
-- **Directory:** /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_galv2
-- **Command:** `sbatch slurm/submit_galv2c.sh`
-- **Resources:** cosma5, 1 CPU, 6000M, 3 h cap (3 core-h).
-- **Expected:** 40-100 min, 0.7-1.7 core-h.
-- **Writes:** all 151 review_A2.png, replacing job 12492124's.
-- **Before submitting:** galv2 must be clean first (restore those two files).
+**(i) and (ii) change p everywhere,** so each needs:
+- a pre-registered golden prediction;
+- an orbit golden;
+- a template 0.5σ check;
+- red records and a50 again.
 
-## 6. For Alistair's review
+**Recommend (ii):** it fits the S that p uses from the data the classifier already reads, so the S assumptions behind (i) are not
+needed. Proposed as an opt-in flag first (default off). Then measure all product targets and the golden cases and predict the
+golden from those before adopting. Alistair decides.
 
-**The file:** /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/stats/region_review_gallery_d63/REVIEW_VERDICTS.txt
+## 7. QA corner fix (c), done on d103
 
-**Line format:** `SECTION_KEY | yes/no/blank | note | tool verdict | flags | name`
-- Only the first three fields are read.
-- yes = staged and searched; no = not staged; blank = undecided (not staged).
-- Check it with `python3 region_review.py review-file check`.
+- **Change:** `bkgscale.particle_density(rate_path=...)` takes the corner rate from the monitor's quiet bins × (t_all/t_quiet).
+  region_review passes the tool's monitor file. ZSQW_CORNER_QUIET=0 restores the old behaviour. Test added.
+- **Effect on the three seq-35 targets:**
+  - sky share of the background: 0 → 2% / 19% / 9%;
+  - QA nets: -3% / -1% / -0.3%.
+- **Left alone:** the tool's own call (regions.py, its undetected-count estimate) is unchanged, because it feeds the count gate. Say if it should follow.
 
-**The 26 blank targets,** each with its reason and whether panel (c) is wrong today: /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_intake15/logs/intake15/review26_20261202.md
-- **7 D63-selected targets (yes, wrong):** NGC3621 ×3, NGC0891 ×3, NGC4559 J123558.5. Each misses 2-4 fitted neighbours and has S in the wrong band. Their fitted S is 0.82-1.08× the core.
-- **2 NGC 5194/5195 targets (yes, wrong):** S band only; classifier S is 1.18× and 1.38× the core.
-- **The other 17 (no, correct):** the aperture net in the panel's own band. 0504780101 (92% background) and 0824450801 (diffuse) have nets 1.5-1.6× their core.
+## 8. Held as asked
 
-Totals: 9 wrong today (7 D63-selected: missing neighbours plus S band; 2 NGC 5194/5195: S band). The other 17 draw the aperture
-net in the panel's own band. For the 20" apertures (the NGC 1313 J031818.4 tags) the 20" core is the whole aperture, so there is no core test.
+The galv2c redraw is held, and galv2's two leaked files are not restored.
 
 ## Rule 12
 
 **SETTLED:**
-- Where S goes, and its a95 effect: ≤10% in the two measured cases, not 1/k.
-- The NGC 6946 X-1 cause: the background circles' vignetting under area-only scaling.
-- The 0405090101 cause: one noisy background circle.
-- The clipping cause: corner rho over the whole exposure counts the flare twice.
-- The panel (c) fix is committed.
+- The D103 rule is chosen and coded.
+- 12 sections are staged.
+- The validation is pre-registered.
+- No golden rerun is needed for D103.
+- The REVIEW file is clean.
+- The params.conf update is built.
+- The QA corner fix is in.
 
 **NEEDS YOU (Alistair):**
-- **(a) Redraw:** yes to `sbatch slurm/submit_galv2c.sh` (above)? Galv2's two leaked data files need restoring first.
-- **(b) Background fix?** Should S's background account for vignetting (sky part by vignetted exposure, as D76 does for QA)? That is a pipeline change: it moves p in production and needs the golden. Or should the large-background, off-axis-mismatch fields only be flagged before #37's a50?
-- **(c) Corner fix:** fix the corner rho (quiet bins) in the QA's three-part background?
-- **(d) 0405090101 X-2:** its bare section has the noisy background circle (analysis_only).
-- **(e) REVIEW_VERDICTS.txt:** the 26 blanks above.
+- **(a) Gallery:** yes to `sbatch slurm/submit_d103gal.sh`?
+- **(b) Validation:** yes to `sbatch slurm/submit_d103val.sh`? Both are run from wt_d103 at 8999b72.
+- **(c) params.conf update:** review data/params_update_d103_20261202.conf and merge it by hand. X8 has no skip line.
+- **(d) S fix:** choose (i), (ii) or (iii). I recommend (ii) behind a flag.
+- **(e) NGC 253:** keep it masked (rule) or fit it?
+- **(f) The tool's corner density:** should it follow the QA fix?
 
 **NEXT:** waiting.
