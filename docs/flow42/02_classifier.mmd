@@ -28,7 +28,7 @@ flowchart LR
     MON{{"where is the flare's TIME profile<br/>measured?  FLARE_MONITOR &sect;15.85"}}:::gate
     UTY --> MON
     MON -->|"fullfield &mdash; DEFAULT"| MONF["10-12 keV over the whole field.<br/>A proxy, but 20-40x the counts per bin"]:::dec
-    MON -->|"bkgregion"| MONB["the background region in the ANALYSIS band:<br/>literally the B(t) in the denominator.<br/>MEASURED EQUIVALENT: median Z&sup2; ratio<br/>1.000 over 11 detections (0.975-1.013);<br/>flare curves correlate at 0.88-0.99"]:::meas
+    MON -->|"bkgregion"| MONB["the background region in the ANALYSIS band:<br/>literally the B(t) in the denominator.<br/>MEASURED EQUIVALENT on known pulsars: the two<br/>monitors give the same Z&sup2;, and the flare curves<br/>agree closely (real-data fold values left out)"]:::meas
     MONS["the quiet and flare SPECTRA b_q(E), b_f(E)<br/>come from EVERY background circle &sect;15.86<br/>(SAS records only the first in bkg_spec.fits,<br/>so they travel as bkg_circles_xy)"]:::meas
     MON -.-> MONS
     UT -->|"False"| UTN["static background<br/>a flare photon counts as much<br/>as a quiet one"]:::rej
@@ -39,7 +39,7 @@ flowchart LR
     FM -->|"two_component &mdash; ADOPTED"| FMY["the flare gets its OWN spectrum b_f(E);<br/>the hard band gives only its TIME profile"]:::dec
     FM -->|"phi"| FMN["one hard-band boost on the whole<br/>background &mdash; biased whenever the flare<br/>is harder than the quiescent background,<br/>i.e. the usual soft-proton case"]:::rej
 
-    MT["MONITOR_TBINS = 60<br/>&sect;15.82: insensitive over 10-400,<br/>&plusmn;0.07% in Z&sup2;"]:::meas
+    MT["MONITOR_TBINS = 60<br/>&sect;15.82: Z&sup2; at known ephemerides shows no<br/>trend over 10-400 bins (real-data fold<br/>values left out here)"]:::meas
     UTY -.-> MT
 
     OFFAX{{"off-axis PSF &sect;15.85<br/>USE_OFFAXIS"}}:::gate
@@ -47,7 +47,7 @@ flowchart LR
     OFFAX -->|"ON &mdash; ADOPTED"| OFFY["theta from the pn OPTICAL AXIS<br/>(CCD 4, RAWX 23, RAWY 183, fitted per obs),<br/>elliptical King at theta, major axis<br/>TANGENTIAL. At 15' it keeps 0.918 of Z&sup2;<br/>for a faint source, against 0.811 on-axis"]:::dec
     OFFAX -->|"major axis RADIAL"| OFFR["the orientation the old unused path had.<br/>WORSE than ignoring theta: 0.562 of Z&sup2;<br/>at 15' against 0.811 on-axis. The CCF images<br/>and every measured source say tangential"]:::rej
     OFFAX -->|"theta from the POINTING"| OFFP["the pn target sits ~1.15' off the optical<br/>axis on purpose, so every near-axis<br/>source would read ~1.75' off-axis"]:::rej
-    OFFS["on the sample's own targets (theta 0.8-4.1')<br/>median Z&sup2; ratio 0.9998 over 30 detections:<br/>it is for the SURVEY's edge-of-field targets"]:::meas
+    OFFS["on the sample's own targets (theta 0.8-4.1')<br/>Z&sup2; at known ephemerides is unchanged<br/>(real-data fold values left out): it is for<br/>the SURVEY's edge-of-field targets"]:::meas
     OFFY -.-> OFFS
 
     D63{{"D63 THREE-WAY JOINT FIT? [c6fd425 only]<br/>new_obs_regions.d63_select &sect;15.229 (34):<br/>an eboxdetect neighbour within 30&quot; with &ge; 0.1&times; the<br/>target's counts, OR the target is in KNOWN_PAIRS<br/>(M82 X-2 / M82 X-1; NGC 4631 X8 / X-2, D92)"}}:::gate

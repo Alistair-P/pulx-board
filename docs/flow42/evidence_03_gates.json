@@ -11,7 +11,7 @@
     "source": "summary 7.19; run_template_pipeline.Z2_BAND_MIN"
    },
    {
-    "fact": "On 0804670201 the same peak is 2.51 sigma blind and 5.01 sigma targeted.",
+    "fact": "On 0804670201 the same peak is not significant blind but significant targeted: the trials differ (7.22; real-data search values left out here).",
     "source": "summary 7.22"
    },
    {
@@ -165,7 +165,7 @@
   },
   "03_gates:EX": {
    "title": "0804670201: all three right",
-   "what": "Right frequency (0.83x the source max fdot), not significant blind (2.51 sigma), no pulse in the fold (Z^2_band = 3.4).",
+   "what": "On 0804670201 the three checks disagree and all three are right: the frequency is plausible for the source's spin history, the peak is not significant blind, and the fold shows no pulse (numbers in 7.22; real-data search values left out here).",
    "why": [
     {
      "decision": "7.21",
@@ -202,7 +202,7 @@
    "status": "main"
   },
   "03_gates:BB": {
-   "title": "Blind: 2.51 sigma",
+   "title": "Blind: not significant",
    "what": "The same peak judged against the blind cell count.",
    "why": [
     {
@@ -218,7 +218,7 @@
    "status": "main"
   },
   "03_gates:TT": {
-   "title": "Targeted: 5.01 sigma",
+   "title": "Targeted: significant, if the window is fixed in advance",
    "what": "The same peak in a window fixed in advance from the other epochs. Endorsed only when the plausibility test also passes.",
    "why": [
     {
@@ -377,7 +377,7 @@
   },
   "03_gates:WARN": {
    "title": "Z2_BAND_MIN is full-band",
-   "what": "For a contaminated source the gate measures the wrong thing: M82 X-2's three detections are 18-25 full band but 33-54 above 3 keV.",
+   "what": "For a contaminated source the full-band gate measures the wrong thing: M82 X-2's real detections fall below the gate over the full band but pass above 3 keV (numbers in 15.8.2; real-data search values left out here).",
    "why": [
     {
      "decision": "15.8.2",

@@ -15,15 +15,15 @@ flowchart TD
     CAND --> WC
     CAND --> ZB
 
-    EX["0804670201: all three fire differently<br/>and all three are RIGHT.<br/>Right frequency (0.83&times; the source's max fdot),<br/>not significant blind (2.51&sigma;),<br/>no pulse in the fold (Z&sup2;_band = 3.4)"]:::meas
+    EX["0804670201: all three fire differently<br/>and all three are RIGHT: a plausible frequency<br/>for the source's spin history, not significant<br/>blind, no pulse in the fold (numbers in &sect;7.22;<br/>real-data search values left out here)"]:::meas
     CE -.-> EX
     WC -.-> EX
     ZB -.-> EX
 
     BT{{"blind or TARGETED?"}}:::gate
     WC --> BT
-    BT -->|"blind: ~10⁵-10⁷ cells"| BB["2.51&sigma; on 0804670201"]:::dec
-    BT -->|"targeted: ~10-10&sup3; cells"| TT["5.01&sigma; &mdash; but the window must be<br/>fixed IN ADVANCE from independent data,<br/>which is why check_ephemeris builds it<br/>from the OTHER epochs"]:::dec
+    BT -->|"blind: ~10⁵-10⁷ cells"| BB["not significant blind on 0804670201"]:::dec
+    BT -->|"targeted: ~10-10&sup3; cells"| TT["significant targeted &mdash; but the window must be<br/>fixed IN ADVANCE from independent data,<br/>which is why check_ephemeris builds it<br/>from the OTHER epochs"]:::dec
 
     subgraph CHAIN["What reaches the lag analysis &mdash; all seven, in order"]
         direction TB
@@ -41,7 +41,7 @@ flowchart TD
     G6 -->|"pass"| INCL(["&psi;(E) measured for this observation"]):::out
     G6 -->|"fail"| EXCL(["EXCLUDED &mdash; statistics-limited.<br/>Under 3 bins cannot fit a slope at all, let<br/>alone test the curvature &mdash; and &psi;(E) IS curved,<br/>so a 2-bin 'slope' would be a straight line<br/>through a bend"]):::rej
 
-    WARN["Z2_BAND_MIN is a FULL-BAND gate, and for a<br/>contaminated source it measures the wrong thing:<br/>M82 X-2's three real detections are 18-25 over<br/>0.2-12 keV but 33-54 above 3 keV, so the gate<br/>excludes them while passing a known null"]:::meas
+    WARN["Z2_BAND_MIN is a FULL-BAND gate, and for a<br/>contaminated source it measures the wrong thing:<br/>M82 X-2's real detections fall below the gate over<br/>the full band but pass above 3 keV, so the gate<br/>excludes them while passing a known null<br/>(real-data search values left out here)"]:::meas
     ZB -.-> WARN
 
     classDef step fill:#eaf2fb,stroke:#3a6ea5,stroke-width:1.5px,color:#13293d

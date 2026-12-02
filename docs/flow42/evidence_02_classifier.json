@@ -11,7 +11,7 @@
     "source": "summary 7.8"
    },
    {
-    "fact": "MONITOR_TBINS = 60 is insensitive over 10-400 bins (+/-0.07% in Z^2).",
+    "fact": "MONITOR_TBINS = 60: Z^2 at known ephemerides did not change with the number of monitor bins over 10-400 (15.82; real-data fold values left out here).",
     "source": "summary 15.82"
    },
    {
@@ -165,7 +165,7 @@
     {
      "name": "what the weighting buys",
      "what": "five arms folded at the same ephemeris, 30 observations",
-     "result": "P_stat 1.14x, P_time 1.17x, P_time*g 1.36x vs a 20\" cut",
+     "result": "each added term (spatial, time, template) raised Z^2 against a 20\" hard cut (real-data fold values left out here; numbers in 7.8)",
      "outcome": "pass",
      "section": "7.8",
      "on_main": true
@@ -173,7 +173,7 @@
     {
      "name": "fair baseline",
      "what": "flagship vs a pre-registered optimised hard cut",
-     "result": "1.24x (a50 x0.897) on today's pipeline",
+     "result": "a gain on today's pipeline; a50 x0.897 by injection (real-data fold values left out here; numbers in 15.220)",
      "outcome": "pass",
      "section": "15.220",
      "on_main": true
@@ -271,7 +271,7 @@
     {
      "name": "live vs static background",
      "what": "compare arms at the same ephemeris",
-     "result": "1.011x overall; flaring 1.026x, quiet 1.000x",
+     "result": "flaring observations gained, quiet ones were unchanged (real-data fold values left out here; numbers in 7.8)",
      "outcome": "pass",
      "section": "7.8",
      "on_main": true
@@ -279,7 +279,7 @@
     {
      "name": "time-weighting worth",
      "what": "fullfield vs no time weighting, known ephemerides",
-     "result": "median 1.016, up to +21% on a flaring observation",
+     "result": "a small median gain, larger on a flaring observation (real-data fold values left out here; numbers in 15.85)",
      "outcome": "pass",
      "section": "15.85",
      "on_main": true
@@ -351,7 +351,7 @@
     {
      "name": "bkgregion vs fullfield",
      "what": "Z^2 at known ephemerides, 11 detections",
-     "result": "median ratio 1.000 (0.975-1.013); flare curves correlate at 0.88-0.99",
+     "result": "the two monitors gave the same Z^2; the flare curves agree closely (real-data fold values left out here; numbers in 15.85)",
      "outcome": "pass",
      "section": "15.85",
      "on_main": true
@@ -376,7 +376,7 @@
     {
      "name": "first circle vs every circle",
      "what": "Z^2 at known ephemerides, 30 detections",
-     "result": "median 1.0004 (0.991-1.007)",
+     "result": "Z^2 unchanged when the spectra use every background circle (real-data fold values left out here; numbers in 15.86)",
      "outcome": "pass",
      "section": "15.86",
      "on_main": true
@@ -473,7 +473,7 @@
     {
      "name": "MONITOR_TBINS sweep",
      "what": "Z^2 at known ephemerides, three observations, 10-400 bins",
-     "result": "+/-0.07% over a 40x range, no trend",
+     "result": "no trend with the number of bins over a 40x range (real-data fold values left out here; numbers in 15.82)",
      "outcome": "pass",
      "section": "15.82",
      "on_main": true
@@ -596,7 +596,7 @@
     {
      "name": "on vs off",
      "what": "Z^2 at known ephemerides, 30 detections",
-     "result": "median 0.9998 (0.978-1.001)",
+     "result": "Z^2 unchanged on the sample's own near-axis targets (real-data fold values left out here; numbers in 15.85)",
      "outcome": "pass",
      "section": "15.85",
      "on_main": true
@@ -823,7 +823,7 @@
     {
      "name": "p vs p g",
      "what": "Z^2 at known ephemerides, 5 observations",
-     "result": "median 1.200, 5/5 improved",
+     "result": "the template raised Z^2 on every observation tested (real-data fold values left out here; numbers in 15.80)",
      "outcome": "pass",
      "section": "15.80",
      "on_main": true
@@ -881,7 +881,7 @@
     {
      "name": "golden prediction",
      "what": "pre-registered ratio per real input",
-     "result": "fails on 0693760401 (+1.73% vs 1% tolerance); other parts pass",
+     "result": "the golden prediction failed on one observation beyond its 1% tolerance; other parts pass (real-data fold values left out here; numbers in 15.197 (5))",
      "outcome": "fail",
      "section": "15.197 (5)",
      "on_main": true

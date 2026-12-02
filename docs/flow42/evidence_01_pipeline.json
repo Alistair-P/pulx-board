@@ -291,7 +291,7 @@
     {
      "name": "known pulsations",
      "what": "each detected epoch folded at its own ephemeris with and without alignment",
-     "result": "median gain 1.09-1.10 against 1.096 predicted",
+     "result": "the measured gain on known pulsars matched the predicted 1.096 (model) (real-data fold values left out here; numbers in 15.57)",
      "outcome": "pass",
      "section": "15.57",
      "on_main": true
@@ -478,7 +478,7 @@
     {
      "name": "live vs static background",
      "what": "five-arm compare at the same ephemeris",
-     "result": "flaring observations 1.026x, quiet 1.000x",
+     "result": "flaring observations gained, quiet ones were unchanged (real-data fold values left out here; numbers in 7.8)",
      "outcome": "pass",
      "section": "7.8",
      "on_main": true
@@ -531,7 +531,7 @@
     {
      "name": "chirp sign convention",
      "what": "synthetic signal at fdot = -3e-8",
-     "result": "Z^2 1607 at the matching sign vs 44 opposite",
+     "result": "Z^2 is large at the matching sign and near noise at the opposite sign (real-data fold values left out here; numbers in 7.9)",
      "outcome": "pass",
      "section": "7.9",
      "on_main": true
@@ -750,7 +750,7 @@
     {
      "name": "leave-one-out crossval",
      "what": "template transfer to an unseen source",
-     "result": "+15.9% median, 42/45, 6/6 sources",
+     "result": "the template raised Z^2 for most detections and for every source tested (real-data fold values left out here; numbers in 15.86)",
      "outcome": "pass",
      "section": "15.86",
      "on_main": true

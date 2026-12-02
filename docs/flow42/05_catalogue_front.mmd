@@ -58,7 +58,7 @@ flowchart TD
         CLEAN["Standard event screening: good-event flags,<br/>single and double events only,<br/>0.2-15 keV"]:::step
         KEEP --> CLEAN
         BARY["Barycentric correction of every arrival<br/>time (DE200 solar-system ephemeris)"]:::step
-        FRAME["Frame-time correction: event processing<br/>assigns each photon a random time within its<br/>73 ms pn frame; replace it with the frame<br/>centre, recovering pulsed power at high<br/>frequency (about 9% at 2.4 Hz)"]:::step
+        FRAME["Frame-time correction: event processing<br/>assigns each photon a random time within its<br/>73 ms pn frame; replace it with the frame<br/>centre, recovering pulsed power at high<br/>frequency (by the model, about 9% at<br/>2.4 Hz and more above)"]:::step
         CLEAN --> BARY --> FRAME
     end
     EVTS --> FLC

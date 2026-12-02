@@ -54,7 +54,7 @@ flowchart TB
     subgraph WS["TRACK B, part 2 &mdash; weighted_search.py (production)"]
         direction TB
         W1["chirp-demodulated FFT sweep on w over<br/>wsearch fmin-fmax, fdot grid"]:::step
-        W2["fold-ZOOM the top 8 candidates by direct<br/>fold (8, not 1: on 0824320601 the pulsar<br/>ranks 6th) &rarr; best (f, fdot, epoch)"]:::step
+        W2["fold-ZOOM the top 8 candidates by direct<br/>fold (8, not 1: on a known pulsar the true<br/>signal is not always top) &rarr; best (f, fdot, epoch)"]:::step
         W3["blind noise floor + trials &rarr; p_global<br/>(check mc_limited; use log10 p_chi2)"]:::step
         W1 --> W2 --> W3
     end

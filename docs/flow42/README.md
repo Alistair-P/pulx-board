@@ -1,7 +1,7 @@
 # docs/flow42: the pipeline flow charts and their evidence (#42, D101, D102)
 
 **What is here**
-- The 8 Mermaid charts (`*.mmd`), exactly as committed on branch flow42 at 77defe8 (4408d90 plus label corrections found while writing the evidence). They show the pipeline as the trial merge c6fd425 has it (main 07f8d27 + d63 cbbea48 + cert13 325eb1b). A label tagged `[c6fd425 only]`, or `[trial merge]` in the plain charts, is code not yet on main.
+- The 8 Mermaid charts (`*.mmd`), exactly as committed on branch flow42 at fdfd553 (4408d90 plus label corrections; real-data search and fold values replaced by words, board seq 16). They show the pipeline as the trial merge c6fd425 has it (main 07f8d27 + d63 cbbea48 + cert13 325eb1b). A label tagged `[c6fd425 only]`, or `[trial merge]` in the plain charts, is code not yet on main.
 - `evidence_<chart>.json`, one per chart, with an entry for every node of that chart.
 
 **The charts**

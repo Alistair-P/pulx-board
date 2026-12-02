@@ -210,7 +210,7 @@
     {
      "name": "15.82 (1) phase-binning sweep",
      "what": "Binned versus exact Z^2 at nbin 8-256, survey weights",
-     "result": "The median ratio tracks sinc^2(pi/nbin) to better than 1%; nbin 16 loses 1.2% of Z^2",
+     "result": "the measured loss follows sinc^2(pi/nbin); by that formula nbin 16 loses 1.2% of Z^2",
      "outcome": "pass",
      "section": "15.82 (1)",
      "on_main": true
@@ -361,7 +361,7 @@
     {
      "name": "15.82 (2) MONITOR_TBINS sweep",
      "what": "Z^2 at known ephemerides with p_i rebuilt at 10-400 time bins",
-     "result": "Median within +/-0.07% over a 40x range, no trend",
+     "result": "no trend with the number of bins over a 40x range (real-data fold values left out here; numbers in 15.82 (2))",
      "outcome": "pass",
      "section": "15.82 (2)",
      "on_main": true
@@ -613,7 +613,7 @@
      "decision": "7.10 the list, not the ranking",
      "date": "not in the record",
      "by": "not in the record",
-     "reason": "The real pulsation is not always the top sweep candidate (6th on 0824320601), so 8 are zoomed."
+     "reason": "On a known pulsar the true signal is not always the top sweep candidate, so 8 are zoomed (real-data search values left out here)."
     }
    ],
    "tests": [],

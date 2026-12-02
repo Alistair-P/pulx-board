@@ -564,7 +564,7 @@
      "decision": "15.53 (c)",
      "date": "not in the record",
      "by": "not in the record",
-     "reason": "On P13 0804670501 the band-wide range filled every candidate slot at 0.010-0.012 Hz and buried the pulsar; per-octave sweeps fixed it."
+     "reason": "On P13 0804670501 the band-wide range filled every candidate slot with low-frequency red noise and buried the pulsar; per-octave sweeps fixed it."
     }
    ],
    "tests": [],
@@ -652,7 +652,7 @@
     {
      "name": "Signal-preservation injection",
      "what": "Z^2 ratio with/without fill, gap-free GTIs, 0.0105-0.39 Hz",
-     "result": "gap form 0.994-1.006; old subtract form 1.09 / 1.17 / 1.07 at 0.0105 / 0.012 / 0.0316 Hz",
+     "result": "the gap-only form leaves a clean band unchanged; the old subtract-everywhere form inflated Z^2 at low frequency (real-data fold values left out here; numbers in 15.92 (g))",
      "outcome": "pass",
      "section": "15.92 (g)",
      "on_main": true
