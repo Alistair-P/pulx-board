@@ -9,3 +9,4 @@
 2026-12-01T17:47Z #15 seq 31 for overseer, new terminal ask d63gal5 (cap 1 core-h), REVIEW_VERDICTS for Alistair; #44 seq 21 130 ks scored: A2+fresh PASS, ends FAIL on Z1 interval (fired without text: text refused)
 2026-12-01T19:47Z #15 seq 32 d63 queued, merge.2 sent, 15.12 for overseer (X8 shift flag, REVIEW_VERDICTS); #44 seq 23 shared-cache incident, new terminal asks Stage B noisy ~3.3 + refinement ~2.9 (fired without text: text refused)
 2026-12-01T21:47Z merge seq 16 for overseer, new terminal ask combined golden + orbit golden on trial 8861261 (no exact commands), stray sbatch --test-only slip; overseer missed 19:47 wake (fired without text: text refused)
+2026-12-02T07:47Z morning run: #15 seq 33 (galv2 redraw ask, plan 15.14), #44 seq 24 budget ~78 > cap 75 and superseded 100 ks model/nulls, merge seq 17 golden commands (~17.5) + wt_trial tracked-file rewrite vs d63 cbbea48 (fired without text: text refused)

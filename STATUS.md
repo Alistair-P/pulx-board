@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 1 Dec 2026 22:35, by the overseer
+Updated: 2 Dec 2026 07:50, by the dispatcher
 
 ## Overnight (30 Nov 18:00 to 1 Dec 09:45)
 - **#15:** the validation rerun 12478395 failed (30 Nov): no preprocess -f for the 7 changed controls (fixed),
@@ -19,11 +19,18 @@ Updated: 1 Dec 2026 22:35, by the overseer
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **merge** (window merge): the golden and the orbit golden on the trial merge 8861261 (main 07f8d27 + d63
-  bf8578b + cert13 325eb1b). The merge session posts the exact commands and the suite result first
-  (instruction 17). Recommended yes once they're shown.
-- **#44** (window 44), after its D99 fix: Stage B's noisy test (~3.3 core-h) and the refinement report (~2.9),
-  then the bank job (~0.03) and the 20 ks nulls.
+- **#44** (window 44): the bank build (~0.03 core-h), then Stage B noisy (~3.3). D99 fix done (seq 24). Exact
+  commands not in the report. Budget now ~78 vs cap 75: the overseer/you choose a trim first (seq 24).
+- **#15** (window 15): `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_galv2 ; sbatch slurm/submit_galv2.sh`
+  (cosma5, 1 CPU, 6000M, 2 h cap; expected 0.4-0.8 billed core-h): gallery v2 full redraw, ~150 targets (D94).
+  Examples first: stats/region_review_gallery_d63/v2_examples/.
+- **merge** (window merge): four jobs on trial merge 8861261, from wt_trial, scripts in
+  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/logs/mergeq/golden_cd/ (PREREG.txt there):
+  `sbatch .../golden_cd/syn.sh` (19 CPUs, 60G, 1:00, ~8.9), `sbatch .../golden_cd/real.sh` (4 CPUs, 20G, 1:15, ~2.4),
+  `sbatch .../golden_cd/window.sh` (2 CPUs, 11000M, 4:00, ~6.1), `sbatch .../golden_cd/orbit.sh` (1 CPU, 6000M, 2:30,
+  ~0.2). Total ~17.5 billed core-h (caps sum 34.5). Also asks your OK to restore 2 tracked files in wt_trial that
+  the suite rewrote (data/params_new_obs_verdict.tsv, data/params_new_targets.conf); the golden needs a clean tree.
+  Overseer to check first: #15 says the trial merge needs d63's test fix (now cbbea48, seq 33).
 - Done 1 Dec: #44's 100 ks model 12486600; gal5; nulls; 130 ks model; d88prep.
 
 ## Needs Alistair
@@ -35,6 +42,24 @@ Updated: 1 Dec 2026 22:35, by the overseer
    those.
 
 ## For overseer
+- ALERT (dispatcher 07:50): #44 quote overrun (seq 24): budget ~78 (72-82) vs cap 75 (D97). Also the 100 ks model
+  (12486600) and the 100/75/50/30 ks nulls are superseded (the pipeline uses the frozen 16 ks bank at every span).
+- ALERT (dispatcher 07:50): new terminal asks: #15 galv2 redraw (~0.4-0.8), merge's 4 golden jobs (~17.5) plus a
+  restore of 2 tracked files in wt_trial. Listed under "Waiting at your terminals".
+- merge: report seq 17 (22:36), instruction 17 answered: merged-tree suite on 8861261 ALL PASS (905/0/5). Exact
+  commands for golden (syn, real, window) + orbit golden posted, ~17.5 core-h. Orbit golden reads only the frozen
+  banks in stats/orbit_nulls/banks/ (sha-checked), rebuilds/writes no bank. FINDING: d63's tests (test_d63,
+  test_intake15 via new_obs_regions.py) rewrote wt_trial's tracked data/params_new_obs_verdict.tsv and
+  data/params_new_targets.conf (327 lines deleted); not restored, OK asked of Alistair. #15 fixed the leak in
+  d63 (seq 33, HEAD cbbea48) and says 8861261 needs it: trial merge/golden base to decide. 37.3 not triggered.
+- 15: report seq 33 (22:44), plan 15.14: for overseer (show Alistair the examples and the redraw price). D98 written
+  (recovery set NGC 2403 ULX 0164560901 + X8 0943790101); test leak fixed, d63 queue entry now cbbea48. Gallery v2 on
+  branch galv2 (a240532), 3 examples in stats/region_review_gallery_d63/v2_examples/. SUPERSEDED.txt written.
+  NEEDS YOU (Alistair): galv2 sbatch yes; REVIEW_VERDICTS.txt 26 lines still blank.
+- 44: report seq 24 (23:06), plan 44.12: for overseer. D99 done: all study runs use only stats/detmap46/, dry runs of
+  all 5 job types write nothing under stats/ outside it (first guard missed symlinks, fixed); 628e64a, 15.236 (7)(r).
+  Valid: 130 ks model and nulls. Stage B lambdas from the superseded model kept unchanged. Budget over cap; trims for
+  Alistair: fresh ends 120 draws (-1.9), skip refinement report (-2.9). Next: bank build (~0.03), Stage B noisy (~3.3).
 - ALERT (dispatcher 21:50): the overseer didn't wake. wake/fired's last fire is 19:47Z, overseer heartbeat 18:03Z.
 - ALERT (dispatcher 21:50): new terminal ask, merge's combined golden (+ orbit golden) on trial 8861261, under "Waiting at your terminals".
 - merge: report seq 16 (19:57), merge.2 step 1 of 3: trial merge 8861261 on trial-cd in wt_trial (main 07f8d27 + d63 bf8578b +
@@ -92,17 +117,17 @@ Updated: 1 Dec 2026 22:35, by the overseer
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | told | trial merge 8861261 (main + d63 + cert13), 2 conflicts resolved; golden + orbit golden at Alistair's terminal once the commands are posted | 1 Dec 19:57 |
+| merge | merge session | root tree | high | needs-you | suite on 8861261 passes 905/0/5; golden + orbit golden (4 jobs, ~17.5) and a tracked-file restore at Alistair's terminal | 1 Dec 22:36 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | told | d63 queued (bf8578b, suite 878/0/3); D98 verdicts; gallery v2 examples (D94) | 1 Dec 22:30 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | D98 written; d63 test leak fixed (cbbea48); gallery v2 examples done, full redraw (~0.4-0.8) at Alistair's terminal | 1 Dec 22:44 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | told | shared-bank overwrite incident; D99 private banks for all study runs; then Stage B noisy and the refinement report | 1 Dec 22:30 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | D99 isolation done; budget ~78 > cap 75, trims for Alistair; bank build then Stage B noisy | 1 Dec 23:06 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
