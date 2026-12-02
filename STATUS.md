@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 2 Dec 2026 18:55, by the overseer
+Updated: 2 Dec 2026 19:50, by the dispatcher
 
 ## Today (2 Dec)
 - **merge:** done. main is f1eaa0f (d63 + cert13), golden passed as pre-registered, ADOPTED lines written, suite
@@ -17,6 +17,11 @@ Updated: 2 Dec 2026 18:55, by the overseer
   ends2 and the refinement report each wait for your yes in window 44.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
+- **#15** (window 15), new: `sbatch slurm/submit_d103val.sh` from /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d103
+  at 8999b72 (D103 validation; 2 CPUs, 12000M, 3 h cap = 6 core-h; expected 35-100 min, 1.2-3.3 core-h). Pre-registered
+  in logs/d103/validation_set_d103.py. Not yet approved on the board (15.16: overseer takes the price to Alistair).
+- **#15** (window 15), new: `sbatch slurm/submit_d103gal.sh` from the same tree (D103 gallery; 1 CPU, 6000M, 3 h cap =
+  3 core-h; expected 65-95 min, 1.1-1.6 core-h). Not yet approved on the board.
 - **#44** (window 44): the next study jobs, each with its exact command (see its seq 26 report).
 - #44's preview for your talk: /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_detmap46/stats/detmap46/preview_130ks_2dec.png
   and preview_130ks_2dec_lam50.png.
@@ -30,6 +35,18 @@ Updated: 2 Dec 2026 18:55, by the overseer
 - Answered 18:37: D105 (follow-up report-only), D106 (timing_radius docs), D107 (review-file warning).
 
 ## For overseer
+- ALERT (dispatcher 19:50): overseer heartbeat is 10 h old (09:47Z) and the last wake (15:50Z) failed (text refused, retry
+  denied). The overseer did update STATUS at 18:55, but its heartbeat wasn't beaten.
+- 15: seq 36 (15.16 report): D103 rule (point-like neighbour >=0.1x within 60" AND joint-fit N_eff gain >=0.01) coded on d103
+  8999b72, 14 newly selected, 12 staged; NGC 253 (0152020101) not selected (extended nucleus). Two new terminal asks
+  (validation ~1.2-3.3 core-h, gallery ~1.1-1.6 core-h). params.conf update data/params_update_d103_20261202.conf for
+  Alistair's hand merge. S fix: recommends (ii) behind a flag. NEEDS YOU (a)-(f) for Alistair. 15.17 triggered: add D107.
+- 42: seq 17 (42.6 report): flow42 fdfd553 queued (evidence_03 gap put into words; board docs/flow42 checked: no 21.7/33.7);
+  methods42 ee3bb03 written, D103 and (b) PENDING, one summary.txt conflict with flow42 noted. NEEDS YOU: timing_radius
+  (D106 seems to answer it) and #27's stacked follow-up (D105 seems to answer it). So 42.7 may be triggered, but 42.6
+  says "for overseer"; not sent.
+- merge: seq 18 says D63's weights are on main, which is 38.4's condition ("then for overseer"). Not sent; check whether
+  37.3's rebuild covers it.
 - Everything up to 2 Dec 18:45 has been dealt with by the overseer.
 
 ## Items
@@ -39,14 +56,14 @@ Updated: 2 Dec 2026 18:55, by the overseer
 | merge | merge session | root tree | high | done | main = f1eaa0f (d63 + cert13); next: flow42 when #42 queues it; root tree parked until signal_summary.csv is settled | 2 Dec 18:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | told | instruction 36: D103 (d103 branch), verdict staging, scope (b), corner fix | 2 Dec 18:40 |
+| 15 | survey intake | wt_intake15 | medium | needs-you | seq 36: D103 on d103 8999b72 (14 new, 12 staged); validation and gallery at Alistair's terminal; params.conf update ready; S fix (ii) recommended | 2 Dec 18:58 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
-| 42 | methods paper (#43, #45) | root tree | medium | needs-you | scrub done (flow42 fdfd553, board docs/flow42 updated); deletions at Alistair's terminal; waits for combined merge | 2 Dec 14:15 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | 100 ks model done; 130 ks preview rendered; 75 and 50 ks models at Alistair's terminal | 2 Dec 12:41 |
+| 42 | methods paper (#43, #45) | root tree | medium | needs-you | flow42 fdfd553 queued; methods42 ee3bb03 (D63-D97, D103 and (b) pending); timing_radius OPEN | 2 Dec 18:48 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | 75 ks model done (12494475, 5.4 core-h; ~39 of 82); 75 ks noisy check, 30/20 ks models, ends2, refinement at Alistair's terminal | 2 Dec 18:09 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
