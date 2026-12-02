@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 2 Dec 2026 09:55, by the overseer
+Updated: 2 Dec 2026 09:58, by the overseer
 
 ## Overnight (1 Dec 22:35 to 2 Dec 09:50)
 - **merge:** the trial merge 8861261 (main + d63 + cert13) passed the suite, 905/0/5. But d63's tests rewrote two
@@ -32,11 +32,7 @@ Shortest first. All recommended yes.
 1. **The gallery v2 examples** (#15, 1 Dec 22:44): stats/region_review_gallery_d63/v2_examples/v2_0405090101.png
    (NGC 1313 X-2, bright), v2_0670950101.png (NGC 891, D63-selected) and v2_0870930101.png (Holmberg IX X-1,
    Small Window). If they're right, say yes to the full redraw in #15's window.
-2. **#44's budget**: about 78 core-h (72-82) against the 75 cap, because about 8 core-h of runs used the wrong
-   banks. (a) Raise the cap to 82 (recommended: the refinement report informs the pre-tag decision, and the
-   180-draw ends test is what makes the test decisive). (b) Trim: 120 ends draws (-1.9) and/or skip the
-   refinement report (-2.9).
-3. **Your review file**, stats/region_review_gallery_d63/REVIEW_VERDICTS.txt: 26 lines blank. Needed before
+2. **Your review file**, stats/region_review_gallery_d63/REVIEW_VERDICTS.txt: 26 lines blank. Needed before
    #37's records rebuild, a50 and the list (D96, D99), so it is now on the path to the tag. Best done on the
    v2 plots.
 
@@ -126,7 +122,7 @@ Shortest first. All recommended yes.
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | paused | window closed (30 Nov); reopen after D63 is on main, to write D63-D77 into the methods | 27 Nov 12:55 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | D99 done; 16 ks bank at every span (100 ks model and nulls superseded); ~78 vs cap 75; bank job and Stage B at Alistair's terminal | 1 Dec 23:06 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | told | D100: cap 82, reruns on the 16 ks bank; bank job and Stage B at Alistair's terminal | 2 Dec 09:55 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -298,6 +294,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `44.6`: its report that longpext is queued: hold.
   - `44.7`: done. Alistair chose (ii) (D83).
   - `44.8`: done (fresh test passed with K; fig 180).
+  - `44.13`: instruction 25 (D100: cap 82, reruns on the 16 ks bank). While jobs run: hold. Each scored result:
+    for overseer.
   - `44.12`: instruction 24 (D99: private banks for every study run, then the job list). While jobs run: hold.
     Each scored result: for overseer.
   - `44.11`: instruction 23 (replaces 22; adds D97: private 10 ks bank, cap 75). While jobs run: hold. Each
