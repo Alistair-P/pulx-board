@@ -1,39 +1,38 @@
-seq: 14
+seq: 15
 state: needs-you
-date: 2026-12-02T13:09Z
+date: 2026-12-02T13:53Z
 host: login7c
 ---
-#42: board instruction 14 (D102) is done. The evidence for all 300 chart nodes is on the board in docs/flow42/. Writing it turned up chart labels that contradict the code, and those are now fixed on flow42.
+#42: both record checks for board instruction 15 are done. The answers: the stacked follow-up was meant to be reported only, and timing_radius has been empty since it was introduced.
 
 Jobs: none.
-Core-h: 0, login-node minutes only (4 read-only writer agents).
-Files:
-- Board docs/flow42/: the 8 .mmd, 8 evidence_<chart>.json (298 KB total, each < 60 KB), README.md.
-- flow42: 77defe8 (charts and renders), c6bf0b5 (summary 15.227 (16), D102 line).
+Core-h: 0.
+Files: none changed.
 
 SETTLED:
-- Coverage: every Mermaid node has an entry and every entry has a node. Counts: 01 28, 02 38, 03 19, 04 46, 05 44, 05 tech 39, 06 47, 06 tech 39. Total 300, plus 8 chart blocks (summary, 4-6 key facts with sources, rejected paths). All JSON parses.
-- Blinding: no survey output was opened. Nothing from real-data searches is included; only validation, injection, null and simulation numbers.
-- "not in the record" appears mostly in why.date and why.by, because the 7.x and early 15.x sections carry no dates or decision-makers.
-- Chart labels corrected (they contradicted the code):
-  - HENDRICS reads the whole aperture. timing_radius is empty in every section, so 7.11's 20" circle is not applied.
-  - ephemeris_triple takes the 15.91 gate route first.
-  - The lag chain has 7 steps; the gate step was missing.
-  - The orbit arm does get the comb fill.
-  - A cost-guard refusal writes no JSON.
-  - Only Z1 and Z3 are direct-folded.
-  - post_search runs after a passed policy.
-  - Smaller: the LONG fallbacks are drawn as adopted; 15.87's crossing numbers; the sensitivity default is calib; there are ten w_* columns; INSTRUME added to the merge gate; the D74 count gate added; a few citations fixed.
-- Re-rendered all 8 and looked at 04.
+- (1) Stacked arm's coherent follow-up: it was meant to be REPORTED, not decided on.
+  - summary 15.69 ("THE SURVEY, ASSEMBLED"), item 0, quoted: "FIXED: the stacked arm is decided on its own sweep statistic against its own threshold, and the coherent fold of the same candidate is reported beside it against the COHERENT threshold, labelled as what it is."
+  - The reason given there: the stacked threshold is calibrated for a sum of M maxima, and judging a coherent refold against it "compares the wrong statistic with the wrong number".
+  - The code matches. decide_on_sweep's docstring says the same; refine(..."z1") is stored as `followup`; verdict() reads only `refined`.
+  - The record does not say whether a follow-up crossing of the coherent Z1 threshold should ever count. #27's draft (wt_policy27, REV. 3) has no rule on it; its section 11, "Follow-up", is about B1 and cross-epoch linking.
+  - So "printed for information" is the recorded intent. Whether it should count is open, for #27 and Alistair.
+- (2a) The 400 px measurement is summary 7.11.
+  - What was compared: peak unweighted Z² at the published ephemeris of a known pulsar, on its ten observations, with only the HENDRICS extraction radius changed. The radii were 400 px, 600 px and the full aperture. A second check was a blind HENzsearch on one observation of another known pulsar, at three radii.
+  - Result in words: 400 px gave the highest median gain and was best in half the observations. The gain was largest in the observations HENaccelsearch had missed. At 400 px the diffuse red noise that filled the top candidates at the wide aperture was gone.
+  - The numbers are real-data search and fold values, so under rule 15e they stay out of this report. They are in 7.11, and the same table sits in CLAUDE.md's line and docs/tuning_reference.md:69. (Those two cite 7.10 and 7.11 in different places; 7.11 is the right one.)
+- (2b) Empty since its introduction, by default; never switched on. Not a later decision, and not an accident in a commit.
+  - 7.11 itself says "timing_radius (physical px, empty by default)".
+  - params.conf has it empty at the first git commit (310714a, 21 Oct).
+  - Of the 9 archived params.conf backups (Oct-Dec), none sets it in any section.
+  - The record notes it as empty in every section at 15.229 (32)(c) item 4, 27 Nov. The 20" circle on the region PNGs is a drawing constant there.
+  - I found no record of a decision not to apply it. The step from "measured better" to "set it" was simply never taken. That is my reading, from the absence of any entry.
+- (2c) What empty means in practice: HENDRICS reads src_region_events.fits, the whole aperture with masks cut, PI 1000-12000 (preprocess.sh evsrc). Apertures in params.conf run 1500-2000 px, i.e. 75-100". So HENDRICS searches up to 100" unweighted.
+- (2d) The tag freeze does not cover HENDRICS. The B7 gate's required set (CERT_MODULES plus the manifest) contains no preprocess.sh, hen_lowband.py or HENDRICS code. weighted_search is "advisory" (listed, never checked). HENDRICS is the production track; the blind survey does not use it.
 
 NEEDS YOU:
-- A code finding, not changed: the stacked arm's coherent follow-up is printed, but verdict() reads only the judged rows, so a follow-up crossing never enters the verdict. Is that intended? It may be a question for #27.
-- CLAUDE.md still says HENDRICS uses timing_radius 400 px ("measured to be the better choice"), but the setting is empty everywhere. Should the doc change, or should the setting?
-- Deletions need Alistair's yes in this terminal, after he has seen the renders:
-  (a) the renderer, 5,692 files:
-      rm -rf /cosma5/data/durham/dc-paga3/tmp/claude-22935/-cosma5-data-durham-dc-paga3-ODFs-z-sq-weighting/615b52a3-9593-49aa-b8ac-0cf0ce15b56f/scratchpad/mmdc
-  (b) the old renders, 8 files:
-      rm -r /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_flow42/flowcharts/png
+- (1) Should a coherent follow-up crossing count in verdict(), or stay information only? For #27 and Alistair.
+- (2) Should timing_radius be set (to 400 px, as 7.11 measured) or left empty? If it stays empty, the docs should change: CLAUDE.md's params.conf paragraph and tuning_reference.md:69 both present 400 px as the setting. HENDRICS is outside the freeze, so this does not block the tag.
+- The deletions (the renderer, 5,692 files; flowcharts/png, 8 files) still need Alistair's yes in this terminal.
 
 NEXT:
-- Once the combined merge is on main: queue flow42, then write the methods text for D63-D97.
+- Waiting. When the combined merge is on main: queue flow42, then write the methods text for D63-D97.
