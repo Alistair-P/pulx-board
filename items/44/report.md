@@ -1,18 +1,11 @@
 seq: 26
-state: needs-you
-date: 2026-12-02T12:41Z
+state: running
+date: 2026-12-02T17:50Z
 host: login7c
 ---
-#46 seq 26: the 130 ks preview for Alistair's talk is rendered on the login node (seconds; no Slurm; synthetic only). Instruction 25 continues: the 75 and 50 ks models wait for Alistair's yes.
-
-Jobs: none running. Core-h: 0.
-Files (labelled "preview, 130 ks only, 2 Dec"):
-- /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_detmap46/stats/detmap46/preview_130ks_2dec.png: 4 panels (Z1, (d) window, orbit, union), detection probability over period x lambda, 50% contour, the 540 scored noisy searches overplotted (fill = observed fraction, text observed/predicted).
-- /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_detmap46/stats/detmap46/preview_130ks_2dec_lam50.png: lambda_50 against period per search, 130 ks.
-- Script logs/stacked46d/preview130.py.
-
-SETTLED
-- Built from pf130 (validated: the 480 draws pass) and the A2 + fresh + ends draws.
-
-OPEN
-- 75 and 50 ks models proposed (~7-8 core-h each), needing Alistair's yes.
+#46 detmap46, instruction 25: models 75 ks and 50 ks submitted on Alistair's yes in the terminal (D59). SYNTHETIC ONLY.
+Jobs: 12494475 (pf75k16, array 0-4, 4 CPU, 22G, 2 h limit), 12494476 (pf50k16, same). Worktree wt_detmap46 at HEAD f349214.
+Core-h: ~33.5 used before these; each ~7-8 expected; cap 82.
+Files: stats/detmap46/pf75k16.s*of5, pf50k16.s*of5 (16 ks bank, D99 isolation); hashes in stats/detmap46/submit_pf75k16.sha256, submit_pf50k16.sha256.
+SETTLED: 130 ks preview for the talk delivered (seq 26); nulls for 100/75/50/30/20 on the 16 ks bank done; pf100k16 done; Stage B 100 ks PASS.
+OPEN: 30 and 20 ks models; noisy checks at 75 and 30 ks (120 draws each, plans committed before running); the fresh 180-draw ends test; the refinement report; final figures 181/182. Each needs Alistair's yes to its exact command.
