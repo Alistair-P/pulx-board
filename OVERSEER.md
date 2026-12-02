@@ -82,6 +82,12 @@ Keep this short. Remove items once they're settled.
 - A science change needs the step-7 second look before it goes to Alistair. D63 went without one.
 - Before a job on observations that may be #41-packed, check for <obs>/<obs>.tar first (d63gal4 and the
   first M82 validation both failed on packed event lists, 30 Nov and 1 Dec).
+- A suite must leave the tree clean: check `git status` after every suite run, before any golden. d63's staging
+  tests rewrote two tracked files, and the first trial merge (8861261) had to be redone (2 Dec).
+- A study that mimics the pipeline must open the same input files the pipeline opens for the same case. Compare
+  a dry-run file list against the pipeline's. #44's orbit model used span-specific banks; the pipeline uses
+  the frozen 16 ks bank at every span. About 8 core-h were superseded, and D97's 10 ks bank was based on the
+  same wrong assumption (2 Dec, D100).
 - A study must never share a cache the survey reads. #44's loader wrote 3 shared orbit banks through its
   default cache path before D97 said so (1 Dec, D99). Ask for a dry-run file audit before study jobs.
 - A wake whose step 0 is interrupted must still be worked through. The 19:47 wake on 1 Dec was missed.
