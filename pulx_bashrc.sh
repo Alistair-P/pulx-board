@@ -15,8 +15,8 @@
 #   pulx --check  show what a restore would open, and open nothing.
 # Edit PULX_SKIP and PULX_PICK below as items finish or conversations change.
 PULX_RESTORE=${PULX_RESTORE:-$HOME/restore_sessions.py}
-PULX_SKIP="8 12 25 27 31 36 39 40 41 42 45"   # finished or paused items (45 is #42's conversation;
-                                              # 27 and 42 are paused: pulx reopen 27 / pulx reopen 42)
+PULX_SKIP="8 12 25 27 31 36 38 39 40 41 45"   # finished or paused items (45 is #42's conversation;
+                                              # 27, 38 and 41 are paused: pulx reopen 27, and so on)
 PULX_PICK="merge=eadb4f1b 42=615b52a3"    # conversations the script can't place by itself
 PULX_ASKS=${PULX_ASKS:-$HOME/pulx-board/pulx_asks.sh}
 PULX_WINDOW=${PULX_WINDOW:-$HOME/pulx-board/pulx_window.sh}
