@@ -33,9 +33,14 @@ Updated: 2 Dec 2026 17:15, by the overseer
   unbiased, about 1% of N_eff lost. The open risk is a95 and the upper limits, if the injector scales with S.
   Instruction 35 (15.15) asks where S goes, a core-radius S for all 151, the cause in the two fields, the
   three-part clipping, panel (c) fixes on galv2, and a review aid for REVIEW_VERDICTS.txt.
-- **Aperture shape** (Alistair, 2 Dec 13:56): asked whether ellipses would beat circles. Overseer: no for the
-  weighted search (N_eff = int s^2/(s+b) can only grow with the region); offered a model-only check of the
-  loss outside each circle (well under 1 core-h), for #15 after the panel work. Waiting for his answer.
+- **Aperture shape and masks** (Alistair, 13:56 and 18:21). On REVIEW targets with a 20" aperture and a masked
+  neighbour (0152020101, neighbour ~31", NGC 253's nucleus; 0742490101, NGC 1313 X-1 at ~53"), p = 0.5 sits at the
+  aperture edge. King-model estimate: the 20" circle keeps 0.93-0.95 of the ideal N_eff, a 60" circle with the mask
+  0.97-0.99, a joint fit 0.999; so a95 is ~3% worse, as D63's own bright-field -3.4%. Overseer: widening D63's 30"
+  selection is the principled fix, but it changes p after the golden, so v1.1 unless a target loses far more.
+  Offered: a model-only check of N_eff lost to the aperture and the masks for every target (well under 1 core-h),
+  for #15 after 15.15 (as 15.16), with the panel's "timing radius 20\"" label fixed (timing_radius is empty).
+  Waiting for his yes.
 - **The stacked arm's coherent follow-up** (#42, 2 Dec 13:53): the recorded intent (§15.69) is report-only, since
   judging a coherent refold against the stacked threshold "compares the wrong statistic with the wrong number".
   Count it in verdict() or keep it as information? Overseer: keep it report-only for v1.0 (counting it adds
