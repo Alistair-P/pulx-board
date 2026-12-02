@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 2 Dec 2026 11:42, by the overseer
+Updated: 2 Dec 2026 12:08, by the overseer
 
 ## Overnight (1 Dec 22:35 to 2 Dec 09:50)
 - **merge:** the trial merge 8861261 (main + d63 + cert13) passed the suite, 905/0/5. But d63's tests rewrote two
@@ -17,16 +17,10 @@ Updated: 2 Dec 2026 11:42, by the overseer
 - Running now: nothing.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-Shortest first. All recommended yes.
-- **#44** (window 44): the nulls for 100/75/50/30/20 ks on the 16 ks bank (~1.0 core-h), then the 100 ks model
-  (~8). Stage B's 120 noisy draws are done (12491411, 3.08 core-h), scored once the model runs. ~22.2 of 82 used.
-- **#15** (window 15), after you've looked at the examples: the gallery v2 redraw, `cd
-  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_galv2 ; sbatch slurm/submit_galv2.sh` (0.4-0.8 core-h).
-- **merge** (window merge): the four golden jobs on the redone trial merge c6fd425 (main 07f8d27 + d63 cbbea48
-  + cert13 325eb1b; suite 905/0/5, tree clean afterwards). Scripts in
-  /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/logs/mergeq/golden_cd/, run from wt_trial:
-  gcdsyn syn.sh (19 CPUs, 60G, 1 h cap, ~8.9 core-h), gcdreal real.sh (4 CPUs, 20G, 1:15, ~2.4), gcdwin
-  window.sh (2 CPUs, 11000M, 4 h, ~6.1), gcdorb orbit.sh (1 CPU, 6000M, 2:30, ~0.2). ~17.5 core-h in all.
+- None. Running since about 12:00 on 2 Dec: the golden (gcdsyn 12491907, gcdreal 12491908, gcdwin 12491909,
+  gcdorb 12491910, ~17.5 core-h; the window job sets the pace, about 3 h); gallery v2 galv2all 12491906 (cap 2);
+  #44's nulls 12491912 (~1.0), then the 100 ks model (~8, approved).
+- Also: `pulx reopen 42` (or the manual window) for D101's flow charts.
 
 ## Needs Alistair
 1. **The gallery v2 examples** (#15, 1 Dec 22:44): stats/region_review_gallery_d63/v2_examples/v2_0405090101.png
@@ -112,17 +106,17 @@ Shortest first. All recommended yes.
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | needs-you | trial merge redone, c6fd425, suite 905/0/5, tree clean; golden (4 jobs, ~17.5 core-h) at Alistair's terminal | 2 Dec 10:29 |
+| merge | merge session | root tree | high | running | golden on c6fd425 running (12491907-10, ~17.5 core-h) | 2 Dec 12:03 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_intake15 | medium | needs-you | D98 written; test leak fixed (d63 cbbea48); gallery v2 examples; full redraw at Alistair's terminal | 1 Dec 22:44 |
+| 15 | survey intake | wt_intake15 | medium | running | gallery v2 redraw galv2all 12491906 running | 2 Dec 12:02 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | told | D101: update the pipeline flow charts to c6fd425 (instruction 12); needs `pulx reopen 42` | 2 Dec 11:40 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | Stage B noisy done (3.08 core-h); nulls and 100 ks model at Alistair's terminal; ~22.2 of 82 | 2 Dec 10:10 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | running | nulls 12491912 on the 16 ks bank, then the 100 ks model (approved); ~22.2 of 82 | 2 Dec 12:03 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
