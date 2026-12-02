@@ -132,7 +132,7 @@ Updated: 2 Dec 2026 14:00, by the overseer
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
-| 42 | methods paper (#43, #45) | root tree | medium | told | flow42 ready at 4408d90 (CLAUDE.md fixes on Alistair's yes); D102 evidence file for the interactive page (instruction 14) | 2 Dec 12:50 |
+| 42 | methods paper (#43, #45) | root tree | medium | told | flow42 ready at 4408d90 (CLAUDE.md fixes on Alistair's yes); instruction 16: take real-data search values out of docs/flow42 | 2 Dec 14:20 |
 | 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | 100 ks model done; 130 ks preview rendered; 75 and 50 ks models at Alistair's terminal | 2 Dec 12:41 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
@@ -280,6 +280,10 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `41.1`: hold idle reports while quota41b is queued.
   - `41.2`: done (D21, 18:05). #41 is settled once its addendum 26cca25 merges; hold its reports.
 - **42**:
+  - `42.5`: instruction 16 (scrub real-data search values from docs/flow42: 03 EX/BB/TT/key fact 2/WARN,
+    06t W2). Its report: check the new docs/flow42 files hold none, then hold. The interactive page
+    (PULX Pipeline Atlas, D102, published 2 Dec) already has them scrubbed; republish it only if #42 changes
+    other wording.
   - `42.4`: instruction 14 (D102 evidence file, posted with board.sh doc 42). Its report: for overseer, who
     builds the interactive page from docs/flow42/.
   - `42.3`: instruction 12 (D101, flow charts). Its report with the rendered charts: for overseer, who shows
