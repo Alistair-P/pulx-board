@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 2 Dec 2026 15:50, by the dispatcher
+Updated: 2 Dec 2026 17:15, by the overseer
 
 ## Overnight (1 Dec 22:35 to 2 Dec 09:50)
 - **merge:** the trial merge 8861261 (main + d63 + cert13) passed the suite, 905/0/5. But d63's tests rewrote two
@@ -28,6 +28,17 @@ Updated: 2 Dec 2026 15:50, by the dispatcher
   and preview_130ks_2dec_lam50.png.
 
 ## Needs Alistair
+- **#15's panel (c) check** (seq 34, 2 Dec 14:11). In flare-dominated fields (0401360301, 0200670401) the
+  classifier's S, which p uses, is about 1.7x what the data support; the panel also has two bugs of its own.
+  Separately, the QA three-part background clips sky to 0 in 92 of 151 targets (QA only). Overseer: yes to the
+  panel fixes on galv2 (login, no job) and a redraw of the ~20 affected targets later. Make the S/background
+  disagreement its own item after v1.0, starting with #15's cheap check (corner rate against background-circle
+  rate in quiet bins). Not blocking: a fixed wrong weight leaves the null at chi2_2, so significance is unbiased.
+  A 1.7x S costs about 1% of N_eff (King model, this field's S and b), and a95 is measured by injection, so the
+  inclusion cut already sees the real sensitivity.
+- **Aperture shape** (Alistair, 2 Dec 13:56): asked whether ellipses would beat circles. Overseer: no for the
+  weighted search (N_eff = int s^2/(s+b) can only grow with the region); offered a model-only check of the
+  loss outside each circle (well under 1 core-h), for #15 after the panel work. Waiting for his answer.
 - **The stacked arm's coherent follow-up** (#42, 2 Dec 13:53): the recorded intent (§15.69) is report-only, since
   judging a coherent refold against the stacked threshold "compares the wrong statistic with the wrong number".
   Count it in verdict() or keep it as information? Overseer: keep it report-only for v1.0 (counting it adds
@@ -50,8 +61,8 @@ Updated: 2 Dec 2026 15:50, by the dispatcher
    v2 plots.
 
 ## For overseer
-- ALERT (dispatcher 15:50): overseer wake failed. fire_trigger with text was refused, and the retry without text was
-  denied by the permission classifier. Not woken for merge seq 18 (golden PASSED), #15 seq 34, #42 seq 16.
+- Seen by the overseer 17:15 (Alistair asked in chat): dispatcher 15:47 wake failed. fire_trigger was refused, and its retry was
+  denied by the permission classifier; the 07:47 wake worked. Watch the next wake.
 - ALERT (dispatcher 15:50): new terminal ask, merge's ADOPTED lines for the passed combined golden (c6fd425), listed
   under "Waiting at your terminals".
 - merge: report seq 18 (15:14), plan merge.3: for overseer (golden result; ADOPTED lines go to Alistair). Combined
