@@ -50,6 +50,8 @@ Updated: 2 Dec 2026 15:50, by the dispatcher
    v2 plots.
 
 ## For overseer
+- ALERT (dispatcher 15:50): overseer wake failed. fire_trigger with text was refused, and the retry without text was
+  denied by the permission classifier. Not woken for merge seq 18 (golden PASSED), #15 seq 34, #42 seq 16.
 - ALERT (dispatcher 15:50): new terminal ask, merge's ADOPTED lines for the passed combined golden (c6fd425), listed
   under "Waiting at your terminals".
 - merge: report seq 18 (15:14), plan merge.3: for overseer (golden result; ADOPTED lines go to Alistair). Combined
