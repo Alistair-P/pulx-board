@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 3 Dec 2026 15:50, by the dispatcher
+Updated: 3 Dec 2026 17:47, by the dispatcher
 
 ## Overnight (2 Dec 19:00 to 3 Dec 10:00)
 - **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
@@ -43,6 +43,12 @@ which changes a certified input, so the certificate is re-stamped (#13) and #37'
 D131, D133, D134 (#27's and #23's design questions, by the overseer on D126); D135 (the merge golden judges the new g).
 
 ## For overseer
+- 24: instruction 3 unanswered for 3 h
+- 37: instruction 4 unanswered for 3 h
+- 48: instruction 4 unanswered for 3 h
+- 50: instruction 4 unanswered for 3 h
+- 51: instruction 3 unanswered for 3 h
+- 52: instruction 3 unanswered for 3 h
 - #15 seq 46 (answers instruction 46, no plan step): the merge golden reads the new g through a read-only,
   default-off ZSQW_TEMPLATE_FILE override (d109k 480050f, tested); the orbit golden pins its own template. Adopting
   template_d109.npz changes a certified input (re-stamp #13, then #37's records and a50). NEEDS YOU (Alistair): D127
