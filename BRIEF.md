@@ -138,7 +138,7 @@ Last full revision: 1 Dec 2026 18:50.
 - After the tag: #23 and #24 (real-data jitter nulls, local whitening), #19 (the IN list; it needs #17 =
   Alistair's review, #18 and #37), #20 and #21 (the pilot and the full run). #38.4 (records for D63, and
   D35's short-span nulls as a separate stage). #42 writes D63-D97 into the methods.
-- Separate study: #47, the β question. It is analytic only.
+- Separate study: the β question (analytic only; it has no checklist number). Checklist #47 is the orbit-lattice fix (D111, D125).
 
 ## Alistair's own open items
 - #17: his review file, REVIEW_VERDICTS.txt (27 REVIEW lines; the two X8 epochs are decided, D98).

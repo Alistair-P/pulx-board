@@ -18,6 +18,7 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 3 Dec 14:19: wants the better peak finding (refine) in v1 (D124); asked the overseer to answer #27 (D126).
 - 3 Dec 13:57: accepts d109's golden run, with 0693760401's rule (b) miss as a recorded deviation (D121); yes to
   #37's restructure of the full-run job (D122); confirms flow42's two CLAUDE.md lines (D123). Doesn't know where
   the root tree's uncommitted signal_summary.csv change came from.
@@ -675,6 +676,22 @@ The next overseer wake acts on them.
   observations' GTIs, rates and modes (about 136, 80 and 30 ks), on his yes in #37's terminal.
 - **D123** (3 Dec 13:57, Alistair): confirms the two CLAUDE.md lines in flow42's commit cf8bf7a (the QA/a95 order
   and the floor-model file name), now on main.
+- **D124** (3 Dec 14:19, Alistair): a better refine (peak finding) goes into v1, as new item #53. #15 measured that
+  today's refine stops 1-5% short of the continuous peak in Z2 (19 of 34 synthetic points below 0.99; worst
+  0.950), along the f-fdot ridge. #53 diagnoses it (for example the reference epoch away from the weighted time
+  centroid, or the optimiser's stopping rule), fixes it, and checks how the coherent thresholds and their signed
+  margins (R0 +1.4, R1 +1.1) relate to the refine, since a better refine also raises the null maxima. Then a
+  pre-registered golden prediction and the merge queue. #37's a50 and list (37.3) come after it.
+- **D125** (3 Dec 14:25, overseer, POLICY 1): numbering. CHECKLIST.md is the record, and it has the lattice fix as #47
+  (the beta study never had a checklist line), so the lattice keeps #47 and the beta study is unnumbered on the board.
+  #50's session wrote its checklist line as #48; it moves the line to #50, and #48 then takes #48.
+- **D126** (3 Dec 14:25, overseer on Alistair's delegation, "can you answer 27"): on #27's REV. 4. O18 accepted
+  (the stacked refold is supporting evidence in REVIEW and confirmation, with no pass/fail role). O23 accepted
+  (a NEIGHBOUR attribution re-assigns the detection; BLENDED is reported as unresolved). C4 (#26): no session; it is
+  recorded as withdrawn, with the false-alarm allocation as fixed in §15.123 and §15.236, not as "not done".
+  O19(i): the candidate null runs the candidate's own arm, with enough copies to detect a factor-2 miscalibration
+  at that arm-octave's threshold (#27 sizes N and prices it). O20 and O21 are answered once their exact text is in.
+  O22 waits for #24's design.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
