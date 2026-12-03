@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 3 Dec 2026 14:35, by the overseer
+Updated: 3 Dec 2026 14:45, by the overseer
 
 ## Overnight (2 Dec 19:00 to 3 Dec 10:00)
 - **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
@@ -23,20 +23,9 @@ Updated: 3 Dec 2026 14:35, by the overseer
 - Running: #15's (iii) restage 12497475 (on its +-20% control); #15's 12497850 (window). #47's paired null check 12497784-5 ended (48.9 core-h, #44 seq 28).
 
 ## Needs Alistair
-**Decide now (overseer's recommendation in brackets):**
-1. **Template** (#15 seq 43): keep template.npz, or refresh it from the flag-on stage A? The S fix alone moves theta1
-   by ~1.5 sigma against the control (the code since November is inert). [Refresh, so g matches the weights v1 uses.
-   It becomes a changed input of the trial merge, with a pre-registered golden prediction.]
-2. **Orbit null re-measure** (#47 via #44 seq 29): the fix also changes M1 (16 ks) and LE2 (17 ks), not only M2.
-   Options: (a) one octave, <1 core-h; (b) M1 + LE2 + M2 stage 1, ~70 (50-100); (c) stage 2 (0.85-1.7 Hz), ~1,700
-   (1,200-2,200). [(b)+(c), with a cap of 2,500 core-h, so no M <= 2 threshold comes from the old lattice.]
-3. **Orbit arm below 16 ks** (#38, D35): (a) refuse it there, 0 core-h; (b) validate stage 1 at 10 and 15 ks, 40-120;
-   (c) both stages, 600-1,100. [(a): those spans are shallow and the coherent arms cover them once D35 validates.]
-4. **signal_summary.csv** (merge seq 20): the two uncommitted rows are #15's d88prep rows (job 12485070, 1 Dec;
-   appended only, header intact). [Commit them through the queue on a small branch, once #15 confirms the
-   0401360301 duplicate.] Also a latent bug: params.conf's `summary` is an absolute path to the root tree's copy, so
-   every worktree's preprocess run appends there. [Fix it in your params.conf hand merge; #15 proposes the line.]
-5. **Open the #53 window** (D124, better refine): `pm`, then 2, then 53 (worktree wt_refine53, medium effort).
+**Answered 14:30:** template refreshed (D127); orbit nulls re-measured for M1, LE2 and M2, both stages, cap 2,500
+(D128); orbit arm refused below 16 ks (D129); signal_summary rows through the queue, summary path fixed in the
+params.conf hand merge (D130). #53's window is open.
 
 **Later:** review the D103 gallery and merge params.conf by hand (after the gallery; it will include the summary-path
 fix); #37's pilot and #47's null jobs at their terminals once their scripts are ready.
