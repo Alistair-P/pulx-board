@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 3 Dec 2026 14:45, by the overseer
+Updated: 3 Dec 2026 15:00, by the overseer
 
 ## Overnight (2 Dec 19:00 to 3 Dec 10:00)
 - **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
@@ -23,16 +23,28 @@ Updated: 3 Dec 2026 14:45, by the overseer
 - Running: #15's (iii) restage 12497475 (on its +-20% control); #15's 12497850 (window). #47's paired null check 12497784-5 ended (48.9 core-h, #44 seq 28).
 
 ## Needs Alistair
-**Answered 14:30:** template refreshed (D127); orbit nulls re-measured for M1, LE2 and M2, both stages, cap 2,500
-(D128); orbit arm refused below 16 ks (D129); signal_summary rows through the queue, summary path fixed in the
-params.conf hand merge (D130). #53's window is open.
+**At terminals now (your yes to the exact command):**
+- **#15:** `sbatch slurm/submit_d109gal.sh` from wt_d109j, the D103 gallery (1 CPU, 6000M, 3.5 h cap, at most 3.5 core-h).
+  D103's validation passed every pre-registered rule with the S fix on (D132).
+- **#44:** `sbatch slurm/submit_nulls47_s1.sh`, orbit nulls stage 1 (32 CPU, 64G, 6 h, at most 192 core-h; D128's cap
+  2,500). Stage 2 (`sbatch --array=0-3 slurm/submit_nulls47_s2.sh`, at most 2,304) comes after it, on a second yes.
 
-**Later:** review the D103 gallery and merge params.conf by hand (after the gallery; it will include the summary-path
-fix); #37's pilot and #47's null jobs at their terminals once their scripts are ready.
+**Decisions:**
+- **#53, the refine:** B (recommended): keep deciding on today's z2 and add the zoomed f_peak, fdot_peak and z2_peak as
+  reported fields; the published f from f_peak; golden ~22 core-h, folded into the combined trial merge. Or A: decide
+  on z2_peak, which needs ~4,500 core-h of nulls and every coherent threshold refitted. The zoom lifts noise maxima as
+  much as signals (+0.72 Z2 for Z1 noise; signals +1.6%), so A buys no measured sensitivity.
+- **Budgets (provisional until you accept):** #27's candidate nulls, capped at 20,000 core-h each (~40,000 for ~5
+  candidates; D131); #23's C1 design C, 1,360-3,000, with a 31-49 pilot after the tag (D133).
 
-**Answered 14:25 by the overseer, on your delegation (D126):** #27's O18 and O23 accepted; C4 withdrawn, with the
-fixed allocation; O19(i) the candidate's own arm, with N sized for a factor-2 check. O20 and O21 follow when #27
-posts their text. #49 closed: a full-span stack gains at most 0.8%, and no v1 target is above 135.8 ks.
+**Windows with no report yet:** #24, #48, #50, #51, #52 (instructions 3-4 at 14:05-14:21) and #37 (instruction 4 at
+13:58). Check whether they're waiting at a prompt (`pulx list`, `pulx kick ID`).
+
+**Later:** review the D103 gallery and merge params.conf by hand (it includes the summary-path fix); adopt the new
+template (archive, then copy) after the trial-merge golden (D132); #37's pilot.
+
+**Answered 14:30-15:00:** D127-D130 (your answers); D131 (#27's O20, O21, O19 ii and iv, by the overseer on D126);
+D133 (#23's C1 design, by the overseer).
 
 ## For overseer
 - 38.4: its condition (D63's weights on main) is met, but the weights may change again (D103's staging,
