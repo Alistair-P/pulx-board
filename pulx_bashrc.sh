@@ -12,6 +12,11 @@
 #   pulx close 27 close an idle session's window (refuses if it is working or showing a question).
 #                 Its conversation stays on disk.
 #   pulx reopen 27  reopen a closed session's conversation in a new window.
+#   pulx new 48   start a NEW session for item 48: its own worktree from main (named as in its board
+#                 instruction), a window named 48 there, Claude, and the start message.
+#   pulx kick 48  send the start message to window 48 (if Claude was asking a question at first).
+#   pulx list     the windows, each with its board state.
+#   pulx menu     (or pm) a menu for all of the above.
 #   pulx --check  show what a restore would open, and open nothing.
 # Edit PULX_SKIP and PULX_PICK below as items finish or conversations change.
 PULX_RESTORE=${PULX_RESTORE:-$HOME/restore_sessions.py}
@@ -43,11 +48,12 @@ pulx() {
             if [[ $where == here || -z $where ]]; then bash "$PULX_ASKS"
             else ssh -t "$where" "bash $PULX_ASKS"; fi
             return ;;
-        close|reopen)
+        close|reopen|new|kick|list|wt)
             where=$(_pulx_node)
-            if [[ $where == here || -z $where ]]; then bash "$PULX_WINDOW" "$1" "${2:-}"
-            else ssh -t "$where" "bash $PULX_WINDOW $1 ${2:-}"; fi
+            if [[ $where == here || -z $where ]]; then bash "$PULX_WINDOW" "$@"
+            else ssh -t "$where" "bash $PULX_WINDOW $*"; fi
             return ;;
+        menu|m) _pulx_menu; return ;;
     esac
     where=$(_pulx_node)
     if [[ -n ${1:-} ]]; then                     # a window by name: find its index (names like 11 aren't indexes)
@@ -72,4 +78,35 @@ pulx() {
     echo "$here" > "$HOME/.pulx_node"
     if [[ -n ${TMUX:-} ]]; then tmux switch-client -t "$sess"; else tmux attach -t "$sess"; fi
 }
+_pulx_menu() {
+    local c id ids w wt eff
+    bash ~/pulx-board/board.sh sync >/dev/null 2>&1
+    while true; do
+        echo
+        echo "PULX: what would you like to do?"
+        echo "  1) attach to the sessions               5) list windows and their board state"
+        echo "  2) start a NEW item (worktree + window)  6) what's waiting for my yes"
+        echo "  3) reopen a closed session               7) send the start message to a window"
+        echo "  4) close idle sessions                   q) quit"
+        read -rp "> " c || return
+        case $c in
+            1) pulx; return ;;
+            2) read -rp "Item number: " id; [[ -n $id ]] || continue
+               wt=$(bash "$PULX_WINDOW" wt "$id")
+               read -rp "Worktree name [$wt]: " w; w=${w:-$wt}
+               read -rp "Effort (low/medium/high) [default from the list]: " eff
+               echo "This makes ${PULX_ROOT:-/cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting}_$w from main (or reuses it), opens window $id and starts Claude."
+               read -rp "Go ahead? [y/N] " c; [[ $c == [yY] ]] && pulx new "$id" "$w" $eff ;;
+            3) read -rp "Item to reopen: " id; [[ -n $id ]] && pulx reopen "$id" ;;
+            4) read -rp "Items to close (space-separated): " ids
+               for id in $ids; do pulx close "$id"; done ;;
+            5) pulx list ;;
+            6) pulx asks ;;
+            7) read -rp "Window: " id; [[ -n $id ]] && pulx kick "$id" ;;
+            q|Q|"") return ;;
+            *) echo "Pick 1-7 or q." ;;
+        esac
+    done
+}
+alias pm='pulx menu'
 # -----------------------------------------------------------------------------------------------
