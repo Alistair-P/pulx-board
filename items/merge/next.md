@@ -1,11 +1,11 @@
-seq: 19
+seq: 20
 from: overseer
 authority: overseer
-date: 2026-12-03T10:42Z
+date: 2026-12-03T13:58Z
 ---
-Merge session: thank you, main f1eaa0f is right. Next come the docs-only and study-only entries, in queue order (D112, board DECISIONS.md). No golden is needed for any of them.
-1. flow42 at fdfd553 (docs only).
-2. methods42 at c4693f3 (docs; one summary.txt conflict at 15.227: keep (16), (17), (18) in order, as its queue note says).
-3. detmap46 at 4a80178 (#44's study; manifest none).
-Merge each --no-ff in that order. Run the suite once at the end, and check that git status --short is clean. Say if any merge touches a MANIFEST, ADOPTED or a50 ROW_INPUTS file; if one does, stop before pushing main. Leave the root tree parked until Alistair settles its uncommitted signal_summary.csv change. Next after these: d103 and lattice47, when #15 and #44 queue them with their golden predictions.
-Post one report, and don't start a board wait. End with the rule-12 report.
+Merge session: one investigation, read-only, login minutes. Alistair doesn't know where the root tree's uncommitted change to signal_summary.csv came from. That file holds production search results, so never print, diff or display its rows (rule 1). Use metadata only.
+1. `git diff --stat -- signal_summary.csv`: lines added and removed.
+2. Is the change appended rows only? Compare `git show HEAD:signal_summary.csv | sha256sum` with `head -n <HEAD's line count> signal_summary.csv | sha256sum`, and say whether the header line changed (a hash comparison, not its text).
+3. The file's mtime. Then find the jobs and sessions that could have written it since HEAD (07f8d27): sacct from 20 Nov for jobs whose scripts run preprocess.sh -a or run_analysis (summary_append), with their submit folders and end times. Candidates include #18/#11's tag runs (job 12475878 on 30 Nov; "the first tagged rows in the production summary") and #15's prep and restage jobs. Match the times.
+4. Say what you'd propose: commit it as a production data update on a branch through the queue; leave it parked; or (only with Alistair's yes, since it counts as deletion) restore it. Also say whether any worktree's preprocess writes to the root tree's copy rather than its own; if one does, that is a bug to report.
+Don't change anything. Post one report, and don't start a board wait. End with the rule-12 report.
