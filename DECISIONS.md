@@ -626,6 +626,11 @@ The next overseer wake acts on them.
   background rule (the free-B terms are in d63_validation behind the flag). One gallery then covers D103, the S
   fix and galv2c's panel fixes. Alistair's hand merge of params.conf also waits, so he reviews it once. Only
   (iii)'s test job runs now, since it feeds the choice.
+- **D114** (3 Dec 11:55, overseer, POLICY 1 and 3): lattice47 and d103 go through one trial merge and one golden,
+  as D65/D66 did. The trial merge waits for d103's S rule to be coded with its recorded golden prediction, and
+  for the orbit-threshold question at 17-32 ks to be settled. #44 first sizes that question with a paired null
+  check (main's local_lattice against lattice47's, same seeds), priced for Alistair's yes; whether to re-measure
+  the thresholds is Alistair's call.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

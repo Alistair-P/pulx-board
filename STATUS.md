@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 3 Dec 2026 11:50, by the dispatcher
+Updated: 3 Dec 2026 12:00, by the overseer
 
 ## Overnight (2 Dec 19:00 to 3 Dec 10:00)
 - **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
@@ -28,10 +28,19 @@ Updated: 3 Dec 2026 11:50, by the dispatcher
     X8 per D92, 0405090101 without its noisy circle, 125 new sections incl. 8 D63 and 12 D103 joint fits).
   - (e) **NGC 253, 0152020101:** its neighbour (the nucleus) is extended (concentration 0.62 against 0.84-1.33
     for point sources), so the rule keeps its mask. Overseer: keep the mask; a point-source fit would be wrong.
-- **(d) The S background fix:** decided as D109. #15 first runs the test that separates a too-low background from
-  broader PSF wings (instruction 39). If it says background, #15 codes (ii) + R2 with the fallback, records the
-  golden prediction and prices the rest; nothing runs before your yes. If it points to the wings, it stops and
-  reports.
+- **(d) The S background fix** (#15 seq 40). The test says background, not PSF wings: the CCF's three PSF
+  descriptions agree beyond 45" to 0.5% of the light, and NGC 1313 X-2 matches ELLBETA beyond 60" to
+  0.002 +- 0.003 of its light. But near galaxy centres (J031819.9, ~40" from NGC 1313's nucleus; probably the M31
+  bulge, NGC 4258, M82, M51) the background is centrally concentrated, so a flat B leaves S somewhat high. #15
+  asks: prepare R2 plus a REVIEW flag where the ring check shows a central excess (30-40 CPU-min), or first
+  consider a non-flat background term? Overseer: R2 + REVIEW flag for v1 (today's B is worse everywhere, since
+  the rings reject it at 13-42 sigma); test a non-flat shape (e.g. SAS esplinemap's source-excised spline map,
+  amplitude fitted) on the flagged fields as the upgrade.
+- **Orbit thresholds at 17-32 ks** (#44 seq 27, D111). They were measured with the lattice collapse, and the fix
+  can only raise the null maxima there. #44 is pricing a paired null check to size it (instruction 28). Then your
+  call: re-measure or not.
+- **flow42's two CLAUDE.md lines** (merge seq 19): its commit cf8bf7a says "user 2 Dec 2026" (the QA/a95 order and
+  the floor-model file name). The merge session took that as your approval. Please confirm.
 - (f) **The tool's corner density:** no count-gate outcome changes (#15 seq 37). #15 leans yes for consistency.
   Overseer: yes.
 - **The root tree's signal_summary.csv** has an uncommitted change that isn't the merge's. Do you know whose it
@@ -39,40 +48,26 @@ Updated: 3 Dec 2026 11:50, by the dispatcher
 - Answered 18:37: D105 (follow-up report-only), D106 (timing_radius docs), D107 (review-file warning).
 
 ## For overseer
-- #15 seq 40 (15.20, for overseer): D109's checks say BACKGROUND, not wings (CCF PSFs agree beyond 45"; X-2 matches
-  ELLBETA beyond 60"; the 45-60" bump is all J031819.9's fields, ~40" from NGC 1313's nucleus). But near galaxy
-  centres the background is centrally concentrated, so a flat B leaves S high there. NEEDS YOU (Alistair): item 3 as
-  R2 + a REVIEW flag for central excess (~30-40 CPU-min), or a galaxy-profile background term first? Side finding:
-  X-2's core is more peaked than ELLBETA (20" EEF 3-4% low). (iii) job 12497475 running, 14 of 26 targets done.
-- #44 seq 27 (44.14, for overseer): lattice47 (d02d65c) fixes the collapse (loop never converged for elongated
-  metrics); collapsed 88 -> 0 at 20 ks, 15 -> 0 at 30 ks, all else bit-identical; queued with orbit golden prediction
-  (15.237 (6)). OPEN for Alistair: re-measure the orbit arm's 17-32 ks thresholds (measured with the collapse)?
-  #46 20/30 ks reruns ~6.5-7 core-h, commands after the fix is on main.
-- merge seq 19 (merge.4 sent to #42, held): flow42, methods42, detmap46 on main 864930c, suite 905/0/5, no MANIFEST/
-  ADOPTED/ROW_INPUTS touched. To check: flow42's commit cf8bf7a changes two CLAUDE.md lines citing "user 2 Dec
-  2026", which the merge session took as Alistair's approval without checking (CLAUDE.md is his only). detmap46 had
-  a summary.txt conflict not in its queue note (kept (6), (merge 2), (7); nothing removed). lattice47 queued, needs
-  its golden; d103 not queued.
 - 38.4: its condition (D63's weights on main) is met, but the weights may change again (D103's staging,
   the S fix) and #38 is out of the window group. Hold until the weights are final; then ask Alistair to reopen #38.
-- Everything else up to 3 Dec 10:50 has been dealt with by the overseer: #15 seq 38 (instruction 39), #44 seq 26
-  (instruction 27, D111), #42 seq 18 (done; CLAUDE.md edit in), merge (instruction 19, D112).
+- Everything else up to 3 Dec 12:00 has been dealt with by the overseer: #15 seq 40 (to Alistair), #44 seq 27
+  (instruction 28, D114), merge seq 19 (main 864930c; D114 for what comes next).
 
 ## Items
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | waiting | flow42, methods42, detmap46 on main 864930c (suite 905/0/5); lattice47 queued, needs golden; root tree parked (signal_summary.csv) | 3 Dec 11:21 |
+| merge | merge session | root tree | high | waiting | main 864930c (flow42, methods42, detmap46); next: one trial merge for lattice47 + d103 (D114) | 3 Dec 11:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d103 | medium | needs-you | D109 checks: background, centrally concentrated near galaxy centres; asks R2 + REVIEW flag or galaxy-profile term; (iii) 12497475 running | 3 Dec 11:39 |
+| 15 | survey intake | wt_d103 | medium | needs-you | seq 40: wing test says background (centrally concentrated near galaxy centres); R2 + REVIEW flag or a non-flat term? (iii) job 12497475 running | 3 Dec 11:39 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | flow42 and methods42 on main (told, instruction 19); waits for D103/S fix to replace PENDING | 3 Dec 10:10 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | lattice47 d02d65c fixed and queued (collapse 88/15 -> 0); asks re-measure 17-32 ks orbit thresholds; detmap46 on main | 3 Dec 11:10 |
+| 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | told | lattice47 d02d65c queued (D111); instruction 28: size the 17-32 ks threshold effect | 3 Dec 12:00 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -80,7 +75,10 @@ The dispatcher may send only these steps, when their conditions are clearly met.
 goes to "For overseer". A step that starts with "trigger:" is set off by another item's report.
 
 - **merge**:
-  - `merge.4`: instruction 19 (D112: flow42, methods42, detmap46, docs and study only, no golden). Its report:
+  - `merge.5`: trigger: d103 queued with its recorded golden prediction (15.x), AND the orbit-threshold question
+    settled (44.15 and Alistair). Then for overseer, who sends one trial merge of main + lattice47 + d103 and one
+    golden with both predictions (D114).
+  - `merge.4`: done (seq 19: main 864930c). Was: instruction 19 (D112: flow42, methods42, detmap46, docs and study only, no golden). Its report:
     if clean and no MANIFEST/ADOPTED/ROW_INPUTS file touched, hold; send #42 "flow42 and methods42 are on main
     (merge report). Wait." Otherwise for overseer.
   - `merge.1`: after each merge it reports, hold if it is carrying on with its queue (D64 order;
@@ -280,7 +278,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `44.6`: its report that longpext is queued: hold.
   - `44.7`: done. Alistair chose (ii) (D83).
   - `44.8`: done (fresh test passed with K; fig 180).
-  - `44.14`: instruction 27 (D111: lattice47 from main, fix + test, collapsed fraction re-measured, orbit golden
+  - `44.15`: instruction 28 (size the 17-32 ks orbit-threshold effect with a paired null check, priced; lattice47
+    held for the combined merge, D114). Its report: for overseer, who takes the size to Alistair.
+  - `44.14`: done (seq 27: lattice47 d02d65c queued, orbit golden prediction recorded). Was: instruction 27 (D111: lattice47 from main, fix + test, collapsed fraction re-measured, orbit golden
     prediction recorded, queued; then the 20/30 ks map reruns priced; figure script --help fixed). Its report:
     for overseer.
   - `44.13`: done (seq 26: every check passed). Was: instruction 25 (D100: cap 82, reruns on the 16 ks bank). While jobs run: hold. Each scored result:
