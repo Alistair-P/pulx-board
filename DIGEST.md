@@ -80,3 +80,23 @@ The dispatcher adds one block per item it handles. The overseer clears this file
 - lattice47 d02d65c: collapse fixed (88/15 -> 0), tests pass, queued with orbit golden prediction. Open: re-measure 17-32 ks orbit thresholds? 20/30 ks reruns ~6.5-7 core-h after merge.
 - for overseer: 44.14 says for overseer
 - read in full: yes
+
+### 15, report seq 42 (needs-you), 13:50
+- D109 real fast golden 12497849 COMPLETED: rule (b) PASS on 3 of 4; 0693760401 FAIL (1.91% vs 1% limit), diagnosed as refine ridge effect (as B1b). 12497850 still running.
+- for overseer: 15.21 says each result goes to the overseer; golden run despite instruction 42 (D114); report lacks full rule-12 sections
+- read in full: yes
+
+### 37, report seq 3 (needs-you), 13:50
+- v1.0 priced: ~3,700-11,000 billed core-h (central ~5,000). Asks a 3-target pilot (40-60 core-h) and a restructured full-run job.
+- for overseer: 37.4; already under Needs Alistair (overseer 13:20)
+- read in full: yes
+
+### 42, report seq 19 (done), 13:50
+- flow42 and methods42 confirmed on main 864930c; waiting for D103/S fix to replace PENDING markers.
+- held: waiting (merge.4 done)
+- read in full: no
+
+### 44, report seq 28 (done), 13:50
+- paired null check done (48.9 core-h, quoted 60-100): 20 ks no change; 30 ks threshold +1.01 Z2 in 0.0133-0.0266 Hz only. Re-measure scope is Alistair's.
+- for overseer: result of the sizing (44.15/44.16); bears on merge.5's trigger
+- read in full: yes

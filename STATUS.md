@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 3 Dec 2026 13:20, by the overseer
+Updated: 3 Dec 2026 13:50, by the dispatcher
 
 ## Overnight (2 Dec 19:00 to 3 Dec 10:00)
 - **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
@@ -20,7 +20,7 @@ Updated: 3 Dec 2026 13:20, by the overseer
   - one gallery for D103, the S fix and galv2c's panel fixes: about 1.1-1.6 core-h, re-priced by #15.
   The goldens are not run by #15: the merge session runs one golden on the trial merge of lattice47 + d109 (D114).
   Red records and a50 come once, under #37, after the params.conf merge.
-- Running: #15's (iii) restage 12497475 (on its +-20% control); #47's paired null check 12497784-5 (~74 core-h, 60-100).
+- Running: #15's (iii) restage 12497475 (on its +-20% control); #15's 12497850 (window). #47's paired null check 12497784-5 ended (48.9 core-h, #44 seq 28).
 
 ## Needs Alistair
 - **D103 is built** (#15 seq 36, d103 8999b72). The rule: a point-like neighbour (>= 0.1x) within 60", and a
@@ -59,6 +59,16 @@ Updated: 3 Dec 2026 13:20, by the overseer
 - Answered 18:37: D105 (follow-up report-only), D106 (timing_radius docs), D107 (review-file warning).
 
 ## For overseer
+- #15 seq 42 (needs-you): D109 real fast golden 12497849 COMPLETED. Rule (b) PASS on 3 of 4; FAIL on 0693760401
+  (1.91% off its prediction, limit 1%), diagnosed as the refine stopping short on the f-fdot ridge (as B1b, 15.197 (5));
+  every pulsar keeps its side of its threshold. Alistair decides, as with B1b. Surprise: instruction 42 said #15 runs no
+  goldens itself (D114); the report doesn't say which approval this job ran under. Report also lacks the full rule-12
+  sections (no Jobs/Core-h/SETTLED). 12497850 (window) still running. 15.21: results go to the overseer.
+- #44 seq 28 (done): paired null check done, 48.9 core-h (quoted 60-100). 20 ks: no change. 30 ks: threshold +1.01 Z2
+  (95% +0.12 to +2.16) in 0.0133-0.0266 Hz only; all other octaves 0. So the 0.3 target is exceeded there. Open for
+  Alistair: which config to re-measure (M2 row from 32 ks nulls, LE2 from 17 ks), that octave or all, stage 2
+  (~1,200 core-h, not run); budget line for the 48.9 core-h. Bears on merge.5's trigger (threshold question).
+- #37 seq 3: held for overseer per 37.4; its price is already under Needs Alistair (overseer 13:20).
 - 38.4: its condition (D63's weights on main) is met, but the weights may change again (D103's staging,
   the S fix) and #38 is out of the window group. Hold until the weights are final; then ask Alistair to reopen #38.
 - Everything else up to 3 Dec 12:00 has been dealt with by the overseer: #15 seq 40 (to Alistair), #44 seq 27
@@ -71,7 +81,7 @@ Updated: 3 Dec 2026 13:20, by the overseer
 | merge | merge session | root tree | high | waiting | main 864930c (flow42, methods42, detmap46); next: one trial merge for lattice47 + d103 (D114) | 3 Dec 11:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | told | instruction 41: queue d109; template check, D103 validation (flag on), one gallery on Alistair's yes | 3 Dec 12:50 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 42: D109 real golden 12497849 rule (b) 3/4 PASS, 0693760401 FAIL (1.91%, refine ridge); for overseer | 3 Dec 13:26 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | told | instruction 1 (D120): scope, design, price; runs after the tag | 3 Dec 13:15 |
 | 24 | C2: local whitening | wt_whiten24 | medium | told | instruction 1 (D120): scope, design, price | 3 Dec 13:15 |
 | 27 | detection policy | wt_policy27 | high | told | instruction 3 (D120): REV. 4 with D105, candidate confirmation, C1-C4 status | 3 Dec 13:15 |
@@ -82,10 +92,10 @@ Updated: 3 Dec 2026 13:20, by the overseer
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | told | instruction 1 (D120): campaigns, spin-up bounds, gain and trials | 3 Dec 13:15 |
 | 52 | MOS and NuSTAR scoping (v2) | wt_inst52 | medium | told | instruction 1 (D120): photon gain and pipeline work | 3 Dec 13:15 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
-| 37 | a95 cut | root tree | high | told | instruction 3: price the whole v1.0 survey; 37.3 waits for its triggers | 3 Dec 12:35 |
+| 37 | a95 cut | root tree | high | needs-you | seq 3: v1.0 priced ~3,700-11,000 core-h; asks pilot + job restructure (with Alistair); 37.3 waits | 3 Dec 12:38 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
-| 42 | methods paper (#43, #45) | root tree | medium | waiting | flow42 and methods42 on main (told, instruction 19); waits for D103/S fix to replace PENDING | 3 Dec 10:10 |
-| 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | told | lattice47 d02d65c queued (D111); instruction 28: size the 17-32 ks threshold effect | 3 Dec 12:00 |
+| 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
+| 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | done | seq 28: paired null check done (48.9 core-h); 30 ks threshold +1.0 Z2 in one octave; for overseer | 3 Dec 13:19 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
