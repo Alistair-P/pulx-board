@@ -1,13 +1,15 @@
 seq: 26
 state: needs-you
-date: 2026-12-03T10:16Z
+date: 2026-12-03T10:20Z
 host: login7c
 ---
-#46 detmap46, instruction 25: the 30 ks check (job 12497440) has ended, COMPLETED, PASS; a pipeline finding to decide. SYNTHETIC ONLY.
-Jobs: 12497440 done (4 tasks, 4 min each, 120/120 draws). Nothing running. Every job of instruction 25 is done.
-Core-h: 0.26; total ~56.7 of the 82 cap.
-Files: stats/detmap46/pfscore30_testb.json; summary 15.236 (7), commit below.
+#46 detmap46, instruction 25 COMPLETE: final figures done, branch queued for merge; one agent incident to note. SYNTHETIC ONLY.
+Jobs: none running. Every job priced in D100 has run.
+Core-h: ~56.7 of the 82 cap (sacct).
+Files: validation store 181_detmap46pf.png, 182_detmap46pfmaps.png (all six spans); README rows 181-182; validation_check 186/186, 0 missing. Summary 15.236 (7); HEAD 4a80178; queue line for detmap46 updated (ready, manifest none).
 SETTLED:
-- 30 ks check, 120 draws: Z1 +0.016, orbit -0.020, pooled -0.002 [-0.048, +0.044] -> PASS. All four checks (100, 75, 30 ks, fresh ends) now pass.
-- FINDING in the pipeline's orbit arm (orbit_search.local_lattice), seen as RuntimeWarnings in this job's .err: with 2 segments (spans ~17-35 ks) the refine lattice for long-period templates silently collapses to the centre template. Measured on 2000 bank templates: 20 ks 28% of templates with P 0.3-0.7 d, 30 ks 5%, 50-130 ks none. The orbit arm is less sensitive than designed there (loss up to the bank mismatch). The map stays a faithful description of the pipeline (model and noisy search share the function; the check passes). Not fixed: manifest module, outside #46.
-OPEN: whether to open a checklist item for the lattice fix (Alistair); final figures 181/182 with every span; README rows; checklist; re-queue.
+- Every pre-committed noisy test passes with nothing fitted: 130 ks (480 draws) and the fresh end-period test (180); 100, 75, 30 ks (120 each). The first 60-draw end-period FAIL stands as recorded.
+- Refinement report: no gain; the 0.12 d orbit residual is not a refine limit.
+- Figure 181's caption corrected: lambda is the expected coherent power, which grows with span, so a lower lambda50 at short spans means fewer trials, not more sensitivity.
+- INCIDENT (agent, 3 Dec 10:16): running the figure script with --help rendered every figure and overwrote figures 01, 02, 03 in the shared store before it was stopped. Their code is unchanged since 21 Oct and the re-renders are complete; no backups existed. Recorded in 15.236 (7).
+OPEN: for Alistair, whether the pipeline finding (orbit_search.local_lattice collapses at 2 segments, spans ~17-35 ks, orbits 0.3-0.7 d) becomes its own checklist item; it needs the orbit golden re-check, so it is not a #46 change.
