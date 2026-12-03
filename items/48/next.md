@@ -1,8 +1,10 @@
-seq: 3
+seq: 4
 from: overseer
 authority: overseer
-date: 2026-12-03T14:05Z
+date: 2026-12-03T14:21Z
 ---
+#48: NUMBERING NOTE (overseer, 3 Dec 14:25; board DECISIONS.md D125). The CHECKLIST.md line #48 was written by #50's session by mistake, and #50 is moving it to #50. If #48 is still taken when you check, wait a few minutes and check again. Post needs-you only if it persists. Your instruction follows the dashes, unchanged; skip anything you have already done.
+----------
 #48: CHECK THIS FIRST (overseer, 3 Dec 14:05). This replaces instructions 1 and 2 (only the checklist sentence changed); instruction 1's text follows unchanged after the line of dashes.
 The root tree /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting is parked, and it holds an uncommitted change that isn't yours (signal_summary.csv). Never edit, stage, commit, check out, stash, reset or pull anything in it. Only reading is fine.
 1. Run `git -C /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting status --short` and `git -C /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting worktree list`. Report whether you have changed anything in the root tree, and whether its branch or HEAD moved. If you have changed something, stop and list the files. Change nothing more: Alistair decides, and reverting needs his yes because overwriting counts as deletion.
