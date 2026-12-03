@@ -1,109 +1,83 @@
 seq: 40
 state: needs-you
-date: 2026-12-03T11:10Z
+date: 2026-12-03T11:39Z
 host: login7c
 ---
-# #15 board seq 40: the D109 wing test is UNCLEAR, so I stopped before item 3
+# #15: D109's three checks, done (Alistair: "yes go ahead with the checks")
 
-#15 executor. **Item 2 does not separate a background that is too low from PSF wings. Neither alone fits; the data
-look like a mix, and something else is there too.** As instructed, item 3 is not started: no rule code and no golden
-prediction. d103 is now at a082f67. Login node only, about 25 CPU-min.
-- **Item 1:** the (iii) job 12497475 is running at b405eba (Alistair's yes). A driver bug is noted in section 3.
-- **A correction to seq 38:** a bug in my study script had misstated (ii) on bright targets without neighbours. It is
-  fixed and the study rerun. The crowded-field conclusions hold; details in section 2.
+#15 executor. **The excess is BACKGROUND, not PSF wings. But in fields near a galaxy's centre that background is not
+flat, so a flat B (ii or R2) is the wrong shape there.** d103 is now at 925e2b1 (check scripts only). Login node only,
+about 10 CPU-min. Item 3 is not started; it needs Alistair's word (see the end).
 
-## 1. The wing test (D109)
+## Check 1: the CCF's PSF descriptions (logs/d104/psf_models.py; no data)
 
-**Data:** 33 fields, with S from 99 to 1.6e5: 16 joint fits, M82, the 10 isolated targets and the 6 other golden
-inputs. Each has a ring profile with neighbours masked to 20", under today's fit and under (ii)'s.
-- **Script:** logs/d104/wing_test.py, reading stats/d104/crowded_rules_20261203*.tsv.
-- **Deviation:** only 15 of the 33 apertures reach past 60". So the outer zone is 45"-R_ap for every field, with the
-  60"+ subset as a check.
+Three descriptions compared: ELLBETA (r0 and β, what the classifier uses), KING_PARAMS, and the 2-D calibration images
+(1.1"/pixel, azimuthally averaged). Energies 1.5 and 4.5 keV, off-axis 0' and 3'.
+- **Beyond 45":** the three agree to within 0.5% of the light.
+- **At 1.5 keV on-axis,** the images put *less* light at 45-60" than ELLBETA: 0.021 against 0.025 of 0-60".
+- **None has a feature at 45-60".**
 
-**(a) Outer excess against S.** The fits are weighted, and their errors are scaled up by √(χ²/dof).
+So no calibrated PSF gives wings anywhere near the +5-10% beyond 45" that today's S-term would need.
 
-| fit | today | (ii) |
-|---|---|---|
-| c1 (excess density per source count, 45"+, all 33) | 4.7e-6 ± 2.3e-6 per arcsec² (+2.1σ) | 1.5e-7 ± 8.4e-7 (+0.2σ) |
-| d = EEF_true − EEF_model, 45"+, NGC 1566 and M82 out | +0.080 ± 0.040 (+2.0σ) | +0.008 ± 0.006 (+1.4σ) |
-| d, with a background term a·B beside it | d +0.10 ± 0.035 (+2.9σ); a −0.08 ± 0.09 | d +0.006 ± 0.006; a +0.003 ± 0.012 |
-| d, 60"+ only (15 fields) | +0.063 ± 0.050 (+1.3σ) | **−0.041 ± 0.015 (−2.8σ)** |
-| χ²/dof | about 1700 | 33-250 |
+## Check 2: bright sources out to 180", background from 200-300" (logs/d104/bright_profiles.py)
 
-- **Wings' share of today's outer excess,** at the fitted d: median 0.30-0.47 per field, 0.57-0.85 in total.
-- **For scale:** the model puts a median 2.7% of the target's PSF in 45"-R_ap. Today's d would make the true share
-  about 3-4 times that.
+NGC 1313 X-2 and J031819.9, in 0405090101, 0693850501 and 0693851201. Masks: the tool's eboxdetect sources (30"), and
+the other ULX (150"). The model is ELLBETA at each source's off-axis angle, weighted by its own spectrum.
 
-**(b) The residual's shape after (ii)'s flat B.** This is the residual stacked over fields, as a fraction of S.
+**X-2 (θ 5', at the galaxy's edge):**
+- Beyond 60" / inside 60": data 0.044 ± 0.003, model 0.046 in 0405090101. **No wing excess.**
+- In 45-100", all three epochs agree with the model to within about ±0.007.
+- The excess appears only beyond 100", in two epochs.
+- Its core is *more* peaked than the model: 0-10" holds 0.65 against 0.60 (+15σ). That is the opposite of broad wings.
+  The model's 20" EEF is about 3-4% low there, so the core check overestimates core S by about that much (a side
+  finding).
 
-| apertures | 20-30" | 30-45" | 45-60" | 60-80" | 80"-edge |
-|---|---|---|---|---|---|
-| R_ap > 60" (15) | −0.013 | −0.001 | **+0.027** | +0.006 | −0.024 |
-| R_ap = 60" (16) | +0.012 | +0.025 | +0.004 (edge) | — | — |
+**J031819.9 (θ 1.5-2'):**
+- Beyond 60" / inside 60": data 0.13-0.15, model 0.050-0.055.
+- The excess is still present at 140-180" and falls roughly as r^-2.5.
+- By its name, it sits about 40" from NGC 1313's nucleus (from the coordinates, not checked against a catalogue). The
+  excess is the galaxy's diffuse light, not wings.
 
-- Per field, the residual density's slope against r is flat (|z| ≤ 2) in 21 of 33 fields, falling in 7 and rising in 5.
+## Check 3: the 45-60" bump (from stats/d104/crowded_rules_20261203*.tsv)
 
-**Reading it:**
-- **For a background that is too low:** today's excess grows with the ring's area, as a constant density does.
-  After (ii), the S-dependence is gone at 45"+ (d +0.006 ± 0.006). And most profiles show no trend (21 of 33).
-- **For wings:** today's d is +0.05 to +0.10 at 2-3σ. And at 60"+, (ii)'s residual falls with S (d −0.041 ± 0.015,
-  −2.8σ). That is what a flat B does when it absorbs a wing excess: it over-subtracts the edge of bright sources.
-- **Neither:**
-  - a bump at 45-60" (+0.027 S in the larger apertures) survives (ii). It is neither flat nor a falling wing.
-  - the scatter between fields is huge (χ²/dof up to 1700), so the fit is dominated by what differs between fields,
-    not by S.
-  - S and B are correlated across these fields (the bright NGC 1313 fields also have high B), so (a) cannot split them
-    cleanly.
-- **Verdict: unclear, probably a mix.** The S-term is no more than 2-3σ in a scatter-dominated fit, and there is an
-  unexplained 45-60" feature.
+- The stacked +0.027 S in 45-60" comes entirely from the three J031819.9 fields, each at +0.06 to +0.07 of S.
+- Without them it is +0.001.
+- In the other fields the residual after (ii) peaks at different radii (30", 45", 60" or 80"). So it is not a fixed
+  feature of the PSF model or the aperture edge.
 
-**What would decide it** (not run, as instructed):
-- **(1)** Compare ELLBETA's EEF in 20-100" with the CCF's other PSF model, or with the calibrated pn EEF. That needs
-  no data, and gives d directly: if the model is short by about 3-8% beyond 45", it is wings.
-- **(2)** Profile the 3 brightest isolated sources (0791010101, NGC 1313 J031819.9) out to 3' with B from the k-study
-  annuli. That separates wing from background by radius, with no aperture.
-- **(3)** Check whether the 45-60" bump sits at a fixed radius in every field, which would point to the PSF model or
-  the footprint normalisation at the aperture edge.
+## What this means for D109
 
-Each is about 5-15 min on the login node.
+- **Wings:** ruled out at the level that matters. The CCF models agree; the cleanest bright point source (X-2) matches
+  ELLBETA beyond 60" to 0.002 ± 0.003 of its light.
+- **The wing test's S-term** was most likely confounded: the brightest fields are J031819.9's, which sit on NGC 1313's
+  centre.
+- **The excess is background,** but not always flat. Near a galaxy centre (the J031819.9 fields; probably also M31's
+  bulge, NGC 4258, M82 and M51), the diffuse light is concentrated. A flat B fitted at r ≥ 30" (R2), or over the whole
+  aperture (ii), then underestimates it at the core, so S stays somewhat high there.
+- **Even so:** the core check on J031819.9 agreed with (ii) (0.96-1.003). The core check also assumes a flat B inside
+  20", so it cannot see this.
+- **So the rule should:**
+  - take R2 as written where the field is flat;
+  - flag (REVIEW) fields where the ring check shows a central excess under the flat B. For example: inner residual
+    > +5σ after R2 (above the PSF model's ±5σ floor), or an excess beyond 100" at more than 2× the model.
 
-## 2. Correction to seq 38 (the rule study)
+## The (iii) job
 
-**The bug:** crowded_rules.py rebuilt the fixed background term as src/p − src − nbr. Where p ≈ 1 that cancels and
-loses precision. It now evaluates the term from the model, and checks that it reproduces today's p. (ii) on every
-target now matches seq 37's fit exactly.
-
-**Joint fits:** almost unchanged.
-- M31 and NGC 4258 15fe27ee: identical.
-- X8 0110900201: (ii) now gives B ×1.31 and S 400 (it was ×1.13 and 442). Its outer residual is +1.5σ (it was +7.8).
-  So (ii) and R2 now agree there (R2: ×1.32, S 396).
-- NGC 4258 01cb81cc: (ii) gives B ×1.69 (it was 1.58), with outer residual −14σ against R2's −8σ.
-
-**New, R2 off the joint fits** (10 isolated targets and the 6 other golden inputs):
-- The clear zone covers 68-91% of the footprint, and R2's B is within 0.1 of (ii)'s everywhere.
-- So the core check on these targets is the same as (ii)'s: 0.88-1.003 and 0.98-1.06.
-
-## 3. The (iii) job: a driver bug, the data are intact
-
-- **The bug:** restage_iii.py looks up today's core value in the 26-target seq 37 table. That table predates that column; only the
-  golden table has it. So every row ends in `ERROR KeyError` *after* its new values are recorded (S, B, core S and
-  (ii)'s fit).
-- **Fix after the job:** fill today's values with the same formula on today's sections, about 6 min on the login node.
-- I am not editing the script while the job runs.
+12497475 is running, 53 min in, with 14 of 26 targets done in the ±10% pass.
 
 ## Rule 12
 
 **SETTLED:**
-- The wing test was run on 33 fields: **unclear, probably a mix.**
-- The seq 38 study bug is fixed and rerun; the conclusions hold, X8 now agrees.
-- R2 equals (ii) on isolated targets.
-- **Commits:** d103 is b405eba → a082f67 (study scripts only).
+- Wings are ruled out; the excess is background.
+- That background is centrally concentrated near galaxy centres.
+- **Commits:** d103 is a082f67 → 925e2b1.
 
 **NEEDS YOU (Alistair):**
-- **(d) / D109:** the wing test does not settle background against wings.
-  - Run the three decisive checks (about 30 CPU-min together, login)?
-  - Or adopt R2 regardless, accepting a wing part? A wing error would bias S for bright sources by about the missing wing
-    share: 0 to about 8% of S, unmeasured.
-- **Still yours:** (c) after the S rule, (e) NGC 253, (f) the corner fix.
+- **Item 3 (D109 adoption prep):** go ahead with R2 plus a REVIEW flag for central excess (code behind the flag, the
+  recorded golden prediction, and the prices)?
+  - That is about 30-40 CPU-min of login work. The golden prediction needs R2's numbers on the golden inputs, which I
+    have; the orbit golden needs the same.
+  - Or do you want a non-flat (galaxy-profile) background term considered first?
+- **Still yours:** (c), (e), (f).
 
-**NEXT:** waiting. The (iii) job's end will be reported when it comes.
+**NEXT:** waiting. The job's end will be reported.
