@@ -620,6 +620,12 @@ The next overseer wake acts on them.
   30 ks rows of the detectability map are then rerun.
 - **D112** (3 Dec 10:45, overseer, POLICY 3): the merge session takes the docs-only and study-only entries now,
   in queue order: flow42 (fdfd553), methods42 (c4693f3), then detmap46 (4a80178, manifest none). No golden.
+- **D113** (3 Dec 10:47, Alistair asked; overseer, POLICY 1): hold D103's validation and gallery until D109's
+  background rule is settled. The gallery shows p and the radial profile, which the S fix changes. The validation
+  is pre-registered for one run and should test the pipeline that will run, so it runs once, with the final
+  background rule (the free-B terms are in d63_validation behind the flag). One gallery then covers D103, the S
+  fix and galv2c's panel fixes. Alistair's hand merge of params.conf also waits, so he reviews it once. Only
+  (iii)'s test job runs now, since it feeds the choice.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

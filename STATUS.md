@@ -14,13 +14,11 @@ Updated: 3 Dec 2026 10:50, by the overseer
 - **#42 (seq 18):** D105 and D106 done on methods42 (e8843f4). CLAUDE.md's one-bullet diff waits for your yes.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15** (window 15), all three from wt_d103 at b405eba (identical output by default, D108). Recommended yes:
-  - D103's validation, pre-registered: `sbatch slurm/submit_d103val.sh`, 1.2-3.3 core-h (cap 6).
-  - D103's gallery for the 37 affected targets: `sbatch slurm/submit_d103gal.sh`, 1.1-1.6 core-h (cap 3).
-  - (iii), circles matched to +-10% with a +-20% control (D110): `sbatch slurm/submit_d104iii.sh`, 1.2-3.1 core-h (cap 5).
+- **#15** (window 15): (iii), circles matched to +-10% with a +-20% control (D110): `sbatch slurm/submit_d104iii.sh`
+  from wt_d103 at b405eba, 1.2-3.1 core-h (cap 5). Recommended yes. D103's validation and gallery are held until
+  the S rule is settled (D113); they run once afterwards, with one gallery for D103, the S fix and galv2c.
 - #44's preview for your talk: /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_detmap46/stats/detmap46/preview_130ks_2dec.png
   and preview_130ks_2dec_lam50.png. Final figures 181 and 182 (all six spans) are in its validation store.
-- Later, not yet: #15's galv2c redraw, held until D103 and the S fix are in, so it is drawn once.
 
 ## Needs Alistair
 - **D103 is built** (#15 seq 36, d103 8999b72). The rule: a point-like neighbour (>= 0.1x) within 60", and a
@@ -54,7 +52,7 @@ Updated: 3 Dec 2026 10:50, by the overseer
 | merge | merge session | root tree | high | told | instruction 19: flow42, methods42, detmap46 (D112); root tree parked (signal_summary.csv) | 3 Dec 10:50 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d103 | medium | told | instruction 39: D109 wing test, then (ii)+R2 prepared if background; 3 jobs at Alistair's terminal | 3 Dec 10:50 |
+| 15 | survey intake | wt_d103 | medium | told | instruction 40: D109 wing test, then (ii)+R2 prepared if background; (iii) job at Alistair's terminal; D103 jobs held (D113) | 3 Dec 10:55 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
@@ -124,8 +122,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `15.8`: done (checks reported).
   - `15.9`: done (D87, D89 done; d63 ab43a17; d63gal4 at Alistair's terminal).
   - `15.10`: done (d63gal4 failed on packed tars).
-  - `15.20`: instruction 39 (D109 wing test; if background, D109's adoption prepared and the golden prediction
-    recorded, nothing run; jobs d103val, d103gal, d104iii at Alistair's terminal). Its report: for overseer.
+  - `15.20`: instruction 40, replacing 39 (D113: only (iii) runs now; D109 wing test; if background, D109's adoption prepared and the golden prediction
+    recorded, nothing run; d103val and d103gal held). Its report: for overseer.
     Job reports while they run: hold.
   - `15.19`: done (seq 38). Was: instruction 38 (D108: jobs at e274278; (i) k measured; (iii) priced; crowded rules for (ii);
     free-B terms in jitter_null and d63_validation). Its report: for overseer, who takes (d) to Alistair.
