@@ -18,6 +18,8 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 3 Dec 14:30: agrees with the overseer on the template refresh (D127), the orbit null re-measure (D128), the orbit arm
+  below 16 ks (D129) and signal_summary.csv (D130). He has opened #53's window.
 - 3 Dec 14:19: wants the better peak finding (refine) in v1 (D124); asked the overseer to answer #27 (D126).
 - 3 Dec 13:57: accepts d109's golden run, with 0693760401's rule (b) miss as a recorded deviation (D121); yes to
   #37's restructure of the full-run job (D122); confirms flow42's two CLAUDE.md lines (D123). Doesn't know where
@@ -692,6 +694,20 @@ The next overseer wake acts on them.
   O19(i): the candidate null runs the candidate's own arm, with enough copies to detect a factor-2 miscalibration
   at that arm-octave's threshold (#27 sizes N and prices it). O20 and O21 are answered once their exact text is in.
   O22 waits for #24's design.
+- **D127** (3 Dec 14:30, Alistair): refresh the template from the flag-on stage A, so g(E) matches the weights v1 uses.
+  The S fix alone moves theta1 by ~1.5 sigma against the flag-off control. The recorded rule (theta0 or tau0 > 0.5
+  sigma) would keep it, so this is a recorded deviation. The new template is written to a new file, never over
+  stats/template.npz, and becomes a changed input of the trial merge, with a pre-registered golden prediction.
+- **D128** (3 Dec 14:30, Alistair): re-measure the orbit nulls for M1 (16 ks), LE2 (17 ks) and M2 (32 ks), stage 1 and
+  stage 2 (0.85-1.7 Hz), on lattice47's code, with a cap of 2,500 billed core-h. No threshold at M <= 2 then comes
+  from the old lattice. Outputs go to stats/lattice47/orbit_nulls/ only, through an output-folder override whose
+  default is unchanged.
+- **D129** (3 Dec 14:30, Alistair): the orbit arm refuses spans below 16 ks rather than applying M1's 16 ks
+  thresholds silently. It is part of #38's D35 stage (spans below 17 ks are UNUSABLE in v1 anyway).
+- **D130** (3 Dec 14:30, Alistair): the root tree's two uncommitted signal_summary.csv rows (#15's d88prep, job
+  12485070) reach main through the queue on a small branch, once #15 confirms the 0401360301 duplicate. params.conf's
+  absolute `summary` path is fixed in Alistair's params.conf hand merge, so worktree runs stop writing to the root
+  tree's copy.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
