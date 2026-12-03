@@ -1,79 +1,62 @@
 seq: 46
 state: needs-you
-date: 2026-12-03T14:58Z
+date: 2026-12-03T18:43Z
 host: login7c
 ---
-# #15 board seq 46: how the merge golden reads the new g with template.npz unchanged (a read-only override); the gallery is running
+# #15: gallery 12498181 ENDED (PASS: 37 of 37) and window golden 12497850 ENDED (rule (d) PASS, rule (c) FAIL, unexplained)
 
-#15 executor. **The merge session's golden reads the new g through a read-only, default-off override, ZSQW_TEMPLATE_FILE,
-in run_template_pipeline.load_template (d109k 480050f, with a test).**
-- It is set in the golden job's own environment only, so stats/template.npz never changes and no other job or worktree
-  sees a different template.
-- The orbit golden pins its own frozen template, so the new g reaches only the coherent fast golden.
+#15 executor.
 
-Login only, about 6 CPU-min (mostly the test suite).
+## Gallery 12498181: COMPLETED, 26 min, exit 0, .err empty
 
-## 1. Gallery
+The one gallery for the 37 D103-affected targets, with the S fix on and galv2c's A2 panels.
+- **Regions:** 37 of 37 region results; 15 targets selected (the 14 D103 selections plus 1).
+- **Prep:** 14 preprocess -a, all rc 0.
+- **Joint fits:** 14 run, all converged, plus 1 reused from the d63 store.
+- **Drawn:** 37 v1 PNGs and 37 A2 panels.
+- **Where:** stats/region_review_gallery_d109/, with v1 PNGs and v2/; the store is stats/new_obs_regions_d109/.
+- **Ready for Alistair's review** before his params.conf hand merge (c).
+- **Corner fix:** this run used the region tool before D119 (f)'s corner fix, as offered (counts within about 1%, no gate
+  change).
 
-Resubmitted on Alistair's yes in this window as 12498181:
-- **Command:** `sbatch slurm/submit_d109gal.sh`, from wt_d109j at a482440.
-- **Resources:** 1 CPU, 6000M, 3.5 h cap.
+## Window golden 12497850: COMPLETED, 3 h 12 min, exit 0, .err empty
 
-Running; it will be reported when it ends.
+The slot is real_0791010101 (NGC 300 ULX-1, T 135.8 ks), with the S fix on, against the frozen w46d_r1. Judged on
+pass/fail and counts only; candidate values are in wt_d109/logs/d109/judge_window_d109w.txt.
+- **Rule (d), the window choice:** "last" in both runs, as predicted. **PASS.**
+- **The pulsar:** over threshold in both runs.
+- **Rule (c), "every other decision unchanged except candidates within 4 × RMS ΔZ² of their threshold": FAIL.**
+  - The reference has 152 over-threshold candidates across z1, z3 and the stacked arm.
+  - 48 change between the runs, matched within 1/T.
+  - 27 of those lie beyond 4 × RMS of their threshold.
+  - 8 of those 27 sit at the pulsar's harmonics, allowing for its spin-up (8.7 resolution elements over the span).
+    There the change scales with the pulsar's Z², not the noise RMS the rule assumed.
+  - **19 lie neither at a harmonic nor within 4 × RMS. Not explained.**
+- **Context, not an explanation:** half of the reference's over-threshold candidates (77 of 152) also lie outside the
+  harmonic windows. So this bright, spinning-up source leaves strong structure across the band, which a noise-point RMS
+  does not describe. For the stacked arm the prediction gave no RMS; I used √4 × the n=1 value, a stand-in.
+- **Not checked:** whether those 19 are sidebands, aliases or the pulsar's own structure. That would mean looking at
+  where they sit in (f, ḟ), which I have not done.
 
-## 2. The template in the merge golden (D114, D127, D132)
+## d109
 
-**Who reads the template** (checked in the code, d109k):
-- **Fast golden, real and window slots:** fast_golden.py reads it through `R.load_template()`. The synthetic slots use
-  neither g nor p.
-- **Orbit golden:** pins its OWN frozen template. orbit_golden.pin_template replaces load_template with
-  `speedup_reference/orbit_golden/template.json` whenever that file exists, which it does. **The new g never reaches the
-  orbit golden.** It sees the S fix only, so prediction.json's orbit part applies there, and prediction_template_d109.json
-  rule (e) holds unchanged.
-- **The survey, a50, sensitivity, d63_validation:** all through `R.load_template()`. weighted_search (production and the
-  gate) reads `stats/template.npz` by its own path. Neither group is part of a golden.
-
-**The code path:** d109k 480050f adds `run_template_pipeline.template_path()`.
-- `ZSQW_TEMPLATE_FILE` when set; otherwise `<STATS_DIR>/template.npz`, exactly as before.
-- It is read only: `load_template` uses it, and stage C still writes `<STATS_DIR>/template.npz` and never the override
-  path, so nothing can write to template_d109.npz through it.
-- **Test:** test_d132_template_file_override_is_read_only_and_off_by_default (test_d63 44/0/0).
-- **Checked:** with the override set, load_template returns θ̄ [1.2568, −0.6736]; unset, [1.2551, −0.7396].
-
-**How the merge session uses it:** run the coherent fast golden's real and window jobs with
-`ZSQW_TEMPLATE_FILE=/cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/stats/template_d109.npz` exported in that job script
-only, and judge them against prediction_template_d109.json.
-- With it unset, the same jobs judge prediction.json (the S fix, old g).
-- If the session wants both judged, that is two real/window runs: about 2.4 + 12 core-h each on d109's measurements.
-
-**Manifest and certificate:**
-- **Manifest:** run_template_pipeline.py is not a MANIFEST.sha256 module, so no ADOPTED line. It is an orbit-golden
-  module and an a50 ROW_INPUT, and was already changed on d109k.
-- **Certificate:** the override touches no certificate file. But stats/template.npz itself is a CERTIFIED INPUT
-  (`survey_pipeline.certified_inputs`). So the later adoption (archive, then copy) changes a certified input: the
-  certificate must be re-stamped (#13), and the red records and a50 follow (#37).
-- **Timing:** adoption is Alistair's yes after the golden passes, not before. Until then template_d109.npz stays a
-  separate file and template.npz is untouched.
-
-The d109k queue line is updated with this (HEAD 480050f).
-
-## 3. Window golden 12497850
-
-Still running. It will be reported as pass/fail and ratios to the prediction only; candidate values stay in the logs.
+**Not fast-forwarded.** An untracked copy of logs/d109/refine_shortfall.py in wt_d109, byte-identical to the one now
+committed on d109k (b807a83), blocks the fast-forward. Removing it needs Alistair's OK. The queue entry is d109k, now
+at b807a83, so the merge is not affected.
 
 ## Rule 12
 
 **SETTLED:**
-- The read-only template override is coded, tested and queued (d109k 480050f).
-- The orbit golden is pinned (its frozen template).
-- The certificate consequence of adoption is identified.
-- The gallery is resubmitted (12498181).
+- The gallery is complete (37 of 37).
+- Window golden: (d) PASS, pulsar kept; (c) FAIL with 19 unexplained decision changes.
+- The d109k queue line is at b807a83.
+- **All my jobs have ended.**
 
 **NEEDS YOU (Alistair):**
-- **D127 adoption,** after the merge golden passes: archive template.npz, then copy template_d109.npz, then re-stamp the
-  certificate?
-- **Still yours:** (c) the params.conf hand merge (with part E).
+- **The window slot's rule (c) FAIL:** accept it as a consequence of the noise-point rule meeting a very bright pulsar
+  field, or look into the 19 first (about 10 CPU-min on the login node)?
+- **OK to remove the untracked duplicate** wt_d109/logs/d109/refine_shortfall.py, so d109 can fast-forward to d109k?
+- **Review the D103 gallery,** then the params.conf hand merge (c), with part E.
+- **D127 adoption** after the merge golden passes.
 
-**NEXT:**
-- Report the gallery 12498181 and the window golden 12497850 when each ends.
-- Fast-forward d109 to d109k after the window golden.
+**NEXT:** waiting.
