@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 3 Dec 2026 10:50, by the overseer
+Updated: 3 Dec 2026 11:50, by the dispatcher
 
 ## Overnight (2 Dec 19:00 to 3 Dec 10:00)
 - **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
@@ -14,9 +14,8 @@ Updated: 3 Dec 2026 10:50, by the overseer
 - **#42 (seq 18):** D105 and D106 done on methods42 (e8843f4). CLAUDE.md's one-bullet diff waits for your yes.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15** (window 15): (iii), circles matched to +-10% with a +-20% control (D110): `sbatch slurm/submit_d104iii.sh`
-  from wt_d103 at b405eba, 1.2-3.1 core-h (cap 5). Recommended yes. D103's validation and gallery are held until
-  the S rule is settled (D113); they run once afterwards, with one gallery for D103, the S fix and galv2c.
+- #15's (iii) job is running (12497475, #15 seq 40), so that ask is done. D103's validation and gallery are held
+  until the S rule is settled (D113).
 - #44's preview for your talk: /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_detmap46/stats/detmap46/preview_130ks_2dec.png
   and preview_130ks_2dec_lam50.png. Final figures 181 and 182 (all six spans) are in its validation store.
 
@@ -40,6 +39,20 @@ Updated: 3 Dec 2026 10:50, by the overseer
 - Answered 18:37: D105 (follow-up report-only), D106 (timing_radius docs), D107 (review-file warning).
 
 ## For overseer
+- #15 seq 40 (15.20, for overseer): D109's checks say BACKGROUND, not wings (CCF PSFs agree beyond 45"; X-2 matches
+  ELLBETA beyond 60"; the 45-60" bump is all J031819.9's fields, ~40" from NGC 1313's nucleus). But near galaxy
+  centres the background is centrally concentrated, so a flat B leaves S high there. NEEDS YOU (Alistair): item 3 as
+  R2 + a REVIEW flag for central excess (~30-40 CPU-min), or a galaxy-profile background term first? Side finding:
+  X-2's core is more peaked than ELLBETA (20" EEF 3-4% low). (iii) job 12497475 running, 14 of 26 targets done.
+- #44 seq 27 (44.14, for overseer): lattice47 (d02d65c) fixes the collapse (loop never converged for elongated
+  metrics); collapsed 88 -> 0 at 20 ks, 15 -> 0 at 30 ks, all else bit-identical; queued with orbit golden prediction
+  (15.237 (6)). OPEN for Alistair: re-measure the orbit arm's 17-32 ks thresholds (measured with the collapse)?
+  #46 20/30 ks reruns ~6.5-7 core-h, commands after the fix is on main.
+- merge seq 19 (merge.4 sent to #42, held): flow42, methods42, detmap46 on main 864930c, suite 905/0/5, no MANIFEST/
+  ADOPTED/ROW_INPUTS touched. To check: flow42's commit cf8bf7a changes two CLAUDE.md lines citing "user 2 Dec
+  2026", which the merge session took as Alistair's approval without checking (CLAUDE.md is his only). detmap46 had
+  a summary.txt conflict not in its queue note (kept (6), (merge 2), (7); nothing removed). lattice47 queued, needs
+  its golden; d103 not queued.
 - 38.4: its condition (D63's weights on main) is met, but the weights may change again (D103's staging,
   the S fix) and #38 is out of the window group. Hold until the weights are final; then ask Alistair to reopen #38.
 - Everything else up to 3 Dec 10:50 has been dealt with by the overseer: #15 seq 38 (instruction 39), #44 seq 26
@@ -49,17 +62,17 @@ Updated: 3 Dec 2026 10:50, by the overseer
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | told | instruction 19: flow42, methods42, detmap46 (D112); root tree parked (signal_summary.csv) | 3 Dec 10:50 |
+| merge | merge session | root tree | high | waiting | flow42, methods42, detmap46 on main 864930c (suite 905/0/5); lattice47 queued, needs golden; root tree parked (signal_summary.csv) | 3 Dec 11:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d103 | medium | told | instruction 40: D109 wing test, then (ii)+R2 prepared if background; (iii) job at Alistair's terminal; D103 jobs held (D113) | 3 Dec 10:55 |
+| 15 | survey intake | wt_d103 | medium | needs-you | D109 checks: background, centrally concentrated near galaxy centres; asks R2 + REVIEW flag or galaxy-profile term; (iii) 12497475 running | 3 Dec 11:39 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
-| 42 | methods paper (#43, #45) | root tree | medium | done | methods42 c4693f3 (D105, D106, CLAUDE.md) queued after flow42; waits for D103/S fix to replace PENDING | 3 Dec 10:10 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | told | map complete (all checks PASS, ~56.7 of 82); instruction 27: D111 lattice fix (lattice47) | 3 Dec 10:50 |
+| 42 | methods paper (#43, #45) | root tree | medium | waiting | flow42 and methods42 on main (told, instruction 19); waits for D103/S fix to replace PENDING | 3 Dec 10:10 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | lattice47 d02d65c fixed and queued (collapse 88/15 -> 0); asks re-measure 17-32 ks orbit thresholds; detmap46 on main | 3 Dec 11:10 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans

@@ -60,3 +60,23 @@ The dispatcher adds one block per item it handles. The overseer clears this file
 - Five jobs COMPLETED (17.4 core-h, ~56.4 of 82): 75 ks check PASS, fresh ends 180 draws PASS, refinement no gain worth its cost; 30 ks check needs Alistair's yes.
 - for overseer: 44.13 says each scored result for overseer; new terminal ask
 - read in full: yes
+
+### merge, report seq 19 (done), 11:50
+- flow42, methods42, detmap46 merged: main 864930c; suite 905/0/5; no MANIFEST/ADOPTED/ROW_INPUTS touched; lattice47 queued.
+- sent: plan merge.4 to #42 (instruction seq 19); held merge. For overseer: cf8bf7a's CLAUDE.md lines taken as Alistair's approval unchecked; unlisted summary.txt conflict resolved
+- read in full: yes
+
+### 42, report seq 18 (done), 11:50
+- CLAUDE.md edit done on Alistair's yes; methods42 c4693f3 complete (already dealt with by the overseer).
+- sent: plan merge.4 (instruction seq 19: flow42 and methods42 on main, wait)
+- read in full: no
+
+### 15, report seq 40 (needs-you), 11:50
+- D109 checks: excess is background, not PSF wings; centrally concentrated near galaxy centres, so flat B leaves S high there. Asks: R2 + REVIEW flag, or a galaxy-profile term first? (iii) job 12497475 running.
+- for overseer: 15.20 says its report goes to the overseer; NEEDS YOU for Alistair
+- read in full: yes
+
+### 44, report seq 27 (needs-you), 11:50
+- lattice47 d02d65c: collapse fixed (88/15 -> 0), tests pass, queued with orbit golden prediction. Open: re-measure 17-32 ks orbit thresholds? 20/30 ks reruns ~6.5-7 core-h after merge.
+- for overseer: 44.14 says for overseer
+- read in full: yes
