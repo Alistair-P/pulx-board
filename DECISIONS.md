@@ -18,6 +18,7 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 3 Dec 12:44: set up the eight extension items (D120); he will open the windows.
 - 3 Dec 12:38: R2's background also where no flat B fits, with REVIEW (D117); the flag becomes v1's default in
   code (D118); NGC 253 keeps its mask and the tool's corner density follows the QA fix (D119); yes to #15's
   three jobs (template check, D103 validation with the flag on, one gallery), given in its terminal.
@@ -654,6 +655,14 @@ The next overseer wake acts on them.
 - **D119** (3 Dec 12:38, Alistair): (e) NGC 253 0152020101 keeps its mask; D103's rule leaves extended neighbours
   masked. (f) The region tool's own corner density follows the QA fix (quiet bins x t_all/t_quiet). #15 found that
   no count-gate outcome changes.
+- **D120** (3 Dec 12:44, Alistair): the survey's extensions start as items, each beginning with a report-only plan
+  and price (spare compute: tens of thousands of core-h; v1 is ~3,700-11,000, central ~5,000, #37 seq 3). New:
+  #48 completeness maps per target; #49 the full-span stacked arm above 120 ks; #50 a coherent long-orbit study
+  (P_orb ~1-7 d at long spans); #51 cross-epoch scoping; #52 MOS and NuSTAR scoping. Existing, now started:
+  #23 real-data jitter nulls and #24 local whitening (C1, C2 for the policy); #27 the policy, with candidate
+  follow-up; #38 D35's spans below 17 ks. Runs on real data come after the v1.0 tag, on frozen code. Search-layer
+  additions (#38's D35 thresholds, #49, #50) come as separately registered stages after the tag unless Alistair
+  decides otherwise (rule 11). Every job and deletion still needs his yes in the session's terminal.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
