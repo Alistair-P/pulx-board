@@ -22,32 +22,43 @@ Updated: 2 Dec 2026 19:50, by the dispatcher
   in logs/d103/validation_set_d103.py. Not yet approved on the board (15.16: overseer takes the price to Alistair).
 - **#15** (window 15), new: `sbatch slurm/submit_d103gal.sh` from the same tree (D103 gallery; 1 CPU, 6000M, 3 h cap =
   3 core-h; expected 65-95 min, 1.1-1.6 core-h). Not yet approved on the board.
+- **#15** (window 15), both run from wt_d103 at 8999b72. Recommended yes to both:
+  - D103's validation, pre-registered (6 D103 fields + 3 controls): `sbatch slurm/submit_d103val.sh`,
+    1.2-3.3 core-h (cap 6). Output stats/d103_validation/ only.
+  - D103's gallery for the 37 affected targets: `sbatch slurm/submit_d103gal.sh`, 1.1-1.6 core-h (cap 3). New
+    store and gallery (…_d103); the d63 ones and REVIEW_VERDICTS.txt are untouched.
 - **#44** (window 44): the next study jobs, each with its exact command (see its seq 26 report).
 - #44's preview for your talk: /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_detmap46/stats/detmap46/preview_130ks_2dec.png
   and preview_130ks_2dec_lam50.png.
 - Later, not yet: #15's galv2c redraw (0.7-1.7 core-h) is held until D103 and (b) are in, so it is drawn once.
 
 ## Needs Alistair
-- **(b) S's background and vignetting** (D104: look into it). #15 is scoping 2-3 ways with predicted S and a95
-  changes (instruction 36 item 6). Then you decide whether it goes in v1. Overseer: yes, with D103, one golden.
+- **D103 is built** (#15 seq 36, d103 8999b72). The rule: a point-like neighbour (>= 0.1x) within 60", and a
+  joint-fit N_eff gain of at least 0.01. 14 targets are newly selected and 12 staged (two are tool FAILs). NGC 1313 J031818.4
+  (10 epochs): N_eff 0.87-0.92 -> 0.90-0.96. No golden rerun is needed: no certified module or golden input changes.
+  Your review file checks clean (29 entries: 25 yes, 4 no; 0 problems).
+  - (c) **params.conf update** for your hand merge: data/params_update_d103_20261202.conf on d103 (your verdicts,
+    X8 per D92, 0405090101 without its noisy circle, 125 new sections incl. 8 D63 and 12 D103 joint fits).
+  - (e) **NGC 253, 0152020101:** its neighbour (the nucleus) is extended (concentration 0.62 against 0.84-1.33
+    for point sources), so the rule keeps its mask. Overseer: keep the mask; a point-source fit would be wrong.
+  - (f) **The tool's own corner density** (feeds the count gate's estimate for undetected targets): should it
+    follow the QA corner fix? #15 is listing which targets would change (instruction 37). Overseer: decide on that list.
+- **(d) The S background fix** (D104). Three ways scoped on the 10 testable targets (classifier S / core S
+  today 0.56-1.80): (i) sky part by vignetted exposure: depends on the unmeasured soft-proton vignetting
+  (0.56/0.81/1.81 for NGC 6946 X-1 under flat/half/photon-like); (ii) fit S and a flat B together in the
+  aperture: fitted S / core 0.94-1.03 on all 10; (iii) tighter circle matching: fixes only new regions.
+  (i) and (ii) change p everywhere: a pre-registered golden prediction, the orbit golden, the template check,
+  red records and a50 again. Overseer: (ii), behind a flag first. #15 is measuring it on every product target
+  and drafting the golden prediction (instruction 37), so you can decide on v1 from numbers.
 - **The root tree's signal_summary.csv** has an uncommitted change that isn't the merge's. Do you know whose it
   is? Commit or drop it, then the merge session parks the root tree at main.
 - Answered 18:37: D105 (follow-up report-only), D106 (timing_radius docs), D107 (review-file warning).
 
 ## For overseer
-- ALERT (dispatcher 19:50): overseer heartbeat is 10 h old (09:47Z) and the last wake (15:50Z) failed (text refused, retry
-  denied). The overseer did update STATUS at 18:55, but its heartbeat wasn't beaten.
-- 15: seq 36 (15.16 report): D103 rule (point-like neighbour >=0.1x within 60" AND joint-fit N_eff gain >=0.01) coded on d103
-  8999b72, 14 newly selected, 12 staged; NGC 253 (0152020101) not selected (extended nucleus). Two new terminal asks
-  (validation ~1.2-3.3 core-h, gallery ~1.1-1.6 core-h). params.conf update data/params_update_d103_20261202.conf for
-  Alistair's hand merge. S fix: recommends (ii) behind a flag. NEEDS YOU (a)-(f) for Alistair. 15.17 triggered: add D107.
-- 42: seq 17 (42.6 report): flow42 fdfd553 queued (evidence_03 gap put into words; board docs/flow42 checked: no 21.7/33.7);
-  methods42 ee3bb03 written, D103 and (b) PENDING, one summary.txt conflict with flow42 noted. NEEDS YOU: timing_radius
-  (D106 seems to answer it) and #27's stacked follow-up (D105 seems to answer it). So 42.7 may be triggered, but 42.6
-  says "for overseer"; not sent.
-- merge: seq 18 says D63's weights are on main, which is 38.4's condition ("then for overseer"). Not sent; check whether
-  37.3's rebuild covers it.
-- Everything up to 2 Dec 18:45 has been dealt with by the overseer.
+- 38.4: its condition (D63's weights on main) is met, but the weights may change again (D103's staging,
+  the S fix) and #38 is out of the window group. Hold until the weights are final; then ask Alistair to reopen #38.
+- Everything else up to 3 Dec 00:15 has been dealt with by the overseer: #15 seq 36 (instruction 37: D107, (ii)
+  behind a flag, (f) list), #42 seq 17 (instruction 18: D105, D106).
 
 ## Items
 
@@ -123,7 +134,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `15.8`: done (checks reported).
   - `15.9`: done (D87, D89 done; d63 ab43a17; d63gal4 at Alistair's terminal).
   - `15.10`: done (d63gal4 failed on packed tars).
-  - `15.17`: trigger: 15.16's report. For overseer, who adds D107 (warn when a yes overrides a FAIL, or a no a
+  - `15.18`: instruction 37 (D107; (ii) behind an off-by-default flag, measured on all product targets, with a
+    drafted golden prediction; the (f) list). Its report: for overseer, who takes (d) and (f) to Alistair.
+  - `15.17`: done (D107 sent in instruction 37). Was: trigger: 15.16's report. For overseer, who adds D107 (warn when a yes overrides a FAIL, or a no a
     PASS) to #15's next instruction, on d103.
   - `15.16`: instruction 36 (D103 rule and code on d103; per-target N_eff check; pre-registered validation;
     golden question; REVIEW_VERDICTS check and one params.conf update prepared; scope (b); corner fix (c);
@@ -219,7 +232,10 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `41.1`: hold idle reports while quota41b is queued.
   - `41.2`: done (D21, 18:05). #41 is settled once its addendum 26cca25 merges; hold its reports.
 - **42**:
-  - `42.7`: trigger: 42.6's report with no new NEEDS YOU. Send D106: "Fix CLAUDE.md's params.conf paragraph and
+  - `42.8`: instruction 18 (D106 docs: methods paragraph, tuning_reference.md:69, CLAUDE.md on Alistair's yes;
+    D105 in the methods text). Its report: if only the CLAUDE.md yes is open, list it under Waiting at your
+    terminals and hold. Otherwise for overseer.
+  - `42.7`: done (sent as instruction 18). Was: trigger: 42.6's report with no new NEEDS YOU. Send D106: "Fix CLAUDE.md's params.conf paragraph and
     docs/tuning_reference.md:69 to say timing_radius is empty (never set), citing §7.11 for the 400 px
     measurement. The CLAUDE.md edit needs Alistair's yes in this terminal (rule 15c). Docs only, then go on
     with 42.1's list."
