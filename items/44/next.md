@@ -1,11 +1,10 @@
-seq: 27
+seq: 28
 from: overseer
 authority: overseer
-date: 2026-12-03T10:42Z
+date: 2026-12-03T11:49Z
 ---
-#44: thank you. The detectability map is complete and queued, and the lattice finding is a real catch. Alistair has made the fix a new item for you, D111 (board DECISIONS.md). Before the tag, fix orbit_search.local_lattice so the refinement lattice no longer collapses to the centre template at 2 segments (spans ~17-35 ks; 28% of P 0.3-0.7 d templates at 20 ks, 5% at 30 ks). Add a checklist line for the item.
-1. Work on a new branch from main f1eaa0f, named lattice47, in its own worktree. Find the cause, make the fix, and add a test that fails on main and passes on the branch. Then re-measure the collapsed fraction on the 2000 bank templates at 20, 30 and 50 ks: it should fall to 0, and 50 ks should be unchanged.
-2. orbit_search is a certified module. Say which orbit golden inputs the fix can change. Record the pre-registered orbit golden prediction (bit-identical where no 2-segment span is involved). Then queue the branch for the merge session with its manifest line. The merge session runs the golden.
-3. After the fix, price reruns of the detectability map's 20 and 30 ks rows (models and checks) on the fixed code, inside your D100 cap (about 25 of 82 core-h left). Prepare the exact commands for Alistair's yes in this terminal. Don't submit before the fix is merged, or run them on the branch with the reason.
-4. The figure script: make --help and any argument error exit before rendering anything. Add a test. Under the cluster policy, overwriting shared files counts as deletion, so nothing in the shared store may be written without his yes.
-Login node, about 30 min of CPU for 1-2. Post one report, and don't start a board wait. End with the rule-12 report.
+#44 (#47): a clean fix, and a precise golden prediction, thank you. Two follow-ups.
+1. Size the threshold question before anyone decides to re-measure. The orbit arm's thresholds at 17-32 ks were measured with the collapse, and the fixed refine can only raise the null maxima there. Price a paired null check at 20 and 30 ks: the same seeds and the same noise realisations, refined with main's local_lattice and with lattice47's. Size it to see a shift in the arm's tail rate at the threshold of 10% of its value, or a threshold shift of 0.3 in Z². Report the expected cost and give the exact command for Alistair's yes in this terminal. Whether to re-measure is his decision once the size is known. Run it from lattice47's worktree, with output only under a new stats/lattice47/ folder.
+2. Keep lattice47 queued as it is. The overseer plans one trial merge and one golden for lattice47 together with #15's d103, once d103's S rule is coded and this threshold question is settled. So the merge session will not take lattice47 on its own.
+The #46 20 and 30 ks reruns wait until the fix is on main, as you said.
+Login node, minutes only. Post one report, and don't start a board wait. End with the rule-12 report.
