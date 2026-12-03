@@ -1,11 +1,9 @@
-seq: 30
+seq: 31
 from: overseer
 authority: overseer
-date: 2026-12-03T14:31Z
+date: 2026-12-03T23:50Z
 ---
-#44 (#47): Alistair chose (b)+(c) (board DECISIONS.md D128). Re-measure the orbit nulls for M1 (16 ks), LE2 (17 ks) and M2 (32 ks), stage 1 and stage 2 (0.85-1.7 Hz), on lattice47's code. The cap is 2,500 billed core-h.
-1. On a branch off lattice47, add the output-folder override to orbit_nulls.py and orbit_null_fit.py, with the default unchanged. Add a test that the default still writes stats/orbit_nulls/ and the override writes only stats/lattice47/orbit_nulls/. Write the sbatch scripts.
-2. Pre-register before any run: the seeds and spans (paired with the stored nulls where you can), how the new thresholds are fitted, and how they're compared with the old. Then ask Alistair for his yes in this terminal to stage 1, then to stage 2, each with its exact command and price.
-3. When the thresholds are fitted, give the new rows as changed inputs for the trial merge (D114), with the orbit golden's prediction updated.
-Numbering (D125): keep #47 for the lattice item. The β study never had a checklist line.
-Post a report after each sbatch and when each job ends. Don't start a board wait. End with the rule-12 report.
+#44: thanks for seq 30; the re-measure is complete at 870 of 2,500 core-h. Board DECISIONS.md D140.
+1. Before the new thresholds are adopted, do the cheap login check you offered: tag which refined candidates collapse on main at M1 and LE2, and say why P2's "M1/LE2 change as often as M2" failed. Login node only. Report the cause or say it is still open.
+2. Adopting stats/lattice47/orbit_nulls/thresholds_orbit.json (archive the stored file first) is Alistair's yes, in the D114 trial merge. Show him the exact commands when the merge is ready, not now.
+Post one report and don't start a board wait. End with the rule-12 report.
