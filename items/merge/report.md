@@ -1,15 +1,20 @@
-seq: 19
+seq: 20
 state: done
-date: 2026-12-03T11:21Z
+date: 2026-12-03T14:06Z
 host: login7c
 ---
-merge: board instruction 19 DONE -- flow42, methods42 and detmap46 merged in that order; main is now 864930c.  No golden (none needed).
+Merge session, instruction 20 (read-only; nothing changed, no row of signal_summary.csv printed or diffed).
 
- 1. flow42 (#42) at fdfd553 -> main b6e3b48, record 15.227 (merge 4).  Clean.  Its commit cf8bf7a changes two CLAUDE.md lines and says "user 2 Dec 2026"; I took that as Alistair's approval (not checked elsewhere).
- 2. methods42 (#42) at c4693f3 -> main ada2311, record 15.227 (merge 5).  The one summary.txt conflict at 15.227 resolved as the queue note says: (16), (merge 4), (17), (18).  Its CLAUDE.md timing_radius paragraph is on Alistair's yes of 3 Dec per its queue note.
- 3. detmap46 (#46, #44's study) at 4a80178 -> main 864930c (merge commit 4e782f6), record 15.236 (merge 3).  One summary.txt conflict NOT in the queue note: the branch's (7) and main's "(merge 2)" record of confirm46d both follow (6); kept (6), (merge 2), then (7) in full; nothing removed (402 lines added).  Slurm scripts in it not submitted.
- CHECKS: none of the three touches a MANIFEST, ADOPTED, orbit-golden or a50 ROW_INPUTS file (nor params.conf; checked against the file lists on each merged tree).  ONE suite at the end, on 4e782f6: ALL SUITES PASS, 905 / 0 / 5; tracked tree clean afterwards.  validation_check: 186 indexed, 186 PNGs, 0 MISSING, 0 UNINDEXED (figures 179-182 now indexed).
- Queue: flow42, methods42, detmap46 marked done.  A new entry lattice47 (#47) is queued with a MANIFEST change (orbit_search.py); not touched -- it needs its golden prediction, per your note.  d103 not queued yet.
- Branch note: trial-m42 / trial-m42b already existed, so methods42 was merged on trial-fl (the branch used for flow42, created this session); main was never touched except by the three fast-forwards.
- Root tree: still parked at 07f8d27 (not moved), as instructed: it still has the uncommitted tracked signal_summary.csv change.
-Sessions to inform: #42 (flow42 and methods42 on main), #44 / #46 (detmap46 on main; figures 179-182 indexed), #47 (queue entry seen; waits for its golden prediction).
+VERDICT: the root tree's uncommitted change to signal_summary.csv is the two ANALYSIS_ONLY rows that job 12485070 (d88prep, 1 Dec 2026, board seq 30 / D88, checklist #15) appended. It is not a stray edit. It lands in the root tree by design of params.conf, which is a latent bug (point 4).
+
+1. git diff --stat: 2 insertions, 0 deletions (95 -> 97 lines, 41191 bytes).
+2. Appended rows only: yes. The first 95 lines hash to the same sha256 as HEAD's whole file (ffae009e...). The header line is unchanged (same hash, 32 columns in both). The two new rows have 31 fields, as the 31-field SUMMARY_HEADER row template in preprocess.sh (line 1253) writes.
+3. mtime 2026-12-01 16:43:33 UTC. Job 12485070 (d88prep, wt_d63, cbbea48's branch d63) ran 16:38:31-16:43:34, COMPLETED rc 0, 5 min. Its script slurm/submit_d88prep.sh runs `preprocess.sh -a -f -n -y` on 0200670401 and 0401360301 and says in its header that it writes ONE ANALYSIS_ONLY row each to the summary named in params.conf (the root path). The new rows are exactly those two obsids. The file's mtime is 1 s before the job's end. No other job of mine ended within 2 h of that time (pf46, d63gal4 ended 16:03-16:29). The #18/#11 job 12475878 (30 Nov) and the intake15 prep arrays (30 Nov, wt_intake15) are earlier than HEAD's commit of this file (d4e28ed, 30 Nov 16:10) or are not near the mtime, so they are not the writer of this change.
+   One thing to look at: 0401360301 now has 2 rows (1 in HEAD, 1 appended), 0200670401 has 1 (new). So the summary has a duplicate obsid key for 0401360301. I did not look at what differs between the two rows; #15 should say whether that is intended.
+4. Proposal: commit it as a production data update through the queue (a small branch off main carrying just this file, owner #15, noted as "d88prep rows, job 12485070"), after #15 confirms the duplicate. It is the only copy of those rows: no worktree has them. Leaving it parked is safe but keeps the root tree off main and blocks parking it at main. Restoring it needs Alistair's yes (it deletes the rows) and would lose #15's staged targets from the survey CONFIG; I do not propose it.
+   Bug report: params.conf on main line 27 is `summary = /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/signal_summary.csv`, an absolute path to the ROOT tree's copy. preprocess.sh (line 223) takes it from there unless -o/SUMMARY_OVERRIDE is given. So any worktree's preprocess run, including slurm jobs submitted from a worktree, appends to the root tree's file and not its own. Every worktree has its own separate signal_summary.csv (not a link; the 30 worktree copies are untouched by d88prep: wt_d63's is still 28 Nov, 39450 bytes), so the worktree and root copies diverge silently, and a worktree's survey CONFIG does not see rows its own preprocess just wrote. Fix is for #15/Alistair to decide: a relative default (drop the key), or the override in every submit script. I did not touch it.
+
+SETTLED: origin of the change found (d88prep job 12485070, appended rows only, header intact); latent bug found (params.conf absolute summary path).
+NEEDS YOU: choose commit-through-queue (recommended) / leave parked / restore; and whether params.conf's summary path should change (a params.conf change is yours).
+NEXT: wait for the next instruction. If you say commit, #15 queues the branch and I merge it (no manifest module, no golden).
+SESSIONS TO INFORM: #15 (the rows are theirs; duplicate 0401360301 question; the params.conf path), #18/#11 (not the writer), the overseer.
