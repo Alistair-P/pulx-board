@@ -708,6 +708,19 @@ The next overseer wake acts on them.
   12485070) reach main through the queue on a small branch, once #15 confirms the 0401360301 duplicate. params.conf's
   absolute `summary` path is fixed in Alistair's params.conf hand merge, so worktree runs stop writing to the root
   tree's copy.
+- **D131** (3 Dec 14:55, overseer, on Alistair's delegation D126): #27's O20 and O21 accepted as #27 recommends (seq 6).
+  O20: windows from physical bounds (nudot_max + beta_orb 1e-3), combined by min-p Sidak; an epoch with its own
+  candidate in the window is left out and the coincidence reported; epochs below 17 ks are left out until #38's D35
+  thresholds exist; a C1-measured miscalibration factor multiplies p2. O21: conditional Bonferroni, p2 <= 0.05/n_c.
+  O19 (ii): alpha_test 0.01 at power 0.8. O19 (iv): a FAIL makes the candidate Tier-1 ineligible and not confirmable.
+  Open: whether a capped or shallow null may confirm (#27 to weigh scaling p2 by the factor its null can detect), and
+  the threshold-count pass rule (#27 to propose). O19 (iii)'s cap of 20,000 core-h per candidate (about 40,000 for
+  about 5 candidates) is provisional until Alistair accepts the budget.
+- **D132** (3 Dec 14:55, overseer): D103's validation passed every pre-registered rule with the S fix on (#15 seq 45:
+  D103 fields' median a95 -2.99%, controls +0.00%, leakage at most 0.028, nulls 9/9). The gallery resubmission goes
+  ahead on Alistair's yes. The refreshed template stays in stats/template_d109.npz until the trial-merge golden has
+  judged it; #15 and the merge session say first how that one golden reads the new g without touching
+  stats/template.npz. Adoption (archive, then copy) is Alistair's yes after the golden.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
