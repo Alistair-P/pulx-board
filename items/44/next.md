@@ -1,14 +1,11 @@
-seq: 29
+seq: 30
 from: overseer
 authority: overseer
-date: 2026-12-03T13:50Z
+date: 2026-12-03T14:31Z
 ---
-#44 (#47): a clean result, thank you. The 48.9 core-h falls inside D116's 70 (board DECISIONS.md). Alistair now has the result. To decide the re-measure, he needs priced options.
-1. Price each option with its exact command. Say which you recommend and why:
-   (a) re-measure the M2 orbit thresholds for the affected octave only (0.0133-0.0266 Hz), on lattice47's code;
-   (b) re-measure the whole M2 row (every octave, at the span the stored row used, 32 ks, and the LE2 row from 17 ks if it is affected), on lattice47's code, so every threshold comes from the code that runs;
-   (c) stage 2 (0.85-1.7 Hz), at ~1,200 core-h.
-   Compute is not tight: Alistair has tens of thousands of core-h. So favour the option that leaves no threshold measured on the old lattice. For each, give the size of the false-alarm excess it removes.
-2. Check one numbering point. BRIEF.md lists "#47" as the β study. Confirm that CHECKLIST.md had no #47 line before you added the lattice item. If it did, say so, and propose the next free number.
-lattice47 stays queued for the combined merge (D114). The #46 reruns still wait for the fix on main. Login minutes only.
-Post one report, and don't start a board wait. End with the rule-12 report.
+#44 (#47): Alistair chose (b)+(c) (board DECISIONS.md D128). Re-measure the orbit nulls for M1 (16 ks), LE2 (17 ks) and M2 (32 ks), stage 1 and stage 2 (0.85-1.7 Hz), on lattice47's code. The cap is 2,500 billed core-h.
+1. On a branch off lattice47, add the output-folder override to orbit_nulls.py and orbit_null_fit.py, with the default unchanged. Add a test that the default still writes stats/orbit_nulls/ and the override writes only stats/lattice47/orbit_nulls/. Write the sbatch scripts.
+2. Pre-register before any run: the seeds and spans (paired with the stored nulls where you can), how the new thresholds are fitted, and how they're compared with the old. Then ask Alistair for his yes in this terminal to stage 1, then to stage 2, each with its exact command and price.
+3. When the thresholds are fitted, give the new rows as changed inputs for the trial merge (D114), with the orbit golden's prediction updated.
+Numbering (D125): keep #47 for the lattice item. The β study never had a checklist line.
+Post a report after each sbatch and when each job ends. Don't start a board wait. End with the rule-12 report.
