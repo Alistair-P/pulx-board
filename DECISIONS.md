@@ -18,6 +18,9 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 3 Dec 12:38: R2's background also where no flat B fits, with REVIEW (D117); the flag becomes v1's default in
+  code (D118); NGC 253 keeps its mask and the tool's corner density follows the QA fix (D119); yes to #15's
+  three jobs (template check, D103 validation with the flag on, one gallery), given in its terminal.
 - 3 Dec 12:20: approved R2 (D115) and the re-measure of the orbit nulls at short spans, up to 70 core-h (D116).
   Asked how much compute the whole survey will take (priced by #37).
 - 3 Dec 10:40: yes to the overseer's plan for the S fix (D109), to (iii)'s restage for a couple of core-h
@@ -640,6 +643,17 @@ The next overseer wake acts on them.
 - **D116** (3 Dec 12:20, Alistair): re-measure the orbit arm's null thresholds at the spans the lattice fix
   affects (17-32 ks), on lattice47's code, up to 70 billed core-h. It supersedes D114's sizing check. The new
   thresholds are a gated input, so they go into the combined trial merge with lattice47 and d103 (D114).
+- **D117** (3 Dec 12:38, Alistair): where no flat background fits (the ring check's 0.40 guard; 6 galaxy-centre
+  fields: M82, J031819.9 x3, NGC 300 0791010101, NGC 4258 15fe27ee), keep R2's background and flag REVIEW. This
+  replaces D109's "today's B" for those fields: today's worst ring is off by 1.0-2.0 of its prediction there,
+  against 0.46-0.65 for R2. Fields whose clear zone is under 30% of the footprint (NGC 1566) keep today's B, with
+  REVIEW, as coded.
+- **D118** (3 Dec 12:38, Alistair): the S fix is v1's default in code. One line in radial_weighting.py sets
+  ZSQW_SFIT_FLATB on by default, which reaches every entry point that builds p. Setting it to 0 restores today's p.
+  A per-section override in params.conf can come later.
+- **D119** (3 Dec 12:38, Alistair): (e) NGC 253 0152020101 keeps its mask; D103's rule leaves extended neighbours
+  masked. (f) The region tool's own corner density follows the QA fix (quiet bins x t_all/t_quiet). #15 found that
+  no count-gate outcome changes.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
