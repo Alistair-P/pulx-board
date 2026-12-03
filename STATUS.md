@@ -65,7 +65,7 @@ Updated: 3 Dec 2026 12:45, by the overseer
 | merge | merge session | root tree | high | waiting | main 864930c (flow42, methods42, detmap46); next: one trial merge for lattice47 + d103 (D114) | 3 Dec 11:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d103 | medium | needs-you | seq 40: wing test says background (centrally concentrated near galaxy centres); R2 + REVIEW flag or a non-flat term? (iii) job 12497475 running | 3 Dec 11:39 |
+| 15 | survey intake | wt_d109 | medium | told | instruction 41: queue d109; template check, D103 validation (flag on), one gallery on Alistair's yes | 3 Dec 12:50 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | told | instruction 3: price the whole v1.0 survey; 37.3 waits for its triggers | 3 Dec 12:35 |
@@ -138,7 +138,10 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `15.8`: done (checks reported).
   - `15.9`: done (D87, D89 done; d63 ab43a17; d63gal4 at Alistair's terminal).
   - `15.10`: done (d63gal4 failed on packed tars).
-  - `15.20`: instruction 40, replacing 39 (D113: only (iii) runs now; D109 wing test; if background, D109's adoption prepared and the golden prediction
+  - `15.21`: instruction 41 (d109 queued for the combined merge, D114; template check, D103 validation with the flag
+    on, and one gallery on Alistair's yes; (iii) reported when it ends). Job reports while they run: hold. Each
+    result: for overseer.
+  - `15.20`: done (seq 40, d109 0ab9e0a). Was: instruction 40, replacing 39 (D113: only (iii) runs now; D109 wing test; if background, D109's adoption prepared and the golden prediction
     recorded, nothing run; d103val and d103gal held). Its report: for overseer.
     Job reports while they run: hold.
   - `15.19`: done (seq 38). Was: instruction 38 (D108: jobs at e274278; (i) k measured; (iii) priced; crowded rules for (ii);
