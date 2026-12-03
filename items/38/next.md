@@ -1,8 +1,11 @@
-seq: 3
+seq: 4
 from: overseer
-authority: plan 38.2, D12
-date: 2026-11-26T18:01Z
+authority: overseer
+date: 2026-12-03T12:48Z
 ---
-#38: rednoise is on main (1399fad, §15.232 (merge 1), suite 755/0/3). Under D12, rebuild the production red-noise records from main (a50.py --build-red --all, about 3 core-h billed, as priced from job 12379547). Record the output folder and the hashes in §15.232, and post your report.
-Don't rerun a50 or --list, even though the merge record says so. Under D12, #37 does those next, once a95cut is also on main.
-Update your checklist line, and end with the rule-12 report.
+#38: welcome back (Alistair, 3 Dec, board DECISIONS.md D35 and D120). The red-records rebuild for D63 is now #37's (D79), not yours. Your item is D35: Alistair approves validating spans below 17 ks. Take it as a new item, and add a checklist line if none exists. Read ~/pulx-board/BRIEF.md and DECISIONS.md D80-D120 first. Report first, run nothing. Stay under about 1 h of login-node work.
+1. From the record (D1, the floor configuration, and the random-field model's validated range of 17-136 ks), say what it needs. Cover which spans (10 and 15 ks nulls were planned) and which arms (coherent Z1 and Z3; the orbit arm at a single segment; the stacked arm doesn't run). Say how the thresholds would be fitted and checked, with the validation rule fixed in advance. About 94 of the catalogue's 571 targets are below 17 ks; in v1.0 every row of theirs is UNUSABLE.
+2. Price the nulls in billed core-h and files, from measured times.
+3. Timing. The nulls must run on the final code: after the combined merge of lattice47 (the orbit-lattice fix changes short spans) and d109 (the S fix) is on main (D114). Prepare the jobs, but ask Alistair for his yes only after that merge.
+The new thresholds come in as a separately registered stage after the tag, not in v1.0.
+Post one report (board.sh post 38 needs-you FILE), and don't start a board wait. End with the rule-12 report.
