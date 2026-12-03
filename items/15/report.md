@@ -1,71 +1,37 @@
 seq: 44
 state: needs-you
-date: 2026-12-03T14:27Z
+date: 2026-12-03T14:28Z
 host: login7c
 ---
-# #15 board seq 44: the template choice is with Alistair; the signal_summary rows; the params.conf summary path
+# #15: D103 gallery 12497999 FAILED (exit 1, 37 min): a preprocess lock clash with the validation job, my scheduling error
 
-#15 executor. **The duplicate 0401360301 row is by design and harmless to production readers. The summary-path fix is
-one params.conf line deleted; preprocess.sh needs no change.** Login only, about 1 CPU-min; nothing committed or
-changed.
+#15 executor. **The gallery job failed at NGC 55 ULX-2 (0864810101).** Its `preprocess.sh -a` found the observation
+"held by another preprocess.sh -- skipping". The holder was the D103 validation job 12497998, preparing its own sections
+of the same observation at the same moment.
+- The skipped prep returned 0, so the joint fit found no products.
+- The gallery driver then exited, and the targets after that point were never fitted.
+- The A2 step drew the 12 targets that had results.
+- **Cause:** I submitted the two jobs together although they prepare the same observations. My error.
 
-## 1. Template
+**What was done before the stop:**
+- Part 1: 12 of 12 region results.
+- Part 2: the D103 selections were made.
+- 11 joint fits: all preprocess -a rc 0, all converged.
+- 12 v1 PNGs and 12 A2 panels.
 
-With Alistair: keep template.npz (the rule as written, KEEP) or refresh it from the flag-on stage A (θ1 −0.7396 →
-−0.6736, 1.31σ; about 1.5σ against the flag-off control). Nothing is done until he answers.
+**Logs:**
+- stats/new_obs_regions_d109/d109gal_12497999.out (.err empty);
+- the failing prep: stats/new_obs_regions_d109/logs/pre_0864810101_d109g_d6430e13.log.
 
-## 2. signal_summary.csv in the root tree
+**Validation 12497998 is unaffected so far.** Its log has no lock skip, and each prep ran its normal 2-4 min. It is past
+the overlap and still running.
 
-Compared on keys and status fields only (obsid, name, target_id, status, w_status, date, events_file). No other field
-was printed or diffed.
-- **Counts:** HEAD has 94 rows and the working copy 96. Two rows are new and none is removed.
-- **New, 0200670401 NGC6946-X1:** ANALYSIS_ONLY / ANALYSIS_ONLY, 2026-12-01T16:40. No other row for this observation.
-- **New, 0401360301 NGC6946-X1:** ANALYSIS_ONLY / ANALYSIS_ONLY, 2026-12-01T16:43, beside HEAD's production row (OK / OK,
-  2026-09-29). Both have an empty target_id, so they share the key.
+**Fix:** resubmit the gallery unchanged once the validation job has ended, so that no prep can clash. The script and
+commit (a482440) stay the same, and the PREV store's caches are reused. Expected 40-70 min, about 1 core-h (12497999 ran
+for 37 min).
+- **Not resubmitted:** it needs Alistair's yes to this exact command after the validation ends.
+- **Directory:** /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d109j
+- **Command:** `sbatch slurm/submit_d109gal.sh`
+- **Resources:** 1 CPU, 6000M, 3.5 h cap
 
-**Is the duplicate intended?** Yes, by design.
-- preprocess.sh -a writes one ANALYSIS_ONLY placeholder row per target, and its `summary_has_target` treats such a row
-  as "not a search" beside search rows (preprocess.sh lines 1267-1284).
-- The production readers (`pipeline_config._latest_per_obsid`) keep the last row with a usable status and a frequency.
-  So 0401360301 still resolves to its OK row; the placeholder has neither.
-- **Precedent:** six ANALYSIS_ONLY rows from swap job 12475878 were committed this way (d4e28ed).
-- **One caveat:** `d63_validation.cfg_of` takes the last row of any status for its target ID. For a bare 0401360301 it
-  would now read the placeholder. It builds the cfg with a placeholder ephemeris, and the row's events_file differs
-  (src_region_events.fits against timing_events_xmm_epn_ev.nc). I have not checked whether that changes anything it
-  computes.
-- Nothing committed; Alistair decides how the rows reach main.
-
-## 3. params.conf `summary` path: a proposal for Alistair's hand merge
-
-**Now:** `[DEFAULT] summary = /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/signal_summary.csv` (line 27). So every
-worktree's preprocess run appends to the root tree's copy. That is how d88prep's rows got there. The Python readers
-already use each tree's own copy (`run_template_pipeline.SUMMARY = HERE/signal_summary.csv`), so the two halves disagree
-in a worktree.
-
-**Fix:** delete line 27 (or leave `summary =` empty).
-- preprocess.sh already falls back to `$(dirname "$(readlink -f "$0")")/signal_summary.csv`, the tree it runs from
-  (line 223), and `par()` treats a missing or empty key as unset.
-- **preprocess.sh needs no change.**
-- **Not a relative path:** `summary = signal_summary.csv` would resolve against the caller's working directory, not the
-  tree.
-- **Effect:** production runs from the root tree are unchanged. A worktree's run appends to that worktree's tracked
-  copy, which reaches main through git like any other change. `-o FILE` still overrides, so the validation and gallery
-  jobs, which pass their own summaries, are unaffected.
-
-## Jobs
-
-Running: 12497850 (window golden), 12497998 (D103 validation), 12497999 (gallery). Each will be reported when it ends.
-
-## Rule 12
-
-**SETTLED:**
-- The duplicate 0401360301 row is by design and harmless to production readers.
-- The summary-path fix is identified: delete one line; no preprocess.sh change.
-
-**NEEDS YOU (Alistair):**
-- **Template:** keep or refresh?
-- **The two root-tree ANALYSIS_ONLY rows:** how do they reach main (commit as d4e28ed did, or drop)?
-- **Summary path:** delete params.conf line 27 in your hand merge?
-- **Still yours:** (c) the params.conf hand merge.
-
-**NEXT:** report the three jobs as they end; fast-forward d109 when the window golden ends.
+**NEEDS YOU (Alistair):** yes to that resubmission, after 12497998 ends?
