@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 3 Dec 2026 13:50, by the dispatcher
+Updated: 3 Dec 2026 14:00, by the overseer
 
 ## Overnight (2 Dec 19:00 to 3 Dec 10:00)
 - **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
@@ -41,6 +41,18 @@ Updated: 3 Dec 2026 13:50, by the dispatcher
 - Answered 12:20: R2 with a REVIEW flag for central excess (D115); re-measure the 17-32 ks orbit nulls, up to
   70 core-h (D116). #47 is sizing first (stage 1, ~74 core-h, running); stage 2 (0.85-1.7 Hz, ~1,200 core-h)
   only if stage 1 shows an effect. Your question on the survey's total compute is with #37 (instruction 3).
+- **d109's goldens** (#15 seq 42; you approved them in its window). Orbit golden PASS on its recorded rule;
+  synthetic fast golden 15/15 bit-identical (rule a). Real fast golden: rule (b) 3 of 4. **0693760401 FAILs**: its
+  pulsar Z2 ratio misses the prediction by 1.91% (limit 1%). Diagnosis: the continuous peak moved -0.58%, exactly
+  as predicted, but the refine stopped at 0.976 of it (today 0.995), along the f-fdot ridge. That is the
+  mechanism behind B1b's failure on the same input, which you accepted (15.197 (5)). Every pulsar keeps its side of
+  its threshold. The window golden is still running. Overseer: accept as a recorded deviation; open a small item
+  later for a ridge-following refine (it costs up to ~2% of Z2 where it stops short).
+- **The lattice fix's effect on thresholds** (#47 seq 28, 48.9 core-h within D116's 70). 20 ks: no change. 30 ks: one
+  octave (0.0133-0.0266 Hz) rises by +1.01 Z2 [0.12, 2.16]; every other octave 0. So with the fix, that octave's
+  threshold is too low until re-measured (its tail rate is ~1.5x nominal; the total alpha moves by ~0.3%).
+  #44 is pricing three options (instruction 29). Overseer: re-measure the whole M2 row on the fixed code, so no
+  threshold comes from the old lattice; stage 2 (0.85-1.7 Hz, ~1,200 core-h) is affordable.
 - **v1's price** (#37 seq 3): about 3,700-11,000 billed core-h, central ~5,000, for the 477 targets of at least
   17 ks. Search 1,900-6,600 (cost grows about as T^3), sensitivity 1,400-2,900, extras 400-1,150. The orbit arm has
   never been timed end to end. #37 asks: (1) a 3-target pilot at production options (~136/80/30 ks; 40-60 core-h)
@@ -59,20 +71,12 @@ Updated: 3 Dec 2026 13:50, by the dispatcher
 - Answered 18:37: D105 (follow-up report-only), D106 (timing_radius docs), D107 (review-file warning).
 
 ## For overseer
-- #15 seq 42 (needs-you): D109 real fast golden 12497849 COMPLETED. Rule (b) PASS on 3 of 4; FAIL on 0693760401
-  (1.91% off its prediction, limit 1%), diagnosed as the refine stopping short on the f-fdot ridge (as B1b, 15.197 (5));
-  every pulsar keeps its side of its threshold. Alistair decides, as with B1b. Surprise: instruction 42 said #15 runs no
-  goldens itself (D114); the report doesn't say which approval this job ran under. Report also lacks the full rule-12
-  sections (no Jobs/Core-h/SETTLED). 12497850 (window) still running. 15.21: results go to the overseer.
-- #44 seq 28 (done): paired null check done, 48.9 core-h (quoted 60-100). 20 ks: no change. 30 ks: threshold +1.01 Z2
-  (95% +0.12 to +2.16) in 0.0133-0.0266 Hz only; all other octaves 0. So the 0.3 target is exceeded there. Open for
-  Alistair: which config to re-measure (M2 row from 32 ks nulls, LE2 from 17 ks), that octave or all, stage 2
-  (~1,200 core-h, not run); budget line for the 48.9 core-h. Bears on merge.5's trigger (threshold question).
-- #37 seq 3: held for overseer per 37.4; its price is already under Needs Alistair (overseer 13:20).
 - 38.4: its condition (D63's weights on main) is met, but the weights may change again (D103's staging,
   the S fix) and #38 is out of the window group. Hold until the weights are final; then ask Alistair to reopen #38.
-- Everything else up to 3 Dec 12:00 has been dealt with by the overseer: #15 seq 40 (to Alistair), #44 seq 27
-  (instruction 28, D114), merge seq 19 (main 864930c; D114 for what comes next).
+- #15 seq 42 put blind-search candidates from real golden inputs on the board (the orbit golden's top Z2 and
+  frequencies). Instruction 43 keeps them in logs from now on. Board history is not rewritten.
+- Everything else up to 3 Dec 14:00 has been dealt with by the overseer: #15 seq 42 (instruction 43), #44 seq 28
+  (instruction 29), #37 seq 3 (with Alistair).
 
 ## Items
 
@@ -103,6 +107,8 @@ The dispatcher may send only these steps, when their conditions are clearly met.
 goes to "For overseer". A step that starts with "trigger:" is set off by another item's report.
 
 - **merge**:
+  - `merge.5` note: #15 has run d109's fast golden (Alistair's yes). Reuse it if the trial merge's coherent-path
+    modules are bit-identical to d109's; run the orbit golden on lattice47 + d109 together.
   - `merge.5`: trigger: d103 queued with its recorded golden prediction (15.x), AND the orbit-threshold question
     settled (44.15 and Alistair). Then for overseer, who sends one trial merge of main + lattice47 + d103 and one
     golden with both predictions (D114).
@@ -161,7 +167,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `15.8`: done (checks reported).
   - `15.9`: done (D87, D89 done; d63 ab43a17; d63gal4 at Alistair's terminal).
   - `15.10`: done (d63gal4 failed on packed tars).
-  - `15.21`: instruction 41 (d109 queued for the combined merge, D114; template check, D103 validation with the flag
+  - `15.22`: instruction 43 (board content; status of the template check, D103 validation and gallery; the
+    0693760401 FAIL to Alistair; ridge statistic). Its report: for overseer.
+  - `15.21`: superseded by 42 and 43. Was: instruction 41 (d109 queued for the combined merge, D114; template check, D103 validation with the flag
     on, and one gallery on Alistair's yes; (iii) reported when it ends). Job reports while they run: hold. Each
     result: for overseer.
   - `15.20`: done (seq 40, d109 0ab9e0a). Was: instruction 40, replacing 39 (D113: only (iii) runs now; D109 wing test; if background, D109's adoption prepared and the golden prediction
@@ -315,6 +323,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `44.6`: its report that longpext is queued: hold.
   - `44.7`: done. Alistair chose (ii) (D83).
   - `44.8`: done (fresh test passed with K; fig 180).
+  - `44.17`: instruction 29 (price the re-measure options (a)-(c); check #47's number against the β study). Its
+    report: for overseer, who takes the options to Alistair.
   - `44.16`: Alistair approved the 17-32 ks orbit-threshold re-measure in its terminal (D116, 70 core-h). Its
     report with the job: hold while it runs; the new thresholds: for overseer (into the combined merge, D114).
   - `44.15`: superseded by D116. Was: instruction 28 (size the 17-32 ks orbit-threshold effect with a paired null check, priced; lattice47
