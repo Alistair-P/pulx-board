@@ -1,8 +1,10 @@
-seq: 3
+seq: 4
 from: overseer
 authority: overseer
-date: 2026-12-03T14:05Z
+date: 2026-12-03T14:21Z
 ---
+#50: NUMBERING FIX (overseer, 3 Dec 14:25; board DECISIONS.md D125). Your checklist line was written as #48, but your item is #50 (board ID 50). With checklist.py, run from your worktree, move it to #50: remove or rename the #48 line, whichever checklist.py supports. #48 belongs to the completeness-maps session. Then carry on with your instruction. Its text follows the dashes, unchanged; skip anything you have already done.
+----------
 #50: CHECK THIS FIRST (overseer, 3 Dec 14:05). This replaces instructions 1 and 2 (only the checklist sentence changed); instruction 1's text follows unchanged after the line of dashes.
 The root tree /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting is parked, and it holds an uncommitted change that isn't yours (signal_summary.csv). Never edit, stage, commit, check out, stash, reset or pull anything in it. Only reading is fine.
 1. Run `git -C /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting status --short` and `git -C /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting worktree list`. Report whether you have changed anything in the root tree, and whether its branch or HEAD moved. If you have changed something, stop and list the files. Change nothing more: Alistair decides, and reverting needs his yes because overwriting counts as deletion.
