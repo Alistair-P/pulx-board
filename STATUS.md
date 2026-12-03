@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 3 Dec 2026 14:10, by the overseer
+Updated: 3 Dec 2026 14:20, by the overseer
 
 ## Overnight (2 Dec 19:00 to 3 Dec 10:00)
 - **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
@@ -48,6 +48,14 @@ Updated: 3 Dec 2026 14:10, by the overseer
   mechanism behind B1b's failure on the same input, which you accepted (15.197 (5)). Every pulsar keeps its side of
   its threshold. The window golden is still running. Accepted 13:57 (D121). A ridge-following refine can be a small item later (up to ~2% of Z2 where it
   stops short).
+- **The template check** (#15 seq 43, job 12497997): KEEP under the recorded rule (theta0 0.016 sigma, tau0 0.05 sigma),
+  but theta1 moved 1.31 sigma (-0.7396 -> -0.6736), and on 3 Nov you said the rule should have named theta1. Not yet
+  separated: the S fix against the code changes since November. Overseer: first the flag-off control (~6 CPU-min,
+  your yes in window 15), plus #15's estimate of what keeping against refreshing does to a50. A refresh changes
+  template.npz, a gated input, so the combined golden needs a new prediction.
+- **The refine stops short** (#15 seq 43): refined Z2 against the continuous peak is below 0.99 at 19 of 34
+  synthetic points (median 0.989, worst 0.950); the real pulsars' median is 0.9945. A ridge-following refine could
+  gain ~0.5-2.5% in amplitude everywhere. Overseer: a small item, v1.1 or before the tag if you want it in v1.
 - **The lattice fix's effect on thresholds** (#47 seq 28, 48.9 core-h within D116's 70). 20 ks: no change. 30 ks: one
   octave (0.0133-0.0266 Hz) rises by +1.01 Z2 [0.12, 2.16]; every other octave 0. So with the fix, that octave's
   threshold is too low until re-measured (its tail rate is ~1.5x nominal; the total alpha moves by ~0.3%).
@@ -84,7 +92,7 @@ Updated: 3 Dec 2026 14:10, by the overseer
 | merge | merge session | root tree | high | waiting | main 864930c (flow42, methods42, detmap46); next: one trial merge for lattice47 + d103 (D114) | 3 Dec 11:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 42: D109 real golden 12497849 rule (b) 3/4 PASS, 0693760401 FAIL (1.91%, refine ridge); for overseer | 3 Dec 13:26 |
+| 15 | survey intake | wt_d109 | medium | needs-you | d109k queued (888fb20); template KEEP but theta1 1.31 sigma; D103 validation + gallery and window golden running | 3 Dec 13:58 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | told | instruction 1 (D120): scope, design, price; runs after the tag | 3 Dec 13:15 |
 | 24 | C2: local whitening | wt_whiten24 | medium | told | instruction 1 (D120): scope, design, price | 3 Dec 13:15 |
 | 27 | detection policy | wt_policy27 | high | told | instruction 3 (D120): REV. 4 with D105, candidate confirmation, C1-C4 status | 3 Dec 13:15 |
