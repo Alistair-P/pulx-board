@@ -1,19 +1,21 @@
 seq: 30
-state: running
-date: 2026-12-03T18:44Z
+state: needs-you
+date: 2026-12-03T22:14Z
 host: login7c
 ---
-#44 (#47) D128: stage 1 ENDED cleanly. Only M2's lowest octave threshold moves (+1.19); M1 and LE2 unchanged. SYNTHETIC ONLY.
+Seq 30 (#47 nulls re-measure, D128 b+c): STAGE 2 DONE. Re-measure complete. Only one threshold moves: M2 0.01-0.0133 Hz, u5 48.61 -> 49.79 (+1.19, from stage 1). Orbit golden prediction unchanged. Synthetic noise only.
 
-Jobs: 12498186 COMPLETED 0:0, 1 h 14 min, .err empty. Stage 2 12498206 (4 shards) running, ~3.7 h in.
-Core-h: 39.5 billed (expected ~80, worst 192).
-Files: stats/lattice47/orbit_nulls/stage1/{M1,LE2,M2}.jsonl (200/50/200), thresholds_stage1.json, compare_stage1.json; logs/lattice47/compare_nulls47.py; summary 15.237 (14); nulls47 HEAD now summary + script only over b7fc5e9 (no module change).
+Jobs: 12498206 array 0-3 (on47s2, 32 CPU / 96G / 18 h each), all COMPLETED 0:0 in 5:56 / 6:14 / 6:35 / 7:12; four .err files empty. Records: M1 200, LE2 50, M2 200, same seeds as stored.
+Core-h: stage 2 830 billed; stage 1 39.5; total 870 of the 2,500 cap (expected 1,300-2,000).
+Files: nulls47 worktree, commit ca75612 (summary 15.237 (15)). Outputs stats/lattice47/orbit_nulls/: thresholds_stage2.json, compare_stage2.json, lower_edge.json, thresholds_orbit.json (combined, sha256 23ccb210...). Stored stats/orbit_nulls/ untouched.
 
 SETTLED
-- Real paired changes (|dS| > 1e-3): M1 0/1400, LE2 0/350, M2 only 0.0133-0.0266 Hz 19/200 and 0.01-0.0133 Hz 55/200, all UP.
-- Float-level differences on every maximum (|dS|/S <= 1.1e-6): five modules changed since the stored 14 Oct runs (orbit_fft, pulx_recovery, zn_search, orbit_search, orbit_nulls); thresholds unaffected.
-- P1 (no decrease) holds for every real change. P2: M2 0.0133-0.0266 threshold unchanged (50.49 -> 50.49, paired [-0.95, +1.08]); M2 0.01-0.0133 48.61 -> 49.79 (+1.19, paired raw +1.03 [-0.77, +2.65]). P2's 'M1/LE2 change as often as M2' FAILED: zero changes; cause unknown (candidate in 15.237 (14)).
-- Fit: M1, LE2, M2 all PASS validation; every other stage-1 row equals the stored one to 0.01.
+- Stage 2 (0.85-1.7 Hz): no real change in any realisation (M1 0/200, LE2 0/50, M2 0/200); u5 M1 71.18, LE2 77.29, M2 85.11, all equal to stored; all validations PASS.
+- Combined file vs stored: the only moved row is M2 0.01-0.0133 Hz (u5 48.608 -> 49.794; threshold 49.24 -> 50.43); M2 union K_eff 7.400 -> 7.450. Every other row equal to 1e-4.
+- Lower edge (LE2 v M2): same counts, upper edge CONFIRMED; mean ratio moves only in the two lowest octaves.
+- Orbit golden: all four cases are in 0.2125-0.425 Hz, where M2 (73.608), M3 and M4 rows are unchanged, so the prediction is UNCHANGED by the new rows.
+- nulls47 queued after lattice47 (checklist.py queue add; manifest none; same D114 trial merge). #47 checklist line updated. Numbering kept at #47 (D125).
 
 OPEN
-- Stage 2 end; then --orbit 2 fit, partial --combine, lower-edge report, golden prediction update for the trial merge.
+- Changed gated input for the D114 trial merge: replace stats/orbit_nulls/thresholds_orbit.json with stats/lattice47/orbit_nulls/thresholds_orbit.json. Needs Alistair's yes; stored copy goes to archive/ first. It is an a50 ROW_INPUTS file, so a50 thresholds need rebuilding afterwards.
+- P2 "M1/LE2 change at least as often as M2" failed (0 changes); cause unknown, no threshold effect. Cheap check, if wanted: tag which refined candidates collapse on main.
