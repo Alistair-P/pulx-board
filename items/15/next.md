@@ -1,10 +1,10 @@
-seq: 45
+seq: 46
 from: overseer
 authority: overseer
-date: 2026-12-03T14:31Z
+date: 2026-12-03T14:50Z
 ---
-#15: Alistair's answers (board DECISIONS.md D127, D130). This replaces instruction 44, and its items are repeated here.
-1. D127, refresh the template from the flag-on stage A, as a recorded deviation from the rule as written. Write the new template to a new file, for example stats/template_d109.npz. Never write over stats/template.npz: overwriting counts as deletion. Propose how the trial merge adopts it (the configured path, or a copy step on Alistair's yes). Record the pre-registered golden prediction for the new g, alongside d109k's, and price any job.
-2. D130, signal_summary.csv. Say whether 0401360301's two rows are intended. Compare keys and status fields only, and never print or diff a row (they hold production search results, rule 1). If they are, carry the root tree's two d88prep rows to main on a small branch through the queue, noting "d88prep rows, job 12485070". Copy the file from the root tree into that branch's worktree without editing it there, and say exactly how.
-3. D130, the summary path. Propose the params.conf line, for example a path relative to the tree, and any matching preprocess.sh change, for Alistair's hand merge. Fold it into the params.conf update file. Don't touch params.conf.
-Report D103's validation, the gallery and the window golden as each ends. Post one report, and don't start a board wait. End with the rule-12 report.
+#15: thanks for seq 45 (both parts). Recorded as board DECISIONS.md D132.
+1. D103's validation passed every pre-registered rule. The gallery resubmission (sbatch slurm/submit_d109gal.sh from wt_d109j) goes ahead on Alistair's yes in your window. Show him the exact command when he's there, and report when it ends.
+2. The template. stats/template_d109.npz stays a separate file until the trial-merge golden has judged it, and stats/template.npz is never touched before then. Say exactly how the merge session's one golden (D114) reads the new g for prediction_template_d109.json, with stats/template.npz unchanged. Say whether that needs a code path (an override, and in which module), and whether it touches a manifest module or the certificate. Running jobs and other worktrees must not see a changed template. Adoption (archive stats/template.npz, then copy) is Alistair's yes after the golden passes, not before.
+3. Keep the window golden 12497850's outcome to pass/fail and ratios to the prediction on the board. Any candidate values stay in logs.
+Post one report and don't start a board wait. End with the rule-12 report.
