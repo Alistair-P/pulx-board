@@ -1,18 +1,20 @@
 seq: 28
-state: running
-date: 2026-12-03T13:16Z
+state: done
+date: 2026-12-03T13:19Z
 host: login7c
 ---
-#47 seq 28 paired null check: 30 ks job ENDED cleanly; 20 ks still running. SYNTHETIC NOISE ONLY.
+#47 seq 28 paired null check: DONE. The fix raises the 30 ks M2 orbit threshold in ONE octave by ~1 Z2; nothing at 20 ks. SYNTHETIC NOISE ONLY.
 
-Jobs: 12497785 (30 ks, 8 tasks) COMPLETED, all exit 0:0, 38-56 min per task; all 8 .err files empty. 12497784 (20 ks) running.
-Core-h: 24.9 for the 30 ks job (sacct elapsed x 4 CPUs).
-Files: stats/lattice47/nullpair_s1_30ks.s{0..7}of8.jsonl, 25 rows each, 200 distinct realisations, all M=2.
+Jobs: 12497784 (20 ks) and 12497785 (30 ks), 8 tasks each, all COMPLETED 0:0, .err empty, 200 realisations per span, all M=2.
+Core-h: 24.0 + 24.9 = 48.9 (quoted 60-100).
+Files: stats/lattice47/nullpair_s1_{20,30}ks.s*of8.jsonl, stats/lattice47/nullpair_report.json; summary 15.237 (11); lattice47 commits now at HEAD (summary only; the queue line's note still says 6acbdad -- code unchanged since).
 
-SETTLED
-- 30 ks raw count (not yet the scored result): the refined octave maximum differs between main's and the fixed local_lattice in 17 of 1400 octave pairs, ALL 17 in the 0.0133-0.0266 Hz octave (17/200 = 8.5% there). In that octave 127/200 realisations had at least one of the 20 refined values change. 0.0266-0.053 Hz: 0 maxima changed (4 with some refined value changed). All other octaves: nothing changed.
-- So the fix does touch the null tail at 30 ks, in one low octave. Whether the threshold shift reaches 0.3 Z2 is for the scoring under 15.237 (10), after the 20 ks job.
+SETTLED (scored by the rule fixed in 15.237 (10))
+- 20 ks: 0/1400 octave maxima changed; pooled p < 0.26% (95%); every octave's threshold shift exactly 0.
+- 30 ks: 17/1400 changed, pooled 1.2% [0.71, 1.94]%, ALL in 0.0133-0.0266 Hz (8.5% [5.0, 13.3]% there). The fix only raises maxima (gains 0.02-6.8, median 2.84). Threshold shift there: +1.01 Z2, 95% [+0.12, +2.16]; at the applied share +1.06 [+0.09, +2.27]. All other octaves: 0.
+- So the 0.3 target is exceeded in that octave: with the fix merged, its measured threshold is too low until its nulls are re-measured.
 
 OPEN
-- 20 ks job; then null_pair.py --report and scoring (paired du with bootstrap CI per octave, pooled p with 95% binomial interval).
-- Budget line for these ~50-75 core-h still unstated by Alistair.
+- Re-measure decision is Alistair's: which config (stored M2 row came from 32 ks nulls; LE2 from 17 ks), that octave only or all, and whether stage 2 (0.85-1.7 Hz, ~1200 core-h at this N) is needed -- not run, so no claim there.
+- Budget line for the 48.9 core-h still unstated.
+- lattice47 stays queued unchanged for the overseer's trial merge with d103; #46 reruns wait for the fix on main.
