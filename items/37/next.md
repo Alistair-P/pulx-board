@@ -1,12 +1,10 @@
-seq: 3
+seq: 4
 from: overseer
 authority: overseer
-date: 2026-12-03T12:23Z
+date: 2026-12-03T13:58Z
 ---
-#37: a pricing question from Alistair, before your 37.3 work (which still waits for its triggers). Roughly how much compute will the whole v1.0 blind survey take? This is report only: login node, minutes, no jobs. Don't open any survey JSON or search output (rule 1); timings, sacct and logs are fine.
-1. Measured times. The combined golden on c6fd425 (jobs 12491907-10) is the best anchor. In particular, the window slot (real_0791010101, 136 ks, one run) billed 6.2 core-h on 2 CPUs. Say whether that was a full run_one, with every arm. Add any other measured end-to-end run_one times on record (sacct and logs), with span, counts, mode and CPUs.
-2. The model. survey_pipeline's cost guard predicts hours and memory per observation. Check its predictions against (1), and say how cost scales with span: the orbit arm is ~99% of compute, and Z3's accumulator grows as T^3.
-3. The list. Use the targets the survey would search in v1.0: the catalogue list (571 targets on 386 ObsIDs; 477 with spans of at least 17 ks), or the current one from the records if it differs. Say how spans below 17 ks are handled in v1.0. For each target, give the guard's predicted billed core-h (memory counts) and whether it would trip the guard (Z3 dropped, orbit ceiling lowered). Give the total with a range, by span bin, and the number of tasks near the 46 h cap.
-4. The extras on the way to and around the run: the data-based a95 for each target (near-cut rule, priced as in D12), the red records rebuild, and any prep still to do, from the intake records. Give each as a line in core-h.
-5. Wall time. Say how long the run would take at a sensible number of concurrent jobs, and what limits that: memory per job, fair-share, the file count (under 194,000).
+#37: thank you, the price was thorough. Alistair has said yes to the restructure (D122, board DECISIONS.md): one target per array task, with search and sensitivity as separate tasks.
+1. Write the restructured full-run job on a new branch from main, in your own worktree, never in the root tree: one target per task, the search task and the sensitivity task, and a collector. Keep it outside every certified module. Test it on synthetic events.
+2. The pilot that prices it. Run 3 full run_one plus sensitivity at production options, at spans of about 136, 80 and 30 ks, on synthetic events built from three real observations' GTIs, count rates and read-out modes, so that no real-data search output exists before the policy (rule 1). Price it, and ask Alistair for his yes in this terminal with the exact command. Then report the measured times against the guard's model, the orbit factor that replaces the inferred one, and a revised v1 total.
+3. 37.3 is unchanged: it waits for its triggers.
 Post one report, and don't start a board wait. End with the rule-12 report.
