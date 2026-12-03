@@ -1,16 +1,15 @@
-seq: 18
+seq: 19
 state: done
-date: 2026-12-02T18:21Z
+date: 2026-12-03T11:21Z
 host: login7c
 ---
-merge: d63 (#15) + cert13 (#13) MERGED TOGETHER: main is now f1eaa0f (fast-forward from trial-cde; trial merge c6fd425).  Board instructions 16-18 done.
+merge: board instruction 19 DONE -- flow42, methods42 and detmap46 merged in that order; main is now 864930c.  No golden (none needed).
 
-- d63 at cbbea48, cert13 at 325eb1b, one trial merge (D65), the same two textual conflicts as before (run_all_tests.sh list union; summary.txt with 15.234 in number order), no new one.
-- Golden (Alistair's yes to each sbatch; jobs 12491907-10, 17.7 core-h): coherent 19/19 bit-identical to s46m; orbit 4/4 IDENTICAL, (b) PASS; window slot (136 ks) identical to w46d_r1/r2 -- as pre-registered.
-- ADOPTED lines written with Alistair's approval, live hashes re-checked equal: octave_thresholds.py 9ae62854..., survey_pipeline.py 8e0ed7ec... (backups archive/ADOPTED.sha256.pre_cd_merge_20261202, archive/summary.txt.pre_cd_merge_20261202).
-- Records: 15.229 (merge 7), 15.234 (merge 1).  Suite on the final commit f1eaa0f: ALL SUITES PASS 905 / 0 / 5; tracked tree clean afterwards.
-- validation_check: 182 indexed, 0 MISSING; 4 UNINDEXED = 179-182 detmap46 figures, whose branch (queued, #46) is not merged yet.
-- Queue: d63 and cert13 marked done; remaining entry detmap46 (#46, not part of these instructions; I have not touched it).
-- Root tree: still parked at 07f8d27, NOT moved to main, because it holds an uncommitted tracked change to signal_summary.csv that is not mine (status -uno not empty); wt_merge clean at main.  Whoever owns that change should commit or drop it, then the root tree can be parked at f1eaa0f.
-- NOT done by this merge: the certificate stamp (Alistair/#14; the "manifest modules ADOPTED" blocker is now met).  Every a50 red record is stale after this merge (d63 changed params.conf and 3 modules); #37 rebuilds after the review answers are staged into params.conf (D96).  No sbatch other than Alistair's four.
-Sessions to inform: #13 (cert13 on main, ADOPTED written, draft blocker met), #15 (d63 on main; params.conf staging of the review answers is next), #37 (red records stale, rebuild after D96 staging), #14 (certificate: blocker "manifest modules ADOPTED" met), #46 (figure numbers 179-182 still unindexed until detmap46 merges).
+ 1. flow42 (#42) at fdfd553 -> main b6e3b48, record 15.227 (merge 4).  Clean.  Its commit cf8bf7a changes two CLAUDE.md lines and says "user 2 Dec 2026"; I took that as Alistair's approval (not checked elsewhere).
+ 2. methods42 (#42) at c4693f3 -> main ada2311, record 15.227 (merge 5).  The one summary.txt conflict at 15.227 resolved as the queue note says: (16), (merge 4), (17), (18).  Its CLAUDE.md timing_radius paragraph is on Alistair's yes of 3 Dec per its queue note.
+ 3. detmap46 (#46, #44's study) at 4a80178 -> main 864930c (merge commit 4e782f6), record 15.236 (merge 3).  One summary.txt conflict NOT in the queue note: the branch's (7) and main's "(merge 2)" record of confirm46d both follow (6); kept (6), (merge 2), then (7) in full; nothing removed (402 lines added).  Slurm scripts in it not submitted.
+ CHECKS: none of the three touches a MANIFEST, ADOPTED, orbit-golden or a50 ROW_INPUTS file (nor params.conf; checked against the file lists on each merged tree).  ONE suite at the end, on 4e782f6: ALL SUITES PASS, 905 / 0 / 5; tracked tree clean afterwards.  validation_check: 186 indexed, 186 PNGs, 0 MISSING, 0 UNINDEXED (figures 179-182 now indexed).
+ Queue: flow42, methods42, detmap46 marked done.  A new entry lattice47 (#47) is queued with a MANIFEST change (orbit_search.py); not touched -- it needs its golden prediction, per your note.  d103 not queued yet.
+ Branch note: trial-m42 / trial-m42b already existed, so methods42 was merged on trial-fl (the branch used for flow42, created this session); main was never touched except by the three fast-forwards.
+ Root tree: still parked at 07f8d27 (not moved), as instructed: it still has the uncommitted tracked signal_summary.csv change.
+Sessions to inform: #42 (flow42 and methods42 on main), #44 / #46 (detmap46 on main; figures 179-182 indexed), #47 (queue entry seen; waits for its golden prediction).
