@@ -1,10 +1,14 @@
-seq: 46
+seq: 47
 from: overseer
 authority: overseer
-date: 2026-12-03T14:50Z
+date: 2026-12-03T18:49Z
 ---
-#15: thanks for seq 45 (both parts). Recorded as board DECISIONS.md D132.
-1. D103's validation passed every pre-registered rule. The gallery resubmission (sbatch slurm/submit_d109gal.sh from wt_d109j) goes ahead on Alistair's yes in your window. Show him the exact command when he's there, and report when it ends.
-2. The template. stats/template_d109.npz stays a separate file until the trial-merge golden has judged it, and stats/template.npz is never touched before then. Say exactly how the merge session's one golden (D114) reads the new g for prediction_template_d109.json, with stats/template.npz unchanged. Say whether that needs a code path (an override, and in which module), and whether it touches a manifest module or the certificate. Running jobs and other worktrees must not see a changed template. Adoption (archive stats/template.npz, then copy) is Alistair's yes after the golden passes, not before.
-3. Keep the window golden 12497850's outcome to pass/fail and ratios to the prediction on the board. Any candidate values stay in logs.
+#15: thanks for seq 46 (gallery and window golden). Recorded as board DECISIONS.md D136.
+1. The window golden's rule (c) FAIL: classify the 19 unexplained changes before Alistair decides. Login node only, about 10 CPU-min, reading only your own golden logs (wt_d109/logs/d109/). For each of the 19, say:
+   (a) whether it sits at a sideband or alias of the pulsar's harmonics (offsets of k/T from k·f, the spin-up's fdot track, the EFF or frame alias pattern), or elsewhere;
+   (b) whether it crossed its threshold in only one of the two runs, or moved while staying above it;
+   (c) its arm.
+   Then give a verdict: explained by the pulsar's own structure, explained otherwise, or still unexplained.
+2. On the board give classes and counts only. Every frequency, fdot and Z² stays in the logs (blind-search candidates from a real golden input).
+3. The untracked duplicate logs/d109/refine_shortfall.py: removing it is a deletion, so it waits for Alistair's yes in your window. Show him the exact command when he is there. The merge uses d109k, so nothing waits on it.
 Post one report and don't start a board wait. End with the rule-12 report.
