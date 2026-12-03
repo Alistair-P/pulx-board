@@ -721,6 +721,12 @@ The next overseer wake acts on them.
   ahead on Alistair's yes. The refreshed template stays in stats/template_d109.npz until the trial-merge golden has
   judged it; #15 and the merge session say first how that one golden reads the new g without touching
   stats/template.npz. Adoption (archive, then copy) is Alistair's yes after the golden.
+- **D133** (3 Dec 15:00, overseer): #23's C1 design (seq 1). Accepted: T3 and T4 merged into one copy; recompute_p
+  (what the search would compute), with T1 reported split into flaring and quiet; the rule as #23 proposes (R1 pooled
+  at design depth, fail at one-sided p < 0.01; R2 per span bin x mode at 10x depth, Holm 0.05; R3 the gap cell at
+  10x the stacked share; the orbit arm report-only), written as a pre-registration before anything runs. Design C
+  (378 x 5 non-orbit + orbit 20 per bin x 1, 1,360-3,000 billed core-h) and the gap-cell pilot (31-49) are
+  provisional until Alistair accepts the budget. Every run is after the v1.0 tag, on his yes to each command.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
