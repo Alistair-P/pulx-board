@@ -1,11 +1,18 @@
 seq: 28
 state: running
-date: 2026-12-03T12:20Z
+date: 2026-12-03T13:16Z
 host: login7c
 ---
-#47 (D111), instruction 28: the paired null check is submitted on Alistair's yes in the terminal (D59). SYNTHETIC NOISE ONLY.
-Jobs: 12497784 (20 ks, 200 realisations, array 0-7, 4 CPU, 22G, 4 h limit); 12497785 (30 ks, same). From the lattice47 worktree at HEAD 6acbdad.
-Core-h: ~74 expected (60-100). Budget line not stated by Alistair (outside #46's D100 cap).
-Files: outputs stats/lattice47/nullpair_s1_{20,30}ks.s*of8.jsonl (worktree folder, not a symlink); hashes in stats/lattice47/submit_nullpair47.sha256.
-SETTLED: sizing, pilot and report rule fixed before any record (15.237 (10)).
-OPEN: score under the fixed rule when both end; the re-measure decision is Alistair's; stage 2 only if stage 1 shows an effect.
+#47 seq 28 paired null check: 30 ks job ENDED cleanly; 20 ks still running. SYNTHETIC NOISE ONLY.
+
+Jobs: 12497785 (30 ks, 8 tasks) COMPLETED, all exit 0:0, 38-56 min per task; all 8 .err files empty. 12497784 (20 ks) running.
+Core-h: 24.9 for the 30 ks job (sacct elapsed x 4 CPUs).
+Files: stats/lattice47/nullpair_s1_30ks.s{0..7}of8.jsonl, 25 rows each, 200 distinct realisations, all M=2.
+
+SETTLED
+- 30 ks raw count (not yet the scored result): the refined octave maximum differs between main's and the fixed local_lattice in 17 of 1400 octave pairs, ALL 17 in the 0.0133-0.0266 Hz octave (17/200 = 8.5% there). In that octave 127/200 realisations had at least one of the 20 refined values change. 0.0266-0.053 Hz: 0 maxima changed (4 with some refined value changed). All other octaves: nothing changed.
+- So the fix does touch the null tail at 30 ks, in one low octave. Whether the threshold shift reaches 0.3 Z2 is for the scoring under 15.237 (10), after the 20 ks job.
+
+OPEN
+- 20 ks job; then null_pair.py --report and scoring (paired du with bootstrap CI per octave, pooled p with 95% binomial interval).
+- Budget line for these ~50-75 core-h still unstated by Alistair.
