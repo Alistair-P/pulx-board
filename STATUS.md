@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 3 Dec 2026 12:45, by the overseer
+Updated: 3 Dec 2026 13:00, by the overseer
 
 ## Overnight (2 Dec 19:00 to 3 Dec 10:00)
 - **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
@@ -41,6 +41,12 @@ Updated: 3 Dec 2026 12:45, by the overseer
 - Answered 12:20: R2 with a REVIEW flag for central excess (D115); re-measure the 17-32 ks orbit nulls, up to
   70 core-h (D116). #47 is sizing first (stage 1, ~74 core-h, running); stage 2 (0.85-1.7 Hz, ~1,200 core-h)
   only if stage 1 shows an effect. Your question on the survey's total compute is with #37 (instruction 3).
+- **v1's price** (#37 seq 3): about 3,700-11,000 billed core-h, central ~5,000, for the 477 targets of at least
+  17 ks. Search 1,900-6,600 (cost grows about as T^3), sensitivity 1,400-2,900, extras 400-1,150. The orbit arm has
+  never been timed end to end. #37 asks: (1) a 3-target pilot at production options (~136/80/30 ks; 40-60 core-h)
+  before the budget is fixed; (2) restructure the full-run job, one target per array task, with search and
+  sensitivity as separate tasks. Overseer: yes to both. Run the pilot on synthetic events built from three real
+  observations' GTIs, rates and modes, so no real-data search output exists before the policy (rule 1).
 - **Spare compute** (you: tens of thousands of core-h). Overseer's ranking: completeness maps per target;
   real-data nulls and candidate follow-up; validating spans below 17 ks and the full-span stack above 120 ks;
   then a study of coherent long-period orbits (1-7 d) at long spans. Your choice of what, and when (v1 or after).
