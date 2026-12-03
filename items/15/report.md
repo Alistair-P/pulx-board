@@ -1,83 +1,121 @@
 seq: 40
 state: needs-you
-date: 2026-12-03T11:39Z
+date: 2026-12-03T12:28Z
 host: login7c
 ---
-# #15: D109's three checks, done (Alistair: "yes go ahead with the checks")
+# #15: D109 item 3 done (Alistair: "yes go ahead with R2"): the rule is coded behind the flag and the golden prediction is recorded
 
-#15 executor. **The excess is BACKGROUND, not PSF wings. But in fields near a galaxy's centre that background is not
-flat, so a flat B (ii or R2) is the wrong shape there.** d103 is now at 925e2b1 (check scripts only). Login node only,
-about 10 CPU-min. Item 3 is not started; it needs Alistair's word (see the end).
+#15 executor. **R2 is coded behind the flag and tested. The golden prediction is RECORDED. The follow-up jobs are
+priced, and nothing is run.** The work is on a new branch, **d109** (wt_d109, from d103 at 925e2b1), now at **0ab9e0a**.
+- **Why a new branch:** job 12497475 runs preprocess from wt_d103, and each run imports radial_weighting.py.
+- **When the job ends:** d103 fast-forwards to d109.
 
-## Check 1: the CCF's PSF descriptions (logs/d104/psf_models.py; no data)
+Login node only, about 15 CPU-min this step.
 
-Three descriptions compared: ELLBETA (r0 and β, what the classifier uses), KING_PARAMS, and the 2-D calibration images
-(1.1"/pixel, azimuthally averaged). Energies 1.5 and 4.5 keV, off-axis 0' and 3'.
-- **Beyond 45":** the three agree to within 0.5% of the light.
-- **At 1.5 keV on-axis,** the images put *less* light at 45-60" than ELLBETA: 0.021 against 0.025 of 0-60".
-- **None has a feature at 45-60".**
+## 1. The rule as coded
 
-So no calibrated PSF gives wings anywhere near the +5-10% beyond 45" that today's S-term would need.
+**Code:** `radial_weighting.joint_neighbour_fit(fit_bkg="r2")`, through `_d109_r2`.
+- **Background:** the amplitude comes from a zone clear of every source (≥30" from the target, ≥20" from each fitted
+  neighbour), alternating with the fixed-B EM for S and N.
+- **Guard 1:** a zone under **0.30** of the footprint keeps **today's background exactly** (S, N and p bit for bit) and
+  is flagged REVIEW. Only NGC 1566 is at 0.15; every other field is ≥0.42.
+- **Guard 2:** after R2, a ring beyond 20" off by more than **0.40** of its prediction is flagged REVIEW ("no flat
+  background fits"). The 33 measured fields split cleanly:
+  - 0.46-0.65 in the 6 galaxy-centre fields: M82, J031819.9 ×3, NGC 300 0791010101 and NGC 4258 15fe27ee;
+  - at most 0.29 in the rest.
+- **A deviation from the board's wording, for Alistair:** where no flat B fits, the code KEEPS R2's background and only
+  flags. In all 6 fields today's background fits worse (today's worst ring is off by 1.0-2.0 of its prediction), and on
+  J031819.9 the core check gives about 1.0 for R2 against 1.07-1.14 for today. `D109_NOFIT = "today"` restores the
+  board's wording.
 
-## Check 2: bright sources out to 180", background from 200-300" (logs/d104/bright_profiles.py)
+**Switch:** `ZSQW_SFIT_FLATB=1` turns it on. The mode is `ZSQW_SFIT_BKG_MODE`: r2 by default, or "free" for option (ii).
+- Off (the default), p is unchanged.
+- An unselected target that falls back keeps the classifier's own p, and its record goes to model["d109"].
 
-NGC 1313 X-2 and J031819.9, in 0405090101, 0693850501 and 0693851201. Masks: the tool's eboxdetect sources (30"), and
-the other ULX (150"). The model is ELLBETA at each source's off-axis angle, weighted by its own spectrum.
+**Checks:**
+- `logs/d109/check_rule.py`: the coded rule reproduces the study's R2 to every printed digit on 4 fields (NGC 1566
+  falls back).
+- **Tests:** new test_d109_r2_recovers_B_and_its_guards_fall_back_exactly; test_d63 40/0/0, test_d63_validation 21/0/0.
 
-**X-2 (θ 5', at the galaxy's edge):**
-- Beyond 60" / inside 60": data 0.044 ± 0.003, model 0.046 in 0405090101. **No wing excess.**
-- In 45-100", all three epochs agree with the model to within about ±0.007.
-- The excess appears only beyond 100", in two epochs.
-- Its core is *more* peaked than the model: 0-10" holds 0.65 against 0.60 (+15σ). That is the opposite of broad wings.
-  The model's 20" EEF is about 3-4% low there, so the core check overestimates core S by about that much (a side
-  finding).
+## 2. The golden prediction: RECORDED (logs/d109/golden_pred/, commit 0ab9e0a)
 
-**J031819.9 (θ 1.5-2'):**
-- Beyond 60" / inside 60": data 0.13-0.15, model 0.050-0.055.
-- The excess is still present at 140-180" and falls roughly as r^-2.5.
-- By its name, it sits about 40" from NGC 1313's nucleus (from the coordinates, not checked against a catalogue). The
-  excess is the galaxy's diffuse light, not wings.
+The B1b method. dump_inputs.py loads the 7 real golden inputs exactly as the goldens do, with the flag off and on.
+predict.py imports no pipeline module. Its prediction.json holds the pass rule (a)-(e).
 
-## Check 3: the 45-60" bump (from stats/d104/crowded_rules_20261203*.tsv)
+| input | ρ (weights) | RMS ΔZ² n=1 / n=3 | S today → rule | pulsar Z² ratio | predicted golden Z² (threshold) |
+|---|---|---|---|---|---|
+| 0941150101 P13 | 0.99957 | 0.06 / 0.10 | 45172 → 44344 | 0.99904 | 310.99 (56.1) |
+| 0693760401 | 0.99788 | 0.13 / 0.23 | 12367 → 11964 | 0.99423 | 279.05 (56.1) |
+| 0824320201 | 0.99042 | 0.28 / 0.48 | 13348 → 12173 | 0.98498 | 217.51 (57.6) |
+| 0804670201 P13 | 0.99965 | 0.05 / 0.09 | 13300 → 13051 | 1.00131 | 34.84 (56.1, below already) |
+| 0791010101 NGC 300 (window) | 0.99096 | 0.27 / 0.46 | 160910 → 151042 | — | window "last" → "last" (unchanged) |
+| 0112290201 M82 (orbit; REVIEW) | 0.93686 | 0.70 / 1.21 | 132096 → 92890 | — | — |
+| 0824320601 (orbit, long) | 0.99610 | 0.18 / 0.31 | 13362 → 12320 | — | — |
 
-- The stacked +0.027 S in 45-60" comes entirely from the three J031819.9 fields, each at +0.06 to +0.07 of S.
-- Without them it is +0.001.
-- In the other fields the residual after (ii) peaks at different radii (30", 45", 60" or 80"). So it is not a fixed
-  feature of the PSF model or the aperture edge.
+- **Synthetic inputs, bit-identical:** the 15 fast-golden synthetics and syn_orbit40 draw their weights and never use
+  p. Checked in fast_golden.py and orbit_golden.run_synth, which settles the open point in the old draft.
+- **Today's peaks reproduce the reference** to within 0.1-1.1%, which supports the method.
+- **The old draft for (ii)** (logs/d104) is superseded.
 
-## What this means for D109
+## 3. Prices (nothing submitted; each needs Alistair's yes)
 
-- **Wings:** ruled out at the level that matters. The CCF models agree; the cleanest bright point source (X-2) matches
-  ELLBETA beyond 60" to 0.002 ± 0.003 of its light.
-- **The wing test's S-term** was most likely confounded: the brightest fields are J031819.9's, which sit on NGC 1313's
-  centre.
-- **The excess is background,** but not always flat. Near a galaxy centre (the J031819.9 fields; probably also M31's
-  bulge, NGC 4258, M82 and M51), the diffuse light is concentrated. A flat B fitted at r ≥ 30" (R2), or over the whole
-  aperture (ii), then underestimates it at the core, so S stays somewhat high there.
-- **Even so:** the core check on J031819.9 agreed with (ii) (0.96-1.003). The core check also assumes a flat B inside
-  20", so it cannot see this.
-- **So the rule should:**
-  - take R2 as written where the field is flat;
-  - flag (REVIEW) fields where the ring check shows a central excess under the flat B. For example: inner residual
-    > +5σ after R2 (above the PSF model's ±5σ floor), or an excess beyond 100" at more than 2× the model.
+**Measured costs these are based on:** the gate array (job 12271498, 88 tasks: 8.2 core-h), the orbit golden (4 slots:
+about 5 CPU-min), the red-record rebuild (a50 --build-red --all: about 3 core-h, summary 15.226), and stage A (85
+observations: about 3 min with 4 login workers before the rule).
 
-## The (iii) job
+| step | resources | expected |
+|---|---|---|
+| fast golden with the flag on (19 inputs + the window slot) | as submit_golden_*_syn.sh: 19 CPUs, 60G, ≤1.75 h | ≤33 billed core-h cap; not measured |
+| orbit golden check (`submit_orbit_golden.sh check`, flag on) | 1 CPU, 2.5 h cap | about 0.2 core-h |
+| template 0.5σ check | | about 9-10 core-h |
+| ↳ stage A (85, flag on, plus an R2 fit each) | | about 0.5 core-h |
+| ↳ gate templates (login) | | minutes |
+| ↳ gate array | 88 tasks | 8.2 core-h (measured) |
+| ↳ stage A again, stack, template | | about 0.5 core-h |
+| red records + a50 | a50 --build-red --all, then a50 --all --thresholds applied | about 3-4 core-h |
 
-12497475 is running, 53 min in, with 14 of 26 targets done in the ±10% pass.
+- **Why the gate is included:** its weighted search uses p.
+- **Red records:** already due under #37 for the params.conf merge, so do them once, after both.
+- **Total:** about 13-15 core-h measured, plus the fast golden's ≤33 cap. A pilot from b1b's golden job would firm up
+  that last figure.
+
+## 4. Two questions from the board
+
+**How the flag becomes v1's default.** I recommend in code: flip `ZSQW_SFIT_FLATB`'s default to "1" in
+radial_weighting.py.
+- p is built in many entry points (load_observation, jitter_null, the survey, sensitivity, the goldens). They all read
+  the module flag already, so one line reaches every one of them.
+- radial_weighting.py is an a50 ROW_INPUT and in the orbit golden's MODULES, so the flip itself triggers exactly the
+  checks above.
+- A params.conf key would need plumbing through pipeline_config and _model_kw. Its gain is per-section control (for
+  example `bkg_rule = today` for NGC 253 or M82); that can come later as an override.
+
+**Does D103's validation conclusion depend on the flag?** Yes, possibly.
+- With the flag on, both of D103's variants change p: the masked "current" one becomes R2's two-way fit, and the
+  joint one gets R2.
+- So the a95 change and the leakage can move.
+- The NGC 1313 J031818.4 fields (X-1, near the galaxy centre) may be D109 REVIEW cases.
+- The pre-registered pass rules still apply unchanged. The validation code takes the free-B terms (item 5 of seq 38),
+  so the run needs only `ZSQW_SFIT_FLATB=1` (D113: one run, flag on).
+
+## 5. The (iii) job
+
+12497475 has finished the ±10% pass (26 of 26) and is on the ±20% control (5). Its end will be reported, with today's
+values filled in (the driver bug).
 
 ## Rule 12
 
 **SETTLED:**
-- Wings are ruled out; the excess is background.
-- That background is centrally concentrated near galaxy centres.
-- **Commits:** d103 is a082f67 → 925e2b1.
+- The D109 rule is coded behind the flag and tested; it reproduces the study.
+- The golden prediction is recorded.
+- Prices are given.
+- The default path is proposed (code).
+- **Commits:** d109 at d8f87b0 (the rule) → 0ab9e0a (the prediction).
 
 **NEEDS YOU (Alistair):**
-- **Item 3 (D109 adoption prep):** go ahead with R2 plus a REVIEW flag for central excess (code behind the flag, the
-  recorded golden prediction, and the prices)?
-  - That is about 30-40 CPU-min of login work. The golden prediction needs R2's numbers on the golden inputs, which I
-    have; the orbit golden needs the same.
-  - Or do you want a non-flat (galaxy-profile) background term considered first?
+- **No-flat-B fields:** keep R2's background with a REVIEW flag (as coded), or today's (the board's wording)?
+- **Jobs:** yes to the goldens, the template check and red/a50 (each its own yes)? Or wait for the (iii) result first?
+- **Flag default:** in code (recommended) or params.conf?
 - **Still yours:** (c), (e), (f).
 
 **NEXT:** waiting. The job's end will be reported.
