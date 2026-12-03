@@ -18,6 +18,9 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 3 Dec 13:57: accepts d109's golden run, with 0693760401's rule (b) miss as a recorded deviation (D121); yes to
+  #37's restructure of the full-run job (D122); confirms flow42's two CLAUDE.md lines (D123). Doesn't know where
+  the root tree's uncommitted signal_summary.csv change came from.
 - 3 Dec 12:44: set up the eight extension items (D120); he will open the windows.
 - 3 Dec 12:38: R2's background also where no flat B fits, with REVIEW (D117); the flag becomes v1's default in
   code (D118); NGC 253 keeps its mask and the tool's corner density follows the QA fix (D119); yes to #15's
@@ -663,6 +666,15 @@ The next overseer wake acts on them.
   follow-up; #38 D35's spans below 17 ks. Runs on real data come after the v1.0 tag, on frozen code. Search-layer
   additions (#38's D35 thresholds, #49, #50) come as separately registered stages after the tag unless Alistair
   decides otherwise (rule 11). Every job and deletion still needs his yes in the session's terminal.
+- **D121** (3 Dec 13:57, Alistair): d109's golden run is accepted. 0693760401 misses rule (b) by 1.91% (limit 1%)
+  because the refine stops at 0.976 of the continuous peak along the f-fdot ridge, while the peak itself moved
+  -0.58% as predicted. It is a recorded deviation, as B1b's on the same input was (15.197 (5)). The other goldens
+  passed on their recorded rules.
+- **D122** (3 Dec 13:57, Alistair): the full survey run is one target per array task, with search and sensitivity
+  as separate tasks (#37 seq 3). The pilot that prices it runs on synthetic events built from three real
+  observations' GTIs, rates and modes (about 136, 80 and 30 ks), on his yes in #37's terminal.
+- **D123** (3 Dec 13:57, Alistair): confirms the two CLAUDE.md lines in flow42's commit cf8bf7a (the QA/a95 order
+  and the floor-model file name), now on main.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and

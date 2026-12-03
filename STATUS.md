@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 3 Dec 2026 14:00, by the overseer
+Updated: 3 Dec 2026 14:10, by the overseer
 
 ## Overnight (2 Dec 19:00 to 3 Dec 10:00)
 - **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
@@ -46,8 +46,8 @@ Updated: 3 Dec 2026 14:00, by the overseer
   pulsar Z2 ratio misses the prediction by 1.91% (limit 1%). Diagnosis: the continuous peak moved -0.58%, exactly
   as predicted, but the refine stopped at 0.976 of it (today 0.995), along the f-fdot ridge. That is the
   mechanism behind B1b's failure on the same input, which you accepted (15.197 (5)). Every pulsar keeps its side of
-  its threshold. The window golden is still running. Overseer: accept as a recorded deviation; open a small item
-  later for a ridge-following refine (it costs up to ~2% of Z2 where it stops short).
+  its threshold. The window golden is still running. Accepted 13:57 (D121). A ridge-following refine can be a small item later (up to ~2% of Z2 where it
+  stops short).
 - **The lattice fix's effect on thresholds** (#47 seq 28, 48.9 core-h within D116's 70). 20 ks: no change. 30 ks: one
   octave (0.0133-0.0266 Hz) rises by +1.01 Z2 [0.12, 2.16]; every other octave 0. So with the fix, that octave's
   threshold is too low until re-measured (its tail rate is ~1.5x nominal; the total alpha moves by ~0.3%).
@@ -62,12 +62,11 @@ Updated: 3 Dec 2026 14:00, by the overseer
 - **Spare compute** (you: tens of thousands of core-h). Overseer's ranking: completeness maps per target;
   real-data nulls and candidate follow-up; validating spans below 17 ks and the full-span stack above 120 ks;
   then a study of coherent long-period orbits (1-7 d) at long spans. Your choice of what, and when (v1 or after).
-- **flow42's two CLAUDE.md lines** (merge seq 19): its commit cf8bf7a says "user 2 Dec 2026" (the QA/a95 order and
-  the floor-model file name). The merge session took that as your approval. Please confirm.
+- flow42's two CLAUDE.md lines: confirmed 13:57 (D123).
 - (f) **The tool's corner density:** no count-gate outcome changes (#15 seq 37). #15 leans yes for consistency.
   Overseer: yes.
-- **The root tree's signal_summary.csv** has an uncommitted change that isn't the merge's. Do you know whose it
-  is? Commit or drop it, then the merge session parks the root tree at main.
+- **The root tree's signal_summary.csv**: you don't know its origin (13:57). The merge session is tracing it from
+  metadata only, without displaying rows (instruction 20).
 - Answered 18:37: D105 (follow-up report-only), D106 (timing_radius docs), D107 (review-file warning).
 
 ## For overseer
@@ -109,6 +108,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
 - **merge**:
   - `merge.5` note: #15 has run d109's fast golden (Alistair's yes). Reuse it if the trial merge's coherent-path
     modules are bit-identical to d109's; run the orbit golden on lattice47 + d109 together.
+  - `merge.6`: instruction 20 (trace the root tree's signal_summary.csv change from metadata). Its report: for
+    overseer, who takes the proposal to Alistair.
   - `merge.5`: trigger: d103 queued with its recorded golden prediction (15.x), AND the orbit-threshold question
     settled (44.15 and Alistair). Then for overseer, who sends one trial merge of main + lattice47 + d103 and one
     golden with both predictions (D114).
@@ -259,7 +260,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   who takes prices and choices to Alistair. Job asks go under Waiting at your terminals. Nothing on real data
   runs before the v1.0 tag; #38's nulls wait for the combined merge (D114).
 - **37** (pricing):
-  - `37.4`: instruction 3 (price the whole v1.0 survey from measured times and the cost guard). Its report:
+  - `37.5`: instruction 4 (D122: restructured full-run job on a branch; a synthetic pilot at ~136/80/30 ks on
+    Alistair's yes; revised v1 total). Its report: for overseer.
+  - `37.4`: done (seq 3). Was: instruction 3 (price the whole v1.0 survey from measured times and the cost guard). Its report:
     for overseer, who tells Alistair. 37.3 is unchanged.
 - **38**:
   - `38.2`: sent 18:05 (rednoise is on main, 1399fad).
