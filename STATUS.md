@@ -27,30 +27,38 @@ Updated: 3 Dec 2026 19:50, by the dispatcher
   #44's orbit nulls stage 1 12498186 and stage 2 12498206 (array 0-3; worst 2,496 of the 2,500 cap). #47's paired null check 12497784-5 ended (48.9 core-h, #44 seq 28).
 
 ## Needs Alistair
-**Decisions (raised 3 Dec 15:00):**
-- **#53, the refine:** B (recommended): keep deciding on today's z2 and add the zoomed f_peak, fdot_peak and z2_peak as
-  reported fields; the published f from f_peak; golden folded into the combined trial merge at no extra cost. Or A:
-  decide on z2_peak, which needs ~4,500 core-h of nulls and every coherent threshold refitted. The zoom lifts noise
-  maxima as much as signals (+0.72 Z2 for Z1 noise; signals +1.6%), so A buys no measured sensitivity.
-- **Budgets (provisional until you accept):** #27's candidate nulls, capped at 20,000 core-h each (~40,000 for ~5
-  candidates; D131, D134); #23's C1 design C, 1,360-3,000, with a 31-49 pilot after the tag (D133).
+**At terminals (your yes to the exact command):**
+- **#37:** the v1 pilot, three sbatch commands, cap 216 billed, expected 75-115 (once its suite passes and it commits).
+  New finding: the refine and deep-list folds aren't in the cost guard's model, about +2,000 core-h over v1 (INFERRED),
+  and a 136 ks task could outrun its wall. The pilot measures it. Recommend yes.
+- **#24:** the C2 pilot (1 core-h), then its main run (cap 40, approved by the overseer, D139), synthetic only.
 
-**New 18:55:**
-- **D103 gallery ready for your review** (37 of 37 targets, S fix on): stats/region_review_gallery_d109/ (v1 PNGs and
-  v2/). Then the params.conf hand merge, with part E (summary path).
-- **Window golden 12497850:** rule (d) PASS and the pulsar kept, but rule (c) FAILED: 19 of 152 decision changes are
-  unexplained. #15 is classifying them first (D136, ~10 CPU-min); then accept or reject is yours.
+**Decisions:**
+1. **#53, the refine (raised 15:00):** B (recommended): report the zoomed peak, decide on today's z2; golden folded into
+   the combined merge. A: decide on the zoomed peak, ~4,500 core-h of nulls. The zoom lifts noise as much as signal.
+2. **Window golden rule (c) (D137):** accept as a recorded deviation (recommended): 40 of 44 changes are the pulsar's
+   own structure; 4 weak stacked-arm changes (at most 1.15 x threshold) unexplained against a stand-in RMS. #15 drafts
+   a fitted rule (c') for the combined golden either way.
+3. **#44's new orbit thresholds** into the trial merge (only M2 0.01-0.0133 Hz moves, threshold 49.24 -> 50.43; 870 of
+   2,500 core-h used). Recommend yes, after #44's cheap check of the failed P2 part. Commands at merge time.
+4. **Budgets (provisional):** #27's candidate nulls, cap 20,000 core-h each (~40,000 for ~5); #23's C1, 1,360-3,000
+   with a 31-49 pilot after the tag. Recommend yes to both.
+5. **Extensions (first plans in, D120):**
+   - #48 completeness maps: A ~5,000 (recommended first) or B ~15,000; plus two science choices: the narrow pulse
+     (von Mises, FWHM 0.15) and log-uniform frequency priors. Recommend yes to both.
+   - #50 coherent long-orbit bank: close as a known v1 limitation (recommended): a50 -12 to -17% only at P_orb 1-2.5 d in
+     0.21-0.43 Hz, for 1,200-3,000 core-h plus thresholds; higher octaves cost 15k-350k.
+   - #52 MOS for v2 (recommended): a50 x0.75-0.83 below 0.2 Hz, nothing above 0.2 Hz except 26 window-mode targets;
+     step 0 first (~2 days, < 1 core-h). NuSTAR: not in the blind search (recommended).
+   - #51: decided by the overseer (D140): a model-only study after the tag, <= 10 core-h.
 
-**Windows (Alistair's tmux list, 19:02):** #24 and #48 were never started: `pulx new 24`, `pulx new 48` (wt_whiten24,
-wt_compl48, medium). #37, #50, #51 and #52 are open but haven't reported since 13:58-14:21: check them for a prompt, or
-`pulx kick ID`. #25 (settled) and #49 (closed) can go: `pulx close 25 49`. Check whether they're waiting at a prompt (`pulx list`, `pulx kick ID`).
+**Later:** review the D103 gallery (37/37, stats/region_review_gallery_d109/), then the params.conf hand merge with part E;
+adopt the new template after the trial-merge golden (D132). Close windows 25 and 49 (`pulx close 25 49`).
 
-**Later:** review the D103 gallery (12498181, running) and merge params.conf by hand (with part E, the summary path).
-After the trial-merge golden passes: adopt the new template (archive stats/template.npz, copy template_d109.npz),
-which changes a certified input, so the certificate is re-stamped (#13) and #37's red records and a50 follow (D135).
+**Spend so far today:** #44's re-measure 870 core-h; #15's jobs ~30. Running now: none.
 
-**Answered since 14:30:** D127-D130 (yours); your yeses to the gallery and both orbit-null stages (running);
-D131, D133, D134 (#27's and #23's design questions, by the overseer on D126); D135 (the merge golden judges the new g).
+**Wake path:** the dispatcher's 19:52 wake of the overseer was refused by the permission check (wake/fired). The 3-day
+fallback (6 Dec 09:00) still stands; the dispatcher still runs and holds reports.
 
 ## For overseer
 - ALERT (19:52): the dispatcher couldn't wake the overseer: fire_trigger was refused by the permission check
@@ -99,22 +107,22 @@ D131, D133, D134 (#27's and #23's design questions, by the overseer on D126); D1
 | merge | merge session | root tree | high | waiting | main 864930c (flow42, methods42, detmap46); next: one trial merge for lattice47 + d103 (D114) | 3 Dec 11:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 47: duplicate removed, d109 = d109k b807a83; window (c), gallery review, params.conf merge, D127 with Alistair | 3 Dec 18:58 |
-| 23 | C1: real-data jitter nulls | wt_jitter23 | medium | needs-you | seq 4: 15.241 pre-registered, rescoring + aggregator coded (ee50f4f); budget with Alistair | 3 Dec 19:16 |
-| 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 3: design D1/D2 post-search diagnostic; pilot 1, main <= 40 core-h; O22 (d) | 3 Dec 19:09 |
-| 27 | detection policy | wt_policy27 | high | waiting | REV. 7 (D134) written, 0c0a495; only the budget open (Alistair); O22 waits for #24 | 3 Dec 18:42 |
+| 15 | survey intake | wt_d109 | medium | told | instruction 48 (D137): draft rule (c') for the combined golden's window slot; gallery done; d109 = d109k b807a83 | 3 Dec 18:58 |
+| 23 | C1: real-data jitter nulls | wt_jitter23 | medium | told | instruction 5 (D138): target selection and job script; pre-registration 15.241 done; budget with Alistair | 3 Dec 19:16 |
+| 24 | C2: local whitening | wt_whiten24 | medium | told | instruction 4 (D139): driver, tests, pre-registration 15.245, then the pilot at Alistair's terminal | 3 Dec 19:09 |
+| 27 | detection policy | wt_policy27 | high | told | instruction 9 (D139): O22 into REV. 8 | 3 Dec 18:42 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
-| 48 | completeness maps | wt_compl48 | medium | needs-you | seq 4: maps A ~5k / B ~15k billed (15.246); checklist line #54 | 3 Dec 19:13 |
+| 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | step 1: A ~5,000 or B ~15,000 core-h, two science choices; with Alistair | 3 Dec 19:13 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
-| 50 | coherent long-orbit study | wt_lorb50 | high | needs-you | seq 4: coherent bank small gain; close (rec.) or test 40-75 core-h (15.243) | 3 Dec 18:53 |
-| 51 | cross-epoch scoping (v2) | wt_xep51 | medium | needs-you | seq 3: cross-epoch small gain; model-only v2 study or close (15.244) | 3 Dec 18:53 |
-| 52 | MOS and NuSTAR scoping (v2) | wt_inst52 | medium | needs-you | seq 3: MOS for v2 (rec.), NuSTAR not blind (15.242); no checklist line | 3 Dec 18:50 |
+| 50 | coherent long-orbit study | wt_lorb50 | high | needs-you | step 1: gain only at P_orb 1-2.5 d, 0.21-0.43 Hz; close recommended; with Alistair | 3 Dec 18:53 |
+| 51 | cross-epoch scoping (v2) | wt_xep51 | medium | told | instruction 4 (D140): queue xep51; model-only study after the tag | 3 Dec 18:53 |
+| 52 | MOS/NuSTAR scoping (v2) | wt_inst52 | medium | told | instruction 4 (D141): checklist.py --number; MOS for v2 with Alistair | 3 Dec 18:50 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | needs-you | seq 1: coarse grid; V1 zoom >= 0.998 of peak; option A or B with Alistair | 3 Dec 14:40 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | a95 cut | root tree | high | running | seq 4: fullrun37 written (uncommitted); pilot cap 216 / exp. 75-115 at Alistair's terminal; folds unpriced | 3 Dec 19:01 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
-| 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | running | D128 stage 1 done (39.5 core-h): only M2 0.01-0.0133 Hz moves, +1.19; M1, LE2 unchanged (P2 part failed, cause open); stage 2 running | 3 Dec 18:44 |
+| 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | told | instruction 31 (D140): P2 check; re-measure done (870 core-h), nulls47 ca75612 queued; adoption Alistair's at the merge | 3 Dec 22:14 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
