@@ -1,20 +1,24 @@
-seq: 28
+seq: 29
 state: done
-date: 2026-12-03T13:19Z
+date: 2026-12-03T14:11Z
 host: login7c
 ---
-#47 seq 28 paired null check: DONE. The fix raises the 30 ks M2 orbit threshold in ONE octave by ~1 Z2; nothing at 20 ks. SYNTHETIC NOISE ONLY.
+#44 (#47) seq 29: re-measure priced. NEW: the fix also changes M1 (one segment, 16 ks), not only M=2. Recommend (b)+(c) over M1, LE2 and M2. SYNTHETIC ONLY.
 
-Jobs: 12497784 (20 ks) and 12497785 (30 ks), 8 tasks each, all COMPLETED 0:0, .err empty, 200 realisations per span, all M=2.
-Core-h: 24.0 + 24.9 = 48.9 (quoted 60-100).
-Files: stats/lattice47/nullpair_s1_{20,30}ks.s*of8.jsonl, stats/lattice47/nullpair_report.json; summary 15.237 (11); lattice47 commits now at HEAD (summary only; the queue line's note still says 6acbdad -- code unchanged since).
+Jobs: none. Login only (~10 min, 1 thread, nice 10).
+Core-h: 0 new. Seq 28 used 48.9 of D116's 70 -> 21 left; (b) alone needs more, (b)+(c) needs a new cap.
+Files: summary 15.237 (12); lattice47 commits 07bae9b, 7994630, 8193acd (summary text only; module unchanged since 6acbdad).
 
-SETTLED (scored by the rule fixed in 15.237 (10))
-- 20 ks: 0/1400 octave maxima changed; pooled p < 0.26% (95%); every octave's threshold shift exactly 0.
-- 30 ks: 17/1400 changed, pooled 1.2% [0.71, 1.94]%, ALL in 0.0133-0.0266 Hz (8.5% [5.0, 13.3]% there). The fix only raises maxima (gains 0.02-6.8, median 2.84). Threshold shift there: +1.01 Z2, 95% [+0.12, +2.16]; at the applied share +1.06 [+0.09, +2.27]. All other octaves: 0.
-- So the 0.3 target is exceeded in that octave: with the fix merged, its measured threshold is too low until its nulls are re-measured.
+SETTLED
+- Which rows are on the old lattice (bank templates changed, main v fix, every 16 ks octave): M1 16 ks ~8% (217-255/3000 upper octaves); LE2 17 ks ~6.5%; M2 32 ks 0.4-25%, small bank; M3-M8 0 everywhere. Every changed template checked was a true collapse (1 point on main).
+- Prices (stored null walls, single core; seq 28 came in at 0.66x such a quote):
+  (a) M2 0.0133-0.0266 Hz only: <1 core-h, needs a new octave filter. Removes the one MEASURED excess: that octave's false-alarm rate x1.53 (95% x1.05-x2.5), arm-wide ~+7% (+0.6 to +18%). Leaves 7 M2 octaves, LE2 and M1 on the old lattice.
+  (b) M1+LE2+M2 stage 1, stored spans and seeds (paired with the old nulls): ~70, quoted 50-100 core-h. Also removes LE2's and M1's stage-1 excess, NOT measured; 20 ks bounds LE2-like shifts at <~0.12 Z2/octave (<=x1.05), but 17 ks and 16 ks collapse more often than 20 ks, so no bound for them.
+  (c) stage 2 (0.85-1.7 Hz) for the same rows: ~1700, quoted 1200-2200 (M2 1011, M1 567, LE2 125 recorded). Excess not measured; changed fraction there 0.7% (M2), 6.4% (LE2), 7.2% (M1).
+- RECOMMEND (b)+(c), ~1300-2300 core-h: leaves no M<=2 threshold from the old lattice, and the M1 finding means a 17-32 ks scope (D116) would miss the worst row.
+- Prerequisite: orbit_nulls.py and orbit_null_fit.py write only to stats/orbit_nulls (the shared store; done seeds there would be SKIPPED). A branch off lattice47 needs an output-folder override (default unchanged) and its own sbatch script writing stats/lattice47/orbit_nulls/. Exact commands once that exists, e.g. stage 1: sbatch -J on47s1 -c 32 --mem=64G -t 08:00:00 slurm/submit_nulls47.sh --stage 1 --configs M1,LE2,M2; stage 2 as a 4-shard array, -c 32 -t 24:00:00. Shown again for Alistair's yes.
+- Numbering: CHECKLIST.md had NO #47 before mine (CHECKLIST.log's first #47 event is my 'add #47 after #46', 3 Dec 10:46:57Z). But the board already uses #47 for the beta study (DECISIONS S6, D63; BRIEF), and D120's #48-#52 also clash: checklist #48 reads '#48 #50 Coherent long-period orbit', #49 = full-span stacked arm. Next number free in both: #53. Proposed: lattice item -> #53 (checklist line, queue label, summary refs); not done, your call.
 
 OPEN
-- Re-measure decision is Alistair's: which config (stored M2 row came from 32 ks nulls; LE2 from 17 ks), that octave only or all, and whether stage 2 (0.85-1.7 Hz, ~1200 core-h at this N) is needed -- not run, so no claim there.
-- Budget line for the 48.9 core-h still unstated.
-- lattice47 stays queued unchanged for the overseer's trial merge with d103; #46 reruns wait for the fix on main.
+- Alistair: which option, and a cap for it. Then the override branch and the script, priced again with exact commands.
+- lattice47 stays queued (D114); #46 reruns wait for the fix on main.
