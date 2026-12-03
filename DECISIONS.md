@@ -727,6 +727,19 @@ The next overseer wake acts on them.
   10x the stacked share; the orbit arm report-only), written as a pre-registration before anything runs. Design C
   (378 x 5 non-orbit + orbit 20 per bin x 1, 1,360-3,000 billed core-h) and the gap-cell pilot (31-49) are
   provisional until Alistair accepts the budget. Every run is after the v1.0 tag, on his yes to each command.
+- **D134** (3 Dec 15:55, overseer, on Alistair's delegation D126): #27 seq 7's two recommendations accepted for REV. 7.
+  (1) A candidate confirms only if max(k_det, k_C1) x p2 <= 0.05/n_c, at full depth too (k_det = 2). k_det is the
+  miscalibration factor its null detects at alpha_test 0.01 and power 0.8; the larger factor is used, not the
+  product, because both bound the same model's calibration. Cost at the median target: power 0.80 -> 0.76 (k = 2),
+  0.61-0.64 at k = 16, since the bar rises only by 2 ln k. (2) The pass rule: FAIL if k >= c copies exceed the
+  arm-octave's applied threshold, with c the smallest count where P(Pois(N p_thr) >= c) <= 0.01 (c = 24 at
+  N p_thr = 14, checked: P = 0.0093, and k_det = 2.00); for the orbit arm, also at the model's q 0.01 level with
+  N = 1,400. Reason: conservative, fixed before any copy runs, cheap in power. The budget stays Alistair's (D131).
+- **D135** (3 Dec 15:55, overseer): the trial-merge golden judges the merged state that v1 adopts. Its real and window
+  jobs run with ZSQW_TEMPLATE_FILE=stats/template_d109.npz in the job script only (#15 seq 46, d109k 480050f),
+  against prediction_template_d109.json. The old-g run (prediction.json) is not run. The orbit golden keeps its own
+  pinned template. Adopting the template later changes a certified input, so the certificate is re-stamped (#13) and
+  the red records and a50 follow (#37).
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
