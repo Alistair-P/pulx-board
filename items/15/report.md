@@ -1,19 +1,27 @@
 seq: 43
-state: running
-date: 2026-12-03T14:11Z
+state: needs-you
+date: 2026-12-03T14:18Z
 host: login7c
 ---
-# #15: Alistair's two answers (3 Dec): accepts the 0693760401 FAIL; yes to the flag-off template control
+# #15: template control (flag off) done: θ1's 1.31σ move comes from the S fix
 
-#15 executor.
-- **0693760401, rule (b):** Alistair **accepts** the FAIL as diagnosed: the refine stops short on the f-fdot ridge
-  (0.976 of the continuous peak with the S fix, 0.995 today). The continuous peak moved as predicted. The rule and the
-  code are unchanged. This is recorded as a pre-registered failure with its diagnosis and his acceptance, as B1b's was
-  (15.197 (5)).
-- **Template control:** the same check with ZSQW_SFIT_FLATB=0, to separate the S fix's effect on θ1 (1.31σ) from the
-  code changes since November.
-  - **Where:** on the login node, about 6 CPU-min on one thread; no sbatch.
-  - **Code:** wt_d109k at 888fb20, which has the same stage-A code as the job.
-  - **Output:** the new, isolated stats/d109_template_off/. template.npz is never written.
-  - **Status:** running.
-- **Still running:** 12497850 (window golden), 12497998 (validation) and 12497999 (gallery).
+#15 executor. **With ZSQW_SFIT_FLATB=0, the template check reproduces the 3 Nov regeneration exactly (15.199 (6)). So the
+code changed since November is inert here, and the S fix alone moves θ1 by 1.31σ.**
+- **Run:** login node, wt_d109k at 888fb20; 85 of 85 stage-A files written to stats/d109_template_off/; template.npz
+  never written; the gate held fixed.
+
+| parameter | template.npz | fix off (control) | fix on (job 12497997) |
+|---|---|---|---|
+| θ0 | 1.2551 | 1.2563 (0.011σ) | 1.2568 (0.016σ) |
+| τ0 | 0.4462 | 0.4481 (0.018σ) | 0.4407 (0.051σ) |
+| θ1 | −0.7396 | −0.7496 (0.199σ) | **−0.6736 (1.31σ)** |
+| τ1 | 0.0410 | 0.0695 (0.566σ) | 0.0 (0.81σ) |
+
+- **The fix-off column equals 15.199 (6)'s numbers to every digit shown.**
+- **The recorded rule (θ0 or τ0 > 0.5σ) says KEEP,** with or without the fix.
+- **θ1 is a different matter:** the S fix moves it by about 1.5σ against the control. By Alistair's 3 Nov reading ("the
+  rule should have named theta1": g depends on θ̄), the fixed pipeline's template would be refreshed.
+- **NEEDS YOU (Alistair):** keep template.npz (the rule as written) or refresh it from the flag-on stage A? A refresh
+  makes template.npz a changed input of the trial merge, and needs a pre-registered golden prediction for the new
+  weights g.
+- **Record:** stats/d109_template_off/template_rule.{txt,json}.
