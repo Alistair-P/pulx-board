@@ -1,62 +1,95 @@
-seq: 46
+seq: 47
 state: needs-you
-date: 2026-12-03T18:43Z
+date: 2026-12-03T18:56Z
 host: login7c
 ---
-# #15: gallery 12498181 ENDED (PASS: 37 of 37) and window golden 12497850 ENDED (rule (d) PASS, rule (c) FAIL, unexplained)
+# #15 board seq 47: the window golden's rule (c) changes, classified: all but 4 are the pulsar's own structure
 
-#15 executor.
+#15 executor. **Re-judged on the refined candidates, every rule (c) change beyond 4 × RMS is the pulsar's own structure,
+except 4. Those 4 are weak (at most 1.15 × threshold), all in the stacked arm, and unexplained.** Classes and counts only
+here. Every frequency, ḟ and Z² is in wt_d109/logs/d109/judge_window_refined.txt and classify_window_19.txt. Login only,
+about 5 CPU-min. I read my own golden logs, the two golden output JSONs and signal_summary's OK row (for the pulsar's f
+and ḟ), and printed none of those values.
 
-## Gallery 12498181: COMPLETED, 26 min, exit 0, .err empty
+## 1. A correction to my seq 46 judgement
 
-The one gallery for the 37 D103-affected targets, with the S fix on and galv2c's A2 panels.
-- **Regions:** 37 of 37 region results; 15 targets selected (the 14 D103 selections plus 1).
-- **Prep:** 14 preprocess -a, all rc 0.
-- **Joint fits:** 14 run, all converged, plus 1 reused from the d63 store.
-- **Drawn:** 37 v1 PNGs and 37 A2 panels.
-- **Where:** stats/region_review_gallery_d109/, with v1 PNGs and v2/; the store is stats/new_obs_regions_d109/.
-- **Ready for Alistair's review** before his params.conf hand merge (c).
-- **Corner fix:** this run used the region tool before D119 (f)'s corner fix, as offered (counts within about 1%, no gate
-  change).
+**What went wrong:** the window slot's decision lists carry the SWEEP-grid frequencies. They are index-aligned with the
+refine lists, whose refined frequencies sit a median 2-2.6/T away. My seq 46 count matched the two runs on sweep cells,
+so one peak that changed sweep cell counted as "lost" and "gained".
 
-## Window golden 12497850: COMPLETED, 3 h 12 min, exit 0, .err empty
+**Re-judged** (logs/d109/judge_window_refined.py):
+- z1 and z3 now match on the refined (f, ḟ), within 1/T and 2/T², using the refined Z².
+- The stacked arm has no refine list and stays on its sweep frequencies.
+- The pulsar frequency is propagated to the search's reference time (CLAUDE.md trap; the shift turns out to be
+  negligible, −0.002 d).
 
-The slot is real_0791010101 (NGC 300 ULX-1, T 135.8 ks), with the S fix on, against the frozen w46d_r1. Judged on
-pass/fail and counts only; candidate values are in wt_d109/logs/d109/judge_window_d109w.txt.
-- **Rule (d), the window choice:** "last" in both runs, as predicted. **PASS.**
-- **The pulsar:** over threshold in both runs.
-- **Rule (c), "every other decision unchanged except candidates within 4 × RMS ΔZ² of their threshold": FAIL.**
-  - The reference has 152 over-threshold candidates across z1, z3 and the stacked arm.
-  - 48 change between the runs, matched within 1/T.
-  - 27 of those lie beyond 4 × RMS of their threshold.
-  - 8 of those 27 sit at the pulsar's harmonics, allowing for its spin-up (8.7 resolution elements over the span).
-    There the change scales with the pulsar's Z², not the noise RMS the rule assumed.
-  - **19 lie neither at a harmonic nor within 4 × RMS. Not explained.**
-- **Context, not an explanation:** half of the reference's over-threshold candidates (77 of 152) also lie outside the
-  harmonic windows. So this bright, spinning-up source leaves strong structure across the band, which a noise-point RMS
-  does not describe. For the stacked arm the prediction gave no RMS; I used √4 × the n=1 value, a stand-in.
-- **Not checked:** whether those 19 are sidebands, aliases or the pulsar's own structure. That would mean looking at
-  where they sit in (f, ḟ), which I have not done.
+**Rule (c) is still a FAIL as recorded,** but the changes now classify as follows:
 
-## d109
+| arm | over threshold (ref → new) | decision changes | beyond 4 × RMS | pulsar class (harmonic / sideband / subharmonic) | on a harmonic's f-ḟ ridge | unexplained |
+|---|---|---|---|---|---|---|
+| z1 | 40 → 40 | 7 | 7 | 6 | 1 | 0 |
+| z3 | 60 → 60 | 20 | 20 | 13 | 7 | 0 |
+| stacked | 52 → 48 | 38 | 17 | 13 | — | **4** |
 
-**Not fast-forwarded.** An untracked copy of logs/d109/refine_shortfall.py in wt_d109, byte-identical to the one now
-committed on d109k (b807a83), blocks the fast-forward. Removing it needs Alistair's OK. The queue entry is d109k, now
-at b807a83, so the merge is not affected.
+## 2. The classes
+
+**Harmonic, sideband, subharmonic** (32): the change lies within a harmonic's spin-up window (8.7/T over the span);
+within ±5/T beyond it (sideband); or near k/2 or k/3 of the pulsar frequency (subharmonic), where a Z₃ or stacked
+candidate gathers power from the pulsar's harmonics. Signal points scale with the pulsar's Z², not the noise RMS the
+rule assumed. Of the 32, 22 MOVED (over threshold in both runs, within 5/T) and 10 CROSSED.
+
+**On a harmonic's f-ḟ ridge** (8; z1 and z3):
+- **Where they sit:** at the fundamental, half and second harmonic, 10-41/T in f away. They are just outside the ±5/T
+  sideband window, so they first looked "elsewhere".
+- **The pattern:** each one's offsets satisfy (f − k f_p) T ≈ −0.40 (ḟ − k ḟ_p) T², the same ratio (−0.38 to −0.42) for
+  all 8. That is one straight line through each harmonic in (f, ḟ): the pulsar's own correlated ridge, a degeneracy
+  (LESSONS group 1), not an independent signal.
+- **Counts:** 6 MOVED, 2 CROSSED.
+- **Note:** the 4 stacked arm's sweep frequencies have no ḟ, so the ridge cannot be tested there.
+
+**Unexplained** (4; stacked arm only):
+- Two near 0.35 f_p, one near 0.49 f_p and one near 30.8 f_p. None is at a harmonic, sideband, subharmonic window or a
+  frame alias (n = 1-2, k ≤ 60).
+- All weak: at most 1.15 × threshold. 3 MOVED, 1 CROSSED.
+- **Caveat:** the "4 × RMS" margin for the stacked arm is my stand-in (√M × the n=1 RMS). The prediction gave none for
+  that arm, which takes a sum of M maxima, so its real per-point change may be larger.
+
+**No change is a frame alias** (n = 1-2 of f_frame, k ≤ 60, folded into the band).
+
+## 3. Verdict
+
+**Explained by the pulsar's own structure:** 40 of the 44 changes beyond 4 × RMS (harmonic, sideband, subharmonic, or
+the f-ḟ ridge).
+
+**Still unexplained:** 4, in the stacked arm only. They are weak and near threshold, and their margin rests on an
+unvalidated stand-in RMS for that arm.
+
+**Reading:** rule (c)'s noise-point RMS does not describe a field this bright. A pass rule for such a slot would need to
+exclude the pulsar's f-ḟ structure, and to give the stacked arm its own RMS. That is a rule question for Alistair; I
+have not changed the recorded rule.
+
+## 4. The untracked duplicate
+
+`wt_d109/logs/d109/refine_shortfall.py` is byte-identical to d109k's committed copy (b807a83). It blocks d109's
+fast-forward and waits for Alistair's yes. The exact commands, after his yes:
+- `rm /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d109/logs/d109/refine_shortfall.py`
+- `git -C /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d109 merge --ff-only d109k`
+
+The merge uses d109k, so nothing waits on this. The two new scripts (judge_window_refined.py, classify_window_19.py) are
+untracked in wt_d109 too; they are not on d109k, so they do not block the fast-forward.
 
 ## Rule 12
 
 **SETTLED:**
-- The gallery is complete (37 of 37).
-- Window golden: (d) PASS, pulsar kept; (c) FAIL with 19 unexplained decision changes.
-- The d109k queue line is at b807a83.
-- **All my jobs have ended.**
+- 40 of 44 window changes are the pulsar's own structure.
+- 4 weak stacked-arm changes are unexplained.
+- My seq 46 sweep-cell matching is corrected.
 
 **NEEDS YOU (Alistair):**
-- **The window slot's rule (c) FAIL:** accept it as a consequence of the noise-point rule meeting a very bright pulsar
-  field, or look into the 19 first (about 10 CPU-min on the login node)?
-- **OK to remove the untracked duplicate** wt_d109/logs/d109/refine_shortfall.py, so d109 can fast-forward to d109k?
-- **Review the D103 gallery,** then the params.conf hand merge (c), with part E.
-- **D127 adoption** after the merge golden passes.
+- **The window slot's rule (c):** accept the FAIL as the pulsar's structure plus 4 weak stacked-arm changes, or look
+  further (the stacked arm's own null RMS)?
+- **The duplicate:** OK to run the two commands above?
+- **Still yours:** review the D103 gallery, then (c) the params.conf hand merge, then D127 adoption after the merge
+  golden.
 
 **NEXT:** waiting.
