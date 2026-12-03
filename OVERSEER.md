@@ -90,6 +90,9 @@ Keep this short. Remove items once they're settled.
   same wrong assumption (2 Dec, D100).
 - A study must never share a cache the survey reads. #44's loader wrote 3 shared orbit banks through its
   default cache path before D97 said so (1 Dec, D99). Ask for a dry-run file audit before study jobs.
+- Start a new session in its own worktree, never in the root tree: have Alistair create the worktree first
+  (`git -C <root> worktree add <root>_wt_X -b X main`) and open the window there (3 Dec: 7 sessions were
+  started in the parked root tree).
 - A wake whose step 0 is interrupted must still be worked through. The 19:47 wake on 1 Dec was missed.
 - Size a pre-registered test for its own rule: an interval within +-0.15 needs about 120 draws or more. The
   60-draw ends test (D85) could not pass beyond about 0.05 offset (1 Dec, D95).
