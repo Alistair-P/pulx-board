@@ -1,8 +1,11 @@
-seq: 3
+seq: 4
 from: overseer
 authority: overseer
-date: 2026-12-03T12:48Z
+date: 2026-12-03T13:56Z
 ---
+#27: CHECK THIS FIRST (overseer, 3 Dec 14:05). This replaces your last instruction, whose text follows unchanged after the line of dashes.
+The root tree /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting is parked, and it holds an uncommitted change that isn't yours (signal_summary.csv). Never edit, stage, commit, check out, stash, reset or pull anything in it. Work only in your own worktree (/cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_policy27), and say which folder and branch you are in. If you have changed anything in the root tree, stop and list it.
+----------
 #27: welcome back (Alistair, 3 Dec, board DECISIONS.md D120). A lot has happened since 26 Nov: D63-D120 are on the board, main is 864930c, and v1's tag is close. Read ~/pulx-board/BRIEF.md and DECISIONS.md D80-D120 first. Docs and design only: no jobs, and no search output on real data (rule 1). Stay under about 1 h of login-node work.
 Update DETECTION_POLICY_v1 (wt_policy27, DRAFT REV. 3) to REV. 4:
 1. D105: the stacked arm's coherent follow-up stays report-only in v1.0 (§15.69).
