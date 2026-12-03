@@ -746,6 +746,28 @@ The next overseer wake acts on them.
   CPU-min, its own golden logs only): sidebands or aliases of the pulsar's harmonics, other structure, or
   noise-like; and whether each crossed its threshold in only one run. Board gets classes and counts only; values
   stay in logs. Reason: a pre-registered golden rule failed with no explanation; the check is cheap.
+- **D137** (3 Dec 23:55, overseer): window golden (#15 seq 47). After re-matching on refined candidates, 40 of the 44 rule
+  (c) changes are the pulsar's own structure (harmonics, sidebands, subharmonics, its f-fdot ridge); 4 weak stacked-arm
+  changes (at most 1.15 x threshold) stay unexplained, against an unvalidated stand-in RMS. Acceptance is Alistair's;
+  the overseer recommends accepting it as a recorded deviation (as D121). Whatever he decides, #15 drafts rule (c')
+  for the combined trial-merge golden, registered before that run: pulsar structure excluded by the classes above,
+  and the stacked arm given its own RMS from measured nulls, not a stand-in.
+- **D138** (3 Dec 23:55, overseer, under D133): #23's two choices inside the C1 pre-registration accepted: targets
+  above 80 ks picked by crc32 rank in their bin, and the T1 flaring split at max/median > 5. The budget stays Alistair's.
+- **D139** (3 Dec 23:55, overseer, under D126 and POLICY 2): #24's C2. O22: (b) REVIEW now; if C2's test passes, (d)
+  demote-only, threshold x max(L_hat, c, 1) on listed candidates. Test both diagnostics (D1 sliding median, D2 Whittle
+  fit) and pick by power at 1% false flags. Pre-registration as 15.245 before any run. Compute approved: the 1 core-h
+  pilot, then the main run capped at 40 billed core-h, synthetic only, each sbatch on Alistair's yes in #24's window.
+  Reason: #24's closed form shows narrow red features (5-10% of an octave, L 1.2-1.5) can raise an octave's false-alarm
+  rate x4 to x400 while c and the KS barely move; a candidate there must not reach Tier 1 unflagged.
+- **D140** (3 Dec 23:55, overseer): #51: a model-only cross-epoch study, after the v1.0 tag, at most 10 core-h, priced and
+  pre-registered first (go to photon level only at >= 15% in a50); pairs are left to #27's follow-up; xep51 (docs and
+  scripts) queued. #44: the cheap login check of P2's failed part (which refined candidates collapse on main at M1 and
+  LE2) before the new thresholds are adopted. #37: its pilot report also proposes how the cost guard prices the refine
+  and deep-list folds (module, formula, test, golden impact), with no certified module changed yet.
+- **D141** (3 Dec 23:55, overseer): checklist numbering. #52 adds an explicit number to checklist.py add (refuses a
+  number already taken), with a test, queued as a tool change; then adds its own line as #52. #48's line stays #54,
+  recorded as board 48. Reason: max+1 numbering clashed three times today (#48, #50, #53).
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
