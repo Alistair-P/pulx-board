@@ -18,6 +18,7 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 3 Dec, in #15's terminal: "(ii) for now, but not committed; test all methods further" (D104 follow-up).
 - 2 Dec 18:37: look into S's background vignetting (D104). Yes to the stacked follow-up staying report-only
   (D105), the timing_radius docs fix (D106) and a warning when a yes overrides a FAIL (D107).
 - 2 Dec 18:31: widen D63's neighbour selection in v1 (D103). REVIEW_VERDICTS.txt is filled in. Earlier today:
@@ -592,6 +593,13 @@ The next overseer wake acts on them.
   session's terminal (rule 15c).
 - **D107** (2 Dec 18:37, Alistair): `region_review.py review-file check` warns when a yes overrides a tool
   FAIL (and when a no overrides a PASS). A warning only: Alistair's line still wins (D93).
+- **D108** (3 Dec 10:00, overseer, POLICY 1 and 2): (a) D103's gallery and validation jobs run at d103 e274278,
+  not 8999b72. The only later commits are D107 (QA warning) and D104's opt-in fit, off by default, so the
+  output is the same and a second worktree would only add risk. For D104's further tests (Alistair, 3 Dec):
+  yes to rerunning #15's faster soft-proton vignetting script (login, minutes), to pricing (iii)'s restage of
+  the 26 as a job, and to testing a crowded-field rule for (ii). Adoption of any method stays with Alistair.
+  #44's refinement report (wider lattices or more candidates gain at most +0.01 in P_det at 0.12 d, at 2.5-4x
+  the cost) proposes no pipeline change; none is made.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
