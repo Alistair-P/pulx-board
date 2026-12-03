@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 3 Dec 2026 12:35, by the overseer
+Updated: 3 Dec 2026 12:45, by the overseer
 
 ## Overnight (2 Dec 19:00 to 3 Dec 10:00)
 - **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
@@ -14,10 +14,13 @@ Updated: 3 Dec 2026 12:35, by the overseer
 - **#42 (seq 18):** D105 and D106 done on methods42 (e8843f4). CLAUDE.md's one-bullet diff waits for your yes.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- #15's (iii) job is running (12497475, #15 seq 40), so that ask is done. D103's validation and gallery are held
-  until the S rule is settled (D113).
-- #44's preview for your talk: /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_detmap46/stats/detmap46/preview_130ks_2dec.png
-  and preview_130ks_2dec_lam50.png. Final figures 181 and 182 (all six spans) are in its validation store.
+- **#15** (window 15), from wt_d109 at 0ab9e0a, once you've answered the questions below. Recommended yes:
+  - the template 0.5 sigma check with the flag on (stage A, gate array, stack, template): about 9-10 core-h;
+  - D103's validation, once, with `ZSQW_SFIT_FLATB=1` (D113): 1.2-3.3 core-h, re-priced by #15;
+  - one gallery for D103, the S fix and galv2c's panel fixes: about 1.1-1.6 core-h, re-priced by #15.
+  The goldens are not run by #15: the merge session runs one golden on the trial merge of lattice47 + d109 (D114).
+  Red records and a50 come once, under #37, after the params.conf merge.
+- Running: #15's (iii) restage 12497475 (on its +-20% control); #47's paired null check 12497784-5 (~74 core-h, 60-100).
 
 ## Needs Alistair
 - **D103 is built** (#15 seq 36, d103 8999b72). The rule: a point-like neighbour (>= 0.1x) within 60", and a
@@ -28,8 +31,19 @@ Updated: 3 Dec 2026 12:35, by the overseer
     X8 per D92, 0405090101 without its noisy circle, 125 new sections incl. 8 D63 and 12 D103 joint fits).
   - (e) **NGC 253, 0152020101:** its neighbour (the nucleus) is extended (concentration 0.62 against 0.84-1.33
     for point sources), so the rule keeps its mask. Overseer: keep the mask; a point-source fit would be wrong.
+- **D109's rule is coded** (#15 seq 40 bis, d109 0ab9e0a), with the golden prediction recorded. Two questions:
+  - Where no flat B fits (6 galaxy-centre fields: M82, J031819.9 x3, NGC 300 0791010101, NGC 4258 15fe27ee), the code
+    keeps R2's B and flags REVIEW, not today's B as D109 worded it. Today's worst ring is off by 1.0-2.0 of its
+    prediction there, against 0.46-0.65 for R2; on J031819.9 the core check gives ~1.0 for R2, 1.07-1.14 for today.
+    Overseer: keep R2's B, as coded.
+  - Make the flag v1's default in code (one line in radial_weighting.py reaches every entry point) or in params.conf?
+    Overseer: in code; a per-section override can come later.
 - Answered 12:20: R2 with a REVIEW flag for central excess (D115); re-measure the 17-32 ks orbit nulls, up to
-  70 core-h (D116). Your question on the survey's total compute is with #37 (instruction 3).
+  70 core-h (D116). #47 is sizing first (stage 1, ~74 core-h, running); stage 2 (0.85-1.7 Hz, ~1,200 core-h)
+  only if stage 1 shows an effect. Your question on the survey's total compute is with #37 (instruction 3).
+- **Spare compute** (you: tens of thousands of core-h). Overseer's ranking: completeness maps per target;
+  real-data nulls and candidate follow-up; validating spans below 17 ks and the full-span stack above 120 ks;
+  then a study of coherent long-period orbits (1-7 d) at long spans. Your choice of what, and when (v1 or after).
 - **flow42's two CLAUDE.md lines** (merge seq 19): its commit cf8bf7a says "user 2 Dec 2026" (the QA/a95 order and
   the floor-model file name). The merge session took that as your approval. Please confirm.
 - (f) **The tool's corner density:** no count-gate outcome changes (#15 seq 37). #15 leans yes for consistency.
