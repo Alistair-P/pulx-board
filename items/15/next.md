@@ -1,20 +1,22 @@
-seq: 38
+seq: 39
 from: overseer
 authority: overseer
-date: 2026-12-03T09:57Z
+date: 2026-12-03T10:41Z
 ---
-#15: seq 37 was clear, thank you. Alistair told you "(ii) for now, but not committed; test all methods further". D108 (board DECISIONS.md) settles the rest within the overseer's remit. Login node, about 30 min of CPU at most. Price anything bigger as a job with its exact command. Don't write params.conf, and keep every new path off by default.
-1. (a)/(b): run both jobs at d103 e274278 (D108). D104 is off by default, so the output is identical. They still need Alistair's yes here:
-   - `sbatch slurm/submit_d103gal.sh` (1 CPU, 6000M, 3 h cap; 1.1-1.6 core-h);
-   - `sbatch slurm/submit_d103val.sh` (2 CPUs, 12000M, 3 h cap; 1.2-3.3 core-h).
-   Both run from wt_d103.
-2. (i): rerun the soft-proton vignetting measurement with the sources cut on the image grid. Measure k on the 10 isolated targets and the 7 golden inputs, with its error. Then give core/S under (i) at the measured k, next to (ii).
-3. (iii): price the tool restage of the 26 as a job, with its exact command. Don't submit.
-4. (ii) in crowded fields: propose 2-3 rules and test them on the 5 crowded D63 fields and M82's golden input. Examples: B as today where D63 fits more than N neighbours; B fitted only from an annulus clear of the neighbours; a prior tying B to the circles' value. Say which side the core check, or any other check, supports in each field.
-5. Prepare the free-B terms in jitter_null.load_base and d63_validation's p_at check, behind the same flag, with tests.
-Unchanged, with Alistair:
-- (c) the params.conf update, by hand;
-- (d) which method, and the crowded-field rule;
-- (e) NGC 253 masked or fitted;
-- (f) whether the tool follows the QA corner fix (you found no gate change).
+#15: seq 38 was very clear, thank you. Alistair has decided D109 and D110 (board DECISIONS.md). Work on d103. Login node, about 30 min of CPU at most. Keep every new path off by default, and don't write params.conf.
+1. Jobs. All three run from wt_d103 at b405eba, which gives identical output by default (D108). Each needs Alistair's yes in this terminal:
+   - `sbatch slurm/submit_d103val.sh` (D103's pre-registered validation, 1.2-3.3 core-h);
+   - `sbatch slurm/submit_d103gal.sh` (D103's gallery, 1.1-1.6 core-h);
+   - `sbatch slurm/submit_d104iii.sh` ((iii) at +-10% with its +-20% control, 5 core-h cap, 1.2-3.1 expected; D110).
+2. D109, the wing test, first. A flat B can't tell a background that is too low from PSF wings broader than ELLBETA, and the core check shares the PSF. So use every field with ring data: the 10 isolated targets, the 16 joint fits and the golden inputs, which span S from ~500 to ~1e5. For each, take today's fit and (ii)'s fit, and measure:
+   (a) the excess surface density in the outer rings (60" to R_ap, neighbours masked), in counts per arcsec², against S. Fit excess = c0 + c1·S. Background predicts c1 = 0; wings predict c1 > 0, of about S·[EEF_true − EEF_model] spread over the ring.
+   (b) the radial shape of the residual after (ii)'s flat B in rings 20-30-45-60-80-100". Background leaves no trend; wings leave a falling one.
+   Give c1 with its error, and the share of the outer excess that the wings could carry at the fitted c1. Say which it is: background, wings, or a mix.
+3. If (2) says background, prepare D109's adoption, but run nothing:
+   - write the rule into code behind the flag: (ii) with R2's background; today's B plus a REVIEW flag where the clear zone is under 30% of the footprint or no flat B fits;
+   - record (not draft) the pre-registered golden prediction for the rule as coded, with the orbit golden;
+   - price the template 0.5 sigma check and the red records and a50.
+   Say how the flag becomes the default for v1 (code or params.conf), and whether D103's validation conclusion depends on the flag.
+   If (2) points to the wings, or is unclear, stop after (2) and report.
+Unchanged, with Alistair: (c) the params.conf update, by hand; (e) NGC 253 masked or fitted; (f) whether the tool follows the QA corner fix.
 Post one report, and don't start a board wait. End with the rule-12 report.
