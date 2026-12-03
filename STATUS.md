@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 3 Dec 2026 13:00, by the overseer
+Updated: 3 Dec 2026 13:20, by the overseer
 
 ## Overnight (2 Dec 19:00 to 3 Dec 10:00)
 - **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
@@ -72,10 +72,17 @@ Updated: 3 Dec 2026 13:00, by the overseer
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_d109 | medium | told | instruction 41: queue d109; template check, D103 validation (flag on), one gallery on Alistair's yes | 3 Dec 12:50 |
+| 23 | C1: real-data jitter nulls | wt_jitter23 | medium | told | instruction 1 (D120): scope, design, price; runs after the tag | 3 Dec 13:15 |
+| 24 | C2: local whitening | wt_whiten24 | medium | told | instruction 1 (D120): scope, design, price | 3 Dec 13:15 |
+| 27 | detection policy | wt_policy27 | high | told | instruction 3 (D120): REV. 4 with D105, candidate confirmation, C1-C4 status | 3 Dec 13:15 |
+| 38 | D35: spans below 17 ks | wt_rednoise | medium | told | instruction 4 (D120): plan and price; nulls only after the combined merge | 3 Dec 13:15 |
+| 48 | completeness maps | wt_compl48 | medium | told | instruction 1 (D120): design and price (~5,000 and ~15,000 options) | 3 Dec 13:15 |
+| 49 | full-span stack above 120 ks | wt_stack49 | high | told | instruction 1 (D120): why M = 5 failed; a tail model for M = 5-6; gain; price | 3 Dec 13:15 |
+| 50 | coherent long-orbit study | wt_lorb50 | high | told | instruction 1 (D120): today's P_det there; design; pre-committed test; price | 3 Dec 13:15 |
+| 51 | cross-epoch scoping (v2) | wt_xep51 | medium | told | instruction 1 (D120): campaigns, spin-up bounds, gain and trials | 3 Dec 13:15 |
+| 52 | MOS and NuSTAR scoping (v2) | wt_inst52 | medium | told | instruction 1 (D120): photon gain and pipeline work | 3 Dec 13:15 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
-| 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | told | instruction 3: price the whole v1.0 survey; 37.3 waits for its triggers | 3 Dec 12:35 |
-| 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | flow42 and methods42 on main (told, instruction 19); waits for D103/S fix to replace PENDING | 3 Dec 10:10 |
 | 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | told | lattice47 d02d65c queued (D111); instruction 28: size the 17-32 ks threshold effect | 3 Dec 12:00 |
@@ -230,6 +237,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     on main, using #38's rebuilt records (folder in #38's report). Apply the near-cut rule (48
     injections within ±20% of 0.25); price it first, and ask if it is above 50 core-h billed.
     Report the list changes before rewriting the live list file."
+- **New items (D120)**: 23, 24, 27, 38, 48, 49, 50, 51, 52. Each first report (plan and price): for overseer,
+  who takes prices and choices to Alistair. Job asks go under Waiting at your terminals. Nothing on real data
+  runs before the v1.0 tag; #38's nulls wait for the combined merge (D114).
 - **37** (pricing):
   - `37.4`: instruction 3 (price the whole v1.0 survey from measured times and the cost guard). Its report:
     for overseer, who tells Alistair. 37.3 is unchanged.

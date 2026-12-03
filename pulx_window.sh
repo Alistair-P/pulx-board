@@ -12,7 +12,7 @@ set -u
 SESS=${ZSQW_TMUX:-pulx}
 B=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 SAVED=${PULX_SAVED:-$HOME/pulx_last_restore.txt}
-HIGH=" 27 47 "                    # effort high; everything else medium (Alistair's settings, 30 Nov)
+HIGH=" 27 47 49 50 "              # effort high; everything else medium (Alistair's settings, 30 Nov; 49, 50 added 3 Dec)
 SONNET=" merge 11 "               # these run on Sonnet (Alistair, 30 Nov); the rest on the default model
 what=${1:-}; id=${2:-}
 if [[ ! $what =~ ^(close|reopen)$ || ! $id =~ ^[a-z0-9][a-z0-9-]{0,19}$ ]]; then
