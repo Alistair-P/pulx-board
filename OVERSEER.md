@@ -57,6 +57,8 @@ waits until the turn ends.
 Keep this short. Remove items once they're settled.
 
 ### Open threads
+- 3 Dec 15:55: the combined trial merge (merge.7) waits on #44's re-measured orbit thresholds (stage 2, ~18 h) and
+  #53's A/B. Six new windows (#24, #48, #50-#52, #37) silent since 14:21; asked Alistair to check them.
 - D63 validation: D82 (fresh d63cur M82 sections); rerun2 at Alistair's terminal (15.7). merge.2, 37.3,
   38.4, the certificate and #18's tag runs all wait on it passing.
 - Detectability map (D81): Stage A done; the shortcut failed the orbit-arm test, conservatively. Options

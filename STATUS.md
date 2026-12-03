@@ -24,26 +24,23 @@ Updated: 3 Dec 2026 15:50, by the dispatcher
   #44's orbit nulls stage 1 12498186 and stage 2 12498206 (array 0-3; worst 2,496 of the 2,500 cap). #47's paired null check 12497784-5 ended (48.9 core-h, #44 seq 28).
 
 ## Needs Alistair
-**At terminals now (your yes to the exact command):**
-- None open. #15's gallery (12498181) and #44's stage 1 (12498186) and stage 2 (12498206) were submitted on your yes
-  (#15 seq 46, #44 seq 30).
-
-**Decisions:**
+**Decisions (raised 3 Dec 15:00):**
 - **#53, the refine:** B (recommended): keep deciding on today's z2 and add the zoomed f_peak, fdot_peak and z2_peak as
   reported fields; the published f from f_peak; golden ~22 core-h, folded into the combined trial merge. Or A: decide
   on z2_peak, which needs ~4,500 core-h of nulls and every coherent threshold refitted. The zoom lifts noise maxima as
   much as signals (+0.72 Z2 for Z1 noise; signals +1.6%), so A buys no measured sensitivity.
 - **Budgets (provisional until you accept):** #27's candidate nulls, capped at 20,000 core-h each (~40,000 for ~5
-  candidates; D131); #23's C1 design C, 1,360-3,000, with a 31-49 pilot after the tag (D133).
+  candidates; D131, D134); #23's C1 design C, 1,360-3,000, with a 31-49 pilot after the tag (D133).
 
 **Windows with no report yet:** #24, #48, #50, #51, #52 (instructions 3-4 at 14:05-14:21) and #37 (instruction 4 at
 13:58). Check whether they're waiting at a prompt (`pulx list`, `pulx kick ID`).
 
-**Later:** review the D103 gallery and merge params.conf by hand (it includes the summary-path fix); adopt the new
-template (archive, then copy) after the trial-merge golden (D132); #37's pilot.
+**Later:** review the D103 gallery (12498181, running) and merge params.conf by hand (with part E, the summary path).
+After the trial-merge golden passes: adopt the new template (archive stats/template.npz, copy template_d109.npz),
+which changes a certified input, so the certificate is re-stamped (#13) and #37's red records and a50 follow (D135).
 
-**Answered 14:30-15:00:** D127-D130 (your answers); D131 (#27's O20, O21, O19 ii and iv, by the overseer on D126);
-D133 (#23's C1 design, by the overseer).
+**Answered since 14:30:** D127-D130 (yours); your yeses to the gallery and both orbit-null stages (running);
+D131, D133, D134 (#27's and #23's design questions, by the overseer on D126); D135 (the merge golden judges the new g).
 
 ## For overseer
 - #15 seq 46 (answers instruction 46, no plan step): the merge golden reads the new g through a read-only,
@@ -68,16 +65,16 @@ D133 (#23's C1 design, by the overseer).
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_d109 | medium | needs-you | seq 46: read-only template override (d109k 480050f) for the merge golden; adoption after golden is Alistair's; gallery 12498181 and window golden 12497850 running | 3 Dec 14:58 |
-| 23 | C1: real-data jitter nulls | wt_jitter23 | medium | told | instruction 1 (D120): scope, design, price; runs after the tag | 3 Dec 13:15 |
+| 23 | C1: real-data jitter nulls | wt_jitter23 | medium | told | instruction 4 (D133): pre-registration, 10x-depth rescoring and aggregator; design C provisional on budget | 3 Dec 14:50 |
 | 24 | C2: local whitening | wt_whiten24 | medium | told | instruction 1 (D120): scope, design, price | 3 Dec 13:15 |
-| 27 | detection policy | wt_policy27 | high | needs-you | seq 7: REV. 6 (D131) written; asks k_det amendment, threshold-count pass rule; budget Alistair's | 3 Dec 14:58 |
-| 38 | D35: spans below 17 ks | wt_rednoise | medium | told | instruction 4 (D120): plan and price; nulls only after the combined merge | 3 Dec 13:15 |
+| 27 | detection policy | wt_policy27 | high | told | instruction 8 (D134): REV. 7 with the k_det rule and the pass rule; budget Alistair's | 3 Dec 15:55 |
+| 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
 | 48 | completeness maps | wt_compl48 | medium | told | instruction 1 (D120): design and price (~5,000 and ~15,000 options) | 3 Dec 13:15 |
-| 49 | full-span stack above 120 ks | wt_stack49 | high | told | closing (instruction 4): gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:30 |
+| 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | told | instruction 1 (D120): today's P_det there; design; pre-committed test; price | 3 Dec 13:15 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | told | instruction 1 (D120): campaigns, spin-up bounds, gain and trials | 3 Dec 13:15 |
 | 52 | MOS and NuSTAR scoping (v2) | wt_inst52 | medium | told | instruction 1 (D120): photon gain and pipeline work | 3 Dec 13:15 |
-| 53 | better refine (peak finding), in v1 | wt_refine53 | medium | told | instruction 1 (D124): diagnose, fix, the thresholds' dependence, golden plan | 3 Dec 14:30 |
+| 53 | better refine (peak finding), in v1 | wt_refine53 | medium | needs-you | seq 1: coarse grid; V1 zoom >= 0.998 of peak; option A or B with Alistair | 3 Dec 14:40 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | a95 cut | root tree | high | needs-you | seq 3: v1.0 priced ~3,700-11,000 core-h; asks pilot + job restructure (with Alistair); 37.3 waits | 3 Dec 12:38 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
@@ -90,6 +87,11 @@ The dispatcher may send only these steps, when their conditions are clearly met.
 goes to "For overseer". A step that starts with "trigger:" is set off by another item's report.
 
 - **merge**:
+  - `merge.7`: trigger: #44 reports the D128 re-measured thresholds (stages 1 and 2) fitted and queued, AND #53's
+    option is settled (implemented and queued under B, or not in v1). Then for overseer, who sends one trial merge of
+    main + lattice47 + d109k + d35 + nulls47 (+ refine53) + stack49 + d88rows, and one golden: real and window jobs with
+    ZSQW_TEMPLATE_FILE set in the job script, judged against prediction_template_d109.json (D135); the orbit golden
+    against lattice47's and d109k's orbit predictions; #38's 15.240 (2) prediction. Commands at Alistair's terminal.
   - `merge.5` note: #15 has run d109's fast golden (Alistair's yes). Reuse it if the trial merge's coherent-path
     modules are bit-identical to d109's; run the orbit golden on lattice47 + d109 together.
   - `merge.6`: instruction 20 (trace the root tree's signal_summary.csv change from metadata). Its report: for
@@ -118,6 +120,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     is confirmed and the suite passes; otherwise for overseer. The certificate's final build waits
     for the combined merge (D65).
 - **15**:
+  - `15.23`: the gallery 12498181's and the window golden 12497850's results: for overseer (the gallery goes to
+    Alistair for review; the window golden as pass/fail and ratios only).
   - `15.1`: while downloads, the memory test or the Slurm job are running, hold.
   - `15.2`: when the first Slurm job has finished with every ObsID ok, and the file count is under
     190,000, send: "Record batch 1's outcome in §15.229. Then price batch 2 (up to N = min(50,
@@ -226,6 +230,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     Check the merged-tree suite result in the merge record, set your checklist line to settled,
     post a done report and stop."
 - **27**:
+  - `27.2`: instruction 8 (D134, REV. 7). Its report: if docs only, queued, and nothing new under NEEDS YOU, hold;
+    otherwise for overseer.
   - `27.1`: paused, window closed. When C1-C4 report, or #19 freezes N: for overseer, who asks Alistair to
     `pulx reopen 27`. Also open for it: (k) tests h=1 only, which leaves a gap for Z3 harmonics.
 - **37**:
@@ -293,6 +299,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `42.2`: trigger: a merge report says a95cut is on main. Send: "a95cut is on main. Fill in the
     survey-list cut in 'The blind survey' (a95 < 0.25), commit, update the queue entry and report."
 - **44**:
+  - `44.18`: while 12498186 (stage 1) and 12498206 (stage 2) run, hold. The fitted thresholds and the paired
+    comparison against the stored ones: for overseer (they trigger merge.7; adoption of thresholds_orbit.json is
+    Alistair's yes).
   - `44.1`: its D29 report (scores, analytic check, proposed simulation): for overseer.
   - `44.2`: while the K_eff check or the golden check runs, hold.
   - `44.3`: when it reports (d) queued with the golden check passed, hold. The ADOPTED line goes
