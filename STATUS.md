@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 3 Dec 2026 14:20, by the overseer
+Updated: 3 Dec 2026 14:35, by the overseer
 
 ## Overnight (2 Dec 19:00 to 3 Dec 10:00)
 - **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
@@ -23,59 +23,27 @@ Updated: 3 Dec 2026 14:20, by the overseer
 - Running: #15's (iii) restage 12497475 (on its +-20% control); #15's 12497850 (window). #47's paired null check 12497784-5 ended (48.9 core-h, #44 seq 28).
 
 ## Needs Alistair
-- **D103 is built** (#15 seq 36, d103 8999b72). The rule: a point-like neighbour (>= 0.1x) within 60", and a
-  joint-fit N_eff gain of at least 0.01. 14 targets are newly selected and 12 staged (two are tool FAILs). NGC 1313 J031818.4
-  (10 epochs): N_eff 0.87-0.92 -> 0.90-0.96. No golden rerun is needed: no certified module or golden input changes.
-  Your review file checks clean (29 entries: 25 yes, 4 no; 0 problems).
-  - (c) **params.conf update** for your hand merge: data/params_update_d103_20261202.conf on d103 (your verdicts,
-    X8 per D92, 0405090101 without its noisy circle, 125 new sections incl. 8 D63 and 12 D103 joint fits).
-  - (e) **NGC 253, 0152020101:** its neighbour (the nucleus) is extended (concentration 0.62 against 0.84-1.33
-    for point sources), so the rule keeps its mask. Overseer: keep the mask; a point-source fit would be wrong.
-- **D109's rule is coded** (#15 seq 40 bis, d109 0ab9e0a), with the golden prediction recorded. Two questions:
-  - Where no flat B fits (6 galaxy-centre fields: M82, J031819.9 x3, NGC 300 0791010101, NGC 4258 15fe27ee), the code
-    keeps R2's B and flags REVIEW, not today's B as D109 worded it. Today's worst ring is off by 1.0-2.0 of its
-    prediction there, against 0.46-0.65 for R2; on J031819.9 the core check gives ~1.0 for R2, 1.07-1.14 for today.
-    Overseer: keep R2's B, as coded.
-  - Make the flag v1's default in code (one line in radial_weighting.py reaches every entry point) or in params.conf?
-    Overseer: in code; a per-section override can come later.
-- Answered 12:20: R2 with a REVIEW flag for central excess (D115); re-measure the 17-32 ks orbit nulls, up to
-  70 core-h (D116). #47 is sizing first (stage 1, ~74 core-h, running); stage 2 (0.85-1.7 Hz, ~1,200 core-h)
-  only if stage 1 shows an effect. Your question on the survey's total compute is with #37 (instruction 3).
-- **d109's goldens** (#15 seq 42; you approved them in its window). Orbit golden PASS on its recorded rule;
-  synthetic fast golden 15/15 bit-identical (rule a). Real fast golden: rule (b) 3 of 4. **0693760401 FAILs**: its
-  pulsar Z2 ratio misses the prediction by 1.91% (limit 1%). Diagnosis: the continuous peak moved -0.58%, exactly
-  as predicted, but the refine stopped at 0.976 of it (today 0.995), along the f-fdot ridge. That is the
-  mechanism behind B1b's failure on the same input, which you accepted (15.197 (5)). Every pulsar keeps its side of
-  its threshold. The window golden is still running. Accepted 13:57 (D121). A ridge-following refine can be a small item later (up to ~2% of Z2 where it
-  stops short).
-- **The template check** (#15 seq 43, job 12497997): KEEP under the recorded rule (theta0 0.016 sigma, tau0 0.05 sigma),
-  but theta1 moved 1.31 sigma (-0.7396 -> -0.6736), and on 3 Nov you said the rule should have named theta1. Not yet
-  separated: the S fix against the code changes since November. Overseer: first the flag-off control (~6 CPU-min,
-  your yes in window 15), plus #15's estimate of what keeping against refreshing does to a50. A refresh changes
-  template.npz, a gated input, so the combined golden needs a new prediction.
-- **The refine stops short** (#15 seq 43): refined Z2 against the continuous peak is below 0.99 at 19 of 34
-  synthetic points (median 0.989, worst 0.950); the real pulsars' median is 0.9945. A ridge-following refine could
-  gain ~0.5-2.5% in amplitude everywhere. Overseer: a small item, v1.1 or before the tag if you want it in v1.
-- **The lattice fix's effect on thresholds** (#47 seq 28, 48.9 core-h within D116's 70). 20 ks: no change. 30 ks: one
-  octave (0.0133-0.0266 Hz) rises by +1.01 Z2 [0.12, 2.16]; every other octave 0. So with the fix, that octave's
-  threshold is too low until re-measured (its tail rate is ~1.5x nominal; the total alpha moves by ~0.3%).
-  #44 is pricing three options (instruction 29). Overseer: re-measure the whole M2 row on the fixed code, so no
-  threshold comes from the old lattice; stage 2 (0.85-1.7 Hz, ~1,200 core-h) is affordable.
-- **v1's price** (#37 seq 3): about 3,700-11,000 billed core-h, central ~5,000, for the 477 targets of at least
-  17 ks. Search 1,900-6,600 (cost grows about as T^3), sensitivity 1,400-2,900, extras 400-1,150. The orbit arm has
-  never been timed end to end. #37 asks: (1) a 3-target pilot at production options (~136/80/30 ks; 40-60 core-h)
-  before the budget is fixed; (2) restructure the full-run job, one target per array task, with search and
-  sensitivity as separate tasks. Overseer: yes to both. Run the pilot on synthetic events built from three real
-  observations' GTIs, rates and modes, so no real-data search output exists before the policy (rule 1).
-- **Spare compute** (you: tens of thousands of core-h). Overseer's ranking: completeness maps per target;
-  real-data nulls and candidate follow-up; validating spans below 17 ks and the full-span stack above 120 ks;
-  then a study of coherent long-period orbits (1-7 d) at long spans. Your choice of what, and when (v1 or after).
-- flow42's two CLAUDE.md lines: confirmed 13:57 (D123).
-- (f) **The tool's corner density:** no count-gate outcome changes (#15 seq 37). #15 leans yes for consistency.
-  Overseer: yes.
-- **The root tree's signal_summary.csv**: you don't know its origin (13:57). The merge session is tracing it from
-  metadata only, without displaying rows (instruction 20).
-- Answered 18:37: D105 (follow-up report-only), D106 (timing_radius docs), D107 (review-file warning).
+**Decide now (overseer's recommendation in brackets):**
+1. **Template** (#15 seq 43): keep template.npz, or refresh it from the flag-on stage A? The S fix alone moves theta1
+   by ~1.5 sigma against the control (the code since November is inert). [Refresh, so g matches the weights v1 uses.
+   It becomes a changed input of the trial merge, with a pre-registered golden prediction.]
+2. **Orbit null re-measure** (#47 via #44 seq 29): the fix also changes M1 (16 ks) and LE2 (17 ks), not only M2.
+   Options: (a) one octave, <1 core-h; (b) M1 + LE2 + M2 stage 1, ~70 (50-100); (c) stage 2 (0.85-1.7 Hz), ~1,700
+   (1,200-2,200). [(b)+(c), with a cap of 2,500 core-h, so no M <= 2 threshold comes from the old lattice.]
+3. **Orbit arm below 16 ks** (#38, D35): (a) refuse it there, 0 core-h; (b) validate stage 1 at 10 and 15 ks, 40-120;
+   (c) both stages, 600-1,100. [(a): those spans are shallow and the coherent arms cover them once D35 validates.]
+4. **signal_summary.csv** (merge seq 20): the two uncommitted rows are #15's d88prep rows (job 12485070, 1 Dec;
+   appended only, header intact). [Commit them through the queue on a small branch, once #15 confirms the
+   0401360301 duplicate.] Also a latent bug: params.conf's `summary` is an absolute path to the root tree's copy, so
+   every worktree's preprocess run appends there. [Fix it in your params.conf hand merge; #15 proposes the line.]
+5. **Open the #53 window** (D124, better refine): `pm`, then 2, then 53 (worktree wt_refine53, medium effort).
+
+**Later:** review the D103 gallery and merge params.conf by hand (after the gallery; it will include the summary-path
+fix); #37's pilot and #47's null jobs at their terminals once their scripts are ready.
+
+**Answered 14:25 by the overseer, on your delegation (D126):** #27's O18 and O23 accepted; C4 withdrawn, with the
+fixed allocation; O19(i) the candidate's own arm, with N sized for a factor-2 check. O20 and O21 follow when #27
+posts their text. #49 closed: a full-span stack gains at most 0.8%, and no v1 target is above 135.8 ks.
 
 ## For overseer
 - 38.4: its condition (D63's weights on main) is met, but the weights may change again (D103's staging,
@@ -98,10 +66,11 @@ Updated: 3 Dec 2026 14:20, by the overseer
 | 27 | detection policy | wt_policy27 | high | told | instruction 3 (D120): REV. 4 with D105, candidate confirmation, C1-C4 status | 3 Dec 13:15 |
 | 38 | D35: spans below 17 ks | wt_rednoise | medium | told | instruction 4 (D120): plan and price; nulls only after the combined merge | 3 Dec 13:15 |
 | 48 | completeness maps | wt_compl48 | medium | told | instruction 1 (D120): design and price (~5,000 and ~15,000 options) | 3 Dec 13:15 |
-| 49 | full-span stack above 120 ks | wt_stack49 | high | told | instruction 1 (D120): why M = 5 failed; a tail model for M = 5-6; gain; price | 3 Dec 13:15 |
+| 49 | full-span stack above 120 ks | wt_stack49 | high | told | closing (instruction 4): gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:30 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | told | instruction 1 (D120): today's P_det there; design; pre-committed test; price | 3 Dec 13:15 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | told | instruction 1 (D120): campaigns, spin-up bounds, gain and trials | 3 Dec 13:15 |
 | 52 | MOS and NuSTAR scoping (v2) | wt_inst52 | medium | told | instruction 1 (D120): photon gain and pipeline work | 3 Dec 13:15 |
+| 53 | better refine (peak finding), in v1 | wt_refine53 | medium | told | instruction 1 (D124): diagnose, fix, the thresholds' dependence, golden plan | 3 Dec 14:30 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | a95 cut | root tree | high | needs-you | seq 3: v1.0 priced ~3,700-11,000 core-h; asks pilot + job restructure (with Alistair); 37.3 waits | 3 Dec 12:38 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
@@ -257,7 +226,7 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `37.2`: done (golden PASS; D41). Hold until 37.3's triggers are met.
   - `37.3`: trigger: a merge report says D63 and cert13 are on main (D79), AND #15 reports Alistair's review
     answers staged into params.conf (D96, D99: a50 checks params.conf's hash), AND D103 and Alistair's choice on
-    (b) are in (15.16). 15.15 is closed: a95 inherits only part of S's error (~10% in the worst measured field). Then for overseer, who sends
+    (b) are in (15.16), AND #53's refine is merged (D124). 15.15 is closed: a95 inherits only part of S's error (~10% in the worst measured field). Then for overseer, who sends
     #37 the records rebuild from that main (`ZSQW_A50_RED_DIR=red_records_<sha> sbatch --cpus-per-task=8
     --mem=48000M --time=01:00:00 slurm/submit_rednoise_records.sh`, about 2.5 core-h, on Alistair's yes),
     then a50 and the list as in D12. Send: "D12: rerun a50 --all --thresholds applied and survey_pipeline --list
