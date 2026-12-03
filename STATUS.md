@@ -1,39 +1,28 @@
 # PULX status
 
-Updated: 3 Dec 2026 07:50, by the dispatcher
+Updated: 3 Dec 2026 10:10, by the overseer dispatcher
 
-## Today (2 Dec)
-- **merge:** done. main is f1eaa0f (d63 + cert13), golden passed as pre-registered, ADOPTED lines written, suite
-  905/0/5. Not done: the certificate stamp; every a50 red record is stale (#37 rebuilds later, 37.3). The root
-  tree is parked at 07f8d27 because it holds an uncommitted change to signal_summary.csv that isn't the merge's.
-- **#15 (seq 35):** the classifier's S is high where the background is large and the background circles sit
-  further off-axis than the source: BACKSCAL scales by area only, ignoring the sky's vignetting. NGC 6946 X-1:
-  B ~10% low, 79% background in a 100" aperture, so S 1.8x high. But a95 is only ~10% optimistic there
-  (the injector pulses a fraction of sum-p photons; a95_true/a95_rep = sum p^2 / sum pq, between 1 and k).
-  The QA three-part clipping: the corner rate is taken over the whole exposure, so the flare is counted twice.
-  Panel (c) fixed on galv2 (533d014). Now on instruction 36: D103, the verdict staging, scoping (b), the corner fix.
-- **#42:** both deletions done. Instruction 17: queue flow42, then the methods text for D63-D97.
-- **#44:** the 75 ks model is done (5.4 core-h; ~39 of 82 used). The 75 ks noisy check, the 30 and 20 ks models,
-  ends2 and the refinement report each wait for your yes in window 44.
+## Overnight (2 Dec 19:00 to 3 Dec 10:00)
+- **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
+  the fitted S is 0.88-1.003 of the core S (today 0.56-1.80); today's a95 is 10-14% optimistic for NGC 6946 X-1 and
+  M51, within 6% elsewhere. In crowded D63 fields (M31 bulge, NGC 4258, NGC 1566, X8 0110900201) the free flat B
+  takes light from the sources (S -20% to -52%), and the core check can't arbitrate there. Golden prediction
+  drafted, not recorded. (f): no count-gate outcome changes. You told it: (ii) for now, not committed; test all
+  methods further. Instruction 38 (D108) does that: (i)'s soft-proton vignetting measured, (iii) priced, crowded rules for (ii).
+- **#44 (seq 26):** the 75 ks check and the fresh 180-draw ends test both PASS. Refinement report: wider lattices
+  gain at most +0.01 in P_det at 0.12 d at 2.5-4x the cost, so no pipeline change (D108). 56.4 of 82 core-h used.
+- **#42 (seq 18):** D105 and D106 done on methods42 (e8843f4). CLAUDE.md's one-bullet diff waits for your yes.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15** (window 15), new: `sbatch slurm/submit_d103val.sh` from /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d103
-  now at e274278 (was 8999b72; #15 seq 37: D104 is off by default so output is the same; say if you want 8999b72 exactly) (D103 validation; 2 CPUs, 12000M, 3 h cap = 6 core-h; expected 35-100 min, 1.2-3.3 core-h). Pre-registered
-  in logs/d103/validation_set_d103.py. Not yet approved on the board (15.16: overseer takes the price to Alistair).
-- **#15** (window 15), new: `sbatch slurm/submit_d103gal.sh` from the same tree (D103 gallery; 1 CPU, 6000M, 3 h cap =
-  3 core-h; expected 65-95 min, 1.1-1.6 core-h). Not yet approved on the board.
-- **#15** (window 15), both run from wt_d103 at 8999b72. Recommended yes to both:
-  - D103's validation, pre-registered (6 D103 fields + 3 controls): `sbatch slurm/submit_d103val.sh`,
-    1.2-3.3 core-h (cap 6). Output stats/d103_validation/ only.
-  - D103's gallery for the 37 affected targets: `sbatch slurm/submit_d103gal.sh`, 1.1-1.6 core-h (cap 3). New
-    store and gallery (…_d103); the d63 ones and REVIEW_VERDICTS.txt are untouched.
-- **#44** (window 44), new (seq 26, 3 Dec 00:41): the 30 ks noisy check (exact command not in the board report; it is in
-  window 44). ~56.4 of the 82 core-h cap used. 75 ks check, 30/20 ks models, fresh ends test and refinement all done.
-- **#42** (window 42), new: yes or no to the CLAUDE.md diff shown there (one bullet in the params.conf paragraph,
-  on methods42; D106, rule 15c). No job, 0 core-h.
+- **#15** (window 15), both from wt_d103 at e274278 (D108; same output as 8999b72). Recommended yes to both:
+  - D103's validation, pre-registered: `sbatch slurm/submit_d103val.sh`, 1.2-3.3 core-h (cap 6).
+  - D103's gallery for the 37 affected targets: `sbatch slurm/submit_d103gal.sh`, 1.1-1.6 core-h (cap 3).
+- **#42** (window 42): yes or no to the CLAUDE.md diff (one bullet in the params.conf paragraph: timing_radius
+  is empty, D106). Recommended yes.
+- **#44** (window 44): the 30 ks check (its exact command is in that window). Recommended yes; ~56 of 82 used.
 - #44's preview for your talk: /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_detmap46/stats/detmap46/preview_130ks_2dec.png
   and preview_130ks_2dec_lam50.png.
-- Later, not yet: #15's galv2c redraw (0.7-1.7 core-h) is held until D103 and (b) are in, so it is drawn once.
+- Later, not yet: #15's galv2c redraw, held until D103 and the S fix are in, so it is drawn once.
 
 ## Needs Alistair
 - **D103 is built** (#15 seq 36, d103 8999b72). The rule: a point-like neighbour (>= 0.1x) within 60", and a
@@ -44,32 +33,20 @@ Updated: 3 Dec 2026 07:50, by the dispatcher
     X8 per D92, 0405090101 without its noisy circle, 125 new sections incl. 8 D63 and 12 D103 joint fits).
   - (e) **NGC 253, 0152020101:** its neighbour (the nucleus) is extended (concentration 0.62 against 0.84-1.33
     for point sources), so the rule keeps its mask. Overseer: keep the mask; a point-source fit would be wrong.
-  - (f) **The tool's own corner density** (feeds the count gate's estimate for undetected targets): should it
-    follow the QA corner fix? #15 is listing which targets would change (instruction 37). Overseer: decide on that list.
-- **(d) The S background fix** (D104). Three ways scoped on the 10 testable targets (classifier S / core S
-  today 0.56-1.80): (i) sky part by vignetted exposure: depends on the unmeasured soft-proton vignetting
-  (0.56/0.81/1.81 for NGC 6946 X-1 under flat/half/photon-like); (ii) fit S and a flat B together in the
-  aperture: fitted S / core 0.94-1.03 on all 10; (iii) tighter circle matching: fixes only new regions.
-  (i) and (ii) change p everywhere: a pre-registered golden prediction, the orbit golden, the template check,
-  red records and a50 again. Overseer: (ii), behind a flag first. #15 is measuring it on every product target
-  and drafting the golden prediction (instruction 37), so you can decide on v1 from numbers.
+- **(d) The S background fix** (D104; you: (ii) for now, not committed, test all methods). #15 is testing all
+  three further (instruction 38). Still yours: which method, and the rule for crowded fields, where a free flat B
+  takes 20-52% of S. Overseer: (ii) where the field is not crowded; decide the crowded rule from #15's tests.
+- (f) **The tool's corner density:** no count-gate outcome changes (#15 seq 37). #15 leans yes for consistency.
+  Overseer: yes.
 - **The root tree's signal_summary.csv** has an uncommitted change that isn't the merge's. Do you know whose it
   is? Commit or drop it, then the merge session parks the root tree at main.
 - Answered 18:37: D105 (follow-up report-only), D106 (timing_radius docs), D107 (review-file warning).
 
 ## For overseer
-- #15 seq 37 (3 Dec 00:43, 15.18): D107 in; (ii) measured (isolated 0.88-1.003 of core S; crowded fields B x1.3-2.7,
-  S -20 to -52%, X8 0110900201 not converging); golden prediction drafted, not recorded; (f) no gate change. Alistair
-  in terminal: "(ii) for now, but not committed; test all methods further". NEEDS YOU (a)-(f) restated; (a)/(b) now at
-  e274278; asks OK to rerun the soft-proton script (~5 min login) and to price (iii)'s restage.
-- #44 seq 26 (3 Dec 00:41, 44.13): 75 ks check PASS, fresh ends test (180 draws) PASS, refinement: no pipeline change;
-  17.4 core-h (~56.4 of 82). Open: 30 ks check at Alistair's terminal; figures 181/182, README rows, re-queue.
-- #42 seq 18 (3 Dec 00:11, 42.8): D105/D106 docs done on methods42 e8843f4; only the CLAUDE.md yes is open (listed
-  under Waiting at your terminals, held).
 - 38.4: its condition (D63's weights on main) is met, but the weights may change again (D103's staging,
   the S fix) and #38 is out of the window group. Hold until the weights are final; then ask Alistair to reopen #38.
-- Everything else up to 3 Dec 00:15 has been dealt with by the overseer: #15 seq 36 (instruction 37: D107, (ii)
-  behind a flag, (f) list), #42 seq 17 (instruction 18: D105, D106).
+- Everything else up to 3 Dec 10:10 has been dealt with by the overseer: #15 seq 37 (instruction 38, D108),
+  #44 seq 26 (no instruction; its 30 ks ask is at the terminal), #42 seq 18 (held per 42.8).
 
 ## Items
 
@@ -78,13 +55,13 @@ Updated: 3 Dec 2026 07:50, by the dispatcher
 | merge | merge session | root tree | high | done | main = f1eaa0f (d63 + cert13); next: flow42 when #42 queues it; root tree parked until signal_summary.csv is settled | 2 Dec 18:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d103 | medium | needs-you | instruction 37 done on d103 e274278: D107, (ii) opt-in and measured, (f) no gate change; (a)-(f) with Alistair | 3 Dec 00:43 |
+| 15 | survey intake | wt_d103 | medium | told | instruction 38: D104 tests ((i) k, (iii) price, crowded rules for (ii)); D103 val + gallery at Alistair's terminal | 3 Dec 10:10 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
-| 42 | methods paper (#43, #45) | root tree | medium | needs-you | instruction 18 done on methods42 e8843f4; CLAUDE.md diff at Alistair's terminal | 3 Dec 00:11 |
+| 42 | methods paper (#43, #45) | root tree | medium | needs-you | methods42 e8843f4 (D105, D106); CLAUDE.md diff at Alistair's terminal | 3 Dec 00:11 |
 | 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | 5 jobs done, 75 ks check + fresh ends PASS (~56.4 of 82); 30 ks check at Alistair's terminal | 3 Dec 00:41 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
@@ -145,7 +122,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `15.8`: done (checks reported).
   - `15.9`: done (D87, D89 done; d63 ab43a17; d63gal4 at Alistair's terminal).
   - `15.10`: done (d63gal4 failed on packed tars).
-  - `15.18`: instruction 37 (D107; (ii) behind an off-by-default flag, measured on all product targets, with a
+  - `15.19`: instruction 38 (D108: jobs at e274278; (i) k measured; (iii) priced; crowded rules for (ii);
+    free-B terms in jitter_null and d63_validation). Its report: for overseer, who takes (d) to Alistair.
+  - `15.18`: done (seq 37). Was: instruction 37 (D107; (ii) behind an off-by-default flag, measured on all product targets, with a
     drafted golden prediction; the (f) list). Its report: for overseer, who takes (d) and (f) to Alistair.
   - `15.17`: done (D107 sent in instruction 37). Was: trigger: 15.16's report. For overseer, who adds D107 (warn when a yes overrides a FAIL, or a no a
     PASS) to #15's next instruction, on d103.
