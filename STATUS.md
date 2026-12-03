@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 3 Dec 2026 12:00, by the overseer
+Updated: 3 Dec 2026 12:35, by the overseer
 
 ## Overnight (2 Dec 19:00 to 3 Dec 10:00)
 - **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
@@ -28,17 +28,8 @@ Updated: 3 Dec 2026 12:00, by the overseer
     X8 per D92, 0405090101 without its noisy circle, 125 new sections incl. 8 D63 and 12 D103 joint fits).
   - (e) **NGC 253, 0152020101:** its neighbour (the nucleus) is extended (concentration 0.62 against 0.84-1.33
     for point sources), so the rule keeps its mask. Overseer: keep the mask; a point-source fit would be wrong.
-- **(d) The S background fix** (#15 seq 40). The test says background, not PSF wings: the CCF's three PSF
-  descriptions agree beyond 45" to 0.5% of the light, and NGC 1313 X-2 matches ELLBETA beyond 60" to
-  0.002 +- 0.003 of its light. But near galaxy centres (J031819.9, ~40" from NGC 1313's nucleus; probably the M31
-  bulge, NGC 4258, M82, M51) the background is centrally concentrated, so a flat B leaves S somewhat high. #15
-  asks: prepare R2 plus a REVIEW flag where the ring check shows a central excess (30-40 CPU-min), or first
-  consider a non-flat background term? Overseer: R2 + REVIEW flag for v1 (today's B is worse everywhere, since
-  the rings reject it at 13-42 sigma); test a non-flat shape (e.g. SAS esplinemap's source-excised spline map,
-  amplitude fitted) on the flagged fields as the upgrade.
-- **Orbit thresholds at 17-32 ks** (#44 seq 27, D111). They were measured with the lattice collapse, and the fix
-  can only raise the null maxima there. #44 is pricing a paired null check to size it (instruction 28). Then your
-  call: re-measure or not.
+- Answered 12:20: R2 with a REVIEW flag for central excess (D115); re-measure the 17-32 ks orbit nulls, up to
+  70 core-h (D116). Your question on the survey's total compute is with #37 (instruction 3).
 - **flow42's two CLAUDE.md lines** (merge seq 19): its commit cf8bf7a says "user 2 Dec 2026" (the QA/a95 order and
   the floor-model file name). The merge session took that as your approval. Please confirm.
 - (f) **The tool's corner density:** no count-gate outcome changes (#15 seq 37). #15 leans yes for consistency.
@@ -63,7 +54,7 @@ Updated: 3 Dec 2026 12:00, by the overseer
 | 15 | survey intake | wt_d103 | medium | needs-you | seq 40: wing test says background (centrally concentrated near galaxy centres); R2 + REVIEW flag or a non-flat term? (iii) job 12497475 running | 3 Dec 11:39 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
-| 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
+| 37 | a95 cut | root tree | high | told | instruction 3: price the whole v1.0 survey; 37.3 waits for its triggers | 3 Dec 12:35 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | flow42 and methods42 on main (told, instruction 19); waits for D103/S fix to replace PENDING | 3 Dec 10:10 |
@@ -216,6 +207,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     on main, using #38's rebuilt records (folder in #38's report). Apply the near-cut rule (48
     injections within ±20% of 0.25); price it first, and ask if it is above 50 core-h billed.
     Report the list changes before rewriting the live list file."
+- **37** (pricing):
+  - `37.4`: instruction 3 (price the whole v1.0 survey from measured times and the cost guard). Its report:
+    for overseer, who tells Alistair. 37.3 is unchanged.
 - **38**:
   - `38.2`: sent 18:05 (rednoise is on main, 1399fad).
   - `38.3`: while the rebuild job runs, hold. That report is one of 37.3's triggers.
@@ -278,7 +272,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `44.6`: its report that longpext is queued: hold.
   - `44.7`: done. Alistair chose (ii) (D83).
   - `44.8`: done (fresh test passed with K; fig 180).
-  - `44.15`: instruction 28 (size the 17-32 ks orbit-threshold effect with a paired null check, priced; lattice47
+  - `44.16`: Alistair approved the 17-32 ks orbit-threshold re-measure in its terminal (D116, 70 core-h). Its
+    report with the job: hold while it runs; the new thresholds: for overseer (into the combined merge, D114).
+  - `44.15`: superseded by D116. Was: instruction 28 (size the 17-32 ks orbit-threshold effect with a paired null check, priced; lattice47
     held for the combined merge, D114). Its report: for overseer, who takes the size to Alistair.
   - `44.14`: done (seq 27: lattice47 d02d65c queued, orbit golden prediction recorded). Was: instruction 27 (D111: lattice47 from main, fix + test, collapsed fraction re-measured, orbit golden
     prediction recorded, queued; then the 20/30 ks map reruns priced; figure script --help fixed). Its report:

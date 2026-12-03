@@ -18,6 +18,8 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 3 Dec 12:20: approved R2 (D115) and the re-measure of the orbit nulls at short spans, up to 70 core-h (D116).
+  Asked how much compute the whole survey will take (priced by #37).
 - 3 Dec 10:40: yes to the overseer's plan for the S fix (D109), to (iii)'s restage for a couple of core-h
   (D110), and to the orbit lattice fix (D111).
 - 3 Dec, in #15's terminal: "(ii) for now, but not committed; test all methods further" (D104 follow-up).
@@ -631,6 +633,13 @@ The next overseer wake acts on them.
   for the orbit-threshold question at 17-32 ks to be settled. #44 first sizes that question with a paired null
   check (main's local_lattice against lattice47's, same seeds), priced for Alistair's yes; whether to re-measure
   the thresholds is Alistair's call.
+- **D115** (3 Dec 12:20, Alistair): adopt (ii) with R2's background for v1, with a REVIEW flag wherever the ring
+  check shows a central excess under the flat B (near galaxy centres), as #15 proposed in seq 40. A non-flat
+  background shape (for example SAS esplinemap's source-excised map, with its amplitude fitted) is the upgrade to
+  test for the flagged fields. The pre-registered golden prediction is recorded before any run.
+- **D116** (3 Dec 12:20, Alistair): re-measure the orbit arm's null thresholds at the spans the lattice fix
+  affects (17-32 ks), on lattice47's code, up to 70 billed core-h. It supersedes D114's sizing check. The new
+  thresholds are a gated input, so they go into the combined trial merge with lattice47 and d103 (D114).
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
