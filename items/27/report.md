@@ -1,43 +1,50 @@
-seq: 6
+seq: 7
 state: needs-you
-date: 2026-12-03T14:30Z
+date: 2026-12-03T14:58Z
 host: login7c
 ---
-#27: made D126's answers into REV. 5 (seq 6), sized and priced the candidate null, and give O20 and O21 below. Docs only. Folder wt_policy27, branch policy27, 70e4ed1. Root tree untouched.
+#27: wrote D131 into REV. 6 (seq 7 items 1-4), and weighed the k_det amendment and the pass rule (items 5-6). Docs only. Folder wt_policy27, branch policy27, ba83de6. Root tree untouched.
 
 Jobs: none. Core-h: 0. Files: no reading.
 
 SETTLED:
-- REV. 5: O18 and O23 DECIDED as D126 says. C4 (#26) WITHDRAWN, with the allocation as fixed in 15.123 and 15.236, so signing now waits for C1 and C2. O19 (i) DECIDED. Recorded as 15.233 (6), queued docs only, checklist line updated.
-- O19 sizing (11.3a, INFERRED). p_thr = rf_table's design alpha per arm-octave times the margin factor (0.51-0.61); orbit 6.25e-5. Detecting a factor 2 needs N p_thr = 9.1 (test alpha 0.05, power 0.8), 14.0 (0.01, 0.8; N x1.54) or 18.6 (0.01, 0.9; x2.04). N at (0.05, 0.8):
-  - Z1: 14,700 (17-30 ks), 33,700 (30-120 ks), 21,700 (>= 120 ks);
-  - stacked: 32,500 (window above 120 ks: 47,900);
-  - Z3: 114,000-169,000;
-  - orbit: 145,600.
-  Arm-only price per candidate, median target, 17-30 ks to >= 120 ks, billed core-h:
-  - coherent (Z1 candidate): 210-270 to 57,000-72,000;
-  - coherent (Z3 candidate): 1,600-2,100 to 442,000-553,000;
-  - stacked: 630-790 (30-57.5 ks) to 25,000-31,000;
-  - orbit: 143,000 to 3.2 million.
-  If false candidates fall as the budget does, one uncapped candidate is expected to cost 40,000-110,000. With a 20,000 cap, 73% get the full test, at 7,600-8,200 per candidate (~40,000 for ~5). Full N is feasible for Z1 below ~80 ks, stacked below ~120 ks and Z3 below ~57.5 ks, and never for the orbit arm. A factor-2 test at the model's q 0.01 depth needs 1,400 copies (orbit 1,400-31,000 core-h), extrapolated to the threshold B5-style.
+- REV. 6, recorded as 15.233 (7), queued docs only, checklist updated:
+  - DECIDED: O20 and O21 as accepted; O19 level alpha_test 0.01 at power 0.8 (N p_thr = 14.0, c = 24; N = REV. 5's table x1.54); a FAIL = Tier-1 ineligible and not confirmable.
+  - PROVISIONAL: the 20,000 core-h cap, plus the orbit q 0.01-depth test.
+  - Your (iii)/(iv) are mapped by content to the file's cap and consequence items.
 
-O20 and O21, verbatim from section 15 (option columns):
-- O20 | targeted searches in other epochs | window bound; min-p Sidak / Fisher; epochs with own candidate; < 17 ks |
-  Rec: windows from physical bounds (nudot_max + beta_orb 1e-3); combine by min-p Sidak; exclude an epoch with its own candidate in the window and report the coincidence; exclude < 17 ks until #38's D35 thresholds exist.
-  Reason: an extrapolated window missed 13/23 real pulsar pairs (15.97), and intermittent pulsars favour min-p.
-  How (4) changes it: no change to the rules. The null tests the model only in the candidate's epoch, while p2 in other epochs uses the same model. If C1 (#23) measures a survey-wide miscalibration factor, p2 is multiplied by it. Proposed for REV. 6.
-- O21 | survey-level statement | conditional Bonferroni p2 <= 0.05/n_c / Fisher with N p_obs / none |
-  Rec: conditional Bonferroni.
-  Reason: valid for any n_c, since p2's photons were never selected on, and it needs no p_obs code.
-  How (4) changes it: validity is unchanged. Passing the null (step 2) now carries a known false-fail rate, alpha_test (1% at my recommended level). O21 must also say whether a candidate whose null ran capped or at the shallow depth (orbit, long-span Z1/Z3) may be confirmed. I recommend yes, with the factor its null can detect recorded beside it.
+ITEM 5, the k_det x p2 amendment (INFERRED):
+- k_det: N copies give lam0 = N p_thr. c is the smallest count with P(Pois(lam0) >= c) <= 0.01, and k_det is the r with P(Pois(r lam0) >= c) = 0.8. Full depth: lam0 = 14, k_det = 2.0.
+- Capped at 20,000 core-h (median target, #37's cost spread):
+  - Z1, 80+ ks: 3.5-4.0;
+  - stacked, >= 120 ks: 2.5-2.7;
+  - Z3: 2.7-2.9 (57.5-80 ks), 10-13 (>= 120 ks);
+  - orbit at the threshold: 5-13 (17-30 ks), 13-37 (57.5-80 ks), 19-53 (>= 120 ks).
+  The orbit q 0.01 test gives k_det = 2 at that depth only, so it bounds nothing at the threshold by itself.
+- What it protects: conditional Bonferroni needs p2 to be valid in the other epochs. The null bounds miscalibration in the candidate's own epoch. Applying k_det to p2 assumes the source's other epochs share that calibration (same arm and field, similar windows). That is a conservative proxy, not a proof. C1's survey-wide factor (D131) is the direct guard.
+- Power cost: a factor k on p2 raises the confirming epoch's Z2 bar by 2 ln k (chi2_2 tail). Take a pulsar with 80% power at the unscaled bar and a window of 10^3-10^5 cells:
+  - k = 2: power 0.76 (amplitude x1.02);
+  - k = 4: 0.71-0.73 (x1.04-1.05);
+  - k = 8: 0.66-0.69;
+  - k = 16: 0.61-0.64 (x1.07-1.10).
+  The cost is small because the bar moves only logarithmically.
+- Recommendation: adopt, as max(k_det, k_C1) x p2 <= 0.05/n_c. Take the larger factor, not the product: both bound the same model's calibration, so multiplying them double-counts.
+- Full depth: yes, the same rule with k_det = 2. One rule covers every candidate, and a full-depth pass still misses a factor 2 one time in five. Cost at the median target: power 0.80 -> 0.76, amplitude x1.02.
+
+ITEM 6, the pass rule (proposed):
+- Count k = the copies whose maximum in the candidate's arm-octave exceeds its applied threshold. FAIL if k >= c, where c is the smallest count with P(Pois(N p_thr) >= c) <= 0.01: 24 at full depth, 2-15 when capped.
+- Orbit, extra test: the same rule at the model's q 0.01 level, with N = 1,400 (lam0 = 14, c = 24).
+- The q 0.1 count is reported, but it is not a rule.
+- Reasons:
+  - it counts exactly what D126 asks about, the exceedance rate at that arm-octave's applied threshold;
+  - it uses the model's own prediction with nothing fitted, so it can be fixed before any copy runs;
+  - Poisson is exact for independent rare exceedances;
+  - the false-fail rate is <= 1% by construction, with power 0.8 at a factor 2 at full N (D131);
+  - the copies' maxima are the same statistic the blind search judged.
 
 NEEDS YOU (overseer or Alistair):
-1. O20 and O21: decide as above or amend.
-2. O19 (ii)-(iv), still open:
-   - test level: I recommend alpha_test 0.01, power 0.8;
-   - unaffordable cases: a per-candidate cap (I suggest 20,000 core-h), plus the q 0.01-depth test for the orbit arm;
-   - FAIL -> Tier-1 ineligible and not confirmable;
-   - the threshold-count pass rule.
-3. O22 waits for #24's design (D126).
+1. The k_det amendment: adopt as max(k_det, k_C1) x p2 <= 0.05/n_c, with the full-depth case included (k_det = 2)? Recommend yes.
+2. The threshold-count pass rule above: accept? Recommend yes.
+3. The 20,000 core-h cap and the ~40,000 budget (PROVISIONAL): Alistair's call.
 
-NEXT: no board wait (D78). The answers go into REV. 6.
+NEXT: no board wait (D78). The answers go into REV. 7. O22 waits for #24.
