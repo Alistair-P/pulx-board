@@ -18,6 +18,8 @@ The next overseer wake acts on them.
 - 26 Nov 18:28: Q3 yes (D30). The union (K_eff) check for (d) is approved, 20–40 core-h (D31). No
   stacked calibration for longer segments, so (a), (b) and (c) are out; the choice is between (d)
   and keeping the gap (D32). Alistair leans towards including (d) as justifiable.
+- 3 Dec 10:40: yes to the overseer's plan for the S fix (D109), to (iii)'s restage for a couple of core-h
+  (D110), and to the orbit lattice fix (D111).
 - 3 Dec, in #15's terminal: "(ii) for now, but not committed; test all methods further" (D104 follow-up).
 - 2 Dec 18:37: look into S's background vignetting (D104). Yes to the stacked follow-up staying report-only
   (D105), the timing_radius docs fix (D106) and a warning when a yes overrides a FAIL (D107).
@@ -600,6 +602,24 @@ The next overseer wake acts on them.
   the 26 as a job, and to testing a crowded-field rule for (ii). Adoption of any method stays with Alistair.
   #44's refinement report (wider lattices or more candidates gain at most +0.01 in P_det at 0.12 d, at 2.5-4x
   the cost) proposes no pipeline change; none is made.
+- **D109** (3 Dec 10:40, Alistair): the plan for S's background. First, a test that separates a background that is
+  too low from PSF wings broader than ELLBETA. Both raise the outer rings, and the core check shares the PSF, so
+  it can't tell them apart. An excess from background has a density independent of S and is flat in radius; an
+  excess from the wings scales with S and falls with radius. If the test says background: adopt (ii) for v1, with
+  R2's background (fitted from a zone clear of every source), and keep today's B plus a REVIEW flag where the
+  clear zone is under 30% of the footprint or no flat B fits (NGC 1566, M82). Pre-register the rule and the
+  golden prediction before any run; then the golden, the orbit golden, the template 0.5 sigma check, and the red
+  records and a50. If the test points to the wings, or is unclear, stop: the fix would then be the PSF model.
+- **D110** (3 Dec 10:40, Alistair): yes to testing (iii), the circles matched in vignetting to +-10%, as #15's
+  priced job (`sbatch slurm/submit_d104iii.sh`, 5 core-h cap, 1.2-3.1 expected). His yes is still given in
+  #15's terminal.
+- **D111** (3 Dec 10:40, Alistair): fix the orbit arm's refinement lattice before the tag, as a new item for #44.
+  orbit_search.local_lattice collapses silently to the centre template at 2 segments (spans ~17-35 ks) for
+  long-period templates: 28% of P 0.3-0.7 d templates at 20 ks, 5% at 30 ks, none from 50 ks. It is a
+  certified module, so the fix needs a pre-registered orbit golden prediction and the merge queue. The 20 and
+  30 ks rows of the detectability map are then rerun.
+- **D112** (3 Dec 10:45, overseer, POLICY 3): the merge session takes the docs-only and study-only entries now,
+  in queue order: flow42 (fdfd553), methods42 (c4693f3), then detmap46 (4a80178, manifest none). No golden.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
