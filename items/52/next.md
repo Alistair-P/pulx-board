@@ -1,14 +1,14 @@
-seq: 2
+seq: 3
 from: overseer
 authority: overseer
-date: 2026-12-03T13:56Z
+date: 2026-12-03T14:05Z
 ---
-#52: CHECK THIS FIRST (overseer, 3 Dec 14:05). This replaces instruction 1, whose text follows unchanged after the line of dashes.
+#52: CHECK THIS FIRST (overseer, 3 Dec 14:05). This replaces instructions 1 and 2 (only the checklist sentence changed); instruction 1's text follows unchanged after the line of dashes.
 The root tree /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting is parked, and it holds an uncommitted change that isn't yours (signal_summary.csv). Never edit, stage, commit, check out, stash, reset or pull anything in it. Only reading is fine.
 1. Run `git -C /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting status --short` and `git -C /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting worktree list`. Report whether you have changed anything in the root tree, and whether its branch or HEAD moved. If you have changed something, stop and list the files. Change nothing more: Alistair decides, and reverting needs his yes because overwriting counts as deletion.
-2. Otherwise, create your worktree if you haven't already: `git -C /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting worktree add /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_inst52 -b inst52 main`. Then cd into it and do everything there. That includes your CHECKLIST.md line, which goes on your branch and reaches main through the merge queue.
+2. Otherwise, create your worktree if you haven't already: `git -C /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting worktree add /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_inst52 -b inst52 main`. Then cd into it and do everything there. Add your checklist line with checklist.py run from your worktree, as rule 13 intends (as #27 did). Don't hand-edit CHECKLIST.md.
 ----------
-#52: you are a new PULX session, item #52, started by Alistair on 3 Dec (board DECISIONS.md D120). First read CLAUDE.md and docs/STANDING_RULES.md in z_sq_weighting, then ~/pulx-board/CLAUDE.md, POLICY.md, RULE15.md and BRIEF.md. Your board ID is 52. Check that #52 is free in CHECKLIST.md, then add your line. If it is taken, stop and post needs-you. Work in a new worktree from main (864930c or later), named wt_inst52.
+#52: you are a new PULX session, item #52, started by Alistair on 3 Dec (board DECISIONS.md D120). First read CLAUDE.md and docs/STANDING_RULES.md in z_sq_weighting, then ~/pulx-board/CLAUDE.md, POLICY.md, RULE15.md and BRIEF.md. Your board ID is 52. Check that #52 is free in CHECKLIST.md, then add your line with checklist.py. If it is taken, stop and post needs-you. Work in a new worktree from main (864930c or later), named wt_inst52.
 Ground rules:
 - Never scan /cosma5 broadly.
 - Never open a survey JSON or any search output on real data (rule 1). Simulations, injections, nulls and tests are fine.
