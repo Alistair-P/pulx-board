@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 3 Dec 2026 10:10, by the overseer dispatcher
+Updated: 3 Dec 2026 10:50, by the overseer
 
 ## Overnight (2 Dec 19:00 to 3 Dec 10:00)
 - **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
@@ -14,14 +14,12 @@ Updated: 3 Dec 2026 10:10, by the overseer dispatcher
 - **#42 (seq 18):** D105 and D106 done on methods42 (e8843f4). CLAUDE.md's one-bullet diff waits for your yes.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15** (window 15), both from wt_d103 at e274278 (D108; same output as 8999b72). Recommended yes to both:
+- **#15** (window 15), all three from wt_d103 at b405eba (identical output by default, D108). Recommended yes:
   - D103's validation, pre-registered: `sbatch slurm/submit_d103val.sh`, 1.2-3.3 core-h (cap 6).
   - D103's gallery for the 37 affected targets: `sbatch slurm/submit_d103gal.sh`, 1.1-1.6 core-h (cap 3).
-- **#42** (window 42): yes or no to the CLAUDE.md diff (one bullet in the params.conf paragraph: timing_radius
-  is empty, D106). Recommended yes.
-- **#44** (window 44): the 30 ks check (its exact command is in that window). Recommended yes; ~56 of 82 used.
+  - (iii), circles matched to +-10% with a +-20% control (D110): `sbatch slurm/submit_d104iii.sh`, 1.2-3.1 core-h (cap 5).
 - #44's preview for your talk: /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_detmap46/stats/detmap46/preview_130ks_2dec.png
-  and preview_130ks_2dec_lam50.png.
+  and preview_130ks_2dec_lam50.png. Final figures 181 and 182 (all six spans) are in its validation store.
 - Later, not yet: #15's galv2c redraw, held until D103 and the S fix are in, so it is drawn once.
 
 ## Needs Alistair
@@ -33,9 +31,10 @@ Updated: 3 Dec 2026 10:10, by the overseer dispatcher
     X8 per D92, 0405090101 without its noisy circle, 125 new sections incl. 8 D63 and 12 D103 joint fits).
   - (e) **NGC 253, 0152020101:** its neighbour (the nucleus) is extended (concentration 0.62 against 0.84-1.33
     for point sources), so the rule keeps its mask. Overseer: keep the mask; a point-source fit would be wrong.
-- **(d) The S background fix** (D104; you: (ii) for now, not committed, test all methods). #15 is testing all
-  three further (instruction 38). Still yours: which method, and the rule for crowded fields, where a free flat B
-  takes 20-52% of S. Overseer: (ii) where the field is not crowded; decide the crowded rule from #15's tests.
+- **(d) The S background fix:** decided as D109. #15 first runs the test that separates a too-low background from
+  broader PSF wings (instruction 39). If it says background, #15 codes (ii) + R2 with the fallback, records the
+  golden prediction and prices the rest; nothing runs before your yes. If it points to the wings, it stops and
+  reports.
 - (f) **The tool's corner density:** no count-gate outcome changes (#15 seq 37). #15 leans yes for consistency.
   Overseer: yes.
 - **The root tree's signal_summary.csv** has an uncommitted change that isn't the merge's. Do you know whose it
@@ -45,24 +44,24 @@ Updated: 3 Dec 2026 10:10, by the overseer dispatcher
 ## For overseer
 - 38.4: its condition (D63's weights on main) is met, but the weights may change again (D103's staging,
   the S fix) and #38 is out of the window group. Hold until the weights are final; then ask Alistair to reopen #38.
-- Everything else up to 3 Dec 10:10 has been dealt with by the overseer: #15 seq 37 (instruction 38, D108),
-  #44 seq 26 (no instruction; its 30 ks ask is at the terminal), #42 seq 18 (held per 42.8).
+- Everything else up to 3 Dec 10:50 has been dealt with by the overseer: #15 seq 38 (instruction 39), #44 seq 26
+  (instruction 27, D111), #42 seq 18 (done; CLAUDE.md edit in), merge (instruction 19, D112).
 
 ## Items
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | done | main = f1eaa0f (d63 + cert13); next: flow42 when #42 queues it; root tree parked until signal_summary.csv is settled | 2 Dec 18:21 |
+| merge | merge session | root tree | high | told | instruction 19: flow42, methods42, detmap46 (D112); root tree parked (signal_summary.csv) | 3 Dec 10:50 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d103 | medium | told | instruction 38: D104 tests ((i) k, (iii) price, crowded rules for (ii)); D103 val + gallery at Alistair's terminal | 3 Dec 10:10 |
+| 15 | survey intake | wt_d103 | medium | told | instruction 39: D109 wing test, then (ii)+R2 prepared if background; 3 jobs at Alistair's terminal | 3 Dec 10:50 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
-| 42 | methods paper (#43, #45) | root tree | medium | needs-you | methods42 e8843f4 (D105, D106); CLAUDE.md diff at Alistair's terminal | 3 Dec 00:11 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | 5 jobs done, 75 ks check + fresh ends PASS (~56.4 of 82); 30 ks check at Alistair's terminal | 3 Dec 00:41 |
+| 42 | methods paper (#43, #45) | root tree | medium | done | methods42 c4693f3 (D105, D106, CLAUDE.md) queued after flow42; waits for D103/S fix to replace PENDING | 3 Dec 10:10 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | told | map complete (all checks PASS, ~56.7 of 82); instruction 27: D111 lattice fix (lattice47) | 3 Dec 10:50 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -70,6 +69,9 @@ The dispatcher may send only these steps, when their conditions are clearly met.
 goes to "For overseer". A step that starts with "trigger:" is set off by another item's report.
 
 - **merge**:
+  - `merge.4`: instruction 19 (D112: flow42, methods42, detmap46, docs and study only, no golden). Its report:
+    if clean and no MANIFEST/ADOPTED/ROW_INPUTS file touched, hold; send #42 "flow42 and methods42 are on main
+    (merge report). Wait." Otherwise for overseer.
   - `merge.1`: after each merge it reports, hold if it is carrying on with its queue (D64 order;
     cert13 waits for D63, D65). Send only the plan steps that the merge triggers for other items.
   - Any failed suite, conflict it can't resolve, or golden difference: for overseer.
@@ -122,7 +124,10 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `15.8`: done (checks reported).
   - `15.9`: done (D87, D89 done; d63 ab43a17; d63gal4 at Alistair's terminal).
   - `15.10`: done (d63gal4 failed on packed tars).
-  - `15.19`: instruction 38 (D108: jobs at e274278; (i) k measured; (iii) priced; crowded rules for (ii);
+  - `15.20`: instruction 39 (D109 wing test; if background, D109's adoption prepared and the golden prediction
+    recorded, nothing run; jobs d103val, d103gal, d104iii at Alistair's terminal). Its report: for overseer.
+    Job reports while they run: hold.
+  - `15.19`: done (seq 38). Was: instruction 38 (D108: jobs at e274278; (i) k measured; (iii) priced; crowded rules for (ii);
     free-B terms in jitter_null and d63_validation). Its report: for overseer, who takes (d) to Alistair.
   - `15.18`: done (seq 37). Was: instruction 37 (D107; (ii) behind an off-by-default flag, measured on all product targets, with a
     drafted golden prediction; the (f) list). Its report: for overseer, who takes (d) and (f) to Alistair.
@@ -264,7 +269,10 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `44.6`: its report that longpext is queued: hold.
   - `44.7`: done. Alistair chose (ii) (D83).
   - `44.8`: done (fresh test passed with K; fig 180).
-  - `44.13`: instruction 25 (D100: cap 82, reruns on the 16 ks bank). While jobs run: hold. Each scored result:
+  - `44.14`: instruction 27 (D111: lattice47 from main, fix + test, collapsed fraction re-measured, orbit golden
+    prediction recorded, queued; then the 20/30 ks map reruns priced; figure script --help fixed). Its report:
+    for overseer.
+  - `44.13`: done (seq 26: every check passed). Was: instruction 25 (D100: cap 82, reruns on the 16 ks bank). While jobs run: hold. Each scored result:
     for overseer.
   - `44.12`: instruction 24 (D99: private banks for every study run, then the job list). While jobs run: hold.
     Each scored result: for overseer.
