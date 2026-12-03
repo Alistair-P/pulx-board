@@ -40,8 +40,9 @@ Updated: 3 Dec 2026 17:47, by the dispatcher
 - **#15's window:** yes to removing the untracked duplicate logs/d109/refine_shortfall.py in wt_d109 (byte-identical
   to the committed copy on d109k). Low priority; the merge doesn't need it.
 
-**Windows with no report yet (still, 18:55):** #24, #48, #50, #51, #52 (instructions 3-4 at 14:05-14:21) and #37
-(instruction 4 at 13:58). Check whether they're waiting at a prompt (`pulx list`, `pulx kick ID`).
+**Windows (Alistair's tmux list, 19:02):** #24 and #48 were never started: `pulx new 24`, `pulx new 48` (wt_whiten24,
+wt_compl48, medium). #37, #50, #51 and #52 are open but haven't reported since 13:58-14:21: check them for a prompt, or
+`pulx kick ID`. #25 (settled) and #49 (closed) can go: `pulx close 25 49`. Check whether they're waiting at a prompt (`pulx list`, `pulx kick ID`).
 
 **Later:** review the D103 gallery (12498181, running) and merge params.conf by hand (with part E, the summary path).
 After the trial-merge golden passes: adopt the new template (archive stats/template.npz, copy template_d109.npz),
