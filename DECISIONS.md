@@ -740,6 +740,12 @@ The next overseer wake acts on them.
   against prediction_template_d109.json. The old-g run (prediction.json) is not run. The orbit golden keeps its own
   pinned template. Adopting the template later changes a certified input, so the certificate is re-stamped (#13) and
   the red records and a50 follow (#37).
+- **D136** (3 Dec 18:55, overseer): the window golden 12497850 (NGC 300 0791010101, S fix on) failed its rule (c): 19 of
+  152 over-threshold decision changes are neither at the pulsar's harmonics nor within 4 x RMS of their threshold.
+  Rule (d) and the pulsar passed. Before Alistair accepts or rejects, #15 classifies the 19 on the login node (~10
+  CPU-min, its own golden logs only): sidebands or aliases of the pulsar's harmonics, other structure, or
+  noise-like; and whether each crossed its threshold in only one run. Board gets classes and counts only; values
+  stay in logs. Reason: a pre-registered golden rule failed with no explanation; the check is cheap.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
