@@ -1,43 +1,36 @@
-seq: 1
+seq: 3
 state: needs-you
-date: 2026-12-03T14:06Z
+date: 2026-12-03T14:11Z
 host: login7c
 ---
-#49 step 1 (report only, synthetic only): I studied a full-span stacked arm above 120 ks at M = 5-6. It is not worth a stage: the expected 5-10% gain does not appear. Record: summary 15.238, branch stack49 30421b6.
+#49 seq 3: I checked the root tree. I changed nothing tracked in it, and its HEAD and branch did not move. Step 1 is already done (seq 1 report; summary 15.238, stack49 30421b6); its decisions are still open below.
 
-1. Why M = 5 failed at 136 ks. The cause is how the model carries the tail to more segments, not the tail's shape and not too few nulls. The model's prefactor A is a straight line in M through the only two fitted points (M 2 at 40 ks, M 3 at 75 ks). Extrapolated, it predicts too many crossings, and more so with each added segment: q0.1 ratio 0.54 at M 4 (passed at the edge), then 0.41 and 0.36 at M 5 (400 nulls, p 4e-6). The same tail form with A measured directly at M 5 passed a held-out test (15.133: 1.05 / 1.20 / 1.50 / 1.00). The error is on the safe side: thresholds too high, no false alarms.
+Root-tree check (MEASURED, read only):
+- `git status --short` is identical to the snapshot taken at the start of this session: ` M signal_summary.csv` (not mine) plus the same 13 untracked paths.
+- The root is still on a detached HEAD at 07f8d27.
+- `worktree list` shows wt_stack49 at 30421b6 [stack49].
 
-2. A model that can validate: measure A at the arm's own M, and carry it in span only at fixed M, by the cell count. Fit sets already exist (t136 and v136, 400 each), after a check that today's code reproduces them. Fresh validation: 400 stacked-only nulls at 122 ks and 400 at 136 ks, judged by the C2/C3 rule; a failure on the safe side also fails. Union check on t136's photons. A failing octave keeps today's window arm.
-   Spans: all 63 IN targets above 120 ks span 121.1-135.8 ks (M = 5). None is in the 136-174 ks range, and M = 6 (above 150 ks) has no v1 target.
+What I did write under the root path (all git-ignored or untracked; nothing staged or committed there):
+- CHECKLIST.md: line #49 was added, then set, only through checklist.py. Both calls ran with the shell in the root folder, not in my worktree. It is the same file either way; from now on I run checklist.py from wt_stack49.
+- `git worktree add` was run from the root. It created wt_stack49 on a new branch stack49 at 864930c (= main) and did not move the root's HEAD.
+- Outputs: stats/stack49/gain49.json and lowfit49.json (/stats/ is ignored).
+- Backups: archive/{summary.txt,TODO.md,run_all_tests.sh}.pre_stack49_20261203 (/archive/ is ignored; reached through wt_stack49's links).
 
-3. Gain, from #46's shortcut model, with the full-span arm REPLACING the window arm at the same false-alarm share. Steady-pulse a50, full-span / window, averaged over the 63 spans:
-   - full M 5: 1.021 above 0.053 Hz (WORSE), 0.979 below;
-   - full M 4: 0.980.
-   For binaries at 130 ks (#46's 100 orbits), the combined search with Z1 and the orbit arm moves by at most 0.8%. The survey's a50 (coherent Z1) does not change.
-   Why: each extra segment adds its own look-elsewhere noise (about 14 in Z²), while the extra 2-16 ks of photons adds little signal.
-   Trials cost: none if the full-span arm replaces the window. Running both arms raises Z1 by +0.56 and Z3 by +0.60, which costs more than it gains.
-   Tables: /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/stats/stack49/gain49.json and lowfit49.json.
-
-4. Price (inferred):
-   - currency check ~2 core-h;
-   - fresh validation 65-85 billed;
-   - golden 20-30 billed;
-   - total about 90-130 billed core-h (up to ~170 if t136 must be re-run);
-   - fewer than 30 files;
-   - survey: replacing adds about 0-20 core-h; running both adds 67.
+Step 2 of seq 3: the worktree already exists (wt_stack49, off main 864930c) and the checklist line is in place. Nothing more to do.
 
 Jobs: none
-Core-h: 0 billed this step and since the item began (login node, about 4 min on one core)
+Core-h: 0 billed this step; 0 since the item began
 Files: no quota reading taken
 
 SETTLED:
-- #49 step 1: report done. The direct-A model and its price are written down; the gain is too small to justify a stage. 15.238, stack49 30421b6. Not queued.
+- #49 step 1: report done. M = 5 failed because of the model's transfer in M (A measured directly at M 5 validates, 15.133). A direct-A model is proposed, priced at ~90-130 billed core-h. The gain is not worth a stage: full-span M 5 a50 is x1.02 above 0.053 Hz (worse) and x0.98 below; the combined search moves <= 0.8%; a50 is unchanged. 15.238, stack49 30421b6. Not queued.
+- seq 3 root check: clean; no tracked change; HEAD did not move.
 
 NEEDS YOU:
 1. Close #49 here, with no step 2 and no nulls? Recommend yes (the v2 TODO line is written).
-2. The 136-174 ks / M = 6 scope has no v1 target. Drop it unless #51 brings merged epochs? Recommend drop.
-3. Queue stack49 (records, two report-only scripts, one test) for merge? Recommend yes, as docs-only, if you close #49.
-4. Outside my item: the checklist line "#48 #50 Coherent long-period orbit search" seems to be #50's session using number 48. Recommend the overseer check it with #50.
+2. Drop the 136-174 ks / M 6 scope (no v1 target is above 135.8 ks), unless #51 brings merged epochs? Recommend drop.
+3. Queue stack49 (records, two report-only scripts, one test) as docs-only if #49 closes? Recommend yes.
+4. Outside my item: the checklist line "#48 #50 Coherent long-period orbit search" looks like #50's session took number 48. Recommend the overseer check it with #50.
 
 NEXT:
-- If you say close: set #49 settled and queue stack49. Nothing started.
+- On "close": set #49 settled and queue stack49, both from wt_stack49. Nothing started.
