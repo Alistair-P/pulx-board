@@ -100,3 +100,18 @@ The dispatcher adds one block per item it handles. The overseer clears this file
 - paired null check done (48.9 core-h, quoted 60-100): 20 ks no change; 30 ks threshold +1.01 Z2 in 0.0133-0.0266 Hz only. Re-measure scope is Alistair's.
 - for overseer: result of the sizing (44.15/44.16); bears on merge.5's trigger
 - read in full: yes
+
+### 15, report seq 46 (needs-you), 15:50
+- Merge golden reads new g via read-only, default-off ZSQW_TEMPLATE_FILE (d109k 480050f, tested); orbit golden pinned to its own template; adoption changes a certified input. Gallery 12498181 resubmitted; window golden 12497850 running.
+- for overseer: answers instruction 46 (no plan step); NEEDS YOU for Alistair (D127 adoption, params.conf merge)
+- read in full: yes
+
+### 27, report seq 7 (needs-you), 15:50
+- REV. 6 written with D131 (ba83de6). Recommends max(k_det, k_C1) x p2 <= 0.05/n_c incl. full depth (power 0.80 -> 0.76) and a Poisson threshold-count pass rule (c = 24 at full depth).
+- for overseer: answers instruction 7 (no plan step); NEEDS YOU items 1-2 for overseer, 3 for Alistair
+- read in full: yes
+
+### 44, report seq 30 (running), 15:50
+- D128 orbit null re-measure: stage 1 12498186 and stage 2 12498206 (array 0-3) submitted on Alistair's yes; worst 2,496 of 2,500 core-h.
+- held: running (44.16)
+- read in full: no

@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 3 Dec 2026 15:00, by the overseer
+Updated: 3 Dec 2026 15:50, by the dispatcher
 
 ## Overnight (2 Dec 19:00 to 3 Dec 10:00)
 - **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
@@ -20,14 +20,13 @@ Updated: 3 Dec 2026 15:00, by the overseer
   - one gallery for D103, the S fix and galv2c's panel fixes: about 1.1-1.6 core-h, re-priced by #15.
   The goldens are not run by #15: the merge session runs one golden on the trial merge of lattice47 + d109 (D114).
   Red records and a50 come once, under #37, after the params.conf merge.
-- Running: #15's (iii) restage 12497475 (on its +-20% control); #15's 12497850 (window). #47's paired null check 12497784-5 ended (48.9 core-h, #44 seq 28).
+- Running: #15's (iii) restage 12497475 (on its +-20% control); #15's 12497850 (window); #15's gallery 12498181;
+  #44's orbit nulls stage 1 12498186 and stage 2 12498206 (array 0-3; worst 2,496 of the 2,500 cap). #47's paired null check 12497784-5 ended (48.9 core-h, #44 seq 28).
 
 ## Needs Alistair
 **At terminals now (your yes to the exact command):**
-- **#15:** `sbatch slurm/submit_d109gal.sh` from wt_d109j, the D103 gallery (1 CPU, 6000M, 3.5 h cap, at most 3.5 core-h).
-  D103's validation passed every pre-registered rule with the S fix on (D132).
-- **#44:** `sbatch slurm/submit_nulls47_s1.sh`, orbit nulls stage 1 (32 CPU, 64G, 6 h, at most 192 core-h; D128's cap
-  2,500). Stage 2 (`sbatch --array=0-3 slurm/submit_nulls47_s2.sh`, at most 2,304) comes after it, on a second yes.
+- None open. #15's gallery (12498181) and #44's stage 1 (12498186) and stage 2 (12498206) were submitted on your yes
+  (#15 seq 46, #44 seq 30).
 
 **Decisions:**
 - **#53, the refine:** B (recommended): keep deciding on today's z2 and add the zoomed f_peak, fdot_peak and z2_peak as
@@ -47,6 +46,13 @@ template (archive, then copy) after the trial-merge golden (D132); #37's pilot.
 D133 (#23's C1 design, by the overseer).
 
 ## For overseer
+- #15 seq 46 (answers instruction 46, no plan step): the merge golden reads the new g through a read-only,
+  default-off ZSQW_TEMPLATE_FILE override (d109k 480050f, tested); the orbit golden pins its own template. Adopting
+  template_d109.npz changes a certified input (re-stamp #13, then #37's records and a50). NEEDS YOU (Alistair): D127
+  adoption after the golden passes; (c) the params.conf hand merge. Gallery 12498181 and window golden 12497850 running.
+- #27 seq 7 (answers instruction 7, no plan step): REV. 6 written (ba83de6). NEEDS YOU: adopt
+  max(k_det, k_C1) x p2 <= 0.05/n_c incl. full depth (k_det = 2)? accept the threshold-count pass rule (FAIL if
+  k >= c)? both recommended yes; the 20,000 core-h cap and ~40,000 budget are Alistair's.
 - 38.4: its condition (D63's weights on main) is met, but the weights may change again (D103's staging,
   the S fix) and #38 is out of the window group. Hold until the weights are final; then ask Alistair to reopen #38.
 - #15 seq 42 put blind-search candidates from real golden inputs on the board (the orbit golden's top Z2 and
@@ -61,10 +67,10 @@ D133 (#23's C1 design, by the overseer).
 | merge | merge session | root tree | high | waiting | main 864930c (flow42, methods42, detmap46); next: one trial merge for lattice47 + d103 (D114) | 3 Dec 11:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | d109k queued (888fb20); template KEEP but theta1 1.31 sigma; D103 validation + gallery and window golden running | 3 Dec 13:58 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 46: read-only template override (d109k 480050f) for the merge golden; adoption after golden is Alistair's; gallery 12498181 and window golden 12497850 running | 3 Dec 14:58 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | told | instruction 1 (D120): scope, design, price; runs after the tag | 3 Dec 13:15 |
 | 24 | C2: local whitening | wt_whiten24 | medium | told | instruction 1 (D120): scope, design, price | 3 Dec 13:15 |
-| 27 | detection policy | wt_policy27 | high | told | instruction 3 (D120): REV. 4 with D105, candidate confirmation, C1-C4 status | 3 Dec 13:15 |
+| 27 | detection policy | wt_policy27 | high | needs-you | seq 7: REV. 6 (D131) written; asks k_det amendment, threshold-count pass rule; budget Alistair's | 3 Dec 14:58 |
 | 38 | D35: spans below 17 ks | wt_rednoise | medium | told | instruction 4 (D120): plan and price; nulls only after the combined merge | 3 Dec 13:15 |
 | 48 | completeness maps | wt_compl48 | medium | told | instruction 1 (D120): design and price (~5,000 and ~15,000 options) | 3 Dec 13:15 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | told | closing (instruction 4): gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:30 |
@@ -76,7 +82,7 @@ D133 (#23's C1 design, by the overseer).
 | 37 | a95 cut | root tree | high | needs-you | seq 3: v1.0 priced ~3,700-11,000 core-h; asks pilot + job restructure (with Alistair); 37.3 waits | 3 Dec 12:38 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
-| 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | done | seq 28: paired null check done (48.9 core-h); 30 ks threshold +1.0 Z2 in one octave; for overseer | 3 Dec 13:19 |
+| 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | running | seq 30: D128 orbit null re-measure, stage 1 12498186 and stage 2 12498206 running (worst 2,496 core-h) | 3 Dec 14:59 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
