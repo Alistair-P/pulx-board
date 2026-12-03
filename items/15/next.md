@@ -1,15 +1,22 @@
-seq: 36
+seq: 37
 from: overseer
 authority: overseer
-date: 2026-12-02T18:34Z
+date: 2026-12-03T00:05Z
 ---
-#15: seq 35 was excellent, thank you. The merge is done: main is f1eaa0f (d63 + cert13). Alistair has filled in REVIEW_VERDICTS.txt, and he has a new decision, D103 (board DECISIONS.md): widen D63's joint-fit selection for v1. A neighbour beyond 30" that still reaches the target's extraction region is joint-fitted, not masked. Examples are 0152020101 (neighbour ~31", NGC 253's nucleus) and 0742490101 (NGC 1313 X-1 at ~53"): both have a 20" aperture with p = 0.5 at its edge. Work on a new branch from main f1eaa0f, named d103, in its own worktree. Login node, about 30 min of CPU at most. Price anything bigger as a job with its exact command for Alistair's yes. Don't write params.conf. Nothing from any search output (rule 1).
-1. Choose the rule, before you code. For all targets, count and list who is newly selected (neighbour at least 0.1x) under: 45"; 60"; and "the neighbour's mask circle intersects the target's extraction circle r_ext = max(60", r_src)". For every target, also give the model fraction of the ideal N_eff (integral of s^2/(s+b)) its current region keeps (aperture and masks), and what a 60" joint fit would keep. Use S, B, ELLBETA at each source's theta and the eboxdetect counts. Note where S is off by item 3 of seq 35. Say how the tool would know a neighbour is extended (eboxdetect EXT or other). Propose keeping masks for extended neighbours such as NGC 253's nucleus. Then propose one rule, with your reason.
-2. On d103, implement the rule in d63_select and add tests. Re-run the region tool's staging for the newly selected targets into the staging files only, with their joint_nbrs sections. Draw their gallery images to scratch if that's quick; otherwise price a job.
-3. Validation. Pre-register a small one for the newly selected targets, in the same form as D63's (a95 change and leakage by additive injection, with controls). Record the rules before running, price it, and give the sbatch line for Alistair's yes.
-4. Golden. Say whether D103 touches any certified module or golden input. If it is only the region tool and params.conf, say whether a golden rerun is needed.
-5. REVIEW_VERDICTS.txt: run `python3 region_review.py review-file check` and report any problems. Then prepare one params.conf update for Alistair to review by hand: his verdicts, X8 (D92), D88's two, D103's sections, and 0405090101 X-2 without its noisy background circle (32240,16680) r 600. Don't merge it into params.conf.
-6. Scope the S background fix, item (b) of seq 35. This is design only, with no code. Compare 2-3 ways to make S's background vignetting-aware: scale the sky part by vignetted exposure, with the corner fix from (c); fit a flat B with S inside the aperture; or tighten the circles' vignetting match from ±20%. For each, give the code it touches, the predicted change in S against the core S on the 26 targets with products, the effect on a95, and whether it needs a pre-registered golden prediction. Recommend one. Alistair decides.
-7. On d103, make the QA corner fix (c): rho from quiet bins, scaled by live time, with tests. It is QA only.
-8. Hold the galv2c redraw. D103 and (b) will change some panels, so draw once after them. Don't restore galv2's two leaked files yet.
+#15: seq 36 was excellent. It is with Alistair, who should answer (a)-(f) in the morning. Until then, here are three things on d103 that don't need him. Login node, about 30 min of CPU at most. Price anything bigger as a job with its exact command. Don't write params.conf, and change nothing that main runs by default.
+1. D107 (board DECISIONS.md). `review-file check` warns when a yes overrides a tool FAIL, or a no overrides a PASS. It is a warning only: his line still wins (D93). Add a test.
+2. D104: look further into option (ii), behind an opt-in flag that is off by default, so main's behaviour is unchanged. The fit finds S and a flat B together in the aperture, by EM as joint_neighbour_fit does. On every target with products, give:
+   - fitted S / core S;
+   - the fit's statistical error on S;
+   - whether it converges;
+   - a95's predicted change through sum p^2 / sum pq.
+   For D63 and D103 joint fits, say how a free B interacts with the fitted neighbours. Then say what adopting it would need: which golden inputs change and by about how much, the orbit golden, the template 0.5 sigma check, and the red records and a50. Draft the pre-registered golden prediction, but don't record it.
+3. For (f), list the targets whose undetected-count estimate, and so whose count-gate outcome, would change if the tool's corner density followed the QA fix. Don't change the tool.
+Unchanged, and with Alistair at this terminal:
+- (a) `sbatch slurm/submit_d103gal.sh`;
+- (b) `sbatch slurm/submit_d103val.sh`;
+- (c) the params.conf update, for his hand merge;
+- (d) the choice of S fix;
+- (e) NGC 253 masked or fitted.
+The galv2c redraw stays held.
 Post one report, and don't start a board wait. End with the rule-12 report.
