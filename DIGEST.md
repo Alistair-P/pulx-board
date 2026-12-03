@@ -45,3 +45,18 @@ The dispatcher adds one block per item it handles. The overseer clears this file
 - d63 + cert13 merged: main f1eaa0f; golden passed; ADOPTED written; suite 905/0/5.
 - held: merge.1, already covered by the overseer's 18:55 STATUS; 38.4's condition met, listed for overseer
 - read in full: yes
+
+### 15, report seq 37 (needs-you), 07:50
+- Instruction 37 done on d103 e274278: D107 warning + test; (ii) opt-in, fit/core S 0.88-1.003 isolated, crowded fields B x1.3-2.7 and S -20..-52%; golden prediction drafted; (f) no gate change. Alistair in terminal: (ii) provisional, test all methods.
+- for overseer: 15.18 says for overseer; NEEDS YOU (a)-(f), (a)/(b) now at e274278, two small test asks
+- read in full: yes
+
+### 42, report seq 18 (needs-you), 07:50
+- D105/D106 docs done on methods42 e8843f4; CLAUDE.md diff waits for Alistair's yes (rule 15c).
+- held: 42.8 (only the CLAUDE.md yes open; listed under Waiting at your terminals)
+- read in full: yes
+
+### 44, report seq 26 (needs-you), 07:50
+- Five jobs COMPLETED (17.4 core-h, ~56.4 of 82): 75 ks check PASS, fresh ends 180 draws PASS, refinement no gain worth its cost; 30 ks check needs Alistair's yes.
+- for overseer: 44.13 says each scored result for overseer; new terminal ask
+- read in full: yes

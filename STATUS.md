@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 2 Dec 2026 19:50, by the dispatcher
+Updated: 3 Dec 2026 07:50, by the dispatcher
 
 ## Today (2 Dec)
 - **merge:** done. main is f1eaa0f (d63 + cert13), golden passed as pre-registered, ADOPTED lines written, suite
@@ -18,7 +18,7 @@ Updated: 2 Dec 2026 19:50, by the dispatcher
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#15** (window 15), new: `sbatch slurm/submit_d103val.sh` from /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d103
-  at 8999b72 (D103 validation; 2 CPUs, 12000M, 3 h cap = 6 core-h; expected 35-100 min, 1.2-3.3 core-h). Pre-registered
+  now at e274278 (was 8999b72; #15 seq 37: D104 is off by default so output is the same; say if you want 8999b72 exactly) (D103 validation; 2 CPUs, 12000M, 3 h cap = 6 core-h; expected 35-100 min, 1.2-3.3 core-h). Pre-registered
   in logs/d103/validation_set_d103.py. Not yet approved on the board (15.16: overseer takes the price to Alistair).
 - **#15** (window 15), new: `sbatch slurm/submit_d103gal.sh` from the same tree (D103 gallery; 1 CPU, 6000M, 3 h cap =
   3 core-h; expected 65-95 min, 1.1-1.6 core-h). Not yet approved on the board.
@@ -27,7 +27,10 @@ Updated: 2 Dec 2026 19:50, by the dispatcher
     1.2-3.3 core-h (cap 6). Output stats/d103_validation/ only.
   - D103's gallery for the 37 affected targets: `sbatch slurm/submit_d103gal.sh`, 1.1-1.6 core-h (cap 3). New
     store and gallery (…_d103); the d63 ones and REVIEW_VERDICTS.txt are untouched.
-- **#44** (window 44): the next study jobs, each with its exact command (see its seq 26 report).
+- **#44** (window 44), new (seq 26, 3 Dec 00:41): the 30 ks noisy check (exact command not in the board report; it is in
+  window 44). ~56.4 of the 82 core-h cap used. 75 ks check, 30/20 ks models, fresh ends test and refinement all done.
+- **#42** (window 42), new: yes or no to the CLAUDE.md diff shown there (one bullet in the params.conf paragraph,
+  on methods42; D106, rule 15c). No job, 0 core-h.
 - #44's preview for your talk: /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_detmap46/stats/detmap46/preview_130ks_2dec.png
   and preview_130ks_2dec_lam50.png.
 - Later, not yet: #15's galv2c redraw (0.7-1.7 core-h) is held until D103 and (b) are in, so it is drawn once.
@@ -55,6 +58,14 @@ Updated: 2 Dec 2026 19:50, by the dispatcher
 - Answered 18:37: D105 (follow-up report-only), D106 (timing_radius docs), D107 (review-file warning).
 
 ## For overseer
+- #15 seq 37 (3 Dec 00:43, 15.18): D107 in; (ii) measured (isolated 0.88-1.003 of core S; crowded fields B x1.3-2.7,
+  S -20 to -52%, X8 0110900201 not converging); golden prediction drafted, not recorded; (f) no gate change. Alistair
+  in terminal: "(ii) for now, but not committed; test all methods further". NEEDS YOU (a)-(f) restated; (a)/(b) now at
+  e274278; asks OK to rerun the soft-proton script (~5 min login) and to price (iii)'s restage.
+- #44 seq 26 (3 Dec 00:41, 44.13): 75 ks check PASS, fresh ends test (180 draws) PASS, refinement: no pipeline change;
+  17.4 core-h (~56.4 of 82). Open: 30 ks check at Alistair's terminal; figures 181/182, README rows, re-queue.
+- #42 seq 18 (3 Dec 00:11, 42.8): D105/D106 docs done on methods42 e8843f4; only the CLAUDE.md yes is open (listed
+  under Waiting at your terminals, held).
 - 38.4: its condition (D63's weights on main) is met, but the weights may change again (D103's staging,
   the S fix) and #38 is out of the window group. Hold until the weights are final; then ask Alistair to reopen #38.
 - Everything else up to 3 Dec 00:15 has been dealt with by the overseer: #15 seq 36 (instruction 37: D107, (ii)
@@ -67,14 +78,14 @@ Updated: 2 Dec 2026 19:50, by the dispatcher
 | merge | merge session | root tree | high | done | main = f1eaa0f (d63 + cert13); next: flow42 when #42 queues it; root tree parked until signal_summary.csv is settled | 2 Dec 18:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d103 | medium | told | instruction 37: D107, S fix (ii) behind a flag, (f) list; D103 validation + gallery at Alistair's terminal | 3 Dec 00:15 |
+| 15 | survey intake | wt_d103 | medium | needs-you | instruction 37 done on d103 e274278: D107, (ii) opt-in and measured, (f) no gate change; (a)-(f) with Alistair | 3 Dec 00:43 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 27 | detection policy draft | wt_policy27 | high | paused | window closed (30 Nov); reopen (pulx reopen 27) when C1-C4 report, for REV. 4 and signing | 26 Nov 17:30 |
 | 37 | a95 cut | root tree | high | waiting | D41 acknowledged; a95cut READY at 6b015e2; waits for 37.3 triggers | 27 Nov 09:05 |
 | 38 | red noise | wt_rednoise | high | settled | 88 records at 1399fad (stale on main); rebuild after the combined merge by #37 (D79); can be closed until 38.4 | 30 Nov 16:46 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
-| 42 | methods paper (#43, #45) | root tree | medium | told | flow42 + methods42 queued; instruction 18: D105, D106 docs | 3 Dec 00:15 |
-| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | 75 ks model done (12494475, 5.4 core-h; ~39 of 82); 75 ks noisy check, 30/20 ks models, ends2, refinement at Alistair's terminal | 2 Dec 18:09 |
+| 42 | methods paper (#43, #45) | root tree | medium | needs-you | instruction 18 done on methods42 e8843f4; CLAUDE.md diff at Alistair's terminal | 3 Dec 00:11 |
+| 44 | long-period part (#44, #46) | wt_longpext | medium | needs-you | 5 jobs done, 75 ks check + fresh ends PASS (~56.4 of 82); 30 ks check at Alistair's terminal | 3 Dec 00:41 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
