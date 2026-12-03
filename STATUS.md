@@ -26,14 +26,22 @@ Updated: 3 Dec 2026 17:47, by the dispatcher
 ## Needs Alistair
 **Decisions (raised 3 Dec 15:00):**
 - **#53, the refine:** B (recommended): keep deciding on today's z2 and add the zoomed f_peak, fdot_peak and z2_peak as
-  reported fields; the published f from f_peak; golden ~22 core-h, folded into the combined trial merge. Or A: decide
-  on z2_peak, which needs ~4,500 core-h of nulls and every coherent threshold refitted. The zoom lifts noise maxima as
-  much as signals (+0.72 Z2 for Z1 noise; signals +1.6%), so A buys no measured sensitivity.
+  reported fields; the published f from f_peak; golden folded into the combined trial merge at no extra cost. Or A:
+  decide on z2_peak, which needs ~4,500 core-h of nulls and every coherent threshold refitted. The zoom lifts noise
+  maxima as much as signals (+0.72 Z2 for Z1 noise; signals +1.6%), so A buys no measured sensitivity.
 - **Budgets (provisional until you accept):** #27's candidate nulls, capped at 20,000 core-h each (~40,000 for ~5
   candidates; D131, D134); #23's C1 design C, 1,360-3,000, with a 31-49 pilot after the tag (D133).
 
-**Windows with no report yet:** #24, #48, #50, #51, #52 (instructions 3-4 at 14:05-14:21) and #37 (instruction 4 at
-13:58). Check whether they're waiting at a prompt (`pulx list`, `pulx kick ID`).
+**New 18:55:**
+- **D103 gallery ready for your review** (37 of 37 targets, S fix on): stats/region_review_gallery_d109/ (v1 PNGs and
+  v2/). Then the params.conf hand merge, with part E (summary path).
+- **Window golden 12497850:** rule (d) PASS and the pulsar kept, but rule (c) FAILED: 19 of 152 decision changes are
+  unexplained. #15 is classifying them first (D136, ~10 CPU-min); then accept or reject is yours.
+- **#15's window:** yes to removing the untracked duplicate logs/d109/refine_shortfall.py in wt_d109 (byte-identical
+  to the committed copy on d109k). Low priority; the merge doesn't need it.
+
+**Windows with no report yet (still, 18:55):** #24, #48, #50, #51, #52 (instructions 3-4 at 14:05-14:21) and #37
+(instruction 4 at 13:58). Check whether they're waiting at a prompt (`pulx list`, `pulx kick ID`).
 
 **Later:** review the D103 gallery (12498181, running) and merge params.conf by hand (with part E, the summary path).
 After the trial-merge golden passes: adopt the new template (archive stats/template.npz, copy template_d109.npz),
@@ -70,10 +78,10 @@ D131, D133, D134 (#27's and #23's design questions, by the overseer on D126); D1
 | merge | merge session | root tree | high | waiting | main 864930c (flow42, methods42, detmap46); next: one trial merge for lattice47 + d103 (D114) | 3 Dec 11:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 46: read-only template override (d109k 480050f) for the merge golden; adoption after golden is Alistair's; gallery 12498181 and window golden 12497850 running | 3 Dec 14:58 |
+| 15 | survey intake | wt_d109 | medium | told | instruction 47 (D136): classify the window golden's 19 unexplained changes; gallery 37/37 done; all jobs ended | 3 Dec 18:43 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | told | instruction 4 (D133): pre-registration, 10x-depth rescoring and aggregator; design C provisional on budget | 3 Dec 14:50 |
 | 24 | C2: local whitening | wt_whiten24 | medium | told | instruction 1 (D120): scope, design, price | 3 Dec 13:15 |
-| 27 | detection policy | wt_policy27 | high | told | instruction 8 (D134): REV. 7 with the k_det rule and the pass rule; budget Alistair's | 3 Dec 15:55 |
+| 27 | detection policy | wt_policy27 | high | waiting | REV. 7 (D134) written, 0c0a495; only the budget open (Alistair); O22 waits for #24 | 3 Dec 18:42 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
 | 48 | completeness maps | wt_compl48 | medium | told | instruction 1 (D120): design and price (~5,000 and ~15,000 options) | 3 Dec 13:15 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
@@ -85,7 +93,7 @@ D131, D133, D134 (#27's and #23's design questions, by the overseer on D126); D1
 | 37 | a95 cut | root tree | high | needs-you | seq 3: v1.0 priced ~3,700-11,000 core-h; asks pilot + job restructure (with Alistair); 37.3 waits | 3 Dec 12:38 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
-| 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | running | seq 30: D128 orbit null re-measure, stage 1 12498186 and stage 2 12498206 running (worst 2,496 core-h) | 3 Dec 14:59 |
+| 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | running | D128 stage 1 done (39.5 core-h): only M2 0.01-0.0133 Hz moves, +1.19; M1, LE2 unchanged (P2 part failed, cause open); stage 2 running | 3 Dec 18:44 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -126,8 +134,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     is confirmed and the suite passes; otherwise for overseer. The certificate's final build waits
     for the combined merge (D65).
 - **15**:
-  - `15.23`: the gallery 12498181's and the window golden 12497850's results: for overseer (the gallery goes to
-    Alistair for review; the window golden as pass/fail and ratios only).
+  - `15.24`: instruction 47 (D136). Its report: for overseer, who takes the window golden's (c) to Alistair.
+  - `15.23`: done (seq 46: gallery 37/37; window golden (d) PASS, (c) FAIL).
   - `15.1`: while downloads, the memory test or the Slurm job are running, hold.
   - `15.2`: when the first Slurm job has finished with every ObsID ok, and the file count is under
     190,000, send: "Record batch 1's outcome in §15.229. Then price batch 2 (up to N = min(50,
