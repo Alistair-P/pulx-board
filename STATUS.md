@@ -50,6 +50,7 @@ permission check (wake/fired). The 3-day
 fallback (7 Dec 09:00) still stands; the dispatcher still runs and holds reports.
 
 ## For overseer
+- ALERT (dispatcher 15:52): waking the overseer failed again (text refused; without text refused by the permission check). 7 reports wait below; Alistair needs to open the overseer conversation.
 - 24: instruction 5 unanswered for 5 h
 - Dispatcher 15:50, all held: #15 seq 50 (done: (c') stacked count test registered, lambda 0.683, c = 4, slot PASSES;
   cprime49 c5a1ade queued with d109k). #24 seq 4 (running: pilot done, main 12504133 on Alistair's yes, cap 32; NEEDS YOU:
