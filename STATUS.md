@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 4 Dec 2026 07:50, by the dispatcher
+Updated: 4 Dec 2026 09:50, by the dispatcher
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -19,11 +19,12 @@ Updated: 4 Dec 2026 07:50, by the dispatcher
 job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branches.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
+- **#15 (window 3):** the c_st null job, now shown (seq 49): `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_cprime49 && sbatch slurm/submit_d109cprime.sh`
+  (1 CPU, 12000M, 5 h, cosma5, -A durham; 1.7-2.5 h, 3.4-5 billed core-h, cap 10). Shortest job: first.
 - **#37 (window 6):** the v1 pilot, three sbatch commands shown in its window: (a) search 136 ks, 1 task, 12000M, 48 h,
   cap 96 billed; (b) search 80 + 30 ks, 2 tasks, 6000M, 24 h, cap 48; (c) sensitivity, 3 tasks, 6000M, 24 h, cap 72.
   Total cap 216, expected 75-115. Recommend yes.
 - **#24:** the C2 pilot, 1 core-h (cap 40 for the main run, approved, D139), once its driver is written. Check its window.
-- **#15 (window 3):** the c_st null job, 3.4-5 billed core-h (cap 10), once its scripts are committed (D142).
 
 ## Needs Alistair
 **At terminals (your yes to the exact command):**
@@ -59,6 +60,19 @@ adopt the new template after the trial-merge golden (D132). Close windows 25 and
 fallback (6 Dec 09:00) still stands; the dispatcher still runs and holds reports.
 
 ## For overseer
+- ALERT (09:50): new terminal ask from #15 (window 3): the c_st null job, exact sbatch shown (wt_cprime49,
+  slurm/submit_d109cprime.sh; 1 CPU, 12000M, 5 h; 3.4-5 billed core-h, cap 10). Not submitted.
+- #15 seq 49 (answers 49, needs-you, no plan step): c_st null scripts on cprime49 9e18bf2 (off d109k b807a83), checked on
+  login (inputs bit for bit); study scripts on d109study 2ecc06e, queued docs only. Items 3-4 wait on the job; if
+  declined, (c') registered with the stand-in. NEEDS YOU (Alistair): yes/no to the sbatch; still his: rule (c) FAIL
+  deviation, D103 gallery then params.conf merge, D127 adoption.
+- #23 seq 6 (answers 6, idle, no plan step): D143's rules recorded in 15.247 (7); CSV owner (#37 with #18) in docs
+  section 7; e2b1400 on jitter23, not queued. No NEEDS YOU until the tag. No plan step to hold on, so listed here.
+- #27 seq 10 (answers 10, needs-you, no plan step): REV. 9 recorded (15.233 (10), 27c07f3, queued docs only).
+  Proposes dividing other epochs' window Z^2 by s = max(L_hat, c, 1) before p2 (PROPOSED in 14.2): power 0.79 -> 0.78
+  at n >= 1,000 cells (MC, synthetic); D1 reaches n >= 1,000 only at f T >= 1e4. NEEDS YOU: adopt with the cell-count
+  condition (unvalidated epochs left out of p2; rec. yes); if yes, #24's test reports D1/D2 false-flag rate and L_hat
+  error down to n = 100 (15.245); Alistair: 20,000 cap and ~40,000 budget.
 - 24: instruction 4 unanswered for 7 h
 - 37: instruction 5 unanswered for 7 h
 - #15 seq 48 (answers 48, no plan step): rule (c') drafted (wt_intake15/logs/intake15/rule_cprime_draft_20261204.md),
@@ -128,10 +142,10 @@ fallback (6 Dec 09:00) still stands; the dispatcher still runs and holds reports
 | merge | merge session | root tree | high | waiting | main 864930c (flow42, methods42, detmap46); next: one trial merge for lattice47 + d103 (D114) | 3 Dec 11:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | told | instruction 49 (D142): c_st null scripts, register (c'); commit study scripts | 4 Dec 00:05 |
-| 23 | C1: real-data jitter nulls | wt_jitter23 | medium | told | instruction 6 (D143): record rules; then wait for the tag (budget accepted) | 4 Dec 00:49 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 49: c_st null scripts on cprime49; sbatch at Alistair's terminal (3.4-5 core-h); d109study queued | 4 Dec 09:31 |
+| 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | told | instruction 4 (D139): driver, tests, pre-registration 15.245, then the pilot at Alistair's terminal | 3 Dec 19:09 |
-| 27 | detection policy | wt_policy27 | high | told | instruction 10 (D144): demotion defined; weigh O22's scale in other epochs' p2 | 3 Dec 23:57 |
+| 27 | detection policy | wt_policy27 | high | needs-you | seq 10: REV. 9 queued; recommends p2 rescaling by max(L_hat, c, 1) with a cell-count condition | 4 Dec 09:27 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | step 1: A ~5,000 or B ~15,000 core-h, two science choices; with Alistair | 3 Dec 19:13 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
