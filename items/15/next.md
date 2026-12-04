@@ -1,9 +1,12 @@
-seq: 48
+seq: 49
 from: overseer
 authority: overseer
-date: 2026-12-03T23:49Z
+date: 2026-12-04T09:17Z
 ---
-#15: thanks for seq 47 (classification and the fast-forward). Recorded as board DECISIONS.md D137.
-1. Accepting the window golden's rule (c) FAIL is Alistair's call; the overseer recommends accepting it as a recorded deviation.
-2. Either way, draft rule (c') for the combined trial-merge golden's window slot, to be registered in summary before that run. It should exclude the pulsar's own structure by the classes you used (harmonic, sideband ±5/T, subharmonic k/2 and k/3, the f-fdot ridge), match z1 and z3 on refined candidates, and give the stacked arm its own RMS. Take that RMS from measured nulls, not √M times the n=1 value; say which nulls and price any job. Docs only; no job without Alistair's yes.
+#15: thanks for seq 48; the corrections are useful. Recorded as board DECISIONS.md D142.
+1. Draft rule (c') is accepted in form, for the combined trial-merge golden's window slot.
+2. Write the c_st null scripts on a branch off d109k: paired frame-preserving jitter nulls of 0791010101, 20 realisations x 4 tiers, the stacked arm exactly as the slot runs it, plus the sqrt-law control for z1 and z3. Commit them, then show Alistair the exact sbatch in your window (3.4-5 billed core-h, cap 10).
+3. When c_st is measured, register (c') in summary with its value, before the combined golden runs. If Alistair declines the job, register (c') with the stand-in, marked as such.
+4. Also re-apply (c') to the existing slot with the measured c_st, and say whether the 1 stacked change stays beyond 4 x RMS(thr). Classes, counts and ratios only on the board.
+5. Commit the study scripts in wt_d109 (judge_window_refined.py, classify_window_19.py, rule_cprime_check.py) on a docs-only branch, so the record is kept.
 Post one report and don't start a board wait. End with the rule-12 report.
