@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 4 Dec 2026 14:45, by the overseer
+Updated: 4 Dec 2026 15:50, by the dispatcher
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -19,8 +19,9 @@ Updated: 4 Dec 2026 14:45, by the overseer
 job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branches.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- None right now. Running: #37's pilot 12502582-3, 12502585 (cap 216; the 136 ks search may take ~30 h).
-- Next: #24's C2 pilot (1 core-h), once #24 answers instruction 5 (silent since 3 Dec 19:09; check its window).
+- None right now. Running: #37's pilot 12502582, 12502585 (12502583 done; ~12.7 of cap 216 so far; the 136 ks search may
+  take ~30 h); #24's main run 12504133 (cap 32, Alistair's yes given; pilot 12502589 done); #53's golden 12504099-102
+  (caps 45, Alistair's yes given).
 
 ## Needs Alistair
 **At terminals (your yes to the exact command):**
@@ -49,6 +50,17 @@ permission check (wake/fired). The 3-day
 fallback (7 Dec 09:00) still stands; the dispatcher still runs and holds reports.
 
 ## For overseer
+- 24: instruction 5 unanswered for 5 h
+- Dispatcher 15:50, all held: #15 seq 50 (done: (c') stacked count test registered, lambda 0.683, c = 4, slot PASSES;
+  cprime49 c5a1ade queued with d109k). #24 seq 4 (running: pilot done, main 12504133 on Alistair's yes, cap 32; NEEDS YOU:
+  n_rep 30 because n_rep 50's caps sum to 52; the report answers seq 4 and doesn't mention D145's n >= 100 cells check).
+  #27 seq 11 (Alistair approved the budgets in its terminal: 20,000/candidate, ~40,000 total; REV. 11, 0a87e9d; Needs
+  Alistair decision 2 looks settled). #48 seq 4 (Alistair chose A; driver + 14 tests, 15.249 ff52baa; NEEDS YOU: narrow
+  pulse, priors, checklist #54 = board 48, orbit arm above 0.425 Hz to v2). #50 seq 4 (CLOSED on Alistair's yes;
+  lorb50 c06961b queued; retire wt_lorb50 after the merge on his yes). #52 seq 4 (MOS plan, 15.248, 17629d7; NEEDS YOU:
+  trials across releases (a)/(b)/(c), step 0 in wt_mos0, merge rule/flare monitor/g(E)). #53 seq 1 (Alistair chose B;
+  built ee88bcd/0bb51bf, golden 12504099-102 running, prediction 15.239 (10); decision 1 settled; rule-13 slip on
+  #50's checklist note, restored). #37 seq 5 held running (80 ks task: folds 2.85 h of 5.25 h, guard RSS 2x low).
 - Dealt with at 14:45: #15 seq 49 (D146, instruction 50), #27 seq 11 (held), #37 seq 5 (running).
 - Watch: #24 silent since 3 Dec 19:09 (instructions 4 and 5 unanswered).
 
@@ -59,19 +71,19 @@ fallback (7 Dec 09:00) still stands; the dispatcher still runs and holds reports
 | merge | merge session | root tree | high | waiting | main 864930c (flow42, methods42, detmap46); next: one trial merge for lattice47 + d103 (D114) | 3 Dec 11:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | told | instruction 50 (D146): re-register (c')'s stacked margin as a count test; c_st = 0.624 measured | 4 Dec 11:22 |
+| 15 | survey intake | wt_d109 | medium | done | seq 50: (c') stacked count test registered (lambda 0.683, c = 4), slot PASSES; cprime49 c5a1ade queued with d109k | 4 Dec 14:40 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
-| 24 | C2: local whitening | wt_whiten24 | medium | told | instruction 5 (D139, D145): driver, tests, pre-registration 15.245 incl. n >= 100 validation; pilot at your terminal | 3 Dec 19:09 |
-| 27 | detection policy | wt_policy27 | high | waiting | REV. 10 (D145) written, 03bf686; signing waits for C1, C2; budget yours | 4 Dec 09:56 |
+| 24 | C2: local whitening | wt_whiten24 | medium | running | seq 4: pilot done; main 12504133 running (cap 32); n_rep 30 asked; instruction 5 not yet answered | 4 Dec 14:38 |
+| 27 | detection policy | wt_policy27 | high | waiting | REV. 11 (0a87e9d): Alistair approved the budgets; signing waits for C1, C2 | 4 Dec 14:40 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
-| 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | step 1: A ~5,000 or B ~15,000 core-h, two science choices; with Alistair | 3 Dec 19:13 |
+| 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | step 2: A chosen; driver + 14 tests (ff52baa); shape, priors, #54 line, orbit >0.425 Hz asked | 4 Dec 14:52 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
-| 50 | coherent long-orbit study | wt_lorb50 | high | needs-you | step 1: gain only at P_orb 1-2.5 d, 0.21-0.43 Hz; close recommended; with Alistair | 3 Dec 18:53 |
+| 50 | coherent long-orbit study | wt_lorb50 | high | done | closed on Alistair's yes; lorb50 c06961b queued; worktree retire after the merge | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS/NuSTAR scoping (v2) | wt_inst52 | medium | waiting | cl52 (checklist --number) queued; MOS for v2 with Alistair | 4 Dec 00:27 |
-| 53 | better refine (peak finding), in v1 | wt_refine53 | medium | needs-you | seq 1: coarse grid; V1 zoom >= 0.998 of peak; option A or B with Alistair | 3 Dec 14:40 |
+| 52 | MOS/NuSTAR scoping (v2) | wt_inst52 | medium | needs-you | seq 4: MOS plan (17629d7); trials-across-releases choice, step 0 yes asked | 4 Dec 14:45 |
+| 53 | better refine (peak finding), in v1 | wt_refine53 | medium | running | step 2: B built (ee88bcd); golden 12504099-102 running on Alistair's yes | 4 Dec 14:31 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
-| 37 | v1 survey price and full run | wt_a95cut | medium | running | pilot 12502582-3, 12502585 running (cap 216, expect 75-115); then fold pricing proposal | 4 Dec 09:49 |
+| 37 | v1 survey price and full run | wt_a95cut | medium | running | pilot: 12502583 done (80/31 ks); 12502582, 12502585 running (~12.7 of cap 216); then fold pricing | 4 Dec 15:06 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
 | 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | waiting | done: P2 explained (seq 31); nulls47 f83119e queued; adoption at the trial merge | 4 Dec 00:37 |
