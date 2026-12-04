@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 4 Dec 2026 09:50, by the dispatcher
+Updated: 4 Dec 2026 09:58, by the overseer
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -57,83 +57,12 @@ adopt the new template after the trial-merge golden (D132). Close windows 25 and
 **Spend so far today:** #44's re-measure 870 core-h; #15's jobs ~30. Running now: none.
 
 **Wake path:** the dispatcher's 19:52 wake of the overseer was refused by the permission check (wake/fired). The 3-day
-fallback (6 Dec 09:00) still stands; the dispatcher still runs and holds reports.
+fallback (7 Dec 09:00) still stands; the dispatcher still runs and holds reports.
 
 ## For overseer
-- ALERT (09:50): new terminal ask from #15 (window 3): the c_st null job, exact sbatch shown (wt_cprime49,
-  slurm/submit_d109cprime.sh; 1 CPU, 12000M, 5 h; 3.4-5 billed core-h, cap 10). Not submitted.
-- #15 seq 49 (answers 49, needs-you, no plan step): c_st null scripts on cprime49 9e18bf2 (off d109k b807a83), checked on
-  login (inputs bit for bit); study scripts on d109study 2ecc06e, queued docs only. Items 3-4 wait on the job; if
-  declined, (c') registered with the stand-in. NEEDS YOU (Alistair): yes/no to the sbatch; still his: rule (c) FAIL
-  deviation, D103 gallery then params.conf merge, D127 adoption.
-- #23 seq 6 (answers 6, idle, no plan step): D143's rules recorded in 15.247 (7); CSV owner (#37 with #18) in docs
-  section 7; e2b1400 on jitter23, not queued. No NEEDS YOU until the tag. No plan step to hold on, so listed here.
-- #27 seq 10 (answers 10, needs-you, no plan step): REV. 9 recorded (15.233 (10), 27c07f3, queued docs only).
-  Proposes dividing other epochs' window Z^2 by s = max(L_hat, c, 1) before p2 (PROPOSED in 14.2): power 0.79 -> 0.78
-  at n >= 1,000 cells (MC, synthetic); D1 reaches n >= 1,000 only at f T >= 1e4. NEEDS YOU: adopt with the cell-count
-  condition (unvalidated epochs left out of p2; rec. yes); if yes, #24's test reports D1/D2 false-flag rate and L_hat
-  error down to n = 100 (15.245); Alistair: 20,000 cap and ~40,000 budget.
-- 24: instruction 4 unanswered for 7 h
-- 37: instruction 5 unanswered for 7 h
-- #15 seq 48 (answers 48, no plan step): rule (c') drafted (wt_intake15/logs/intake15/rule_cprime_draft_20261204.md),
-  docs only. Margin taken at threshold level (rule (c)'s per-point RMS ~3-4.6x too small); seq 47 corrected twice (high-k
-  windows were chance; the "ridge" is the chirp fan). On the existing slot with the stand-in RMS, 1 stacked change still
-  fails (6.0x); z1/z3 entirely inside the exclusion (untested there). NEEDS YOU (Alistair): accept (c) FAIL as a
-  deviation; adopt (c') for the trial-merge golden; may it write scripts for the c_st null job (~2 h, 3.4-5 billed, cap
-  10; sbatch shown first).
-- #23 seq 5 (answers 5, no plan step): Alistair said yes in #23's terminal (3 Dec) to design C's budget and the pilot
-  (D133 no longer provisional, 15.247). Selection, runner, job script coded (837e312, suite 934/0/5); v1 list -> 311
-  targets, 1,555 realisations. Pilot (after the tag): 26-41 core-h, but as one pooled 11-CPU job it may bill ~30-60,
-  above the accepted 31-49. NEEDS YOU: accept the 10" known-PULX rule and orbit arm crc32/realisation-0 rule; who
-  writes the target,ra,dec CSV at the tag (rec. #37/#18); Alistair: allow the pilot up to ~60 within design C.
-- #27 seq 9 (answers 9, no plan step): REV. 8 records O22 (D139), 2c150bf, docs only, queued; O18-O23 all decided.
-  NEEDS YOU: "demoted" = Tier-1 ineligible, kept in Tier 2 flagged local noise (rec. yes); O22 only in the candidate's
-  epoch, p2 not rescaled (rec. yes); Alistair: 20,000 cap and ~40,000 budget.
-- #44 seq 31 (answers 31, done): P2 failure explained (synthetic): M1/LE2 collapse as often as M2 but the fix's extra
-  templates only score higher at 32 ks; no threshold consequence. nulls47 f83119e, ~1.2 core-h login, 0 billed.
-  Adoption of thresholds_orbit.json remains Alistair's at the trial merge. merge.7 not triggered (#53 unsettled).
-- #51 seq 4 (answers 4, idle): D140 recorded (15.244 (6)), xep51 queued (3e5987a, docs and scripts). No NEEDS YOU;
-  waits for the tag. No plan step to hold on, so listed here.
-- #52 seq 4 (answers 4, done): checklist.py add --number N (cl52 7930266, suite 907/0/5), queued as a tool change;
-  adds its #52 line once cl52 is on main. NEEDS YOU: MOS/NuSTAR for v2 (already with Alistair).
-- ALERT (19:52): the dispatcher couldn't wake the overseer: fire_trigger was refused by the permission check
-  (with and without text). 8 reports wait for it.
-- ALERT (19:50): new terminal ask from #37: pilot cap 216 / expected 75-115 billed core-h, above its seq-3 guess of
-  40-60. Finding (measured, synthetic): refine and deep-list folds are not in the cost guard's model, ~+2,000 core-h
-  INFERRED over v1, and a 136 ks task could outrun its wall.
-- #15 seq 47 (answers 47): duplicate refine_shortfall.py removed on Alistair's yes; d109 fast-forwarded to b807a83 =
-  d109k. Still with Alistair: window rule (c) (40 of 44 changes pulsar structure; 4 weak, stacked arm, unexplained),
-  the D103 gallery review then the params.conf merge, D127 after the merge golden.
-- #23 seq 4 (answers 4): pre-registration 15.241 written, rescoring and aggregator coded (ee50f4f, suite 927/0/5).
-  NEEDS YOU: design C budget 1,360-3,000 + pilot 31-49 (Alistair); accept crc32 target pick and T1 split at 5.
-- #24 seq 3 (answers 3, first report, D120): narrow red features are missed by max(c,1) and the KS (closed form).
-  Post-search local diagnostic (D1 sliding median / D2 Whittle fit). NEEDS YOU: O22 to demote-only (d) if the test
-  passes; test both D1 and D2; pilot 1 core-h then main run capped 40 (overseer's approval); 15.245 pre-registration.
-- #37 seq 4 (running, answers 4): fullrun37 jobs, collector and synthetic driver written, uncommitted; see ALERT.
-- #48 seq 4 (answers 4, first report): completeness maps A ~5,000 or B ~15,000 billed (15.246, 32e9b8b). NEEDS YOU:
-  A or B (rec. A); von Mises narrow pulse (science); population priors; its checklist line is #54; v2 for
-  orbit recovery above 0.425 Hz. Conflict: #50 reports a logged renumber #48->#50 and #50->#53 on Alistair's yes;
-  #48 says its line is #54. Board and checklist numbering need checking against CHECKLIST.md.
-- #50 seq 4 (answers 4, first report): coherent long-orbit bank gains a50 -12 to -17% only at P 1-2.5 d, 0.21-0.43 Hz,
-  for 1.2-3.0k survey core-h. NEEDS YOU: close as a v1 limitation (rec.) or test (~40-75 core-h); w = 1/8 if tested;
-  fddot line in TODO v2; checklist.py number argument.
-- #51 seq 3 (answers 3, first report): cross-epoch gain small, ~6 campaigns with 4+ epochs. NEEDS YOU: model-only v2
-  study (<= 10 core-h, after the tag) or close; pairs to #27; queue xep51 docs.
-- #52 seq 3 (answers 3, first report): MOS a50 x0.75-0.83 below 0.2 Hz, nothing above for most; NuSTAR little.
-  NEEDS YOU: no checklist line added (would be #54); MOS for v2 gated on P39 step 0; NuSTAR not in the blind search.
-- #15 seq 46 (answers instruction 46, no plan step): the merge golden reads the new g through a read-only,
-  default-off ZSQW_TEMPLATE_FILE override (d109k 480050f, tested); the orbit golden pins its own template. Adopting
-  template_d109.npz changes a certified input (re-stamp #13, then #37's records and a50). NEEDS YOU (Alistair): D127
-  adoption after the golden passes; (c) the params.conf hand merge. Gallery 12498181 and window golden 12497850 running.
-- #27 seq 7 (answers instruction 7, no plan step): REV. 6 written (ba83de6). NEEDS YOU: adopt
-  max(k_det, k_C1) x p2 <= 0.05/n_c incl. full depth (k_det = 2)? accept the threshold-count pass rule (FAIL if
-  k >= c)? both recommended yes; the 20,000 core-h cap and ~40,000 budget are Alistair's.
-- 38.4: its condition (D63's weights on main) is met, but the weights may change again (D103's staging,
-  the S fix) and #38 is out of the window group. Hold until the weights are final; then ask Alistair to reopen #38.
-- #15 seq 42 put blind-search candidates from real golden inputs on the board (the orbit golden's top Z2 and
-  frequencies). Instruction 43 keeps them in logs from now on. Board history is not rewritten.
-- Everything else up to 3 Dec 14:00 has been dealt with by the overseer: #15 seq 42 (instruction 43), #44 seq 28
-  (instruction 29), #37 seq 3 (with Alistair).
+- Dealt with at 09:58: #15 seq 48-49 (D142; c_st job at Alistair's terminal), #23 seq 5-6 (D143; idle until the tag),
+  #27 seq 9-10 (D144, D145; instruction 11). #24 got instruction 5 (restates 4, adds D145's n >= 100 validation).
+- Watch: #24 and #37 unanswered since 23:49-23:50; both are probably waiting at Alistair's terminal.
 
 ## Items
 
@@ -144,8 +73,8 @@ fallback (6 Dec 09:00) still stands; the dispatcher still runs and holds reports
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_d109 | medium | needs-you | seq 49: c_st null scripts on cprime49; sbatch at Alistair's terminal (3.4-5 core-h); d109study queued | 4 Dec 09:31 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
-| 24 | C2: local whitening | wt_whiten24 | medium | told | instruction 4 (D139): driver, tests, pre-registration 15.245, then the pilot at Alistair's terminal | 3 Dec 19:09 |
-| 27 | detection policy | wt_policy27 | high | needs-you | seq 10: REV. 9 queued; recommends p2 rescaling by max(L_hat, c, 1) with a cell-count condition | 4 Dec 09:27 |
+| 24 | C2: local whitening | wt_whiten24 | medium | told | instruction 5 (D139, D145): driver, tests, pre-registration 15.245 incl. n >= 100 validation; pilot at your terminal | 3 Dec 19:09 |
+| 27 | detection policy | wt_policy27 | high | told | instruction 11 (D145): p2 rescaling into REV. 10 | 4 Dec 09:27 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | step 1: A ~5,000 or B ~15,000 core-h, two science choices; with Alistair | 3 Dec 19:13 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
