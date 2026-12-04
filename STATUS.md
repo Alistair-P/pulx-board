@@ -2,29 +2,28 @@
 
 Updated: 4 Dec 2026 07:50, by the dispatcher
 
-## Overnight (2 Dec 19:00 to 3 Dec 10:00)
-- **#15 (seq 37):** D107 is in. (ii) is coded behind an off-by-default flag and measured. On the 10 isolated targets
-  the fitted S is 0.88-1.003 of the core S (today 0.56-1.80); today's a95 is 10-14% optimistic for NGC 6946 X-1 and
-  M51, within 6% elsewhere. In crowded D63 fields (M31 bulge, NGC 4258, NGC 1566, X8 0110900201) the free flat B
-  takes light from the sources (S -20% to -52%), and the core check can't arbitrate there. Golden prediction
-  drafted, not recorded. (f): no count-gate outcome changes. You told it: (ii) for now, not committed; test all
-  methods further. Instruction 38 (D108) does that: (i)'s soft-proton vignetting measured, (iii) priced, crowded rules for (ii).
-- **#44 (seq 26):** the 75 ks check and the fresh 180-draw ends test both PASS. Refinement report: wider lattices
-  gain at most +0.01 in P_det at 0.12 d at 2.5-4x the cost, so no pipeline change (D108). 56.4 of 82 core-h used.
-- **#42 (seq 18):** D105 and D106 done on methods42 (e8843f4). CLAUDE.md's one-bullet diff waits for your yes.
+## Overnight (3 Dec 19:00 to 4 Dec 09:00)
+- **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
+  50.43). P2's failed part is explained (seq 31): the fix's extra templates score the same as the centre at 16-17 ks.
+  nulls47 queued (f83119e). Adoption is your yes at the trial merge.
+- **#15:** rule (c') drafted for the merge golden's window slot (seq 48), accepted in form (D142). Two corrections to seq
+  47: its high-k windows were chance, and the "ridge" is the chirp fan. Under (c') the old slot has 1 stacked change
+  beyond margin, against a stand-in RMS; a small null job (3.4-5 core-h) measures the real one.
+- **#23:** C1's selection, runner and job script coded (seq 5); your budget yes recorded; two added rules accepted (D143).
+- **#27:** REV. 8 with O22 (seq 9); "demoted" defined; whether O22 also scales the other epochs' p2 is being weighed (D144).
+- **#52:** checklist.py add --number N, queued (cl52). **#51:** xep51 queued; idle until the tag.
+- **Silent since their 23:49 instructions:** #24 and #37. Both were about to ask for your yes at their terminals.
+- **Nothing is running on COSMA.**
+
+**The combined trial merge now waits on:** #53's A/B (yours), and (c') registered with c_st (#15, after your yes to its
+job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branches.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15** (window 15), from wt_d109 at 0ab9e0a, once you've answered the questions below. Recommended yes:
-  - the template 0.5 sigma check with the flag on (stage A, gate array, stack, template): about 9-10 core-h;
-  - D103's validation, once, with `ZSQW_SFIT_FLATB=1` (D113): 1.2-3.3 core-h, re-priced by #15;
-  - one gallery for D103, the S fix and galv2c's panel fixes: about 1.1-1.6 core-h, re-priced by #15.
-  The goldens are not run by #15: the merge session runs one golden on the trial merge of lattice47 + d109 (D114).
-  Red records and a50 come once, under #37, after the params.conf merge.
-- **#37** (window 37), coming: three pilot sbatch commands (D122), shown in the terminal once its suite passes and
-  fullrun37 is committed: (b) search 80 + 30 ks, cap 48, expected 8-19; (c) sensitivity x3, cap 72, expected ~18;
-  (a) search 136 ks, cap 96, expected 47-78. Total cap 216, expected 75-115 billed (over 50: yours).
-- Running: #15's (iii) restage 12497475 (on its +-20% control); #15's 12497850 (window); #15's gallery 12498181;
-  #44's orbit nulls stage 1 12498186 and stage 2 12498206 (array 0-3; worst 2,496 of the 2,500 cap). #47's paired null check 12497784-5 ended (48.9 core-h, #44 seq 28).
+- **#37 (window 6):** the v1 pilot, three sbatch commands shown in its window: (a) search 136 ks, 1 task, 12000M, 48 h,
+  cap 96 billed; (b) search 80 + 30 ks, 2 tasks, 6000M, 24 h, cap 48; (c) sensitivity, 3 tasks, 6000M, 24 h, cap 72.
+  Total cap 216, expected 75-115. Recommend yes.
+- **#24:** the C2 pilot, 1 core-h (cap 40 for the main run, approved, D139), once its driver is written. Check its window.
+- **#15 (window 3):** the c_st null job, 3.4-5 billed core-h (cap 10), once its scripts are committed (D142).
 
 ## Needs Alistair
 **At terminals (your yes to the exact command):**
@@ -36,13 +35,12 @@ Updated: 4 Dec 2026 07:50, by the dispatcher
 **Decisions:**
 1. **#53, the refine (raised 15:00):** B (recommended): report the zoomed peak, decide on today's z2; golden folded into
    the combined merge. A: decide on the zoomed peak, ~4,500 core-h of nulls. The zoom lifts noise as much as signal.
-2. **Window golden rule (c) (D137):** accept as a recorded deviation (recommended): 40 of 44 changes are the pulsar's
-   own structure; 4 weak stacked-arm changes (at most 1.15 x threshold) unexplained against a stand-in RMS. #15 drafts
-   a fitted rule (c') for the combined golden either way.
+2. **Window golden rule (c) (D137, D142):** accept as a recorded deviation once c_st is measured (recommended). Under
+   (c'), only 1 stacked change is beyond margin, and that margin rests on a stand-in RMS.
 3. **#44's new orbit thresholds** into the trial merge (only M2 0.01-0.0133 Hz moves, threshold 49.24 -> 50.43; 870 of
    2,500 core-h used). Recommend yes, after #44's cheap check of the failed P2 part. Commands at merge time.
-4. **Budgets (provisional):** #27's candidate nulls, cap 20,000 core-h each (~40,000 for ~5); #23's C1, 1,360-3,000
-   with a 31-49 pilot after the tag. Recommend yes to both.
+4. **Budget (provisional):** #27's candidate nulls, cap 20,000 core-h each (~40,000 for ~5). Recommend yes. (#23's C1
+   budget: accepted by you on 3 Dec, D143.)
 5. **Extensions (first plans in, D120):**
    - #48 completeness maps: A ~5,000 (recommended first) or B ~15,000; plus two science choices: the narrow pulse
      (von Mises, FWHM 0.15) and log-uniform frequency priors. Recommend yes to both.
@@ -130,22 +128,22 @@ fallback (6 Dec 09:00) still stands; the dispatcher still runs and holds reports
 | merge | merge session | root tree | high | waiting | main 864930c (flow42, methods42, detmap46); next: one trial merge for lattice47 + d103 (D114) | 3 Dec 11:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 48: rule (c') drafted (docs only); 1 stacked change fails on stand-in; c_st null job (3.4-5 billed) for Alistair | 4 Dec 00:05 |
-| 23 | C1: real-data jitter nulls | wt_jitter23 | medium | needs-you | seq 5: selection and job script coded (837e312); budget yes from Alistair; pooled pilot may bill ~60 vs 31-49; waits for the tag | 4 Dec 00:49 |
+| 15 | survey intake | wt_d109 | medium | told | instruction 49 (D142): c_st null scripts, register (c'); commit study scripts | 4 Dec 00:05 |
+| 23 | C1: real-data jitter nulls | wt_jitter23 | medium | told | instruction 6 (D143): record rules; then wait for the tag (budget accepted) | 4 Dec 00:49 |
 | 24 | C2: local whitening | wt_whiten24 | medium | told | instruction 4 (D139): driver, tests, pre-registration 15.245, then the pilot at Alistair's terminal | 3 Dec 19:09 |
-| 27 | detection policy | wt_policy27 | high | needs-you | seq 9: REV. 8 with O22 (2c150bf, queued); 'demoted' and p2 scope to confirm | 3 Dec 23:57 |
+| 27 | detection policy | wt_policy27 | high | told | instruction 10 (D144): demotion defined; weigh O22's scale in other epochs' p2 | 3 Dec 23:57 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | step 1: A ~5,000 or B ~15,000 core-h, two science choices; with Alistair | 3 Dec 19:13 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | needs-you | step 1: gain only at P_orb 1-2.5 d, 0.21-0.43 Hz; close recommended; with Alistair | 3 Dec 18:53 |
-| 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | seq 4: D140 recorded, xep51 queued (3e5987a); model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS/NuSTAR scoping (v2) | wt_inst52 | medium | done | seq 4: checklist.py --number (cl52 7930266) queued; #52 line after merge; MOS for v2 with Alistair | 4 Dec 00:27 |
+| 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
+| 52 | MOS/NuSTAR scoping (v2) | wt_inst52 | medium | waiting | cl52 (checklist --number) queued; MOS for v2 with Alistair | 4 Dec 00:27 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | needs-you | seq 1: coarse grid; V1 zoom >= 0.998 of peak; option A or B with Alistair | 3 Dec 14:40 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | a95 cut | root tree | high | running | seq 4: fullrun37 written (uncommitted); pilot cap 216 / exp. 75-115 at Alistair's terminal; folds unpriced | 3 Dec 19:01 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
-| 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | done | seq 31: P2 failure explained (fix gains only at 32 ks); nulls47 f83119e queued; adoption Alistair's at the merge | 4 Dec 00:37 |
+| 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | waiting | done: P2 explained (seq 31); nulls47 f83119e queued; adoption at the trial merge | 4 Dec 00:37 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
