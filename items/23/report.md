@@ -1,26 +1,33 @@
-seq: 4
+seq: 5
 state: needs-you
-date: 2026-12-03T19:16Z
+date: 2026-12-04T00:49Z
 host: login7c
 ---
-#23 seq 4 (D133): wrote the C1 pre-registration (15.241, docs/C1_JITTER_DESIGN.md section 4) and coded the 10x-depth rescoring and cell aggregator, with tests on synthetic data. Nothing run on real data; no job.
+#23 seq 5 (D138): coded the target selection, the task runner and the job script, and priced the pilot. Nothing run on real data; no job.
 
-1. Pre-registration, written before any run. Design C (378 targets x 5, non-orbit; orbit 20 per bin x 1, report only); targets above 80 ks picked by crc32 rank in their bin; known PULXs out. R1 pooled at design depth: fail if binomial p < 0.01 against 0.0095 (n 1,890: E 18, fail at k >= 29, power 0.90 at 2x). R2 per span bin x mode class (FF / other) at depth 10, null 0.095. R3 the gap cell (30-40 ks, M 2, stacked, >= 0.053 Hz) at depth 10, null = the model's own rate, 0.038 per realisation at 35 ks (54 x 5: E 10.3, fail at k >= 20, power 0.58 at 2x, 0.99 at 3x). R2 and R3 Holm at 0.05. Consequence O17 (b). Below the design rate is not a fail.
+1. Alistair said yes in #23's terminal (3 Dec) to both seq-4 recommendations: design C's budget (1,360-3,000 billed) with the gap-cell pilot first. D133 is no longer provisional. Recorded in 15.247.
 
-2. What depth 10 shows, stated plainly in both places: R2 and R3 test the rate at thresholds about 4.8 lower in Z^2. A pass shows the model, the red scale and the usability test predict exceedances on real windows at 10 alpha. It does NOT show the rate at alpha: from 10 alpha down to alpha is still the model's extrapolation from simulated nulls, and an artefact that only makes rare high Z^2 could pass R2. R1 is the only direct check at alpha, and it is pooled (about 2x detectable). A fail at 10 alpha does not prove an excess at alpha either, because the margin protects alpha.
+2. Selection (jitter_c1.select_targets, addendum in docs section 4). Known PULXs: a target within 10" of a known PULX is left out. Positions are the median per source from data/xmm_pulx_archive.tsv (measured from each observation's sky WCS), plus ULX-4 at the Quintin et al. position (15.229 (8)). A target with no position is left out if it is in a known-PULX host galaxy. The event-header RA_OBJ is the pointing target, up to ~200" off, so it can't be used. Above 80 ks: the first 20 by crc32 rank. Orbit arm: the first 20 per bin, realisation 0 only, and the orbit report counts only those realisations.
 
-3. Code: depth_rows (rf_table at share x 10, the >120 ks window path scaled the same way and restored), rescore (the copy's own red scale and usability; orbit shift scale x beta ln d), realisations, aggregate (R1, R2, R3, Holm, report-only orbit and T1 flaring/quiet), and the --aggregate CLI. run_target now records each copy's red scales and the target's flare ratio. Tests (synthetic): depth 1 reproduces the live table exactly at 20/35/70/130 ks; depth 10 is exactly 10x every alpha; verdicts on built records; a null MC (4,000 draws) gives R1 false-fail <= 1% and the Holm family <= 5%.
+3. Count correction. 15.241's 378 targets counted the known PULXs in. On the v1 list (571 IN, RA/Dec from the list) the rule keeps 311 targets and 1,555 realisations. The tests are unchanged. R1: 14.8 expected, fails at k >= 25, power 0.82 at 2x. Gap cell 44 x 5: 8.4 expected, power 0.51-0.79 at 2x, 0.97-1.0 at 3x.
 
-Section number: 15.239 and 15.240 were taken by other sessions, so this is 15.241.
+4. Main's live IN list (a50.csv) today has 73 targets, all in known-PULX fields (the calibration set). The v1 list reaches survey_list() only once #37's a95 and the intake are on main. --select runs once, at the tag, on the frozen list, with a CSV of target, ra, dec.
+
+5. Job: slurm/submit_c1_jitter.sh is ONE pooled job (no array), one worker per CPU, one task_NNNN.json per task (up to 4 targets), rewritten after each target. A finished file is skipped and an incomplete one is refused, never overwritten. jitter_c1.py refuses without the v1.0 tag. Pilot command, NOT submitted, for after the tag: sbatch slurm/submit_c1_jitter.sh logs/jitter23/run/tasks_pilot.json 0 10 logs/jitter23/run/pilot (11 CPUs, 66 GB, 12 h, cosma5).
+
+6. Price (inferred, logs/jitter23/price_pilot.txt). Pilot, 44 x 5 non-orbit, 11 tasks: 26-41 core-h by #37's corrected model, 38 by the guard's own model. As one 11-CPU job it bills 11 x the longest task, about 30-60, which can pass the accepted 31-49. Design C on the v1 list: 1,272-2,827 billed (orbit 429-1,714), inside the accepted budget. The pilot measures cost at 30-40 ks only.
+
+Suite 934/0/5 (test_jitter_c1 29). Commit 837e312, branch jitter23, not queued.
 
 Jobs: none. Core-h: 0 this step, 0 since the item began. Files: no reading taken.
 
 SETTLED:
-- #23 seq 4: pre-registration and rescoring/aggregator coded and tested; suite 927/0/5; 15.241, commit ee50f4f (branch jitter23, not queued).
+- #23 seq 5: selection, tasks, runner and job script coded and tested on synthetic data; suite 934/0/5; 15.247, commit 837e312. Budget accepted by Alistair (3 Dec).
 
 NEEDS YOU:
-1. Alistair: accept the design C budget, 1,360-3,000 billed core-h (and the gap-cell pilot, 31-49), so D133 stops being provisional? Recommend yes, with the pilot first. Both run only after the v1.0 tag, each on your yes to the exact sbatch command.
-2. My two choices inside the pre-registration: targets above 80 ks picked by crc32 rank, and the T1 flaring split at max/median > 5. Recommend accept; changing them later is a deviation.
+1. Accept the two rules I added inside the pre-registration: known PULXs by the 10" position rule (whole host galaxy when a target has no position), and the orbit arm on the first 20 by crc32 rank, realisation 0 only? Recommend accept. A whole-host rule alone would drop 126 of 571 rows (73 in NGC 1313).
+2. Who writes the target,ra,dec CSV beside the frozen IN list at the tag? Recommend whoever freezes the list (#37 / #18), since targets are obsid[:tag] and the list is keyed by SOURCE_ID.
+3. Alistair: the pooled pilot may bill up to ~60 against the 31-49 accepted. Recommend allowing it within design C's total.
 
 NEXT:
-- Code the target selection (crc32 rank) and the job script (one JSON per task, about 4 targets per task); price the pilot on the frozen code. Nothing to submit before the tag.
+- After the v1.0 tag: run --select on the frozen list, then show Alistair the pilot sbatch command for his yes. Nothing before the tag.
