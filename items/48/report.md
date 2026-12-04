@@ -1,34 +1,37 @@
 seq: 4
 state: needs-you
-date: 2026-12-03T19:13Z
+date: 2026-12-04T14:52Z
 host: login7c
 ---
-#48 step 1 (report only): designed and priced completeness maps for the 477 v1 targets. Full text: wt_compl48 docs/COMPLETENESS_v1_design.md; summary 15.246; commit 32e9b8b.
+#48 step 2: Alistair chose design A (terminal, 4 Dec: "go ahead with A first"). The driver compl_maps.py is written and all 14 synthetic tests pass. No job ran and no real photons were read. Summary 15.249; commit ff52baa (wt_compl48, compl48).
 
-Root-tree check: I changed nothing in the root tree. It shows only signal_summary.csv modified plus untracked files, none of them mine. Its HEAD is detached at 07f8d27 and did not move. My worktree wt_compl48 is on compl48, off 864930c.
-Numbering: #48 was free, but checklist.py add always takes max + 1, so my line is #54. Renumbering would mean hand-editing CHECKLIST.md, which rule 13 forbids. My board ID stays 48.
+1. Driver: compl_maps.py, outside every certified module. It changes no module and imports survey_sensitivity, pulx_recovery, zn_search and survey_pipeline.
+   - Pulse model: F = (1 - a) + a h(phi), so the pulsed fraction is the area above the minimum for both shapes. The narrow pulse is a von Mises peak 0.15 of a cycle wide (kappa 6.36). That shape is still waiting for approval; it is one constant.
+   - Injection: the existing thinning injector, extended to any profile and to an injected orbit. For the sinusoid without an orbit it is inject_thin bit for bit (tested).
+   - Recovery: Z1 uses survey_sensitivity.recover, unchanged. Z3 uses the survey's own Z3 sweep: top = smallest octave top >= 3f, judged against the z3 threshold of f's octave, and none above 2.27 Hz.
+   - Map: P = P[ncx2(2n, eta lambda(a)) > u]. For the sinusoid it reproduces survey_sensitivity's model and a50 exactly (tested). The narrow pulse counts as detected by Z1 or Z3.
+2. Synthetic recovery (20 ks): eta1 = 0.84 for the sinusoid, eta3 = 0.83 for the narrow pulse, and the narrow pulse's Z3 is above its Z1.
+3. Two corrections to step 1, neither changing the price.
+   - The survey has 10 octaves, not 11.
+   - A narrow pulse's Z3 comes from the sweep two octaves up, not from its own octave. Re-priced per octave, the tier totals are unchanged: deep 155.1, shallow 26.2 core-h per narrow injection in every octave.
+4. The model check (ladder) is pre-registered in 15.249 (5), before any data.
+   - 20 deep targets, the lowest crc32 of the target ID; 2 octaves; 2 shapes; P = 0.2/0.5/0.8/0.95; 24 draws each.
+   - Pass if |pooled offset| <= 0.03.
+5. Running shape: one process per worker, whole targets, one new jsonl per worker (never overwritten); a resume skips only complete chunks.
+   - Design A: 2,780 deep + 6,760 shallow tasks, 114,480 injections, about 100 files on 96 workers.
+   - The longest deep target is about 32 h, inside the 46 h wall.
+6. Real-data runs refuse until a validated v1.0 certificate gates the tree. This is tested, and the command line exits before reading anything and writes no file.
 
-1. Today. The cut uses coherent Z1 only, at 0.85-1.7 Hz. It injects a sinusoid (flat and template a(E)) with fdot 0 and no orbit. From 12 injections at one amplitude it gets eta, then a50 and a95 from ncx2(2); 48 injections when a95 is within +-20% of 0.25. The current layer measured 0.85-1.7 Hz (14 of 88 targets at 48) and the five octaves <= 0.2125 Hz. 0.21-0.85 Hz and 1.7-6.8 Hz have no current-code values.
-2. Cost (MEASURED, timing fields only). One injection sweep at 130 ks takes 7 / 33 / 156 / 404 / 1610 s at 0.21 / 0.43 / 0.85 / 1.7 / 3.4 Hz, and scales as T^2.9. One injection in every octave of all 477 targets costs 72.5 core-h: 62.1 for the deep tier (>= 80 ks, 139 targets) and 10.5 for the other 338. The 3.4-6.8 Hz octave is 73% of that. This agrees with #37's price for sensitivity.
-3. Grid. The pulsed-fraction axis is analytic: P_det = P[ncx2(eta lambda(a)) > u], so it needs no grid. Per target: every octave x 2 shapes (a sinusoid on Z1; a narrow von Mises pulse, FWHM 0.15, on Z1 or Z3). Fdot at {0.5, 0.95, 1.5, 3} x the searched range, pooled over the deep tier. Orbits: 6 periods from 0.05 to 3.4 d x 3 companion masses, measured with the orbit arm at 0.21-0.43 Hz only. Above that the orbit arm costs 3-150 h per draw; there I measure the coherent+stacked lower bound and scale the orbit arm by f·a (INFERRED). A pre-registered ladder checks the model: direct P_det at 4 amplitudes on 20 targets, |offset| <= 0.03.
-4. Price (billed = compute x 1.25 x 1.0-1.3).
-   A: 12 sinusoid + 12 narrow per octave in both tiers; orbit arm on 24 deep targets. 4,400-6,400, central about 5,000.
-   B: deep 48 + 24, shallow 24 + 24; orbit arm on all 139 deep targets. 12,100-18,700, central about 15,000.
-   a50 precision per cell: about +-3.5% at 12 injections, +-2% at 48. Population curves are limited by the model check (+-0.03 in P), not by statistics.
-   Files: about 60-150. Tasks are (target, octave, shape, chunk of 12), each <= 16 h.
-5. Outputs. A per-target table (target x octave x shape: eta, a50/a90/a95, fdot and orbit factors). An npz with every injection, so the maps can be rescored at the v1.0 thresholds. Population C(a) per octave and shape, its log-f marginal, and per-source any-epoch curves. Three validation figures.
-
-Jobs: none. Core-h: 0 this step, 0 since the item began. Files: no reading taken.
+Jobs: none. Core-h: 0 this step, 0 since the item began.
 
 SETTLED:
-- #48 (line #54) step 1: design and price, A ~5k, B ~15k billed; 15.246, 32e9b8b.
+- #48 (line #54) step 2: design A chosen; driver + 14 synthetic tests; ladder rule pre-registered; 15.249, ff52baa.
 
-NEEDS YOU:
-1. A or B. Recommend A first, then top up the deep tier to B's counts if the paper's limits need it. The npz keeps every injection, so nothing is wasted.
-2. The narrow pulse: von Mises, phase FWHM 0.15, with pulsed fraction = area above the minimum. Recommend yes. This is a science choice.
-3. Population priors: frequency log-uniform over 0.0066-6.8 Hz; fdot and orbit fractions stated, with no detection-based weighting. Recommend these as defaults, reported alongside the per-cell maps.
-4. The checklist line is #54, not #48. Recommend the overseer either fixes it or records #54 = board 48.
-5. The narrow-window orbit recovery above 0.425 Hz is not built (whole-octave cost is f^4). Recommend leaving it to v2 (docs/TODO.md).
+NEEDS YOU (still open from step 1):
+1. The narrow pulse: von Mises, phase FWHM 0.15, pulsed fraction = area above the minimum. Recommend yes.
+2. Population priors: frequency log-uniform over 0.0066-6.8 Hz; fdot and orbit fractions stated. Recommend yes, reported next to the per-cell maps.
+3. Checklist line #54 = board 48. For the overseer.
+4. The orbit arm above 0.425 Hz left to v2. Recommend yes.
 
 NEXT:
-- Write compl_maps.py, a driver outside the certified modules. It reuses survey_axis, recover and thinning, adds a general-profile thinning injector and orbit phases, and comes with synthetic-photon tests only. Then a pre-registered ladder rule, then a compute-node pilot after the tag.
+- After the v1.0 tag: a priced compute-node pilot (a few deep and shallow targets, coherent kind only), submitted only on Alistair's yes to the exact command. Then the fdot, orbit and ladder kinds.
