@@ -785,6 +785,14 @@ The next overseer wake acts on them.
   weighs it: each other epoch's Z^2 in its targeted window divided by max(L_hat, c, 1) measured in that epoch, before
   p2. Reason: C1's factor is survey-wide, and a QPO that persists across epochs at the candidate's frequency would
   inflate p2 locally, which C1 can't see.
+- **D145** (4 Dec 09:55, overseer, under D126): #27 seq 10. O22's local scale also applies to the other epochs' p2: in each
+  other epoch's targeted window, Z^2 (each harmonic for Z3) is divided by s = max(L_hat, c, 1) measured in that epoch,
+  before p2; for a window wider than L_hat's band, the largest sliding L_hat across it. An epoch where #24's chosen
+  diagnostic is not validated at its (f, T) is left out of p2 and reported, like epochs under 17 ks; with no epoch
+  left, the candidate is UNCONFIRMED. Reason: s >= 1 only raises p, so conditional Bonferroni stays valid; a persistent
+  QPO otherwise inflates p2 by x3-340 (L 1.1-1.5), which C1's survey-wide factor can't see; the power cost is small
+  (0.80 -> 0.78-0.79 at n >= 1,000 cells, 0.745 at n = 100). #24's pre-registration (15.245) adds the diagnostics'
+  false-flag rate and L_hat error down to n = 100, so validation reaches the mHz range where ULX QPOs sit.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
