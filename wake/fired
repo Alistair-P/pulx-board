@@ -22,3 +22,4 @@
 2026-12-04T11:47Z #15 seq 49 c_st measured, stacked-margin question for Alistair; #37 seq 5 pilot running; #27 seq 11 REV. 10 (FIRE FAILED: text refused; without text refused by the permission check)
 2026-12-04T15:52Z #15 seq 50, #24 seq 4 (n_rep ask), #27 seq 11 (budgets approved), #48 seq 4, #50 seq 4 (closed), #52 seq 4 (MOS), #53 seq 1 (B, golden running) (FIRE FAILED: text refused; without text refused by the permission check)
 2026-12-04T19:47Z #53 seq 1 NEEDS YOU (golden rule (a) deviation, queue refine53); overseer heartbeat stale (FIRE FAILED: text refused; without text refused by the permission check)
+2026-12-04T21:47Z #52 seq 5 terminal ask (MOS step 0 sbatch); #53 seq 1 refine53 queued; #48 seq 4 orbit-arm price; #15 seq 51 (FIRE FAILED: text refused; without text refused by the permission check)

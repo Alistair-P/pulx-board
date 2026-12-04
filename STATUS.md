@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 4 Dec 2026 20:25, by the overseer
+Updated: 4 Dec 2026 21:50, by the dispatcher
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -19,9 +19,10 @@ Updated: 4 Dec 2026 20:25, by the overseer
 job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branches.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- None right now. Running: #37's 136 ks pilot search 12502582 and sensitivity 12502585 (80 and 31 ks done); #24's C2
+- **#52 (wt_mos0), MOS step 0:** `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mos0 && sbatch slurm/submit_mos0.sh`
+  (3 CPUs x 1.5 h, 18000M, cap 4.5 core-h billed; pre-registered in 15.250, mos0 05cd4f8). #52 recommends yes.
+- Running: #37's 136 ks pilot search 12502582 and sensitivity 12502585 (80 and 31 ks done); #24's C2
   main run 12504133 (array 0-7, cap 32).
-- Next: #52's MOS step 0 (~2-5 core-h), once its scripts are ready.
 
 ## Needs Alistair
 **Decisions (4 Dec 20:25):**
@@ -45,6 +46,16 @@ pilots (#24, #37), the c_st nulls and the rule (c) deviation (#15).
 15:47, 19:47). The fallback (7 Dec 09:00) stands; ask the overseer directly meanwhile.
 
 ## For overseer
+- ALERT (21:50): waking the overseer failed again (text refused; without text refused by the permission check).
+- ALERT (21:50): new terminal ask, #52's MOS step 0 sbatch (4.5 core-h billed), listed under Waiting at your terminals.
+- 21:50: #53 seq 1: Alistair accepted the rule (a) deviation in its terminal; refine53 20e5721 queued. #53's option is
+  settled, so merge.7's #53 half is met (check #44's D128 half). Open, not blocking: f_peak for matching (recommends no for v1.0).
+- 21:50: #52 seq 5: Alistair chose trials option (b) in its terminal (v1's affected octaves blind until v2); asks him to
+  confirm the "affected octaves" definition, the overseer to tell #27 and #37, and a check of the file count
+  (187,563, up ~42k in 3 days; stop at 194k). Needs Alistair 3 is answered.
+- 21:50: #48 seq 4: Alistair approved the narrow pulse and priors (Needs Alistair 2 answered). New: orbit arm above
+  0.425 Hz priced: 0.425-0.85 Hz ~0.7k billed on the A grid; 0.85-1.7 Hz spot check ~1.5k (full ~12k). Over 50 core-h: Alistair's. Also checklist #54 = board 48.
+- 21:50: #15 seq 51: (iii) recorded as superseded (d109study f6b523f), docs only; no plan step for instruction 51.
 - Dealt with at 20:25: #15 seq 50, #24 seq 4, #27 seq 11, #37 seq 5, #48 seq 4, #50 seq 4, #52 seq 4, #53 seq 1 (D147).
 - merge.7: send once Alistair answers #53 (refine53 in or out).
 
@@ -55,17 +66,17 @@ pilots (#24, #37), the c_st nulls and the rule (c) deviation (#15).
 | merge | merge session | root tree | high | waiting | main 864930c (flow42, methods42, detmap46); next: one trial merge for lattice47 + d103 (D114) | 3 Dec 11:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | told | instruction 51 (D147): record (iii) as superseded; (c') count test registered (c5a1ade) | 4 Dec 14:40 |
+| 15 | survey intake | wt_d109 | medium | waiting | seq 51: (iii) recorded as superseded (d109study f6b523f); waits | 4 Dec 20:26 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | running | main run 12504133 (n_rep 30, cap 32); then 15.245 RESULT | 4 Dec 14:38 |
 | 27 | detection policy | wt_policy27 | high | waiting | REV. 11: budgets decided; nothing provisional; signing waits for C1, C2 | 4 Dec 14:40 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
-| 48 | completeness maps (checklist #54) | wt_compl48 | medium | waiting | design A; driver + 14 tests (ff52baa); narrow pulse and priors with Alistair; pilot after the tag | 4 Dec 14:52 |
+| 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | narrow pulse and priors adopted (15.249 (9)); orbit arm above 0.425 Hz priced (~0.7k / ~1.5k spot); pilot after the tag | 4 Dec 20:28 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | told | instruction 5 (D147): prepare MOS step 0 in wt_mos0; plan 15.248 | 4 Dec 14:45 |
-| 53 | better refine (peak finding), in v1 | wt_refine53 | medium | needs-you | option B golden: (b)-(f) PASS, (a) deviation (stale reference); queue on Alistair's yes | 4 Dec 17:51 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | step 0 prepared (mos0 05cd4f8, 15.250); sbatch at Alistair's terminal; trials (b) chosen | 4 Dec 20:31 |
+| 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted by Alistair); waits for the merge | 4 Dec 20:30 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | running | pilot: 80/31 ks done (folds 55-70% of wall; orbit priced 2.7x high; RSS 2x low); 136 ks and sensitivity running | 4 Dec 15:06 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
