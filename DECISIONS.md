@@ -793,6 +793,15 @@ The next overseer wake acts on them.
   QPO otherwise inflates p2 by x3-340 (L 1.1-1.5), which C1's survey-wide factor can't see; the power cost is small
   (0.80 -> 0.78-0.79 at n >= 1,000 cells, 0.745 at n = 100). #24's pre-registration (15.245) adds the diagnostics'
   false-flag rate and L_hat error down to n = 100, so validation reaches the mHz range where ULX QPOs sit.
+- **D146** (4 Dec 14:40, overseer): rule (c')'s stacked-arm margin (#15 seq 49). The c_st nulls (job 12502581, 3.0 core-h)
+  give c_st = 0.624 with heavy tails: 0.65% of null pairs lie beyond 4 c_st, against 0.006% for a Gaussian. With ~160
+  matched stacked candidates on this slot, a run of unchanged code then expects about one change beyond 4 x RMS(thr),
+  so (c') as registered ("every change within 4 x RMS") would fail a correct run about 60% of the time. Before the
+  combined golden runs, #15 re-registers the stacked arm's part as a count test: the number of stacked decision changes
+  beyond 4 x RMS(thr) is compared with lambda = (null fraction beyond that margin, from stats/d109_cprime) x (the
+  reference's stacked candidates over or within the margin of threshold); FAIL if the count >= c, the smallest c with
+  P(Pois(lambda) >= c) <= 0.01. z1 and z3 keep (c') as registered. Stated openly: the existing slot's count (1) is
+  known; the rule is set from the nulls, not from that count. Alistair may overrule.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
