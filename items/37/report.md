@@ -1,25 +1,26 @@
 seq: 5
 state: running
-date: 2026-12-04T15:06Z
+date: 2026-12-04T23:09Z
 host: login7c
 ---
-#37: instruction seq 5 (D140). Pilot job 12502583 (search on synthetic events built from the 80 ks and 31 ks observations) has ended. Both tasks COMPLETED, rc 0. Simulation timings only.
+#37: instruction seq 5 (D140). Pilot job 12502585 (sensitivity on synthetic events, 3 targets) has ended. All 3 tasks COMPLETED, rc 0. Simulation timings only.
 
-Measured, 1 CPU on m5008 (production options; guard prediction in brackets):
-- 0943790101 synthetic, 80.4 ks, 15.7k photons: wall 5.25 h [guard 7.76 h]. Exact folds (refine + deep list) 2.85 h, orbit arm 2.03 h [5.59], coherent and stacked sweeps 0.34 h, the rest about 0.03 h. Peak RSS 4.5 GB [guard peak 2.13 GB].
-- 0804670401 synthetic, 31.0 ks, 31.0k photons: wall 2.92 h [2.31]. Folds 2.04 h, orbit 0.86 h [2.24], sweeps 0.01 h. RSS 0.61 GB.
-- Early read: the orbit arm runs at about 0.37x the guard's orbit price in both tasks, and the unpriced folds are 55-70% of the wall. Fold time does not scale with photon count alone: the 80 ks target has half the photons but more fold time. So the fold price needs a T term too. I'll fit it when the 136 ks task ends.
-- Memory: the guard under-predicts peak RSS by about 2x at 80 ks (4.5 vs 2.1 GB). 6000M was still enough.
-- Slurm energy-plugin "socket timed out" lines in the .err files are harmless (slurmd accounting), not job errors.
+Measured, 1 CPU on m5008 (survey_sensitivity defaults; earlier real-event timings in brackets):
+- 0791010101 synthetic, 135.8 ks, 232k photons: 13.30 h [14.9 h], RSS 1.21 GB.
+- 0943790101 synthetic, 80.4 ks, 15.7k photons: 4.25 h [2.8 h], RSS 1.11 GB.
+- 0804670401 synthetic, 31.0 ks, 31.0k photons: 0.22 h [0.3 h], RSS 0.51 GB.
+- A pure power law in T across the end points gives about T^2.8, but 80 ks sits about 40% above it, so the photon count and gaps matter too. pilot_score fits this at the end. Memory is under 1.3 GB everywhere, so 6000M (1 billed CPU) is plenty.
 
-Jobs: 12502583 COMPLETED (05:15 + 02:56 elapsed, about 8.2 billed core-h). 12502582 (136 ks search) and 12502585 (sensitivity; 2 of 3 tasks done, 0.22 h and 4.25 h) are still running. Core-h: about 12.7 billed so far, cap 216. Files: 8 synthetic outputs and timing files in logs/fullrun37/pilot/.
+Search side, from the earlier report: a fold-cost model (photons plus the comb fill's pseudo-events, about T*32f per low-octave fold) fits the 80 ks and 31 ks searches within 13%. Photons alone miss by 2.75x. It predicts 11.4-12.8 h of folds for the 136 ks search. The prediction was written before that job ends, in logs/fullrun37/fold_model_prediction.md.
+
+Jobs: 12502585 COMPLETED (17.78 billed core-h). 12502583 COMPLETED earlier (8.18). 12502582 (136 ks search, 2 billed CPUs) still RUNNING at 13.3 h. Core-h: about 26 billed done, plus about 27 so far on 12502582. Cap 216. Files: 12 synthetic outputs and timing files in logs/fullrun37/pilot/, plus fold_model_prediction.md.
 
 SETTLED:
-- Pilot search tasks at 80 ks and 31 ks are done. The guard prices the orbit arm about 2.7x high, but misses the folds, which dominate.
+- Pilot sensitivity done for all 3 spans: 13.3 / 4.25 / 0.22 h, under 1.3 GB.
 
 NEEDS YOU:
-1. Nothing now. I recommend letting 12502582 and 12502585 finish.
+1. Nothing now. I recommend letting 12502582 finish (48 h wall; I expect about 20-30 h).
 
 NEXT:
-- Post when 12502585 and 12502582 end. Then run pilot_score.py and post the final report: factors, fold model (n and T), memory, revised v1 total, and the proposed guard fold pricing (module, formula, test, golden impact).
+- Post when 12502582 ends. Then run pilot_score.py, test the fold prediction, and post the final report: factors, memory, revised v1 total, and the guard fold-pricing proposal (module, formula, test, golden impact).
 - 37.3 is unchanged.
