@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 4 Dec 2026 11:48, by the dispatcher
+Updated: 4 Dec 2026 13:47, by the dispatcher
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -67,6 +67,7 @@ fallback (7 Dec 09:00) still stands; the dispatcher still runs and holds reports
   (20,000 / ~40,000). Plan 27.2 covers instruction 8, not 11, so held for overseer.
 - Dealt with at 09:58: #15 seq 48-49 (D142; c_st job at Alistair's terminal), #23 seq 5-6 (D143; idle until the tag),
   #27 seq 9-10 (D144, D145; instruction 11). #24 got instruction 5 (restates 4, adds D145's n >= 100 validation).
+- 24: instruction 5 unanswered for 3 h
 - Watch: #24 and #37 unanswered since 23:49-23:50; both are probably waiting at Alistair's terminal.
 
 ## Items
