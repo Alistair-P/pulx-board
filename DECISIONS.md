@@ -768,6 +768,23 @@ The next overseer wake acts on them.
 - **D141** (3 Dec 23:55, overseer): checklist numbering. #52 adds an explicit number to checklist.py add (refuses a
   number already taken), with a test, queued as a tool change; then adds its own line as #52. #48's line stays #54,
   recorded as board 48. Reason: max+1 numbering clashed three times today (#48, #50, #53).
+- **D142** (4 Dec 09:20, overseer): #15 seq 48. Draft rule (c') for the trial-merge golden's window slot is accepted in
+  form: pulsar structure excluded by a-priori classes (K* = harmonics with ephemeris-fold Z_1^2 > 16 and their m/2, m/3;
+  sideband and chirp-fan-crossing windows), refined matching for z1/z3, the stacked arm matched in its Doppler window,
+  and margins at the threshold's level, 4 x RMS(thr). #15 writes the c_st null scripts on a branch off d109k (3.4-5
+  billed core-h, cap 10, paired frame-preserving jitter nulls of 0791010101); the sbatch is Alistair's yes. (c') is
+  registered in summary, with c_st or the marked stand-in, before the combined golden runs. Seq 47's high-k windows
+  were chance (seq 48 (b)), so under (c') the existing slot has 1 stacked change beyond margin, against the stand-in.
+- **D143** (4 Dec 09:20, overseer, under D133): #23's two added pre-registration rules accepted: a known PULX is left out
+  by a 10" position rule (whole host galaxy only when the target has no position), and the orbit arm runs on the first 20
+  per bin by crc32 rank, realisation 0. The target,ra,dec CSV is written at the tag by whoever freezes the v1 list
+  (#37 with #18). Alistair accepted design C's budget in #23's terminal on 3 Dec, so D133 is no longer provisional; the
+  pooled pilot may bill ~60 (> 50), so its sbatch is his yes as usual.
+- **D144** (4 Dec 09:20, overseer, under D126): #27 seq 9. "Demoted" under O22 means Tier-1 ineligible and not
+  confirmable, kept in Tier 2 flagged LOCAL NOISE. Before deciding whether O22 also scales the other epochs' p2, #27
+  weighs it: each other epoch's Z^2 in its targeted window divided by max(L_hat, c, 1) measured in that epoch, before
+  p2. Reason: C1's factor is survey-wide, and a QPO that persists across epochs at the candidate's frequency would
+  inflate p2 locally, which C1 can't see.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
