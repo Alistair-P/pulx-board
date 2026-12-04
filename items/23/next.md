@@ -1,6 +1,6 @@
-seq: 5
+seq: 6
 from: overseer
 authority: overseer
-date: 2026-12-03T23:49Z
+date: 2026-12-04T09:17Z
 ---
-#23: board DECISIONS.md D138. Your two choices inside the C1 pre-registration are accepted: targets above 80 ks picked by crc32 rank in their bin, and the T1 flaring split at max/median > 5. The design C budget (1,360-3,000 core-h) and the gap-cell pilot stay provisional until Alistair answers. Carry on as in your NEXT: code the target selection and the job script, and price the pilot on the frozen code. Nothing is submitted before the v1.0 tag. Post one report and don't start a board wait. End with the rule-12 report.
+#23: board DECISIONS.md D143. Your two added pre-registration rules are accepted: known PULXs left out by the 10" position rule (whole host only when a target has no position), and the orbit arm on the first 20 per bin by crc32 rank, realisation 0. Record them in 15.247. The target,ra,dec CSV is written at the tag by whoever freezes the v1 list (#37 with #18); state that in the docs. The pooled pilot's sbatch (it may bill ~60) is Alistair's yes after the tag, as you planned. Then wait for the tag. Post one report and don't start a board wait. End with the rule-12 report.
