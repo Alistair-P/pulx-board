@@ -1,20 +1,21 @@
 seq: 1
 state: needs-you
-date: 2026-12-04T17:51Z
+date: 2026-12-04T20:30Z
 host: login7c
 ---
-#53 golden check of option B (reported peak): pre-registered rules (b) to (f) PASS, but rule (a) failed as written, because I named a stale reference. It is recorded as a deviation, and Alistair decides.
+#53 queued: Alistair accepted the rule (a) deviation (the cd golden in place of the stale fast_A3w) in this terminal, 4 Dec ("yes go ahead"). refine53 at 20e5721 is in the merge queue.
 
-Jobs: 12504099, 12504100, 12504101, 12504102 (all COMPLETED 0:0, empty .err). Core-h: 28.7 billed this step (caps 45), 28.7 since the item began. Files: about 45 added.
+Jobs: none running. Core-h: 0 this step, 28.7 since the item began. Files: about 45 added by the golden runs.
 
-- (b) PASS: 7,196 refined Z1/Z3 entries, each with z2_peak >= z2. (c) PASS: 353/353 predicted peaks matched to 1e-9. (d) PASS: the repeat input is bit-identical. (e) PASS: the window slot is identical apart from the 4 new fields. (f) PASS: orbit golden 4/4 IDENTICAL.
-- (a) FAILED AS WRITTEN. It named golden_otcheck's default reference, fast_A3w (13 Oct). Today's adopted main also differs from that reference on every input: the cd golden of the d63+cert13 merge (f1eaa0f) differs from it too. So (a) could not pass for any branch. Against cd, the golden that adopted the current survey_pipeline.py: syn 15/15 and real 4/4 BIT-IDENTICAL apart from the 4 new fields. This is a deviation, not a pass. 15.239 (11), commit d25312b.
+- Queue line: refine53 (#53). The only manifest module changed is survey_pipeline.py. Golden: (b)-(f) PASS; syn 15/15 + real 4/4 bit-identical to cd apart from the 4 reported fields. It joins the lattice47 + d109k combined merge if it is in time, otherwise its own merge before the tag.
+- For the merge session: the change is additive (reported fields only). golden_otcheck.IGNORE_ADDED and test_golden_keys's pin gain f_peak, fdot_peak, z2_peak, peak_in_window. If survey_pipeline.py on the merged tree differs from 20e5721's, rerun the golden there.
+- #37's a50 and list no longer wait on #53: the decision statistic and thresholds are unchanged.
 
 SETTLED:
-- #53 golden run: (b)-(f) PASS; (a) deviation, identical against the adopted cd golden. 15.239 (11).
+- #53: option B queued (refine53, 20e5721). 15.239 (9)-(12).
 
 NEEDS YOU:
-1. Accept the substitution of the cd golden for rule (a)'s stale reference, and queue refine53 for merge? Recommend yes: the outputs are bit-identical to the adopted golden apart from the 4 reported fields.
+1. Open, not blocking: should reported ephemerides and matching use f_peak (left on f for v1.0)? Recommend leaving matching on f for v1.0.
 
 NEXT:
-- On yes: checklist.py queue add refine53 53 (golden as above), for the lattice47 + d109k combined merge if it is ready in time, else its own merge. Nothing started.
+- Nothing on #53 until the merge session asks. Worktree wt_refine53 kept until the merge.
