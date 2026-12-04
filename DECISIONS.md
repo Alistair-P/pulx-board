@@ -802,6 +802,17 @@ The next overseer wake acts on them.
   reference's stacked candidates over or within the margin of threshold); FAIL if the count >= c, the smallest c with
   P(Pois(lambda) >= c) <= 0.01. z1 and z3 keep (c') as registered. Stated openly: the existing slot's count (1) is
   known; the rule is set from the nulls, not from that count. Alistair may overrule.
+- **Answers in terminals, 4 Dec (recorded by the sessions):** #27 budgets yes (cap 20,000 per candidate, ~40,000; REV. 11);
+  #48 design A first; #50 closed as a known v1 limitation; #52 start planning MOS (rule 15d); #53 option B, golden run;
+  #24 pilot and main run; #37 pilot; #15 c_st nulls and the rule (c) FAIL recorded as a deviation.
+- **D147** (4 Dec 20:20, overseer): #24 keeps n_rep = 30, so every cap fits the 40 core-h approval (D139). #48: the orbit
+  arm's narrow-window recovery above 0.425 Hz is left to v2 (docs/TODO.md); checklist #54 = board 48. #52: yes to
+  preparing step 0 (pre-registration, scripts and the exact sbatch, in a new worktree wt_mos0; ~2-5 core-h on
+  Alistair's yes); its three technical defaults (a camera enters an octave only where r^2 > 0.5 at the octave centre,
+  weighted by r; pn's flare monitor for every camera; the pn-fitted g(E)) are accepted as plan defaults, each tested
+  in its own step. #15: (iii), the vignetting-matched circles, is dropped as superseded by R2 (D115-D118); #15 records
+  its last state in summary and does no more on it. Still Alistair's: #53's rule (a) substitution; #48's narrow pulse
+  and priors; #52's trials across releases.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
