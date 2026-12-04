@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 4 Dec 2026 09:58, by the overseer
+Updated: 4 Dec 2026 11:48, by the dispatcher
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -19,11 +19,6 @@ Updated: 4 Dec 2026 09:58, by the overseer
 job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branches.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15 (window 3):** the c_st null job, now shown (seq 49): `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_cprime49 && sbatch slurm/submit_d109cprime.sh`
-  (1 CPU, 12000M, 5 h, cosma5, -A durham; 1.7-2.5 h, 3.4-5 billed core-h, cap 10). Shortest job: first.
-- **#37 (window 6):** the v1 pilot, three sbatch commands shown in its window: (a) search 136 ks, 1 task, 12000M, 48 h,
-  cap 96 billed; (b) search 80 + 30 ks, 2 tasks, 6000M, 24 h, cap 48; (c) sensitivity, 3 tasks, 6000M, 24 h, cap 72.
-  Total cap 216, expected 75-115. Recommend yes.
 - **#24:** the C2 pilot, 1 core-h (cap 40 for the main run, approved, D139), once its driver is written. Check its window.
 
 ## Needs Alistair
@@ -60,6 +55,16 @@ adopt the new template after the trial-merge golden (D132). Close windows 25 and
 fallback (7 Dec 09:00) still stands; the dispatcher still runs and holds reports.
 
 ## For overseer
+- **ALERT (11:48):** the dispatcher's wake of the overseer failed (with text: refused; without text: refused by the
+  permission check). #15's stacked-margin question waits for the overseer or Alistair.
+- #15 seq 49 (11:22): c_st job 12502581 COMPLETED (3.0 billed core-h); c_st = 0.624 (1.17 x stand-in); (c') registered
+  in summary 15.229 (56). With measured c_st the 1 stacked change is still beyond 4 x RMS (4.7-5.4 x); null tails heavy.
+  NEEDS YOU (Alistair): keep (c') as registered, or re-rule the stacked margin to a null quantile before the combined
+  golden? No plan step covers it. Terminal line removed (job done).
+- #37 seq 5 (09:49): Alistair said yes; pilot jobs 12502582/83/85 RUNNING on m5008 (cap 216, exp. 75-115; 136 ks search
+  up to ~30 h). No NEEDS YOU; it posts when the pilot ends. Plan 37.5 says for overseer. Terminal line removed.
+- #27 seq 11 (09:56): REV. 10 with D145 written, docs only, queued (policy27 03bf686). NEEDS YOU only the open budget
+  (20,000 / ~40,000). Plan 27.2 covers instruction 8, not 11, so held for overseer.
 - Dealt with at 09:58: #15 seq 48-49 (D142; c_st job at Alistair's terminal), #23 seq 5-6 (D143; idle until the tag),
   #27 seq 9-10 (D144, D145; instruction 11). #24 got instruction 5 (restates 4, adds D145's n >= 100 validation).
 - Watch: #24 and #37 unanswered since 23:49-23:50; both are probably waiting at Alistair's terminal.
@@ -71,10 +76,10 @@ fallback (7 Dec 09:00) still stands; the dispatcher still runs and holds reports
 | merge | merge session | root tree | high | waiting | main 864930c (flow42, methods42, detmap46); next: one trial merge for lattice47 + d103 (D114) | 3 Dec 11:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 49: c_st null scripts on cprime49; sbatch at Alistair's terminal (3.4-5 core-h); d109study queued | 4 Dec 09:31 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 49: c_st = 0.624 measured (3.0 core-h); (c') registered, still fails slot by 1 stacked change; margin with Alistair | 4 Dec 11:22 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | told | instruction 5 (D139, D145): driver, tests, pre-registration 15.245 incl. n >= 100 validation; pilot at your terminal | 3 Dec 19:09 |
-| 27 | detection policy | wt_policy27 | high | told | instruction 11 (D145): p2 rescaling into REV. 10 | 4 Dec 09:27 |
+| 27 | detection policy | wt_policy27 | high | needs-you | seq 11: REV. 10 with D145 (p2 rescaling), docs only, policy27 03bf686; waits for #23, #24 | 4 Dec 09:56 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | step 1: A ~5,000 or B ~15,000 core-h, two science choices; with Alistair | 3 Dec 19:13 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
@@ -83,7 +88,7 @@ fallback (7 Dec 09:00) still stands; the dispatcher still runs and holds reports
 | 52 | MOS/NuSTAR scoping (v2) | wt_inst52 | medium | waiting | cl52 (checklist --number) queued; MOS for v2 with Alistair | 4 Dec 00:27 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | needs-you | seq 1: coarse grid; V1 zoom >= 0.998 of peak; option A or B with Alistair | 3 Dec 14:40 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
-| 37 | a95 cut | root tree | high | running | seq 4: fullrun37 written (uncommitted); pilot cap 216 / exp. 75-115 at Alistair's terminal; folds unpriced | 3 Dec 19:01 |
+| 37 | a95 cut | root tree | high | running | seq 5: pilot 12502582/83/85 running (cap 216, exp. 75-115); reports when it ends, with fold pricing | 4 Dec 09:49 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
 | 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | waiting | done: P2 explained (seq 31); nulls47 f83119e queued; adoption at the trial merge | 4 Dec 00:37 |
