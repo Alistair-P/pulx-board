@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 4 Dec 2026 15:50, by the dispatcher
+Updated: 4 Dec 2026 19:47, by the dispatcher
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -20,8 +20,8 @@ job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branc
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - None right now. Running: #37's pilot 12502582, 12502585 (12502583 done; ~12.7 of cap 216 so far; the 136 ks search may
-  take ~30 h); #24's main run 12504133 (cap 32, Alistair's yes given; pilot 12502589 done); #53's golden 12504099-102
-  (caps 45, Alistair's yes given).
+  take ~30 h); #24's main run 12504133 (cap 32, Alistair's yes given; pilot 12502589 done). #53's golden 12504099-102
+  COMPLETED (28.7 of caps 45).
 
 ## Needs Alistair
 **At terminals (your yes to the exact command):**
@@ -50,6 +50,12 @@ permission check (wake/fired). The 3-day
 fallback (7 Dec 09:00) still stands; the dispatcher still runs and holds reports.
 
 ## For overseer
+- ALERT (dispatcher 19:47): the overseer didn't wake. Last fire 15:52Z, overseer heartbeat 14:32Z. Firing again failed (text refused; without text refused by the permission check). Alistair needs to open the overseer conversation.
+- 53 seq 1 (needs-you, 17:51): golden 12504099-102 done, 28.7 core-h (caps 45). Pre-registered rules (b)-(f) PASS. Rule (a)
+  FAILED AS WRITTEN: it named a stale reference (fast_A3w, 13 Oct) that today's adopted main also differs from. Against
+  the cd golden (f1eaa0f) syn 15/15 and real 4/4 bit-identical apart from the 4 new fields; logged as a deviation, 15.239 (11),
+  d25312b. NEEDS YOU (Alistair: a validation rule): accept the cd golden in place of (a)'s reference and queue refine53
+  (for the lattice47 + d109k combined merge, else its own)? Recommends yes. Bears on merge.7's #53 condition.
 - ALERT (dispatcher 15:52): waking the overseer failed again (text refused; without text refused by the permission check). 7 reports wait below; Alistair needs to open the overseer conversation.
 - 24: instruction 5 unanswered for 5 h
 - Dispatcher 15:50, all held: #15 seq 50 (done: (c') stacked count test registered, lambda 0.683, c = 4, slot PASSES;
@@ -82,7 +88,7 @@ fallback (7 Dec 09:00) still stands; the dispatcher still runs and holds reports
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed on Alistair's yes; lorb50 c06961b queued; worktree retire after the merge | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
 | 52 | MOS/NuSTAR scoping (v2) | wt_inst52 | medium | needs-you | seq 4: MOS plan (17629d7); trials-across-releases choice, step 0 yes asked | 4 Dec 14:45 |
-| 53 | better refine (peak finding), in v1 | wt_refine53 | medium | running | step 2: B built (ee88bcd); golden 12504099-102 running on Alistair's yes | 4 Dec 14:31 |
+| 53 | better refine (peak finding), in v1 | wt_refine53 | medium | needs-you | golden done: (b)-(f) PASS, rule (a) deviation (stale reference; identical vs cd golden); Alistair to accept and queue | 4 Dec 17:51 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | running | pilot: 12502583 done (80/31 ks); 12502582, 12502585 running (~12.7 of cap 216); then fold pricing | 4 Dec 15:06 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |

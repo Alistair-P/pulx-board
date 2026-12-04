@@ -21,3 +21,4 @@
 2026-12-04T09:47Z #15 seq 49 new terminal ask (c_st null sbatch, 3.4-5 billed core-h, cap 10); #27 seq 10 NEEDS YOU (p2 rescaling by max(L_hat,c,1), cell-count condition); #23 seq 6 idle, no plan step (fired without text: text refused)
 2026-12-04T11:47Z #15 seq 49 c_st measured, stacked-margin question for Alistair; #37 seq 5 pilot running; #27 seq 11 REV. 10 (FIRE FAILED: text refused; without text refused by the permission check)
 2026-12-04T15:52Z #15 seq 50, #24 seq 4 (n_rep ask), #27 seq 11 (budgets approved), #48 seq 4, #50 seq 4 (closed), #52 seq 4 (MOS), #53 seq 1 (B, golden running) (FIRE FAILED: text refused; without text refused by the permission check)
+2026-12-04T19:47Z #53 seq 1 NEEDS YOU (golden rule (a) deviation, queue refine53); overseer heartbeat stale (FIRE FAILED: text refused; without text refused by the permission check)

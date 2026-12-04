@@ -49,3 +49,8 @@ The dispatcher adds one block per item it handles. The overseer clears this file
 - Alistair chose B; peak_zoom built (ee88bcd, 0bb51bf), suite green; golden 12504099-102 running (caps 45); rule-13 slip restored.
 - for overseer: settles decision 1; merge.7's #53 condition not yet met (golden pending)
 - read in full: yes
+
+### 53, report seq 1 (needs-you), 17:51
+- Golden 12504099-102 done (28.7 of caps 45): rules (b)-(f) PASS; (a) failed as written (stale fast_A3w reference), bit-identical vs the adopted cd golden apart from 4 new fields. Deviation, 15.239 (11), d25312b.
+- for overseer: NEEDS YOU accept cd golden for rule (a) and queue refine53 (validation rule: Alistair); overseer wake failed again
+- read in full: yes
