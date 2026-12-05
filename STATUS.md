@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 4 Dec 2026 21:50, by the dispatcher
+Updated: 5 Dec 2026 07:50, by the dispatcher
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -21,7 +21,7 @@ job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branc
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#52 (wt_mos0), MOS step 0:** `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mos0 && sbatch slurm/submit_mos0.sh`
   (3 CPUs x 1.5 h, 18000M, cap 4.5 core-h billed; pre-registered in 15.250, mos0 05cd4f8). #52 recommends yes.
-- Running: #37's 136 ks pilot search 12502582 and sensitivity 12502585 (80 and 31 ks done); #24's C2
+- Running: #37's 136 ks pilot search 12502582 (13.3 h at 23:09; sensitivity 12502585 COMPLETED); #24's C2
   main run 12504133 (array 0-7, cap 32).
 
 ## Needs Alistair
@@ -46,6 +46,12 @@ pilots (#24, #37), the c_st nulls and the rule (c) deviation (#15).
 15:47, 19:47). The fallback (7 Dec 09:00) stands; ask the overseer directly meanwhile.
 
 ## For overseer
+- ALERT (07:50): waking the overseer failed again (refused by the permission check).
+- ALERT (07:50): the overseer didn't wake. Last fire attempt 4 Dec 21:47Z (failed); overseer heartbeat 4 Dec 20:16Z.
+- 24: instruction 6 unanswered for 11 h
+- 07:50: #37 seq 5 (running): sensitivity pilot 12502585 COMPLETED (17.78 billed; 13.3 / 4.25 / 0.22 h at 136/80/31 ks,
+  RSS < 1.3 GB, so 6000M is enough); 12502582 (136 ks search) still running at 13.3 h, expected 20-30 h. ~53 billed of
+  cap 216 so far. No NEEDS YOU. Plan 37.5 sends its report to you; held. Final report after 12502582 ends.
 - ALERT (21:50): waking the overseer failed again (text refused; without text refused by the permission check).
 - ALERT (21:50): new terminal ask, #52's MOS step 0 sbatch (4.5 core-h billed), listed under Waiting at your terminals.
 - 21:50: #53 seq 1: Alistair accepted the rule (a) deviation in its terminal; refine53 20e5721 queued. #53's option is
@@ -78,7 +84,7 @@ pilots (#24, #37), the c_st nulls and the rule (c) deviation (#15).
 | 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | step 0 prepared (mos0 05cd4f8, 15.250); sbatch at Alistair's terminal; trials (b) chosen | 4 Dec 20:31 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted by Alistair); waits for the merge | 4 Dec 20:30 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
-| 37 | v1 survey price and full run | wt_a95cut | medium | running | pilot: 80/31 ks done (folds 55-70% of wall; orbit priced 2.7x high; RSS 2x low); 136 ks and sensitivity running | 4 Dec 15:06 |
+| 37 | v1 survey price and full run | wt_a95cut | medium | running | seq 5: sensitivity pilot 12502585 done (13.3/4.25/0.22 h, <1.3 GB); 136 ks search 12502582 running (expects 20-30 h); fold model predicts 11.4-12.8 h of folds | 4 Dec 23:09 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
 | 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | waiting | done: P2 explained (seq 31); nulls47 f83119e queued; adoption at the trial merge | 4 Dec 00:37 |

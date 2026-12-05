@@ -29,3 +29,8 @@ The dispatcher adds one block per item it handles. The overseer clears this file
 - Alistair accepted the rule (a) deviation; refine53 20e5721 queued. Open: f_peak for matching (recommends no for v1.0).
 - for overseer: #53's option is settled (merge.7 trigger, half); f_peak question
 - read in full: yes
+
+### 37, report seq 5 (running), 07:50
+- Sensitivity pilot 12502585 COMPLETED (13.3/4.25/0.22 h at 136/80/31 ks, RSS < 1.3 GB); 136 ks search 12502582 still running (13.3 h, expects 20-30 h). ~53 billed of cap 216. Fold model predicts 11.4-12.8 h of folds.
+- for overseer: plan 37.5 sends its reports to the overseer; no NEEDS YOU
+- read in full: yes
