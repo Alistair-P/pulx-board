@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 6 Dec 2026 12:05, by the overseer
+Updated: 6 Dec 2026 09:46, by the dispatcher
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -43,6 +43,7 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
 (b) for v2.
 
 ## For overseer
+- 24: instruction 6 unanswered for 37 h
 - Dealt with at 12:05 (6 Dec): #15 seq 51, #48 seq 4, #52 seq 5, #53 seq 1, #37 seq 5 (D148, D149). Sent: merge 21
   (merge.7), #27 12, #37 6, #15 52.
 - Wake path still failing (4 Dec 21:47, 5 Dec 07:46, 6 Dec 07:47): permission check.
