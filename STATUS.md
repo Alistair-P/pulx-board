@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 6 Dec 2026 17:50, by the dispatcher
+Updated: 6 Dec 2026 19:46, by the dispatcher
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -40,6 +40,7 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
 (b) for v2.
 
 ## For overseer
+- 15: instruction 53 unanswered for 4 h
 - ALERT (17:50): new terminal ask. merge seq 22: trial 6e4022e = 51a81ea + fullrun37 (one conflict, test list, kept
   both); suite 953/0/5. Six sbatch wait for Alistair's yes (syn_b, real_b x2 passes, window_b, orbit_t1/t2, orbit_ref on
   ref-d109k 87ec5cb). Total cap 52 billed core-h, above D153's ~50 and the overseer's 50 limit (measured ~30). Needs
