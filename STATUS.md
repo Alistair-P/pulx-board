@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 6 Dec 2026 15:00, by the overseer
+Updated: 6 Dec 2026 15:50, by the dispatcher
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -19,11 +19,11 @@ Updated: 6 Dec 2026 15:00, by the overseer
 job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branches.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **merge:** the combined golden, four sbatch commands (syn, real, window, orbit) from wt_trial at 51a81ea, total cap
-  41.5-45.5 billed core-h, expected ~25. Trial suite 945/0/5. Recommend yes to all four.
+- **merge:** golden second attempt, three sbatch commands from golden_all/ on trial 51a81ea: syn_b.sh (19 CPUs, 1 h,
+  cap 19), real_b.sh (4 CPUs, 2.5 h, cap 10), window_b.sh (5 CPUs, 4 h, cap 20); total cap 49 billed core-h, expected
+  ~25. Orbit already ran (no rerun). Overseer to judge first (seq 21: real-slot template, orbit (d)).
 - **#15:** cleanup path A, exact commands per worktree, once listed (~21.6k files: 13 merged worktrees and d109j, plus
   stats/d104iii). Recommend yes.
-- **#37:** the guard fold pricing (decision below), then its branch.
 
 ## Needs Alistair
 **Decisions (6 Dec 15:00):**
@@ -46,7 +46,20 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
 (b) for v2.
 
 ## For overseer
-- ALERT (11:50): new terminal ask. merge seq 21: trial 51a81ea passed the suite (945/0/5); four golden sbatch
+- ALERT (15:50): merge seq 21: three coherent golden jobs (12508743-45) failed at check_reference in 1-6 s (session's
+  GOLD_ACCEPT error: octave_thresholds.py is ADOPTED; no compute lost). Orbit 12508746 ran: syn_orbit40 identical and
+  recovery PASS; d109k (e) unchanged 3/3; lattice47 (b) PASS; (a)/(c) not separable from the S fix; (d) not testable on
+  the combination (needs main + d109k orbit run, ~10 min, 1 CPU). Second catch: --real-7oct ignores ZSQW_TEMPLATE_FILE,
+  so real_b.sh adds a second run with template_d109. New terminal ask: 3 sbatch, cap 49. Needs overseer: orbit (d) and
+  the real-slot template. Inform #15, #47, #38, #53.
+- 37 seq 6: Alistair's yes in #37's terminal to the guard fold pricing (D140) and full-trials alpha under the seal; done on
+  fullrun37 46e625d (K = 38.2e-6 s x 1.25), suite 913/0/5, queued; prediction recorded (coherent identical; orbit only
+  guard/hours on 3 real slots). Not in the running golden. Needs overseer: tell merge to merge fullrun37 after this golden
+  and rerun coherent + orbit golden. Needs Alistair later: --refreeze-fields guard and ADOPTED line.
+- 27 seq 13 (14:57): Alistair answered in #27's terminal: keep sealed, no exemption for known-pulsar recoveries (REV. 13,
+  15.233 (14), a48b2b5). Needs overseer: accept the PROPOSED seal consequences in 1.4 (O17, O19, O20, O22, P21, sidelobe
+  partner).
+- ALERT (11:50, superseded by 15:50): new terminal ask. merge seq 21: trial 51a81ea passed the suite (945/0/5); four golden sbatch
   commands wait for Alistair's yes (cap 41.5-45.5 billed core-h). Also lists the ADOPTED lines needed afterwards.
 - 15 seq 52: file count 184,993; rise mostly from 21 new worktrees; cleanup list A-D (A + d109j + d104iii + git gc
   ~24k now). Needs Alistair: which of A-D; owners of 8, 13, 38, 41, 42, 46 to confirm merged worktrees idle.
@@ -61,13 +74,13 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | needs-you | trial 51a81ea suite 945/0/5; golden's 4 sbatch at Alistair's terminal | 6 Dec 10:54 |
+| merge | merge session | root tree | high | needs-you | seq 21: 3 coherent golden jobs failed (accept list); orbit judged; 3 new sbatch at Alistair's terminal | 6 Dec 15:13 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_d109 | medium | needs-you | seq 52: 184,993 files; cleanup list A-D, nothing deleted; which to do | 6 Dec 10:29 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | running | main run 12504133 (n_rep 30, cap 32); then 15.245 RESULT | 4 Dec 14:38 |
-| 27 | detection policy | wt_policy27 | high | needs-you | seq 13: REV. 12 (seal, check (k)); O17-O22 consequences and known-pulsar question | 6 Dec 10:18 |
+| 27 | detection policy | wt_policy27 | high | needs-you | seq 13: REV. 13, recoveries sealed (Alistair); O17-O22 consequences for overseer | 6 Dec 14:57 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | pulse and priors approved; orbit arm above 0.425 Hz with Alistair (~0.7k + 1.5k) | 4 Dec 20:28 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
@@ -76,7 +89,7 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
 | 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | step 0 pre-registered (15.250, mos0 05cd4f8); sbatch and octave definition with Alistair | 4 Dec 20:31 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
-| 37 | v1 survey price and full run | wt_a95cut | medium | told | instruction 6: final pilot report incl. sealing; sensitivity done; 136 ks search status unknown | 4 Dec 23:09 |
+| 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 6: guard fold pricing on fullrun37 46e625d queued; merge + golden rerun after current golden | 6 Dec 15:38 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
 | 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | waiting | done: P2 explained (seq 31); nulls47 f83119e queued; adoption at the trial merge | 4 Dec 00:37 |

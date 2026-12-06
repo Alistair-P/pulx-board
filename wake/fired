@@ -26,3 +26,4 @@
 2026-12-05T07:46Z morning: #37 seq 5; #24 instr 6 unanswered 11 h; overseer heartbeat stale (FIRE FAILED: refused by the permission check)
 2026-12-06T07:47Z morning: 5 reports/instructions since overseer last ran (#15 51, #37 5, #48 4, #52 5, #53 1); overseer heartbeat stale 35.5 h (FIRE FAILED: refused by the permission check)
 2026-12-06T11:47Z merge seq 21 terminal ask (4 golden sbatch, cap 41.5-45.5); #15 seq 52 cleanup list; #27 seq 13 seal consequences (fired without text; text refused)
+2026-12-06T15:46Z merge seq 21 golden jobs failed (accept list), orbit judged, 3 new sbatch terminal ask (cap 49); #37 seq 6 fullrun37 queued; #27 seq 13 seal consequences (fired without text; text refused)
