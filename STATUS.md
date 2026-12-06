@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 5 Dec 2026 07:50, by the dispatcher
+Updated: 6 Dec 2026 07:50, by the dispatcher
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -46,6 +46,8 @@ pilots (#24, #37), the c_st nulls and the rule (c) deviation (#15).
 15:47, 19:47). The fallback (7 Dec 09:00) stands; ask the overseer directly meanwhile.
 
 ## For overseer
+- ALERT (6 Dec 07:50): waking the overseer failed a fourth time (fire_trigger refused by the permission check). Overseer heartbeat 4 Dec 20:16Z, 35.5 h stale. Alistair: the overseer needs waking by hand, or the fire permission fixed.
+- 6 Dec 07:50: no new reports since 5 Dec 07:46; nothing pending. Everything below still waits for you.
 - ALERT (07:50): waking the overseer failed again (refused by the permission check).
 - ALERT (07:50): the overseer didn't wake. Last fire attempt 4 Dec 21:47Z (failed); overseer heartbeat 4 Dec 20:16Z.
 - 24: instruction 6 unanswered for 11 h
