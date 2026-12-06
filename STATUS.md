@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 6 Dec 2026 07:50, by the dispatcher
+Updated: 6 Dec 2026 12:05, by the overseer
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -19,74 +19,54 @@ Updated: 6 Dec 2026 07:50, by the dispatcher
 job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branches.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#52 (wt_mos0), MOS step 0:** `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mos0 && sbatch slurm/submit_mos0.sh`
-  (3 CPUs x 1.5 h, 18000M, cap 4.5 core-h billed; pre-registered in 15.250, mos0 05cd4f8). #52 recommends yes.
-- Running: #37's 136 ks pilot search 12502582 (13.3 h at 23:09; sensitivity 12502585 COMPLETED); #24's C2
-  main run 12504133 (array 0-7, cap 32).
+- **#52:** MOS step 0: `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mos0 && sbatch slurm/submit_mos0.sh`
+  (3 CPUs x 1.5 h, 18000M, cap 4.5 billed). Pre-registered (15.250). Recommend yes.
+- **merge (soon):** the combined trial merge's golden commands, once its trial branch passes the suite (D148).
 
 ## Needs Alistair
-**Decisions (4 Dec 20:25):**
-1. **#53, queue refine53 (the last thing before the combined merge):** its golden passed rules (b)-(f); rule (a) named a
-   stale reference (fast_A3w, 13 Oct) that today's main also differs from. Against the golden that adopted the current
-   survey_pipeline.py (cd, f1eaa0f), syn 15/15 and real 4/4 are bit-identical apart from the 4 new fields. Accept that
-   substitution as a recorded deviation and queue refine53? Recommend yes. Then the overseer sends the combined trial
-   merge (merge.7).
-2. **#48's two science choices:** the narrow pulse (von Mises, phase FWHM 0.15, pulsed fraction = area above the minimum)
-   and the population priors (frequency log-uniform over 0.0066-6.8 Hz, fdot and orbit fractions stated). Recommend yes.
-3. **#52, trials across releases:** (a) v2 (MOS) gets its own alpha and its own release, every v2 candidate also reported
-   pn-alone; (b) v1's affected octaves stay blind until v2; (c) v2 supersedes v1. Recommend (a).
+**Decisions (6 Dec 12:05):**
+1. **#52, which v1 octaves stay sealed until v2** (your (b), 4 Dec): every target, octaves with top <= 0.2125 Hz (5 of 10);
+   up to 1.7 Hz for the 21 Small Window targets and up to 0.425 Hz for the 5 Large Window targets; the 39 targets MOS
+   doesn't image unaffected. Until v2, v1 then reports 0.2125-6.8 Hz for most targets. Confirm or change.
+2. **#48, the orbit arm above 0.425 Hz:** measure 0.425-0.85 Hz on the full A grid (~700 billed core-h) and spot-check
+   0.85-1.7 Hz (~1,500; the full grid would be ~12,000). Recommend yes.
 
-**Later:** review the D103 gallery (stats/region_review_gallery_d109/), then the params.conf hand merge with part E;
-after the trial-merge golden, adopt the new template and the new orbit thresholds (archive first). `pulx close 25 49 50`.
+**Silent sessions:** #24 (main run 12504133 should have ended; instruction 6 unanswered since 4 Dec 20:16) and #37
+(the 136 ks pilot should have ended; last report 4 Dec 23:09). Check their windows and board_watch.
 
-**Answered today in terminals:** budgets (#27), design A (#48), #50 closed, MOS planning (#52), option B (#53), the
-pilots (#24, #37), the c_st nulls and the rule (c) deviation (#15).
+**Files:** 187,563 of 200,000 on 4 Dec (+42k in 3 days; stop at 194,000). #15 is tracing it and will propose cleanups.
 
-**Wake path:** the dispatcher's wakes of the overseer keep failing at the permission check (3 Dec 19:52; 4 Dec 11:47,
-15:47, 19:47). The fallback (7 Dec 09:00) stands; ask the overseer directly meanwhile.
+**Later:** review the D103 gallery, then the params.conf hand merge with part E; after the merge golden, adopt the new
+template and orbit thresholds (archive first), the ADOPTED lines, the certificate re-stamp. `pulx close 25 49 50`.
+
+**Answered in terminals, 4 Dec evening:** refine53 deviation accepted and queued; #48's narrow pulse and priors; trials
+(b) for v2.
 
 ## For overseer
-- ALERT (6 Dec 07:50): waking the overseer failed a fourth time (fire_trigger refused by the permission check). Overseer heartbeat 4 Dec 20:16Z, 35.5 h stale. Alistair: the overseer needs waking by hand, or the fire permission fixed.
-- 6 Dec 07:50: no new reports since 5 Dec 07:46; nothing pending. Everything below still waits for you.
-- ALERT (07:50): waking the overseer failed again (refused by the permission check).
-- ALERT (07:50): the overseer didn't wake. Last fire attempt 4 Dec 21:47Z (failed); overseer heartbeat 4 Dec 20:16Z.
-- 24: instruction 6 unanswered for 11 h
-- 07:50: #37 seq 5 (running): sensitivity pilot 12502585 COMPLETED (17.78 billed; 13.3 / 4.25 / 0.22 h at 136/80/31 ks,
-  RSS < 1.3 GB, so 6000M is enough); 12502582 (136 ks search) still running at 13.3 h, expected 20-30 h. ~53 billed of
-  cap 216 so far. No NEEDS YOU. Plan 37.5 sends its report to you; held. Final report after 12502582 ends.
-- ALERT (21:50): waking the overseer failed again (text refused; without text refused by the permission check).
-- ALERT (21:50): new terminal ask, #52's MOS step 0 sbatch (4.5 core-h billed), listed under Waiting at your terminals.
-- 21:50: #53 seq 1: Alistair accepted the rule (a) deviation in its terminal; refine53 20e5721 queued. #53's option is
-  settled, so merge.7's #53 half is met (check #44's D128 half). Open, not blocking: f_peak for matching (recommends no for v1.0).
-- 21:50: #52 seq 5: Alistair chose trials option (b) in its terminal (v1's affected octaves blind until v2); asks him to
-  confirm the "affected octaves" definition, the overseer to tell #27 and #37, and a check of the file count
-  (187,563, up ~42k in 3 days; stop at 194k). Needs Alistair 3 is answered.
-- 21:50: #48 seq 4: Alistair approved the narrow pulse and priors (Needs Alistair 2 answered). New: orbit arm above
-  0.425 Hz priced: 0.425-0.85 Hz ~0.7k billed on the A grid; 0.85-1.7 Hz spot check ~1.5k (full ~12k). Over 50 core-h: Alistair's. Also checklist #54 = board 48.
-- 21:50: #15 seq 51: (iii) recorded as superseded (d109study f6b523f), docs only; no plan step for instruction 51.
-- Dealt with at 20:25: #15 seq 50, #24 seq 4, #27 seq 11, #37 seq 5, #48 seq 4, #50 seq 4, #52 seq 4, #53 seq 1 (D147).
-- merge.7: send once Alistair answers #53 (refine53 in or out).
+- Dealt with at 12:05 (6 Dec): #15 seq 51, #48 seq 4, #52 seq 5, #53 seq 1, #37 seq 5 (D148, D149). Sent: merge 21
+  (merge.7), #27 12, #37 6, #15 52.
+- Wake path still failing (4 Dec 21:47, 5 Dec 07:46, 6 Dec 07:47): permission check.
 
 ## Items
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | waiting | main 864930c (flow42, methods42, detmap46); next: one trial merge for lattice47 + d103 (D114) | 3 Dec 11:21 |
+| merge | merge session | root tree | high | told | instruction 21 (D148): the combined trial merge and its golden | 3 Dec 14:06 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | waiting | seq 51: (iii) recorded as superseded (d109study f6b523f); waits | 4 Dec 20:26 |
+| 15 | survey intake | wt_d109 | medium | told | instruction 52 (D149): trace the file-count rise, propose cleanups | 4 Dec 20:26 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | running | main run 12504133 (n_rep 30, cap 32); then 15.245 RESULT | 4 Dec 14:38 |
-| 27 | detection policy | wt_policy27 | high | waiting | REV. 11: budgets decided; nothing provisional; signing waits for C1, C2 | 4 Dec 14:40 |
+| 27 | detection policy | wt_policy27 | high | told | instruction 12 (D149): sealed octaves into the policy; write out check (k) | 4 Dec 14:40 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
-| 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | narrow pulse and priors adopted (15.249 (9)); orbit arm above 0.425 Hz priced (~0.7k / ~1.5k spot); pilot after the tag | 4 Dec 20:28 |
+| 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | pulse and priors approved; orbit arm above 0.425 Hz with Alistair (~0.7k + 1.5k) | 4 Dec 20:28 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | step 0 prepared (mos0 05cd4f8, 15.250); sbatch at Alistair's terminal; trials (b) chosen | 4 Dec 20:31 |
-| 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted by Alistair); waits for the merge | 4 Dec 20:30 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | step 0 pre-registered (15.250, mos0 05cd4f8); sbatch and octave definition with Alistair | 4 Dec 20:31 |
+| 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
-| 37 | v1 survey price and full run | wt_a95cut | medium | running | seq 5: sensitivity pilot 12502585 done (13.3/4.25/0.22 h, <1.3 GB); 136 ks search 12502582 running (expects 20-30 h); fold model predicts 11.4-12.8 h of folds | 4 Dec 23:09 |
+| 37 | v1 survey price and full run | wt_a95cut | medium | told | instruction 6: final pilot report incl. sealing; sensitivity done; 136 ks search status unknown | 4 Dec 23:09 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
 | 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | waiting | done: P2 explained (seq 31); nulls47 f83119e queued; adoption at the trial merge | 4 Dec 00:37 |
@@ -97,7 +77,7 @@ The dispatcher may send only these steps, when their conditions are clearly met.
 goes to "For overseer". A step that starts with "trigger:" is set off by another item's report.
 
 - **merge**:
-  - `merge.7`: trigger: #44 reports the D128 re-measured thresholds (stages 1 and 2) fitted and queued, AND #53's
+  - `merge.7`: SENT 6 Dec (instruction 21, D148). Its reports: for overseer. Was: trigger: #44 reports the D128 re-measured thresholds (stages 1 and 2) fitted and queued, AND #53's
     option is settled (implemented and queued under B, or not in v1). Then for overseer, who sends one trial merge of
     main + lattice47 + d109k + d35 + nulls47 (+ refine53) + stack49 + d88rows, and one golden: real and window jobs with
     ZSQW_TEMPLATE_FILE set in the job script, judged against prediction_template_d109.json (D135); the orbit golden
