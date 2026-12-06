@@ -813,6 +813,19 @@ The next overseer wake acts on them.
   in its own step. #15: (iii), the vignetting-matched circles, is dropped as superseded by R2 (D115-D118); #15 records
   its last state in summary and does no more on it. Still Alistair's: #53's rule (a) substitution; #48's narrow pulse
   and priors; #52's trials across releases.
+- **Answers in terminals, 4 Dec evening (recorded by the sessions):** #53 rule (a) deviation accepted (the cd golden in
+  place of the stale fast_A3w), refine53 queued at 20e5721; #48 narrow pulse (von Mises, FWHM 0.15) and population
+  priors approved; #52 trials across releases: (b), "v1's affected octaves stay blind until v2" (15.248 (5)).
+- **D148** (6 Dec 12:00, overseer): merge.7 is sent. Its trigger is met: #44's re-measured orbit thresholds are fitted and
+  queued (nulls47), and #53 is queued under option B. One trial merge of main + lattice47 + nulls47 + d109k + cprime49 +
+  d35 + refine53, with the docs and tool branches in the queue, then one golden as in STATUS merge.7. #53's open
+  question: reported ephemerides and matching stay on f for v1.0 (f_peak is reported only).
+- **D149** (6 Dec 12:00, overseer): after Alistair's (b), #27 writes the sealing into the policy and #37's full-run
+  design keeps the affected octaves sealed at unblinding. The exact definition (#52's proposal: every target, octaves
+  with top <= 0.2125 Hz; up to 1.7 Hz for the 21 Small Window targets and 0.425 Hz for the 5 Large Window targets) waits
+  for Alistair's confirmation. #15 traces the file-count rise (145k on 1 Dec to 187.6k on 4 Dec, against the 194,000
+  stop) and proposes cleanups, each deletion on Alistair's yes. #27 writes out check (k)'s exact definition from the
+  policy and the battery code, for Alistair.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
