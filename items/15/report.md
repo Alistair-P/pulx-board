@@ -1,36 +1,27 @@
-seq: 51
-state: done
-date: 2026-12-04T20:26Z
+seq: 52
+state: needs-you
+date: 2026-12-06T10:29Z
 host: login7c
 ---
-# #15 board seq 51: (iii) recorded as superseded by R2 and dropped (D147)
+# #15 board seq 52 (D149): 184,993 files now; 80% of the rise is new worktrees; cleanup list ready, nothing deleted
+#15 executor. Metadata only (lfs quota, find | wc -l), login, nice 10; no data opened, nothing deleted.
+- **Now:** lfs quota 184,993 (soft 200k, hard 220k, board stop 194k); 2.6k below #52's 187,563 of 4 Dec.
+- **Where:** root tree 64.1k (stats 21.8k, ODFs 20.5k, logs 8.4k, nustar 6.2k); 41 worktrees 62.2k (~1,500 each);
+  NGC6946_J203500.7+601130 29.5k + NGC6946_spec 10.5k (22 Nov, not #15's); tmp 8.5k; catalogues 6.8k.
+- **The rise (ctime >= 1 Dec, upper bound):** worktrees 33.3k (21 created 1-4 Dec); new_obs_regions_d63c 4.1k;
+  tmp 2.7k; new-target prep 2.5k; root .git 1.7k loose objects; #15's D103/D109 products 1.9k.
+- **Cleanup (each needs Alistair's yes to the exact command; never --force):**
+  - A, now: 13 worktrees already merged into main (~20.0k) + d109j (1.6k, inside d109k). Per worktree: keep or copy
+    its untracked job logs (0-290), then `(cd <wt> && ./link_data.sh --remove) && git -C <root> worktree remove <wt>`.
+    Each item's owner confirms no session still uses it. Easiest: flow42, methods42, pickfix, regfix, d109j.
+  - B, after the merge: the 15 queued worktrees (~23k).
+  - C, owner to say: galv2 (2 modified files block it), d103 (keep to the params merge), 8 others (~11k).
+  - D, data: stats/d104iii (~685; (iii) dropped), old new_obs_regions/_d63/_d63b (~7.9k, after the gallery review),
+    root git gc (~1.7k), tmp scratch (~5.7k once sessions end). NGC 6946 dirs (40k): Alistair's call.
+  - A + d109j + d104iii + git gc is ~24k now, down to about 161k.
+- Detail and per-worktree table: summary 15.229 (57), d109study 0ac47ab (docs only, queue note updated).
 
-#15 executor. **Done, docs only.** (iii)'s last state is in summary 15.229 (55)(6 iii) on d109study (f6b523f), and I do
-no more on it. Login only, under 1 CPU-min. No jobs.
-
-## What the record says
-- **The job:** 12497475 (Alistair's yes; d103 b405eba). COMPLETED rc 0 in 1 h 55 min on 1 CPU. A driver KeyError at
-  the end of every row came after the new values were written; the comparison was filled on login (d103 0d9713e,
-  stats/d104iii/restage_iii_compare.tsv).
-- **What it showed:**
-  - the ±20% control reproduces today's circles in all 5 hand-made sections;
-  - ±10% changes the circles in 8 of 26 targets;
-  - the one real gain is 0405090101's noisy circle (core S/S 1.825 → 0.953), already removed by hand in the params
-    update (part B);
-  - NGC 6946 X-1 is only part-mended (0.549 → 0.666); elsewhere the change is at most 1.6%;
-  - (ii)'s fitted S stays 0.95-1.07 of core S whichever circles are used.
-- **Status:** SUPERSEDED by R2 (D115-D118). Not adopted; the region tool's vignetting window stays ±20%.
-- The insert sits in (55)(6), apart from cprime49's (56) insert, so the two branches should merge without overlap
-  (unverified until the merge).
-
-## Rule 12
-
-**SETTLED:**
-- (iii) dropped and recorded: d109study f6b523f (docs only); queue note and checklist #15 updated.
-- Unchanged: cprime49 c5a1ade (merge WITH d109k), d109k b807a83, d88rows 2e9c184.
-
-**NEEDS YOU (Alistair):**
-- The D103 gallery review, then the params.conf hand merge (data/params_update_d103_20261202.conf).
-- D127 template adoption after the combined merge golden passes.
-
-**NEXT:** waiting. No board wait started.
+**SETTLED:** the count, the source of the rise, the candidate list. Nothing deleted.
+**NEEDS YOU (Alistair):** which of A-D to do; I then list the exact commands per worktree for your yes. Owners of
+items 8, 13, 38, 41, 42, 46 to confirm their merged worktrees are idle.
+**NEXT:** waiting.
