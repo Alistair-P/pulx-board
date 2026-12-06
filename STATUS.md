@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 6 Dec 2026 09:46, by the dispatcher
+Updated: 6 Dec 2026 10:12, by the overseer
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -35,6 +35,11 @@ job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branc
 (the 136 ks pilot should have ended; last report 4 Dec 23:09). Check their windows and board_watch.
 
 **Files:** 187,563 of 200,000 on 4 Dec (+42k in 3 days; stop at 194,000). #15 is tracing it and will propose cleanups.
+
+**D150 (token use), to do on COSMA once:** `git -C ~/pulx-board pull`; restart the watcher (`tmux kill-window -t
+pulx:watch`, then `tmux new-window -d -t pulx -n watch 'bash ~/pulx-board/board_watch.sh'`); re-copy the bashrc
+(`cp ~/pulx-board/pulx_bashrc.sh ~/.pulx_bashrc; . ~/.pulx_bashrc`); close the waiting windows
+(`for i in 13 23 25 38 42 49 50 51 53; do pulx close $i; done`).
 
 **Later:** review the D103 gallery, then the params.conf hand merge with part E; after the merge golden, adopt the new
 template and orbit thresholds (archive first), the ADOPTED lines, the certificate re-stamp. `pulx close 25 49 50`.
