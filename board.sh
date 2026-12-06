@@ -10,8 +10,9 @@
 #   board.sh wait ID [MINUTES]        wait for a new instruction (default 100 min). Prints it and exits 0.
 #                                     Since D78 sessions don't keep one running: board_watch.sh types into
 #                                     an idle session's window when an instruction arrives.
-#   board.sh jobwait JOBID [MINUTES]  wait in the background for a Slurm job to leave the queue (default
-#                                     600 min), then print its state. One wake-up per job.
+#   board.sh jobwait JOBID... [MINUTES]  wait in the background until ALL the given Slurm jobs have left
+#                                     the queue (default 600 min), then print their states: one wake-up for
+#                                     a whole step (D150). A last argument of at most 5 digits is MINUTES.
 #   board.sh show ID                  print your latest instruction (use after a restart)
 #   board.sh doc ID FILE...           put docs-only text files (.mmd .json .md .txt) in your item's board
 #                                     docs folder (D102: 42 -> docs/flow42/). Never data or search outputs.
@@ -34,6 +35,12 @@ set -u
 B=${BOARD_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}
 POLL=${BOARD_POLL:-180}
 MAXBODY=12000
+REPORT_LINES=40                   # post warns above this many lines (D150: aim for about 25)
+RULES="Standing board rules (D150, 6 Dec, Alistair): report once per step: at its end, on a failure, or when
+Alistair is needed, not at each job's end. Wait once for all of a step's jobs:
+bash ~/pulx-board/board.sh jobwait JOBID1 JOBID2 ... (one wake-up when all have ended). Keep a report to about
+25 lines: the outcome, the numbers that matter, what is needed and from whom, and where the detail is (a
+summary.txt section on COSMA). Put long tables in that section, not on the board."
 STATES="running done blocked needs-you idle"
 DOCS_ALLOWED="42:flow42"          # item:folder pairs allowed under docs/ (D102); CLAUDE.md lists them
 
@@ -100,9 +107,11 @@ do_post() {
     commit "$id: report ($state, answers seq $seq)"
     push
     echo "Posted $id's report ($state, answers instruction $seq)."
+    local nl; nl=$(printf '%s\n' "$body" | wc -l)
+    (( nl > REPORT_LINES )) && echo "Note: this report is $nl lines. Aim for about 25 next time, with the detail in summary.txt (D150)."
     echo "Next: nothing. Don't start a board wait (D78): board_watch types into this window when an"
-    echo "instruction arrives. If you're waiting for a Slurm job, start 'bash $B/board.sh jobwait JOBID'"
-    echo "in the background, so the job's end wakes you once."
+    echo "instruction arrives. If you're waiting for Slurm jobs, start ONE background"
+    echo "'bash $B/board.sh jobwait JOBID1 JOBID2 ...' for all of the step's jobs, so their end wakes you once."
 }
 
 do_doc() {  # do_doc ID FILE...  -> copy docs-only text files into docs/<folder>/ and push
@@ -176,6 +185,7 @@ do_show() {
     f=$B/items/$id/next.md
     if [[ -f $f ]]; then
         n=$(seq_of HEAD "items/$id/next.md"); cat "$f"; echo "$n" > "$B/.local/$id.seen"
+        printf '\n---\n%s\n' "$RULES"
     else
         echo "(no instruction for $id yet)"
     fi
@@ -292,21 +302,28 @@ do_gate() {
     if (( ${#why[@]} == 0 )); then echo "QUIET"; else echo "WORK"; printf '  %s\n' "${why[@]}"; fi
 }
 
-do_jobwait() {
-    local job=$1 mins=${2:-600} start=$SECONDS
-    [[ $job =~ ^[0-9]+(_[0-9]+)?$ ]] || die "JOBID must be a Slurm job ID"
-    [[ $mins =~ ^[0-9]+$ ]] || die "MINUTES must be a whole number"
+do_jobwait() {  # do_jobwait JOBID... [MINUTES]: one wake-up when every job has left the queue (D150)
+    local mins=600 start=$SECONDS jobs=() a left
+    for a in "$@"; do
+        if [[ $a =~ ^[0-9]{1,5}$ && ${#jobs[@]} -gt 0 && $a == "${*: -1}" ]]; then mins=$a
+        elif [[ $a =~ ^[0-9]+(_[0-9]+)?$ ]]; then jobs+=("$a")
+        else die "JOBID must be a Slurm job ID (got '$a')"; fi
+    done
+    (( ${#jobs[@]} )) || die "usage: board.sh jobwait JOBID... [MINUTES]"
     command -v squeue >/dev/null || die "squeue isn't available here"
-    while [[ -n $(squeue -h -j "$job" 2>/dev/null) ]]; do
+    while :; do
+        left=()
+        for a in "${jobs[@]}"; do [[ -n $(squeue -h -j "$a" 2>/dev/null) ]] && left+=("$a"); done
+        (( ${#left[@]} )) || break
         if (( SECONDS - start >= mins * 60 )); then
-            echo "Job $job is still queued or running after $mins min. Start jobwait again if you need it."
+            echo "Still queued or running after $mins min: ${left[*]}. Start jobwait again for them if you need it."
             exit 3
         fi
         sleep 120
     done
-    echo "Job $job has left the queue:"
-    sacct -X -n -j "$job" --format=JobID,State,Elapsed,AllocCPUS 2>/dev/null || echo "(sacct gave nothing)"
-    echo "Check its outputs, then post your report: bash $B/board.sh post ID STATE FILE"
+    if (( ${#jobs[@]} == 1 )); then echo "Job ${jobs[0]} has left the queue:"; else echo "All ${#jobs[@]} jobs have left the queue:"; fi
+    sacct -X -n -j "$(IFS=,; echo "${jobs[*]}")" --format=JobID,State,Elapsed,AllocCPUS 2>/dev/null || echo "(sacct gave nothing)"
+    echo "Check the outputs. Post one report for the step: bash $B/board.sh post ID STATE FILE"
 }
 
 cmd=${1:-}; shift || true
@@ -322,7 +339,7 @@ case $cmd in
     ages)    locked do_ages ;;
     log)     (( $# == 1 )) || die "usage: board.sh log ID"; checkid "$1"; g log --date=format:'%d %b %H:%M' --format='%h %ad  %s' -- "items/$1" | head -n 30 ;;
     sync)    locked pull && echo "Board up to date." ;;
-    jobwait) (( $# >= 1 )) || die "usage: board.sh jobwait JOBID [MINUTES]"; do_jobwait "$@" ;;
+    jobwait) (( $# >= 1 )) || die "usage: board.sh jobwait JOBID... [MINUTES]"; do_jobwait "$@" ;;
     gate)    locked do_gate "${1:-}" ;;
-    *)       sed -n '2,27p' "${BASH_SOURCE[0]}"; exit 1 ;;
+    *)       sed -n '/^set -u$/q;2,$p' "${BASH_SOURCE[0]}"; exit 1 ;;
 esac

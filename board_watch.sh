@@ -12,8 +12,8 @@
 #   2. Otherwise, compaction (WATCH_COMPACT=1): if the window's screen hasn't changed for
 #      WATCH_COMPACT_IDLE minutes, the session isn't working, isn't showing a question or waiting for
 #      Alistair's yes (an ask in the last 40 lines), and it has posted a board report since its last
-#      compaction, it types /compact with a note of what to keep, including the rule to report after
-#      each sbatch and each job's end. That makes the next wake-up cheap. Once per report.
+#      compaction, it types /compact with a note of what to keep, including D150's rule: report once per
+#      step, with one jobwait for all of its jobs. That makes the next wake-up cheap. Once per report.
 # It never types into a window that is working or showing a question.
 #
 # Usage: bash ~/pulx-board/board_watch.sh [--once] [--dry-run]
@@ -95,7 +95,7 @@ maybe_compact() {  # maybe_compact <id> <target> <screen>
     lastc=$(cat "$B/.local/compacted_$id" 2>/dev/null || echo 0)
     [[ -n $rep ]] && (( rep > lastc )) || return                        # nothing new since the last compaction
     pane_has_claude "$tgt" || return
-    local msg="/compact Keep what you need to carry on: your board ID and item, the latest board instruction and how far you got, anything waiting for Alistair (with exact commands), open questions, running job IDs, and the paths and commits in use. Also keep this rule: post a board report (board.sh post) right after each sbatch, and again when each job ends, so the board never lags."
+    local msg="/compact Keep what you need to carry on: your board ID and item, the latest board instruction and how far you got, anything waiting for Alistair (with exact commands), open questions, running job IDs, and the paths and commits in use. Also keep D150's rule: post one board report per step (in the same turn as its sbatch, then once when all its jobs have ended, using one board.sh jobwait for all the job IDs), of about 25 lines."
     if (( dry )); then
         log "$id: WOULD COMPACT (idle $(( (now - since) / 60 )) min, report newer than last compaction)"
     else
