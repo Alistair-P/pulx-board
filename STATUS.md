@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 6 Dec 2026 15:50, by the dispatcher
+Updated: 6 Dec 2026 16:05, by the overseer
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -19,20 +19,14 @@ Updated: 6 Dec 2026 15:50, by the dispatcher
 job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branches.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **merge:** golden second attempt, three sbatch commands from golden_all/ on trial 51a81ea: syn_b.sh (19 CPUs, 1 h,
-  cap 19), real_b.sh (4 CPUs, 2.5 h, cap 10), window_b.sh (5 CPUs, 4 h, cap 20); total cap 49 billed core-h, expected
-  ~25. Orbit already ran (no rerun). Overseer to judge first (seq 21: real-slot template, orbit (d)).
-- **#15:** cleanup path A, exact commands per worktree, once listed (~21.6k files: 13 merged worktrees and d109j, plus
-  stats/d104iii). Recommend yes.
+- **merge:** the golden rerun (D153). The first coherent jobs stopped at once on a wrong accept list (no compute); the
+  orbit golden ran. Next: fullrun37 merged in (if the _b jobs haven't started), then syn_b, real_b (old and new
+  template), window_b, two orbit runs and one orbit reference run (main + d109k). Cap about 50 billed core-h.
+- **#15:** cleanup path A, the exact commands per worktree, once listed (~21.6k files).
 
 ## Needs Alistair
-**Decisions (6 Dec 15:00):**
-1. **#37, the cost guard's fold pricing:** add the refine and deep-list folds to survey_pipeline.cost_estimate (K = 37.6 s
-   per million event-folds). Needs a golden accept, an ADOPTED line and the orbit golden's hash re-stamp; v1's --time
-   >= 1.1x the guard. Recommend yes, joining the certificate's golden (the combined golden is ready to run without it).
-2. **#27, known-pulsar recoveries in sealed octaves:** sealed too (#27's recommendation: simplest, nothing read), or
-   exempt (a known pulsar at its published ephemeris isn't a blind trial)? NGC 300 ULX-1 spins below 0.2125 Hz, so
-   sealing removes its v1 recovery check; the overseer leans to exempt, limited to the known source's ephemeris window.
+- Nothing new to decide. Answered today: MOS step 0 and the sealed octaves (#52), the orbit-arm measurement (#48),
+  known pulsars stay sealed (#27), the guard fold pricing joins this golden (#37).
 
 **D150 (token use), to do on COSMA once:** `git -C ~/pulx-board pull`; restart the watcher (`tmux kill-window -t
 pulx:watch`, then `tmux new-window -d -t pulx -n watch 'bash ~/pulx-board/board_watch.sh'`); re-copy the bashrc
