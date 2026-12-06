@@ -1,15 +1,15 @@
 seq: 21
 state: running
-date: 2026-12-06T10:14Z
+date: 2026-12-06T10:22Z
 host: login7c
 ---
-Merge session, instruction 21, step 1: PLANNED ORDER (nothing merged yet; main = 864930c).
-One trial branch off main, each commit as its own --no-ff merge, in this order:
- 1 lattice47 6acbdad   2 nulls47 f83119e (contains 1; delta only)   3 d109k b807a83 + cprime49 c5a1ade (contains d109k)   4 d35 591dd5b
- 5 refine53 20e5721   then docs/tools: 6 stack49 d323f06  7 d88rows 2e9c184  8 d109study f6b523f  9 xep51 3e5987a  10 lorb50 c06961b
- 11 inst52 c6bd123  12 policy27 0a87e9d  13 cl52 7930266.  Bases: d35, refine53 and the docs/tool branches are off main 864930c (no rebase needed); lattice47/nulls47/d109k/cprime49/d109study are off f1eaa0f (ancestors of main, merge cleanly in principle).
-FLAGS:
- - In the queue, NOT on your list: mos0 (#52, 1e5d86d, docs/logs scripts only, no golden). I leave it out unless you say include it.
- - Not in the queue, should be: my own branch sumfix (d404c65, Alistair's yes of today to "commit through queue + fix params.conf"): the d88rows rows again (b59d85c, byte-identical to d88rows) + params.conf/docs/params.example.conf lose the absolute summary/nu_summary paths (preprocess.sh then writes to its own tree; params.conf is an a50 ROW_INPUT, records already stale) + 15.229 (merge 8). Its suite is still running; I merge it with the d88rows step (same rows on both sides: no conflict expected).
- - MANIFEST modules in this set: pulx_recovery.py (d35), survey_pipeline.py (refine53) -> ADOPTED lines needed. Orbit-golden modules: orbit_search.py (lattice47), radial_weighting.py + run_template_pipeline.py (d109k). d109k's template_d109.npz and nulls47's thresholds_orbit.json are untracked data, adopted only after the golden on Alistair's yes.
-SETTLED: order and flags above.  NEEDS YOU / overseer: say if mos0 is to be included.  NEXT: build the trial, full suite, report the trial commit (step 2).  SESSIONS TO INFORM: #47, #15, #38, #53, #49, #51, #50, #52, #27.
+Merge session, instruction 21, step 2: TRIAL COMMIT 51a81ea on branch trial-all (main 864930c + 15 merge commits; wt_trial, nothing on main). Full suite is running; result follows in the golden report.
+Merged, each --no-ff in your order: lattice47 6acbdad, nulls47 f83119e, d109k b807a83, cprime49 c5a1ade, d35 591dd5b, refine53 20e5721, stack49 d323f06, d88rows 2e9c184, sumfix d404c65 (my branch: rows byte-identical to d88rows + params.conf summary/nu_summary paths dropped, Alistair's yes 6 Dec), d109study f6b523f, xep51 3e5987a, lorb50 c06961b, inst52 c6bd123, policy27 0a87e9d, cl52 7930266. mos0 (#52) NOT merged (not on your list). Every commit checked as an ancestor of the trial.
+Conflicts (all resolved, nothing dropped):
+ - summary.txt in 10 merges: keep both sides; new sections in number order (15.237, 15.238, 15.239, 15.240, 15.242, 15.243, 15.244, 15.248); (merge 8) record kept after d109k's 15.229 text. d35 and refine53 had put 15.240/15.239 out of order against each other; inst52 brings 15.242 and 15.248 (moved to its place).
+ - run_all_tests.sh in d35, refine53, stack49: test lists as a union (test_orbit_m1_guard, test_peak_zoom, test_stack49_tools added to main's + lattice47's three).
+ - validation_plots.py in lattice47: main's figures 179-182 kept, lattice47's USAGE/parse_args kept after them (parses).
+ - docs/TODO.md in xep51: both lines kept. d88rows + sumfix signal_summary.csv: identical rows, no conflict.
+Protected files changed vs main: MANIFEST: pulx_recovery.py (d35), survey_pipeline.py (refine53). Orbit-golden modules: orbit_search.py, pulx_recovery.py, radial_weighting.py, run_template_pipeline.py, survey_pipeline.py. a50 ROW_INPUTS: those four + params.conf. No ADOPTED/speedup_reference file touched yet.
+Golden plan (to show Alistair with exact sbatch commands next, none submitted): coherent fast golden GOLD_ACCEPT=pulx_recovery.py,survey_pipeline.py, real+window scripts export ZSQW_TEMPLATE_FILE=.../stats/template_d109.npz (D135); orbit golden GOLD_ORBIT_ACCEPT per its reference, which already differs from main in other modules (to be listed with the commands).
+SETTLED: trial built, 15 merges, conflicts resolved.  NEEDS YOU: nothing until the suite ends.  NEXT: suite, then the golden commands for Alistair.  SESSIONS TO INFORM: #47, #15, #38, #53, #49, #51, #50, #52, #27, cl52's owner.
