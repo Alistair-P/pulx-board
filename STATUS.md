@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 6 Dec 2026 11:50, by the dispatcher
+Updated: 6 Dec 2026 15:00, by the overseer
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -19,27 +19,20 @@ Updated: 6 Dec 2026 11:50, by the dispatcher
 job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branches.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#52:** MOS step 0: `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mos0 && sbatch slurm/submit_mos0.sh`
-  (3 CPUs x 1.5 h, 18000M, cap 4.5 billed). Pre-registered (15.250). Recommend yes.
-- **merge (now, seq 21):** the combined trial merge's four golden sbatch commands, submit from wt_trial at 51a81ea
-  (suite 945/0/5). Scripts in logs/mergeq/golden_all/, exact commands shown in the merge terminal. Shortest first:
-  syn.sh (19 CPUs x 1 h, cap 19), real.sh (4 x 1.25 h, cap 5), orbit.sh (1 x 1.5 h, cap 1.5), window.sh (4 x 4 h,
-  cap 16, up to 20 billed). Total cap 41.5-45.5 billed core-h, about 25 expected. Over 10 core-h: overseer to approve
-  price (D57) before your yes.
+- **merge:** the combined golden, four sbatch commands (syn, real, window, orbit) from wt_trial at 51a81ea, total cap
+  41.5-45.5 billed core-h, expected ~25. Trial suite 945/0/5. Recommend yes to all four.
+- **#15:** cleanup path A, exact commands per worktree, once listed (~21.6k files: 13 merged worktrees and d109j, plus
+  stats/d104iii). Recommend yes.
+- **#37:** the guard fold pricing (decision below), then its branch.
 
 ## Needs Alistair
-**Decisions (6 Dec 10:20):**
+**Decisions (6 Dec 15:00):**
 1. **#37, the cost guard's fold pricing:** add the refine and deep-list folds to survey_pipeline.cost_estimate (K = 37.6 s
-   per million event-folds, comb pseudo-events counted). It changes survey_pipeline.py, so: golden accept, an ADOPTED
-   line and the orbit golden's hash re-stamp. Without it, the guard misses 54-70% of each search's wall; with it, one
-   bright target (69 h) exceeds 46 h, so v1's --time is set >= 1.1x the guard to avoid band narrowing. Recommend yes,
-   on its own branch, joining the combined merge if its golden hasn't run, else the certificate's golden.
-   The pilot (61 billed core-h) revised v1 to about 5,200-6,900 billed core-h, central 5,600.
-
-**Windows (your list, 10:07):** the merge window is missing, and it holds the combined trial merge (instruction 21):
-`pulx_find merge` (it runs on Sonnet in the root tree). Close the finished ones: `for i in 8 11 12 31 39 40 41 44 45; do
-pulx close $i; done`. #24 and #27 aren't waiting on each other: `pulx kick 24` (analyse its main run) and `pulx kick 27`
-(instruction 13).
+   per million event-folds). Needs a golden accept, an ADOPTED line and the orbit golden's hash re-stamp; v1's --time
+   >= 1.1x the guard. Recommend yes, joining the certificate's golden (the combined golden is ready to run without it).
+2. **#27, known-pulsar recoveries in sealed octaves:** sealed too (#27's recommendation: simplest, nothing read), or
+   exempt (a known pulsar at its published ephemeris isn't a blind trial)? NGC 300 ULX-1 spins below 0.2125 Hz, so
+   sealing removes its v1 recovery check; the overseer leans to exempt, limited to the known source's ephemeris window.
 
 **D150 (token use), to do on COSMA once:** `git -C ~/pulx-board pull`; restart the watcher (`tmux kill-window -t
 pulx:watch`, then `tmux new-window -d -t pulx -n watch 'bash ~/pulx-board/board_watch.sh'`); re-copy the bashrc
