@@ -1,17 +1,15 @@
 seq: 21
 state: needs-you
-date: 2026-12-06T10:54Z
+date: 2026-12-06T15:13Z
 host: login7c
 ---
-Merge session, instruction 21, step 2 end / step 3 start: NEEDS ALISTAIR (golden yes). Trial 51a81ea (trial-all), main still 864930c.
-SUITE on the trial: 945 passed, 0 failed, 5 skipped (true sums), tracked tree clean afterwards. Log logs/mergeq/suite_merged_all.log.
-GOLDEN PREPARED, NOTHING SUBMITTED: four scripts in logs/mergeq/golden_all/ (syn.sh, real.sh, window.sh, orbit.sh; separate .out/.err, mail ALL,
-names gallsyn/gallreal/gallwin/gallorb), submit from wt_trial at 51a81ea. GOLD_TAG all.
- - GOLD_ACCEPT = octave_thresholds.py,pulx_recovery.py,survey_pipeline.py (the three MANIFEST modules differing from MANIFEST.sha256).
- - GOLD_ORBIT_ACCEPT = octave_thresholds, orbit_search, pipeline_config, pulx_recovery, radial_weighting, run_template_pipeline, survey_pipeline (the 7 of 19 orbit-golden modules that differ from the reference).
- - ZSQW_TEMPLATE_FILE=stats/template_d109.npz exported in the real and window scripts only (D135); template.npz never written.
- - Caps (billed core-h): syn 19 CPUs x 1 h = 19; real 4 x 1.25 h = 5; window 4 x 4 h = 16 (the last identical job 12497850 was billed 5 CPUs: up to 20); orbit 1 x 1.5 h = 1.5. Total cap 41.5-45.5; measured use about 25.
- - Predictions: PREREG.txt in that folder points to every rule as recorded by its owner (d109k template rule, 15.229 (56) window rule (c') incl. count test, refine53 (b)-(f), lattice47/nulls47/15.240 orbit). No new rule from me.
- - One catch: refine53's golden_pred.py --judge is written for GOLD_TAG refine53; I point it at tag all at judging (no rule change).
-ADOPTED lines that will be needed (every changed MANIFEST module, only if the golden passes and the live hash matches, on Alistair's yes in this window): pulx_recovery.py (live e22e42bb...) and survey_pipeline.py (live 373bfb62...). octave_thresholds.py is unchanged since its 2 Dec line. Certificate re-stamp (#13) will then need: ADOPTED lines for those two, template_d109.npz and thresholds_orbit.json adopted (both are certified inputs), a50 records rebuilt (#37), and the new orbit reference if the orbit golden is refrozen.
-SETTLED: suite and golden scripts.  NEEDS YOU: yes to each of the four exact sbatch commands (shown in the merge terminal).  NEXT: on yes, submit one by one, jobwait once for all, judge by rule, report.  SESSIONS TO INFORM: #15, #47, #38, #53.
+Merge session, instruction 21, step 3 (golden), first attempt: ORBIT RAN, THREE COHERENT JOBS FAILED ON MY ACCEPT LIST. NEEDS ALISTAIR (3 new sbatch yeses). Trial 51a81ea, main 864930c.
+Jobs 12508743 (syn), 12508744 (real), 12508745 (window): stopped in 1-6 s at golden_otcheck's check_reference, no compute. My error: GOLD_ACCEPT must equal exactly the manifest modules that are neither the manifest's hash nor an ADOPTED line. octave_thresholds.py is ADOPTED (2 Dec), so the list is pulx_recovery.py,survey_pipeline.py; I had added octave_thresholds.py. (gallwin shows COMPLETED only because the pipe hid the exit code; its compare then found no output.)
+ORBIT 12508746 (gallorb, COMPLETED, 9 min 58 s, empty .err), judged by the pre-registered rules, counts only:
+ - tool verdict "FAIL": INPUTS CHANGED ['w'] on real_0804670201, m82_0112290201, long_0824320601 (weights change by d109k's S fix, as its prediction says); syn_orbit40 IDENTICAL, recovery PASS (z2 155.35 v threshold 81.26).
+ - d109k (e): verdict unchanged on 3 of 3 real slots (detected False, same as the reference). lattice47 (b) syn_orbit40 bit-identical: PASS. lattice47 (a)/(c) real_0804670201 and m82 may change: arm outputs differ from the reference in all three real slots, so (a)/(c) cannot be separated from the S-fix change.
+ - lattice47 (d) long_0824320601 bit-identical: NOT TESTABLE on the combination (its w changes through the S fix). To test it needs an orbit run on main + d109k alone (1 CPU, ~10 min) as the reference. Your call (and the overseer's) whether that is needed.
+ - Not compared: check_d109 (the d109 owner's run at 4dcb679): its arm outputs also differ from this run in all three real slots; a candidate cause is d109k's later S-fix commits (D117, R2 + REVIEW guards), unverified.
+A SECOND CATCH (needs the overseer): golden_otcheck --real-7oct replaces load_template with the 7 Oct template, so ZSQW_TEMPLATE_FILE has NO effect on the real slot (it does on the window slot). As instructed the real job would not test template_d109 at all. My real_b.sh runs (1) --real-7oct as is (S fix + merged code, old template; judged by prediction.json) and (2) the same four inputs with template_d109 passed to the same run() (judged by prediction_template_d109.json); no code change, driver text is in the script.
+Prepared, NOT submitted (new files, golden_all/): syn_b.sh (19 CPUs, 60G, 1 h, cap 19 core-h), real_b.sh (4 CPUs, 20G, 2.5 h, cap 10), window_b.sh (5 CPUs allocated, 24G, 4 h, cap 20). Total cap 49; measured use about 25. Orbit needs no rerun.
+SETTLED: orbit judged (above). NEEDS YOU: yes to each of the three commands (shown in the merge terminal); overseer: orbit (d) test and the real-slot template. NEXT: on yes, submit, jobwait once, judge, ADOPTED list. SESSIONS TO INFORM: #15 (template env ineffective on real; S-fix orbit outputs), #47 (orbit a/c/d), #38, #53.
