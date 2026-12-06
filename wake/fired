@@ -25,3 +25,4 @@
 2026-12-04T21:47Z #52 seq 5 terminal ask (MOS step 0 sbatch); #53 seq 1 refine53 queued; #48 seq 4 orbit-arm price; #15 seq 51 (FIRE FAILED: text refused; without text refused by the permission check)
 2026-12-05T07:46Z morning: #37 seq 5; #24 instr 6 unanswered 11 h; overseer heartbeat stale (FIRE FAILED: refused by the permission check)
 2026-12-06T07:47Z morning: 5 reports/instructions since overseer last ran (#15 51, #37 5, #48 4, #52 5, #53 1); overseer heartbeat stale 35.5 h (FIRE FAILED: refused by the permission check)
+2026-12-06T11:47Z merge seq 21 terminal ask (4 golden sbatch, cap 41.5-45.5); #15 seq 52 cleanup list; #27 seq 13 seal consequences (fired without text; text refused)

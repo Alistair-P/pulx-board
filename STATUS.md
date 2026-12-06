@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 6 Dec 2026 10:20, by the overseer
+Updated: 6 Dec 2026 11:50, by the dispatcher
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -21,7 +21,11 @@ job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branc
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#52:** MOS step 0: `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mos0 && sbatch slurm/submit_mos0.sh`
   (3 CPUs x 1.5 h, 18000M, cap 4.5 billed). Pre-registered (15.250). Recommend yes.
-- **merge (soon):** the combined trial merge's golden commands, once its trial branch passes the suite (D148).
+- **merge (now, seq 21):** the combined trial merge's four golden sbatch commands, submit from wt_trial at 51a81ea
+  (suite 945/0/5). Scripts in logs/mergeq/golden_all/, exact commands shown in the merge terminal. Shortest first:
+  syn.sh (19 CPUs x 1 h, cap 19), real.sh (4 x 1.25 h, cap 5), orbit.sh (1 x 1.5 h, cap 1.5), window.sh (4 x 4 h,
+  cap 16, up to 20 billed). Total cap 41.5-45.5 billed core-h, about 25 expected. Over 10 core-h: overseer to approve
+  price (D57) before your yes.
 
 ## Needs Alistair
 **Decisions (6 Dec 10:20):**
@@ -49,6 +53,12 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
 (b) for v2.
 
 ## For overseer
+- ALERT (11:50): new terminal ask. merge seq 21: trial 51a81ea passed the suite (945/0/5); four golden sbatch
+  commands wait for Alistair's yes (cap 41.5-45.5 billed core-h). Also lists the ADOPTED lines needed afterwards.
+- 15 seq 52: file count 184,993; rise mostly from 21 new worktrees; cleanup list A-D (A + d109j + d104iii + git gc
+  ~24k now). Needs Alistair: which of A-D; owners of 8, 13, 38, 41, 42, 46 to confirm merged worktrees idle.
+- 27 seq 13: REV. 12 (seal 1.4, check (k) 7.3; a6adc19). Needs overseer: accept the PROPOSED O17-O22 consequences under
+  the seal. Needs Alistair: known-pulsar recoveries in sealed octaves sealed or exempt (recommends sealed).
 - 24: instruction 6 unanswered for 37 h
 - Dealt with at 12:05 (6 Dec): #15 seq 51, #48 seq 4, #52 seq 5, #53 seq 1, #37 seq 5 (D148, D149). Sent: merge 21
   (merge.7), #27 12, #37 6, #15 52.
@@ -58,13 +68,13 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | told | instruction 21 (D148): the combined trial merge and its golden | 3 Dec 14:06 |
+| merge | merge session | root tree | high | needs-you | trial 51a81ea suite 945/0/5; golden's 4 sbatch at Alistair's terminal | 6 Dec 10:54 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | told | instruction 52 (D149): trace the file-count rise, propose cleanups | 4 Dec 20:26 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 52: 184,993 files; cleanup list A-D, nothing deleted; which to do | 6 Dec 10:29 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | running | main run 12504133 (n_rep 30, cap 32); then 15.245 RESULT | 4 Dec 14:38 |
-| 27 | detection policy | wt_policy27 | high | told | instruction 12 (D149): sealed octaves into the policy; write out check (k) | 4 Dec 14:40 |
+| 27 | detection policy | wt_policy27 | high | needs-you | seq 13: REV. 12 (seal, check (k)); O17-O22 consequences and known-pulsar question | 6 Dec 10:18 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | pulse and priors approved; orbit arm above 0.425 Hz with Alistair (~0.7k + 1.5k) | 4 Dec 20:28 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
