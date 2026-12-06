@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 6 Dec 2026 10:12, by the overseer
+Updated: 6 Dec 2026 10:20, by the overseer
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -24,17 +24,18 @@ job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branc
 - **merge (soon):** the combined trial merge's golden commands, once its trial branch passes the suite (D148).
 
 ## Needs Alistair
-**Decisions (6 Dec 12:05):**
-1. **#52, which v1 octaves stay sealed until v2** (your (b), 4 Dec): every target, octaves with top <= 0.2125 Hz (5 of 10);
-   up to 1.7 Hz for the 21 Small Window targets and up to 0.425 Hz for the 5 Large Window targets; the 39 targets MOS
-   doesn't image unaffected. Until v2, v1 then reports 0.2125-6.8 Hz for most targets. Confirm or change.
-2. **#48, the orbit arm above 0.425 Hz:** measure 0.425-0.85 Hz on the full A grid (~700 billed core-h) and spot-check
-   0.85-1.7 Hz (~1,500; the full grid would be ~12,000). Recommend yes.
+**Decisions (6 Dec 10:20):**
+1. **#37, the cost guard's fold pricing:** add the refine and deep-list folds to survey_pipeline.cost_estimate (K = 37.6 s
+   per million event-folds, comb pseudo-events counted). It changes survey_pipeline.py, so: golden accept, an ADOPTED
+   line and the orbit golden's hash re-stamp. Without it, the guard misses 54-70% of each search's wall; with it, one
+   bright target (69 h) exceeds 46 h, so v1's --time is set >= 1.1x the guard to avoid band narrowing. Recommend yes,
+   on its own branch, joining the combined merge if its golden hasn't run, else the certificate's golden.
+   The pilot (61 billed core-h) revised v1 to about 5,200-6,900 billed core-h, central 5,600.
 
-**Silent sessions:** #24 (main run 12504133 should have ended; instruction 6 unanswered since 4 Dec 20:16) and #37
-(the 136 ks pilot should have ended; last report 4 Dec 23:09). Check their windows and board_watch.
-
-**Files:** 187,563 of 200,000 on 4 Dec (+42k in 3 days; stop at 194,000). #15 is tracing it and will propose cleanups.
+**Windows (your list, 10:07):** the merge window is missing, and it holds the combined trial merge (instruction 21):
+`pulx_find merge` (it runs on Sonnet in the root tree). Close the finished ones: `for i in 8 11 12 31 39 40 41 44 45; do
+pulx close $i; done`. #24 and #27 aren't waiting on each other: `pulx kick 24` (analyse its main run) and `pulx kick 27`
+(instruction 13).
 
 **D150 (token use), to do on COSMA once:** `git -C ~/pulx-board pull`; restart the watcher (`tmux kill-window -t
 pulx:watch`, then `tmux new-window -d -t pulx -n watch 'bash ~/pulx-board/board_watch.sh'`); re-copy the bashrc
