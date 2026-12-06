@@ -842,6 +842,17 @@ The next overseer wake acts on them.
   known-pulsar recoveries (one instruction, D150). #15's cleanup: path A now (13 merged worktrees and d109j, about 21.6k
   files, plus stats/d104iii); the overseer confirms that no open session (merge, 15, 24, 27, 37, 48, 52) works in A's
   worktrees; root git gc goes to the merge session after the merge. Every deletion is Alistair's yes to the exact command.
+- **Answers in terminals, 6 Dec afternoon:** #27 known-pulsar recoveries in sealed octaves stay sealed ("yes keep
+  sealed"); #37 the guard fold pricing, to join the current golden check; the merge's first golden commands.
+- **D153** (6 Dec 16:00, overseer): the combined golden's rerun. The three coherent jobs stopped at once on a wrong accept
+  list (no compute). Since they must rerun anyway, fullrun37 (the guard fold pricing, 46e625d; Alistair: join the
+  current golden check) is merged into trial-all first, so one golden covers it. Then: syn_b, real_b (both parts: the
+  --real-7oct run judged by prediction.json, and the same four inputs with template_d109 judged by
+  prediction_template_d109.json, because --real-7oct pins the 7 Oct template and the env override can't reach the real
+  slot), window_b; the orbit golden twice on the new trial (identical runs, for #37's --refreeze-fields guard); and one
+  orbit run on main + d109k alone as the reference that separates lattice47's rules (a), (c), (d) from the S fix's
+  weight change. Each sbatch is Alistair's yes. If he has already said yes to the three _b jobs, they run as they are,
+  and only the orbit runs follow on the tree with fullrun37 (its coherent outputs are predicted identical).
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
