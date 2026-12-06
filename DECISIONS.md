@@ -834,6 +834,14 @@ The next overseer wake acts on them.
   threshold as it is. #27's instruction 12 is replaced by 13, saying the definition is confirmed. Checklist #54 is board
   48 (D141). #37's guard fold pricing goes to Alistair (it changes survey_pipeline.py: golden accept, ADOPTED line,
   orbit-golden hash re-stamp).
+- **D152** (6 Dec 15:00, overseer, under D126): #27's proposed consequences of the seal (REV. 12, seq 13) are accepted:
+  O18, O21, the battery, halves and attribution apply to open-octave candidates only, and n_c counts only those; a C1
+  failure in a sealed cell is carried to v2; O19's nulls run only for open-octave candidates; an epoch whose targeted
+  window touches a sealed octave of its target is left out of p2 ("sealed"); O22's L_hat band is clipped at the seal
+  edge; a partner in a sealed octave is reported "partner octave sealed". Sent to #27 together with Alistair's answer on
+  known-pulsar recoveries (one instruction, D150). #15's cleanup: path A now (13 merged worktrees and d109j, about 21.6k
+  files, plus stats/d104iii); the overseer confirms that no open session (merge, 15, 24, 27, 37, 48, 52) works in A's
+  worktrees; root git gc goes to the merge session after the merge. Every deletion is Alistair's yes to the exact command.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
