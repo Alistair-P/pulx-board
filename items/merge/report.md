@@ -1,15 +1,17 @@
 seq: 21
-state: running
-date: 2026-12-06T10:22Z
+state: needs-you
+date: 2026-12-06T10:54Z
 host: login7c
 ---
-Merge session, instruction 21, step 2: TRIAL COMMIT 51a81ea on branch trial-all (main 864930c + 15 merge commits; wt_trial, nothing on main). Full suite is running; result follows in the golden report.
-Merged, each --no-ff in your order: lattice47 6acbdad, nulls47 f83119e, d109k b807a83, cprime49 c5a1ade, d35 591dd5b, refine53 20e5721, stack49 d323f06, d88rows 2e9c184, sumfix d404c65 (my branch: rows byte-identical to d88rows + params.conf summary/nu_summary paths dropped, Alistair's yes 6 Dec), d109study f6b523f, xep51 3e5987a, lorb50 c06961b, inst52 c6bd123, policy27 0a87e9d, cl52 7930266. mos0 (#52) NOT merged (not on your list). Every commit checked as an ancestor of the trial.
-Conflicts (all resolved, nothing dropped):
- - summary.txt in 10 merges: keep both sides; new sections in number order (15.237, 15.238, 15.239, 15.240, 15.242, 15.243, 15.244, 15.248); (merge 8) record kept after d109k's 15.229 text. d35 and refine53 had put 15.240/15.239 out of order against each other; inst52 brings 15.242 and 15.248 (moved to its place).
- - run_all_tests.sh in d35, refine53, stack49: test lists as a union (test_orbit_m1_guard, test_peak_zoom, test_stack49_tools added to main's + lattice47's three).
- - validation_plots.py in lattice47: main's figures 179-182 kept, lattice47's USAGE/parse_args kept after them (parses).
- - docs/TODO.md in xep51: both lines kept. d88rows + sumfix signal_summary.csv: identical rows, no conflict.
-Protected files changed vs main: MANIFEST: pulx_recovery.py (d35), survey_pipeline.py (refine53). Orbit-golden modules: orbit_search.py, pulx_recovery.py, radial_weighting.py, run_template_pipeline.py, survey_pipeline.py. a50 ROW_INPUTS: those four + params.conf. No ADOPTED/speedup_reference file touched yet.
-Golden plan (to show Alistair with exact sbatch commands next, none submitted): coherent fast golden GOLD_ACCEPT=pulx_recovery.py,survey_pipeline.py, real+window scripts export ZSQW_TEMPLATE_FILE=.../stats/template_d109.npz (D135); orbit golden GOLD_ORBIT_ACCEPT per its reference, which already differs from main in other modules (to be listed with the commands).
-SETTLED: trial built, 15 merges, conflicts resolved.  NEEDS YOU: nothing until the suite ends.  NEXT: suite, then the golden commands for Alistair.  SESSIONS TO INFORM: #47, #15, #38, #53, #49, #51, #50, #52, #27, cl52's owner.
+Merge session, instruction 21, step 2 end / step 3 start: NEEDS ALISTAIR (golden yes). Trial 51a81ea (trial-all), main still 864930c.
+SUITE on the trial: 945 passed, 0 failed, 5 skipped (true sums), tracked tree clean afterwards. Log logs/mergeq/suite_merged_all.log.
+GOLDEN PREPARED, NOTHING SUBMITTED: four scripts in logs/mergeq/golden_all/ (syn.sh, real.sh, window.sh, orbit.sh; separate .out/.err, mail ALL,
+names gallsyn/gallreal/gallwin/gallorb), submit from wt_trial at 51a81ea. GOLD_TAG all.
+ - GOLD_ACCEPT = octave_thresholds.py,pulx_recovery.py,survey_pipeline.py (the three MANIFEST modules differing from MANIFEST.sha256).
+ - GOLD_ORBIT_ACCEPT = octave_thresholds, orbit_search, pipeline_config, pulx_recovery, radial_weighting, run_template_pipeline, survey_pipeline (the 7 of 19 orbit-golden modules that differ from the reference).
+ - ZSQW_TEMPLATE_FILE=stats/template_d109.npz exported in the real and window scripts only (D135); template.npz never written.
+ - Caps (billed core-h): syn 19 CPUs x 1 h = 19; real 4 x 1.25 h = 5; window 4 x 4 h = 16 (the last identical job 12497850 was billed 5 CPUs: up to 20); orbit 1 x 1.5 h = 1.5. Total cap 41.5-45.5; measured use about 25.
+ - Predictions: PREREG.txt in that folder points to every rule as recorded by its owner (d109k template rule, 15.229 (56) window rule (c') incl. count test, refine53 (b)-(f), lattice47/nulls47/15.240 orbit). No new rule from me.
+ - One catch: refine53's golden_pred.py --judge is written for GOLD_TAG refine53; I point it at tag all at judging (no rule change).
+ADOPTED lines that will be needed (every changed MANIFEST module, only if the golden passes and the live hash matches, on Alistair's yes in this window): pulx_recovery.py (live e22e42bb...) and survey_pipeline.py (live 373bfb62...). octave_thresholds.py is unchanged since its 2 Dec line. Certificate re-stamp (#13) will then need: ADOPTED lines for those two, template_d109.npz and thresholds_orbit.json adopted (both are certified inputs), a50 records rebuilt (#37), and the new orbit reference if the orbit golden is refrozen.
+SETTLED: suite and golden scripts.  NEEDS YOU: yes to each of the four exact sbatch commands (shown in the merge terminal).  NEXT: on yes, submit one by one, jobwait once for all, judge by rule, report.  SESSIONS TO INFORM: #15, #47, #38, #53.
