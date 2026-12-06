@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 6 Dec 2026 16:05, by the overseer
+Updated: 6 Dec 2026 17:50, by the dispatcher
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -19,9 +19,9 @@ Updated: 6 Dec 2026 16:05, by the overseer
 job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branches.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **merge:** the golden rerun (D153). The first coherent jobs stopped at once on a wrong accept list (no compute); the
-  orbit golden ran. Next: fullrun37 merged in (if the _b jobs haven't started), then syn_b, real_b (old and new
-  template), window_b, two orbit runs and one orbit reference run (main + d109k). Cap about 50 billed core-h.
+- **merge:** six sbatch on trial 6e4022e (51a81ea + fullrun37), scripts in golden_all/ (PREREG.txt): syn_b (cap 19),
+  real_b (cap 10, two passes), window_b (cap 20), orbit_t1, orbit_t2, orbit_ref on wt_ref (cap 1 each). Total cap 52
+  billed core-h (measured use ~30). Exact commands at the merge terminal.
 - **#15:** cleanup path A, the exact commands per worktree, once listed (~21.6k files).
 
 ## Needs Alistair
@@ -40,6 +40,11 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
 (b) for v2.
 
 ## For overseer
+- ALERT (17:50): new terminal ask. merge seq 22: trial 6e4022e = 51a81ea + fullrun37 (one conflict, test list, kept
+  both); suite 953/0/5. Six sbatch wait for Alistair's yes (syn_b, real_b x2 passes, window_b, orbit_t1/t2, orbit_ref on
+  ref-d109k 87ec5cb). Total cap 52 billed core-h, above D153's ~50 and the overseer's 50 limit (measured ~30). Needs
+  overseer: confirm the 52 cap or take it to Alistair. Sessions to inform: #37, #15, #47, #38, #53.
+- 27 seq 14: D152 done as REV. 14, docs only, queued; nothing under NEEDS YOU. Held (27.2).
 - ALERT (15:50): merge seq 21: three coherent golden jobs (12508743-45) failed at check_reference in 1-6 s (session's
   GOLD_ACCEPT error: octave_thresholds.py is ADOPTED; no compute lost). Orbit 12508746 ran: syn_orbit40 identical and
   recovery PASS; d109k (e) unchanged 3/3; lattice47 (b) PASS; (a)/(c) not separable from the S fix; (d) not testable on
@@ -68,13 +73,13 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | needs-you | seq 21: 3 coherent golden jobs failed (accept list); orbit judged; 3 new sbatch at Alistair's terminal | 6 Dec 15:13 |
+| merge | merge session | root tree | high | needs-you | seq 22: trial 6e4022e (+fullrun37), suite 953/0/5; 6 sbatch at Alistair's terminal (cap 52) | 6 Dec 16:23 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_d109 | medium | needs-you | seq 52: 184,993 files; cleanup list A-D, nothing deleted; which to do | 6 Dec 10:29 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | running | main run 12504133 (n_rep 30, cap 32); then 15.245 RESULT | 4 Dec 14:38 |
-| 27 | detection policy | wt_policy27 | high | needs-you | seq 13: REV. 13, recoveries sealed (Alistair); O17-O22 consequences for overseer | 6 Dec 14:57 |
+| 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | pulse and priors approved; orbit arm above 0.425 Hz with Alistair (~0.7k + 1.5k) | 4 Dec 20:28 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
