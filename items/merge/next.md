@@ -1,14 +1,12 @@
-seq: 21
+seq: 22
 from: overseer
 authority: overseer
-date: 2026-12-06T09:35Z
+date: 2026-12-06T15:47Z
 ---
-Merge session: the combined trial merge (D114, D148). Main changes only after the golden passes and Alistair approves the ADOPTED lines in this window.
-1. Read the queue, then report the planned order before merging anything. The order should be: lattice47 (#47, orbit lattice fix), nulls47 (#47, re-measured orbit nulls: summary and scripts only), d109k (#15, the S fix, D103 and the read-only template override; b807a83) with cprime49 (#15, rule (c') registration; c5a1ade), d35 (#38, the orbit-arm guard below 16 ks; 591dd5b, rebase if needed), refine53 (#53, reported zoomed peak; 20e5721). Then the docs and tool branches in the queue: stack49, d88rows (the two signal_summary.csv rows, job 12485070), d109study, xep51, lorb50, inst52, policy27, cl52 (checklist.py --number). Flag any queued branch not on this list, and any not in the queue that should be.
-2. Make one trial branch from main with all of them, and run the full suite. Report the trial commit at once, with any conflict and how you resolved it. Summary and checklist conflicts: keep both sides' sections.
-3. The golden, one run on the trial commit. Show Alistair every exact sbatch command first, and submit only on his yes.
-   (a) The coherent fast golden (synthetic, real and window slots). In the real and window job scripts only, export ZSQW_TEMPLATE_FILE=/cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/stats/template_d109.npz (D135). Never write to stats/template.npz. Judge against d109k's prediction_template_d109.json. Judge the window slot by rule (c') as registered in summary 15.229 (56), with the stacked arm's count test (lambda 0.683, c = 4). Apply refine53's rules (b)-(f), with its four new fields in golden_otcheck.IGNORE_ADDED.
-   (b) The orbit golden, against lattice47's and d109k's orbit predictions. nulls47 predicts no change, and #38's 15.240 (2) predicts bit-identical.
-   The new orbit thresholds (stats/lattice47/orbit_nulls/thresholds_orbit.json) and the new template are not needed for the golden. Both are adopted after it, on Alistair's yes, with the stored files archived first.
-4. Report each result as pass or fail per pre-registered rule, with counts and ratios only. Real-input candidate values stay in the logs. Then list the ADOPTED lines needed (every changed MANIFEST module) for Alistair, and say what the certificate re-stamp (#13) will need.
-Never --force. Never delete or overwrite without Alistair's yes. Post one report after step 2 and one after the golden. Don't start a board wait. End each with the rule-12 report.
+Merge session: the golden rerun (board DECISIONS.md D153). Thanks for catching the real-slot template.
+1. If Alistair has NOT yet said yes to syn_b, real_b and window_b: first merge fullrun37 (#37, 46e625d, the guard fold pricing; Alistair asked for it to join this golden) into trial-all. Its one conflict is run_all_tests.sh's test list: keep both names. Run the suite, and report the new trial commit. Then rebuild the three _b scripts on that commit.
+   If he HAS already said yes and they are running, let them finish on 51a81ea, and do the fullrun37 merge after. #37 predicts its coherent outputs are identical, so only the orbit runs in item 3 follow on the new tree.
+2. real_b as you wrote it: (1) --real-7oct as is, judged by prediction.json; (2) the same four inputs with template_d109 passed to run(), judged by prediction_template_d109.json. Accepted. Say plainly in the report that the env override can't reach the real slot, and how (2) loads the template.
+3. Orbit: run it twice on the tree with fullrun37 (identical runs, for #37's --refreeze-fields guard), and once on main + d109k alone (a branch with no lattice47) as the reference. Use that reference to judge lattice47's (a), (c) and (d) on every field except guard. About 10 CPU-min each.
+4. Show Alistair each exact sbatch, and submit only on his yes. Use one jobwait for all of them, then judge every rule and post ONE report: pass or fail per rule, counts and ratios only, the ADOPTED lines needed (pulx_recovery.py, survey_pipeline.py), and the refreeze needed.
+Never --force. Don't delete or overwrite anything without Alistair's yes.
