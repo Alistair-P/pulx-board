@@ -826,6 +826,14 @@ The next overseer wake acts on them.
   for Alistair's confirmation. #15 traces the file-count rise (145k on 1 Dec to 187.6k on 4 Dec, against the 194,000
   stop) and proposes cleanups, each deletion on Alistair's yes. #27 writes out check (k)'s exact definition from the
   policy and the battery code, for Alistair.
+- **Answers in terminals, 6 Dec morning:** #52 MOS step 0 job (12508318) and the sealed-octave definition confirmed
+  ("i agree with the octaves that are not unmasked"); #48 orbit arm measured at 0.425-1.7 Hz (full A grid at 0.425-0.85
+  Hz, spot check at 0.85-1.7 Hz).
+- **D151** (6 Dec 10:15, overseer): under the seal, v1 keeps the full octave trials in its false-alarm split (#37 seq 6
+  item 2): thresholds are not re-split over the open octaves, which is conservative and leaves every validated
+  threshold as it is. #27's instruction 12 is replaced by 13, saying the definition is confirmed. Checklist #54 is board
+  48 (D141). #37's guard fold pricing goes to Alistair (it changes survey_pipeline.py: golden accept, ADOPTED line,
+  orbit-golden hash re-stamp).
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
