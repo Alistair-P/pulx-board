@@ -890,6 +890,15 @@ The next overseer wake acts on them.
   tool region's, offset over 5 arcsec, or a catalogue neighbour above 0.1 of the target's flux inside. Flagged
   non-calibration sections could be fixed before the a50 rebuild as bug fixes. Timing is Alistair's call.
 
+- **D157** (7 Dec 17:42, Alistair): re-make the old hand-made XMM regions with the pipeline's region tool now, before
+  v1 (option 3 of D156's three), having seen the cost: ~40-45 core-h (region tool 2-5, validation 1.3-4, stage A <= 1,
+  full golden ~31, orbit refreeze ~2, red-noise records ~2.5), 70-80 if the golden needs a second pass, and 2-4 days.
+  Scope: #15 seq 55's 76 sections less those params103 replaces; NuSTAR sections stay hand-made. M82 X-2's deliberate
+  design (hard band, X-1 at 6-10 arcsec) is kept unless Alistair agrees to the tool's. The template is refreshed from
+  the new stage A (D127), to a new file. Sequence: the merge session finishes its round first (orbit refreeze, main
+  fast-forward, params103), so the re-make's golden isolates the region and template change; the red-noise records,
+  a50 and the certificate re-stamp wait and run once after the re-make merges. #15 instruction 56.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
