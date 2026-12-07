@@ -1,27 +1,13 @@
 seq: 22
 state: needs-you
-date: 2026-12-07T14:49Z
+date: 2026-12-07T16:52Z
 host: login7c
 ---
-MERGE (instruction 22): combined golden on trial-all 6e4022e DONE. NOT a clean pass: 2 rules fail as written, 1 is a known deviation. Main unchanged (864930c).
-Six jobs, all COMPLETED 0:0, .err empty, about 31 core-h of 52. Counts and ratios only. Full table: logs/mergeq/golden_all/RESULT_20261207.txt.
-
-PASS
-- Coherent syn 15/15 bit-identical to the cd/refine53/d109 runs (d109k a, refine53 a, d35, fullrun37).
-- Real pass 1 is byte-identical to d109k's own golden run (4/4). Pass 2 (template_d109): same decisions as pass 1.
-- Window slot, rule (c') 15.229 (56): z1 7 and z3 20 changes, all in the exclusion; stacked count 1 against c = 4; pulsar ratio dev 0.0006; window 'last'.
-- refine53: 7185 entries finite and z2_peak >= z2; 353/353 predicted within 1e-9; repeat input identical.
-- fullrun37: guard.hours +0.0972 / +0.605 / +0.2235 h as predicted (|diff| <= 2e-5); syn_orbit40 identical; oa1 = oa2 on 4/4.
-- lattice47 (b) syn_orbit40 identical; (a), (c) z2 up on 7 and 10 rows, down on 0; verdicts and thresholds unchanged.
-
-FAIL AS WRITTEN
-1. lattice47 (d): long_0824320601 was predicted BIT-IDENTICAL. It is not: 20 rows differ, z2 up 4, down 0, equal 15, 1 new row; no row over threshold, verdict unchanged. The old lattice code overflows on that input in the reference run and the new code does not. Cause inferred by elimination (only lattice47 changes the lattice), not tested alone.
-2. d109k (b)/(c) on 0693760401, both passes: pulsar ratio off by 1.9% (pass 1) and 1.65% (pass 2) against a 1% rule, plus one z1 cell swap. Diagnosed per the rule: the continuous-peak ratio equals the prediction (0.9942, 0.9943); the refine stops 2.2-2.4% short of its peak (0.5% in the reference). Same refine-ridge effect as accepted under D109 on 3 Dec; pass 1 is byte-identical to that run.
-3. refine53 (e) window identical to w46d_r1: fails by design (S fix and new g change the slot); (c') above replaces it. The orbit compare as written fails on INPUTS CHANGED ['w'] on 3 real slots (same in the reference run).
-
-NEEDS ALISTAIR (his words)
-- Accept or refuse: lattice47 (d), and the 0693760401 miss on the new template.
-- ADOPTED lines, live hashes at 6e4022e: pulx_recovery.py e22e42bb...228fd; survey_pipeline.py ad84a86d...f079.
-- Orbit refreeze: --refreeze-fields guard alone will REFUSE (real slots also differ in arm_raw/refined). It has to be a per-input refreeze of 3 real slots from oa1/oa2.
-- Then: fast-forward main, adopt template_d109.npz and thresholds_orbit.json (not tested here), a50 rebuild, certificate re-stamp.
-Nothing written, merged or refrozen.
+MERGE: Alistair accepted both deviations (lattice47 (d), 0693760401) and approved the ADOPTED lines, the refreeze and the template/thresholds adoption (7 Dec). Done in part; main still 864930c.
+DONE (trial-all now 62bdc44):
+- ADOPTED lines written (pulx_recovery.py e22e42bb, survey_pipeline.py ad84a86d); live hashes matched first; check_reference passes with an empty accept list. Commit 0928364.
+- stats/template.npz = template_d109.npz (8b25cacf); stats/orbit_nulls/thresholds_orbit.json = lattice47's combined file (23ccb210). Stored copies archived first (archive/*.pre_mergeall_20261207, sha256 equal).
+- Suite after adoption: 2 suites failed, both pinned the OLD thresholds file (test_combine_long, test_orbit_nulls_outdir). Adapted (62bdc44, tests only), both rerun green; every other suite passed.
+CORRECTION to report 41: the orbit golden does NOT pin its own thresholds; it reads the stored file, whose hash is in the reference. The combined file moves the M2 0.2125 Hz row 73.60825023 -> 73.60825405 (3.8e-6), so a refreeze from oa1/oa2 (old file) would fail bit-identity on the two M2 real slots.
+NOT DONE: the orbit refreeze. It needs two fresh orbit runs with the new files (orbit_t3.sh, orbit_t4.sh, 1 core-h each), then a refreeze. None of the orbit tools accepts a change of inputs ('w') plus modules, so I wrote logs/mergeq/golden_all/judge/refreeze_orbit_sfix.py (every check kept except: input hash may differ in 'w' alone on the 3 real slots). Dry run first.
+NEEDS ALISTAIR: yes to each of the two sbatch commands, then yes to the refreeze --write. Then: ff main, records, queue, a50 rebuild, certificate re-stamp (#13: template.npz and thresholds_orbit.json are certified inputs and changed).
