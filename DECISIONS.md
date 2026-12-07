@@ -853,6 +853,18 @@ The next overseer wake acts on them.
   orbit run on main + d109k alone as the reference that separates lattice47's rules (a), (c), (d) from the S fix's
   weight change. Each sbatch is Alistair's yes. If he has already said yes to the three _b jobs, they run as they are,
   and only the orbit runs follow on the tree with fullrun37 (its coherent outputs are predicted identical).
+- **D154** (7 Dec 16:20, overseer): (a) The combined golden on 6e4022e (merge seq 22). The overseer recommends Alistair
+  accept two recorded deviations: lattice47 (d), where long_0824320601 moved because the old lattice code overflowed
+  on that input and the fix doesn't (z2 up on 4 rows, none down, nothing over threshold, verdict unchanged; by
+  elimination the only lattice change), and d109k (b)/(c) on 0693760401, the same refine-ridge shortfall accepted under
+  D121 (continuous-peak ratio equals the prediction). refine53 (e) is replaced by (c'), which passes. Then the ADOPTED
+  lines, the per-input refreeze of the 3 real orbit slots from oa1 (oa1 = oa2), the fast-forward of main, and the
+  template and orbit-threshold adoptions, each on his yes. (b) #24 (C2): yes to the D2 power-cost injection run
+  (synthetic, 2-4 core-h, pre-registered first; overseer approval, sbatch on Alistair's yes); no to D1 in other epochs
+  for v1.0; as pre-registered, a candidate whose other epochs all lack a validated local scale goes to REVIEW. Consequence
+  put to Alistair: D2 is validated at no (f, T) at 10-40 ks, so under D145 other-epoch confirmation of v1 candidates
+  goes through human review in practice. #27 writes (d) and this consequence once #24's power cost is in (one
+  instruction, D150).
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
