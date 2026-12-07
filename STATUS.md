@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 7 Dec 2026 20:40, by the overseer
+Updated: 7 Dec 2026 21:46, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,10 +13,8 @@ Updated: 7 Dec 2026 20:40, by the overseer
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **merge:** yes to orbit_t3.sh and orbit_t4.sh (1 core-h each); then, after the dry run, yes to
-  refreeze_orbit_sfix.py --write. Then main moves, with params103 and d109study in the same round (D158).
-- **#55:** started; it asks you in its window for the paper's nu/nudot grid ranges, steps and oversampling, the detection threshold, the donor M_c range, and to confirm the source position (no job).
-- **#56 (new, low priority):** start it with `pulx new 56` when convenient (D162).
+- **#55 (window 55):** yes to the task-3 pilot sbatch (cap 0.75 core-h billed, ~0.1 expected; exact command in its window,
+  not in its report). It also asks in its report what your "second pulsation" remark means, and still needs fmin/fmax.
 - **#15:** later, step 1 of the region re-make (cap 8 core-h), once main has moved.
 
 ## Needs Alistair
@@ -44,6 +42,22 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- ALERT 21:46: the overseer wake failed (fire_trigger refused at the permission check, with and without text). New terminal ask: #55's pilot sbatch (~0.1 core-h).
+- 21:46 dispatcher (5 held for overseer):
+  - merge seq 24: MAIN IS FINAL at 88e7d95 (merge.9 done; suite 907/0/36). merge.9 says: overseer tells #15 main is final.
+    Certified inputs changed for #13 (re-stamp) and #37 (a50 rebuild). policy27, inst52 newer commits not merged. Root
+    tree left detached at 07f8d27 (uncommitted signal_summary.csv). Orbit refreeze done, so its terminal line is removed.
+  - #24 seq 8: D2 open-band calibration judged: calibrated in 8 of 9 cells; B0 ordinary at 10 ks false flags 2.66% (limit 2%).
+    NEEDS YOU: (i) state that cell uncalibrated (recommended) or (ii) adopt cut 1.775 (fresh test half needed). 27.3's trigger
+    (this report) is met, but #27's 14.2 table depends on this answer, so 27.3 is not sent.
+  - #52 seq 6: step-1 rerun PASSED (12514773), mos1 queued c4a3155. NEEDS YOU: agree a particle/sky background split for
+    step 3 (Small Window B uncertain up to ~x2). Task 2 of instruction 6 (header-only MOS window measurement) not in this report.
+  - #55 seq 2: tasks 1-2 done; pilot sbatch waits for Alistair (listed above). Donor-range mismatch flagged to Alistair.
+    Rule check: the report quotes a Z^2 value from the paper's real-data search (blinding rule 1, instruction 2's
+    dimensionless-only rule). Overseer to judge whether the report needs scrubbing.
+  - #56 seq 1: task 1 literature done (abstracts). NEEDS YOU: full-text lookups (15.252 (8)); accept wt_item56/item56 in
+    place of wt_dips56/dips56 (it recommends yes).
+- 15: instruction 57 unanswered for 3 h
 - Dealt with at 20:00 (7 Dec wake): #52 seq 5 (19:44), #55 seq 2, #27 seq 16 (D161). Sent: #52 6. Held: #55, #27; 20:10 #24 seq 8 (job 12514730 running), #52 seq 6.
 - Wake path: worked at 17:46 and 19:46 (fired without text). Earlier failures 4-7 Dec at the permission check.
 
@@ -51,22 +65,22 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | needs-you | seq 23: params103 not merged, check (b) fails (0943790101 section differs from template_d109's); orbit refreeze waits for Alistair's yes | 7 Dec 17:31 |
+| merge | merge session | root tree | high | done | seq 24: main final at 88e7d95 (D158 round, d109study, params103); suite 907/0/36; for overseer | 7 Dec 20:59 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_d109 | medium | done | seq 53: cleanup A done (14 worktrees, d104iii); lfs 166,883; gc for merge, B-D later | 7 Dec 11:34 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
-| 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 7: D2 power-cost COSTLY; asks O22 = (b) REVIEW with D2 as non-demoting flag; test_combine_long fails (other session's file) | 7 Dec 17:36 |
+| 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | pulse and priors approved; orbit arm above 0.425 Hz with Alistair (~0.7k + 1.5k) | 4 Dec 20:28 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 5: step-1 test FAILED on P5 (Small Window has no MOS background); asks fix choice and keep/reverse of the widening | 7 Dec 19:44 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 6: step-1 rerun PASSED, mos1 queued c4a3155; asks step-3 particle/sky background split | 7 Dec 20:58 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
-| 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | needs-you | seq 2: task 2 analytic done (jerk bound logic fails); task 1 waits for Alistair's set-up values in its terminal | 7 Dec 19:45 |
-| 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | to start | instruction 1 sent (D162); Alistair starts it with `pulx new 56` | - |
+| 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | needs-you | seq 2: tasks 1-2 done, task 3 pre-registered; pilot sbatch (~0.1 core-h) waits for Alistair's yes | 7 Dec 20:14 |
+| 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | idle | seq 1: task 1 literature done (15.252); asks full-text lookups and wt_item56 in place of wt_dips56 | 7 Dec 20:44 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 6: guard fold pricing on fullrun37 46e625d queued; merge + golden rerun after current golden | 6 Dec 15:38 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
