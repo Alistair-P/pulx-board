@@ -874,6 +874,22 @@ The next overseer wake acts on them.
   plan: inventory, superseded galleries, what to tar to archive/ then delete. Tracked code layout stays until after v1
   (the certificate hashes paths). Every deletion is Alistair's yes to the exact command.
 
+- **D156** (7 Dec 17:35, overseer): (a) merge seq 22 (16:52): Alistair accepted both golden deviations and approved the
+  ADOPTED lines, refreeze and adoptions; the lines and adoptions are done (62bdc44; stored files archived first). The
+  orbit refreeze can't reuse oa1/oa2 (the combined thresholds file moves the M2 0.2125 Hz row by 3.8e-6), so two fresh
+  orbit runs (1 core-h each, Alistair's yes) and refreeze_orbit_sfix.py, which relaxes only the input-hash check, in 'w'
+  alone, on the 3 real slots. Accepted: it is the per-input refreeze Alistair approved. Dry run shown to him first.
+  params103 joins this merge round before the a50 rebuild (a50 runs once), after checks that it changes no golden input
+  and that 0943790101's section (calibration_obs_v1) is the one template_d109 was built from. Merge instruction 23.
+  (b) #15 seq 54: the operative verdicts file is the d63 gallery's REVIEW_VERDICTS.txt (26 yes / 3 no). The orange line
+  is drawn, not fitted; for the 22 unselected targets S is the aperture net because their ObsIDs aren't preprocessed,
+  which explains most misfits Alistair saw. No effect on gates or staging. Tidy stage 1 done on his yes (1,154 PNGs into
+  7 tars). (c) Alistair's idea: re-make the ~200 old sections' regions with the pipeline's tool. Knock-ons: template
+  rebuild (86 are calibration observations), golden, a50, certificate. Recommend after the v1.0 tag, with a geometry
+  check now (#15 instruction 55, login only): flag hand regions whose ELLBETA encircled fraction is under 0.95 of the
+  tool region's, offset over 5 arcsec, or a catalogue neighbour above 0.1 of the target's flux inside. Flagged
+  non-calibration sections could be fixed before the a50 rebuild as bug fixes. Timing is Alistair's call.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

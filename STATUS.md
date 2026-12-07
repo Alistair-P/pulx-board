@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 7 Dec 2026 16:25, by the overseer
+Updated: 7 Dec 2026 17:35, by the overseer
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -19,86 +19,35 @@ Updated: 7 Dec 2026 16:25, by the overseer
 job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branches.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **merge:** the combined golden on 6e4022e is done (31 core-h). In the merge window, in order (D154; recommend yes to each):
-  1. accept lattice47 (d) as a deviation: long_0824320601 moved because the old lattice overflowed there (z2 up on 4
-     rows, none down, verdict unchanged);
-  2. accept the 0693760401 miss (1.9% / 1.65% against 1%) as the refine-ridge deviation already accepted on 3 Dec (D121);
-  3. the ADOPTED lines for pulx_recovery.py and survey_pipeline.py;
-  4. the per-input refreeze of the 3 real orbit slots from oa1 (oa1 = oa2);
-  5. fast-forward main to the trial;
-  6. adopt template_d109.npz and thresholds_orbit.json (archive the stored files first).
-  Then #37's a50 rebuild and #13's certificate re-stamp.
-- **#24:** the one-line CLAUDE.md trap (rule 15c); later the D2 power-cost run (2-4 core-h).
+- **merge:** your deviations, ADOPTED lines and adoptions are done (D154). Next, in the merge window (D156): yes to
+  orbit_t3.sh and orbit_t4.sh (1 core-h each); then, after the dry run, yes to refreeze_orbit_sfix.py --write. Then main
+  moves, with params103 in the same round; then #37's a50 rebuild and #13's certificate re-stamp.
+- **#24:** the one-line CLAUDE.md trap (rule 15c); the D2 power-cost sbatch (2-4 core-h) once pre-registered.
+- **#52:** later, a ~10 core-h MOS test sbatch.
 
 ## Needs Alistair
 - **C2's consequence (#24, D154):** the local noise scale (D2) is validated at no (f, T) at 10-40 ks, so under D145 a
   candidate's other epochs can't be rescaled automatically, and other-epoch confirmation goes to human REVIEW in
   practice. The alternative (use the scale only to drop an epoch where it flags a QPO, else max(c, 1)) would confirm
   automatically but leave weak QPOs (L 1.1-1.2) unguarded. Recommend REVIEW for v1, as pre-registered.
-- Later: the D103 gallery review and the params.conf hand merge (blocks the v1 run, not the merge). Alistair started it on 7 Dec; #15 is answering his questions on the file paths and the model-line fit (D155). Tidy plan for z_sq_weighting to follow.
+- **Region re-make (D156):** your idea to re-make the ~200 old sections' regions with the pipeline's tool. Recommend
+  after the v1.0 tag. #15 is checking the hand regions now (geometry only); any clearly wrong non-calibration region
+  could be fixed before the a50 rebuild. Your call on timing.
 
 **D150 (token use), to do on COSMA once:** `git -C ~/pulx-board pull`; restart the watcher (`tmux kill-window -t
 pulx:watch`, then `tmux new-window -d -t pulx -n watch 'bash ~/pulx-board/board_watch.sh'`); re-copy the bashrc
 (`cp ~/pulx-board/pulx_bashrc.sh ~/.pulx_bashrc; . ~/.pulx_bashrc`); close the waiting windows
 (`for i in 13 23 25 38 42 49 50 51 53; do pulx close $i; done`).
 
-**Later:** review the D103 gallery, then the params.conf hand merge with part E; after the merge golden, adopt the new
-template and orbit thresholds (archive first), the ADOPTED lines, the certificate re-stamp. `pulx close 25 49 50`.
+**Done 7 Dec:** the D103 gallery review (26 yes / 3 no), the params.conf update (queued as params103), tidy stage 1.
 
 **Answered in terminals, 4 Dec evening:** refine53 deviation accepted and queued; #48's narrow pulse and priors; trials
 (b) for v2.
 
 ## For overseer
-- ALERT (15:50): overseer wake failed again (fire_trigger denied by the permission check). merge seq 22 golden result waits below.
-- merge seq 22 (14:49): golden on trial 6e4022e done, NOT a clean pass. Six jobs COMPLETED 0:0, ~31 of 52 core-h; main
-  unchanged (864930c). PASS: coherent syn 15/15, real pass 1 = d109k golden, window (c'), refine53, fullrun37 guard,
-  lattice47 (a)(b)(c). FAIL as written: (1) lattice47 (d) long_0824320601 not bit-identical (20 rows, z2 up only, verdict
-  unchanged; old code overflow, inferred); (2) d109k (b)/(c) 0693760401 pulsar ratio off 1.9%/1.65% vs 1% rule (refine
-  ridge, as D109); (3) refine53 (e) fails by design, replaced by (c'). Held: merge.7 says for overseer. NEEDS ALISTAIR:
-  accept/refuse (1) and (2); ADOPTED lines at 6e4022e; per-input orbit refreeze of 3 real slots (guard-only refreeze
-  would refuse); then fast-forward main, template/threshold adoption, a50 rebuild, cert re-stamp. Terminal ask removed.
-- ALERT (13:50): overseer wake failed again (fire_trigger denied by the permission check). #24 seq 6 waits below.
-- ALERT (13:50): new terminal ask. 24 seq 6 (12:45): C2 PASSES as pre-registered (demote-only D2, 0 FAILs); jobs 12502589,
-  12504133, 12511731 COMPLETED, 13.7 of 39 core-h; files 166,321. D145: D2 validated at none of 18 (f, T) at 10-40 ks;
-  D1 at 7. whiten24 8686f89 queued (suite 915/0/5). Process deviation: D145 run went in as 15.245 (9). Held: no plan
-  step. NEEDS YOU: (1) other epochs go to REVIEW (O8) under D145 (rec. yes); (2) D2 power-cost injection run, synthetic,
-  2-4 core-h, before #27 writes (d) (rec. yes); (3) allow D1 where validated (rec. no); (4) CLAUDE.md trap line at
-  Alistair's terminal (rule 15c, rec. yes). Under D139 O22 moves to (d): #27 to inform.
-- ALERT (11:50): overseer wake failed: fire_trigger with text refused (bound session), and without text denied by the
-  permission check. #15 seq 53 and #52 seq 5 are waiting below.
-- 15 seq 53 (11:34): D152 cleanup path A done on Alistair's "yes to 1-15": 14 worktrees removed (clean, no --force,
-  branches kept), ignored job logs tarred first; stats/d104iii tarred and emptied. lfs 184,993 -> 166,883 (planned
-  -22,235; ~4k gap unverified). Nothing under NEEDS YOU; root git gc left to merge, B-D later. Held: no plan step.
-- 52 seq 5 (11:31): Alistair said yes to both step-0 options in #52's terminal: 0791010101 MOS2 structure read as RANDOM
-  (15.250 (e), mos0 ecffd44); step 1 (MOS branch in preprocess.sh, `mos = yes|no`, off by default) started in wt_mos1
-  off main 864930c. Nothing under NEEDS YOU; next a ~10 core-h test sbatch at Alistair's terminal. Held: no plan for 52.
-- ALERT (17:50): new terminal ask. merge seq 22: trial 6e4022e = 51a81ea + fullrun37 (one conflict, test list, kept
-  both); suite 953/0/5. Six sbatch wait for Alistair's yes (syn_b, real_b x2 passes, window_b, orbit_t1/t2, orbit_ref on
-  ref-d109k 87ec5cb). Total cap 52 billed core-h, above D153's ~50 and the overseer's 50 limit (measured ~30). Needs
-  overseer: confirm the 52 cap or take it to Alistair. Sessions to inform: #37, #15, #47, #38, #53.
-- 27 seq 14: D152 done as REV. 14, docs only, queued; nothing under NEEDS YOU. Held (27.2).
-- ALERT (15:50): merge seq 21: three coherent golden jobs (12508743-45) failed at check_reference in 1-6 s (session's
-  GOLD_ACCEPT error: octave_thresholds.py is ADOPTED; no compute lost). Orbit 12508746 ran: syn_orbit40 identical and
-  recovery PASS; d109k (e) unchanged 3/3; lattice47 (b) PASS; (a)/(c) not separable from the S fix; (d) not testable on
-  the combination (needs main + d109k orbit run, ~10 min, 1 CPU). Second catch: --real-7oct ignores ZSQW_TEMPLATE_FILE,
-  so real_b.sh adds a second run with template_d109. New terminal ask: 3 sbatch, cap 49. Needs overseer: orbit (d) and
-  the real-slot template. Inform #15, #47, #38, #53.
-- 37 seq 6: Alistair's yes in #37's terminal to the guard fold pricing (D140) and full-trials alpha under the seal; done on
-  fullrun37 46e625d (K = 38.2e-6 s x 1.25), suite 913/0/5, queued; prediction recorded (coherent identical; orbit only
-  guard/hours on 3 real slots). Not in the running golden. Needs overseer: tell merge to merge fullrun37 after this golden
-  and rerun coherent + orbit golden. Needs Alistair later: --refreeze-fields guard and ADOPTED line.
-- 27 seq 13 (14:57): Alistair answered in #27's terminal: keep sealed, no exemption for known-pulsar recoveries (REV. 13,
-  15.233 (14), a48b2b5). Needs overseer: accept the PROPOSED seal consequences in 1.4 (O17, O19, O20, O22, P21, sidelobe
-  partner).
-- ALERT (11:50, superseded by 15:50): new terminal ask. merge seq 21: trial 51a81ea passed the suite (945/0/5); four golden sbatch
-  commands wait for Alistair's yes (cap 41.5-45.5 billed core-h). Also lists the ADOPTED lines needed afterwards.
-- 15 seq 52: file count 184,993; rise mostly from 21 new worktrees; cleanup list A-D (A + d109j + d104iii + git gc
-  ~24k now). Needs Alistair: which of A-D; owners of 8, 13, 38, 41, 42, 46 to confirm merged worktrees idle.
-- 27 seq 13: REV. 12 (seal 1.4, check (k) 7.3; a6adc19). Needs overseer: accept the PROPOSED O17-O22 consequences under
-  the seal. Needs Alistair: known-pulsar recoveries in sealed octaves sealed or exempt (recommends sealed).
-- Dealt with at 12:05 (6 Dec): #15 seq 51, #48 seq 4, #52 seq 5, #53 seq 1, #37 seq 5 (D148, D149). Sent: merge 21
-  (merge.7), #27 12, #37 6, #15 52.
-- Wake path still failing (4 Dec 21:47, 5 Dec 07:46, 6 Dec 07:47, 7 Dec 11:50, 7 Dec 13:50, 7 Dec 15:50): permission check.
+- Dealt with at 17:35 (7 Dec): merge seq 22 (16:52), #15 seq 54 (both reports), and every earlier entry (D148-D156).
+  Sent: merge 23, #15 55 (and 54 at 16:35).
+- Wake path still failing (4 Dec 21:47, 5 Dec 07:46, 6 Dec 07:47, 7 Dec 11:50, 13:50, 15:50): permission check.
 
 ## Items
 
@@ -130,6 +79,8 @@ The dispatcher may send only these steps, when their conditions are clearly met.
 goes to "For overseer". A step that starts with "trigger:" is set off by another item's report.
 
 - **merge**:
+  - `merge.8`: instruction 23 (D156: orbit refreeze on Alistair's yes; then ff main with params103 before a50; git gc).
+    Its reports: for overseer, who then sends #37 the a50 rebuild and #13 the re-stamp.
   - `merge.7`: SENT 6 Dec (instruction 21, D148). Its reports: for overseer. Was: trigger: #44 reports the D128 re-measured thresholds (stages 1 and 2) fitted and queued, AND #53's
     option is settled (implemented and queued under B, or not in v1). Then for overseer, who sends one trial merge of
     main + lattice47 + d109k + d35 + nulls47 (+ refine53) + stack49 + d88rows, and one golden: real and window jobs with
@@ -163,7 +114,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     is confirmed and the suite passes; otherwise for overseer. The certificate's final build waits
     for the combined merge (D65).
 - **15**:
-  - `15.25`: instruction 54 (D155: gallery file paths, orange-line misfit over 37 targets, tidy plan). Its report:
+  - `15.26`: instruction 55 (D156: hand-region geometry check; tidy stage 2 after the params merge). Its report: for
+    overseer, who takes the re-make timing to Alistair.
+  - `15.25`: done (seq 54). Was instruction 54 (D155: gallery file paths, orange-line misfit over 37 targets, tidy plan). Its report:
     for overseer, who takes it to Alistair.
   - `15.24`: instruction 47 (D136). Its report: for overseer, who takes the window golden's (c) to Alistair.
   - `15.23`: done (seq 46: gallery 37/37; window golden (d) PASS, (c) FAIL).
