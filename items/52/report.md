@@ -1,32 +1,31 @@
 seq: 5
-state: running
-date: 2026-12-07T18:56Z
+state: needs-you
+date: 2026-12-07T19:44Z
 host: login7c
 ---
-# #52 EPIC-MOS add-on (session 52): step 1 test job running; sealed set widened
+# #52 EPIC-MOS add-on (session 52): step 1 test FAILED on one check -- Small Window has no MOS background
 
-Alistair said yes to both points in #52's terminal (7 Dec 2026): "Yes to the test job, yes to your second point".
+Job 12514430 finished cleanly (46 min) but the pre-registered test (15.251) FAILED, on P5 only, for the two Small
+Window observations. Everything else passed.
 
-- **Step 1 test submitted: job 12514430** (mos1red; 1 CPU, 6000M, 3 h, cosma5; cap 3 core-h), from wt_mos1 at 266ddb0,
-  sha256 file written. It runs 7 targets in 6 observations in a work copy (wt_mos1/stats/mos1), pn products first with
-  mos = no, then mos = yes, then checks P1-P5 of 15.251 (pn byte-identical; MOS lists frame-aligned with no pn live
-  fraction; same barycentre position; frame time at the source; spectra and exposure map). Reads no search output.
-- **Sealed set widened** (15.251 (4); docs/MOS_PLAN.md): every target in an observation with a MOS camera in window
-  mode is sealed to 1.7 Hz (Small Window, 45 targets) or 0.425 Hz (Large Window, 8 targets): 53 targets in 32
-  observations instead of 26. The Full Frame rule (octaves <= 0.2125 Hz) is unchanged. It narrows only by a measured,
-  recorded check. Note: 15.248 counted 5 Large Window in-window targets, the scoping table gives 6; the cause is not checked.
+- P1 pn untouched: PASS (191 pn files byte-identical; 91 new files, all MOS).
+- P2/P3/P4 PASS on every camera: MOS times frame-centred, same barycentre, frame time at the source right
+  (2.6/2.7 s Full Frame, 0.9 s Large Window, 0.3 s Small Window).
+- P5 FAIL on 0870930301 and 0830191601: background area 0. pn's background circles sit 100-250" from the source and the
+  MOS Small Window (about 1.8' square) does not contain them. Large Window is fine. A design gap, not a crash.
+- Correction: the scoping did mark M51 ULX-7 as in the window; my claim that it didn't (the premise of the widening) was
+  wrong. The widening stands unless Alistair reverses it.
 
-Jobs: 12514430 (running)
-Core-h: <= 3 for this job (cap); 0.48 before it since the item began
-Files: about 184.9k / 200,000 (the test adds about 300)
+Jobs: 12514430 COMPLETED
+Core-h: 0.77 this step; 1.25 since the item began
+Files: +290 (1.1 GB, wt_mos1/stats/mos1, kept); about 185.2k / 200,000
 
 SETTLED:
-- Step 1 test job 12514430 submitted with Alistair's yes; decisions recorded in 15.251 (4) (mos1, 10926ab) and MOS_PLAN
-  (inst52, f18dd89; queue note updated).
+- Step 1 result recorded in 15.251 (5) (mos1, 022f9c2) and MOS_PLAN (inst52, fab3f58).
 
 NEEDS YOU:
-- Nothing now.
+1. How MOS gets a background in Small Window (recommend (a), a MOS background on the outer CCDs).
+2. Keep or reverse the 53-target widening now that its premise is corrected (recommend keep).
 
 NEXT:
-- On the job's end: report P1-P5. On a PASS, queue mos1 and start step 2 (MOS frame times in frame_times: traps T1,
-  T2, the MOS live fraction). On a FAIL, report with the logs and fix; no rerun without a yes.
+- Implement the chosen fix in wt_mos1, then ask for a yes to rerun the test (no rerun without one).
