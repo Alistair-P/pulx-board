@@ -952,6 +952,8 @@ The next overseer wake acts on them.
   arithmetic holds. Its logic fails: the stated jerk is zero at the upper-limit period and is exceeded below ~0.9
   P_UL; worst-case orbits keep half the Z2_1 power only to T/P ~0.12-0.19. Task 3's simulations decide the
   short-period claim. Waits for Alistair's set-up values in #55's terminal. Held.
+  20:10: #52 seq 6 measured the MOS windows from headers (24 of 43 measurable sealed targets imaged; one scoping miss,
+  0800840201). Alistair kept all 53 sealed. #24's open-band calibration (12514730) runs on his yes.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
