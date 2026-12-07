@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 7 Dec 2026 17:50, by the overseer
+Updated: 7 Dec 2026 17:50, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -16,8 +16,8 @@ Updated: 7 Dec 2026 17:50, by the overseer
 - **merge:** your deviations, ADOPTED lines and adoptions are done (D154). Next, in the merge window (D156): yes to
   orbit_t3.sh and orbit_t4.sh (1 core-h each); then, after the dry run, yes to refreeze_orbit_sfix.py --write. Then main
   moves, with params103 in the same round. #37's a50 and #13's re-stamp now wait for the region re-make (D157).
-- **#24:** the one-line CLAUDE.md trap (rule 15c); the D2 power-cost sbatch (2-4 core-h) once pre-registered.
-- **#52:** later, a ~10 core-h MOS test sbatch.
+- **#52 (new, seq 5):** in #52's window, yes to `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mos1 && sbatch
+  slurm/submit_mos1.sh` (1 CPU, 6000M, 3 h, cap 3 core-h). Not yet board-approved (overseer to price/approve).
 
 ## Needs Alistair
 - **C2's consequence (#24, D154):** the local noise scale (D2) is validated at no (f, T) at 10-40 ks, so under D145 a
@@ -39,6 +39,18 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- ALERT (dispatcher 17:50): new terminal ask, #52 seq 5: MOS step-1 test sbatch, cap 3 core-h (listed above).
+- merge seq 23 (17:31): params103 NOT merged; check (b) FAILS: 0943790101 is in calibration_obs_v1 and params103 changes
+  its section (11 keys, D92 X8) from the one template_d109.npz was built on. Options: (1) hold params103 until a priced
+  stage-A refresh; (2) merge and record the template as built on the old section; (3) other. Orbit refreeze still waits
+  for Alistair's yes to orbit_t3.sh / orbit_t4.sh. Detail: logs/mergeq/golden_all/RESULT_20261207.txt.
+- #24 seq 7 (17:36): D2 power-cost run judged COSTLY (fails both pre-registered limits; 2.0 core-h, job 12513628 done);
+  trap line added on Alistair's yes. NEEDS YOU: O22 for v1.0 = (b) REVIEW with D2 as a non-demoting flag, replacing
+  D139's move to (d); recommends yes. Also: test_combine_long fails because another session rewrote
+  stats/orbit_nulls/thresholds_orbit.json at 16:18 ("re-measured (15.237 (13))"); its owner should update the test.
+- #52 seq 5 (17:43): MOS step 1 built and unit-tested (mos1 16f278d), test pre-registered (15.251, 266ddb0). NEEDS YOU,
+  both addressed to Alistair: (1) yes to the 3 core-h test sbatch; (2) seal every target in window-mode observations up to
+  1.7 Hz (SW) / 0.425 Hz (LW) until imaged/not-imaged is measured (~50 targets instead of 26); recommends yes.
 - Dealt with at 17:35 (7 Dec): merge seq 22 (16:52), #15 seq 54 (both reports), and every earlier entry (D148-D156).
   Sent: merge 23, #15 55 (and 54 at 16:35).
 - Wake path still failing (4 Dec 21:47, 5 Dec 07:46, 6 Dec 07:47, 7 Dec 11:50, 13:50, 15:50): permission check.
@@ -47,19 +59,19 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | needs-you | seq 22: golden on 6e4022e done, not clean: lattice47 (d) and 0693760401 ratio fail as written; accept/refuse, ADOPTED, refreeze with Alistair | 7 Dec 14:49 |
+| merge | merge session | root tree | high | needs-you | seq 23: params103 not merged, check (b) fails (0943790101 section differs from template_d109's); orbit refreeze waits for Alistair's yes | 7 Dec 17:31 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_d109 | medium | done | seq 53: cleanup A done (14 worktrees, d104iii); lfs 166,883; gc for merge, B-D later | 7 Dec 11:34 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
-| 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 6: C2 passes (D2); D2 validated nowhere at 10-40 ks; whiten24 queued; 4 asks | 7 Dec 12:45 |
+| 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 7: D2 power-cost COSTLY; asks O22 = (b) REVIEW with D2 as non-demoting flag; test_combine_long fails (other session's file) | 7 Dec 17:36 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | pulse and priors approved; orbit arm above 0.425 Hz with Alistair (~0.7k + 1.5k) | 4 Dec 20:28 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | running | seq 5: step 0 closed (PASS, CENTRE, RANDOM); step 1 building in wt_mos1, unit tests, then ~10 core-h sbatch ask | 7 Dec 11:31 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 5: step 1 built and tested (mos1 16f278d); 3 core-h test sbatch and window-mode seal for Alistair | 7 Dec 17:43 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 6: guard fold pricing on fullrun37 46e625d queued; merge + golden rerun after current golden | 6 Dec 15:38 |

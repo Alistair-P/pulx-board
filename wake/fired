@@ -28,3 +28,4 @@
 2026-12-06T11:47Z merge seq 21 terminal ask (4 golden sbatch, cap 41.5-45.5); #15 seq 52 cleanup list; #27 seq 13 seal consequences (fired without text; text refused)
 2026-12-06T15:46Z merge seq 21 golden jobs failed (accept list), orbit judged, 3 new sbatch terminal ask (cap 49); #37 seq 6 fullrun37 queued; #27 seq 13 seal consequences (fired without text; text refused)
 2026-12-06T17:46Z merge seq 22 terminal ask (6 sbatch on 6e4022e, cap 52 > ~50); #27 seq 14 done, held (fired without text; text refused)
+2026-12-07T17:46Z merge seq 23 params103 check (b) fails; #24 seq 7 D2 COSTLY, O22 ask, test_combine_long; #52 seq 5 terminal ask (3 core-h sbatch) and seal question (fired without text; text refused)
