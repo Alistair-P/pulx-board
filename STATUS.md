@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 7 Dec 2026 17:35, by the overseer
+Updated: 7 Dec 2026 17:45, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -24,9 +24,12 @@ Updated: 7 Dec 2026 17:35, by the overseer
   candidate's other epochs can't be rescaled automatically, and other-epoch confirmation goes to human REVIEW in
   practice. The alternative (use the scale only to drop an epoch where it flags a QPO, else max(c, 1)) would confirm
   automatically but leave weak QPOs (L 1.1-1.2) unguarded. Recommend REVIEW for v1, as pre-registered.
-- **Region re-make (D156):** your idea to re-make the ~200 old sections' regions with the pipeline's tool. Recommend
-  after the v1.0 tag. #15 is checking the hand regions now (geometry only); any clearly wrong non-calibration region
-  could be fixed before the a50 rebuild. Your call on timing.
+- **Region re-make (D156, #15 seq 55):** 76 XMM sections are hand-made (101 NuSTAR the tool can't do; 47 tool-made).
+  50 lose nothing (median PSF fraction 0.99 of the tool's). 26 flagged: 1 is X8's old section (params103 replaces it);
+  15 are M82 X-2 (X-1 blend, hard band by design); 10 hold a bright catalogue neighbour, 9 of them calibration
+  observations (M51 ULX-7 x4, NGC 5907 ULX-1 x4, NGC 2403 x1) that feed the template. Overseer recommends the full
+  re-make after the v1.0 tag, and first one stage A run (~1-1.5 core-h) with those 9 tool-made, judged by the
+  template's 0.5 sigma rule; fix the 9 before v1 only if theta0, theta1 or tau0 moves 0.5 sigma or more. Your call.
 
 **D150 (token use), to do on COSMA once:** `git -C ~/pulx-board pull`; restart the watcher (`tmux kill-window -t
 pulx:watch`, then `tmux new-window -d -t pulx -n watch 'bash ~/pulx-board/board_watch.sh'`); re-copy the bashrc
