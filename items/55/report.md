@@ -1,25 +1,25 @@
 seq: 2
 state: needs-you
-date: 2026-12-07T19:45Z
+date: 2026-12-07T20:14Z
 host: login7c
 ---
-#55 task 2 (analytic jerk check) DONE; task 1 waiting on Alistair (search grid, threshold, donor range). Dimensionless only (blinding).
+#55 task 1 (search set-up and tools) DONE; pre-registration for task 3 written; pilot sbatch awaiting Alistair's yes. Dimensionless only.
 
-Outcome
-- (a) Over the real GTIs, rate-weighted, the residual left after the (phase, nu, nudot) fit has rms = nuddot*T^3/343 (uniform: /318). That is 1/57.1 of the naive (1/6) nuddot T^3 (uniform 1/52.9). Epoch at start or mid gives the same, as expected.
-- (b) The paper's search uses Z^2_1. At the paper's own jerk value its loss figures check out: Z^2_1 keeps 97.2% (loss 2.8%). The Gaussian approximation is good to 0.2%.
-- (c) FAIL of the logic, not the arithmetic. The paper's jerk "bound" nudot*Omega at the upper-limit period P_UL is where the true jerk is zero (A = |nudot|). At shorter periods the worst-case jerk grows as Omega*sqrt(A^2 - nudot^2) with A ~ P^-4/3. It exceeds the paper's value for P below ~0.9 P_UL.
-  Worst case (M_c at max, edge-on), exact circular orbit, Z^2_1 power kept:
-    for the stricter of the paper's two P_UL: >= 0.90 down to T/P ~ 0.14; 0.50 at T/P ~ 0.19; ~0.01-0.04 at T/P ~ 0.5
-    for the looser P_UL: >= 0.90 down to T/P ~ 0.08; 0.50 at T/P ~ 0.12
-  So the paragraph's short-period claim (T/P ~ 0.5) is not supported analytically for the worst orbits. It can only hold for the fraction of (M_c, i) draws with A close to |nudot|. Task 3's simulations decide.
-- (d) The cubic Taylor expansion matches the exact orbital residual within 2% to T/P = 0.15 and within 5% to T/P ~ 0.23. Beyond T/P ~ 0.2 only simulation.
-- Low "kept" values (< 0.1) come from a local optimiser; task 3's grid search gives the real recovery.
-- Pulsed-fraction sentence: "will preclude" should read "will not preclude"; task 4 tests whether that holds.
+Set-up (from Alistair): HENzsearch --fast, Z^2_1, nbin 16, oversample 32, 1-12 keV, unweighted 20" aperture, no flare cut, standard pn filtering. fmin/fmax not recorded (HENzsearch requires them; no default). npfact and mean-fdot assumed default (2, 0).
+Mapping to tools:
+- Search: HENDRICS's own --fast routine (efsearch.search_with_qffa, HENDRICS 8.1 as installed). That is the paper's code itself, so grid scalloping is included exactly. Pipeline commit 864930c (item55) for reading products only; no pipeline code used for the search, none changed.
+- Injection: a small simulator in the study folder (synthetic times over the real source-CCD GTIs, exact Keplerian phase, background with the real flare profile). The project's injector works on real event times, which the board forbids here.
+Finding (paper-relevant): with --fast, HENDRICS IGNORES --fdotmin/--fdotmax (its help says so). The fdot range is +-8*npfact/T^2 about --mean-fdot. With the defaults the candidate's fdot sits at 0.94 of the range edge: "enough to cover" holds, but barely, and an orbit can push the best fdot off the grid. The simulations include this.
+Injection check: one constant-fdot signal at the measured strength. Search peak / perfect-fold Z^2 = 1.01. Grid steps 0.127/T in f and 0.51/T^2 in fdot. 13 s per search on one core.
+Other:
+- The paper's donor range reproduces its T/P_UL = 0.089 at the low-mass end but gives 0.051, not 0.04, at the high-mass end (flagged to Alistair).
+- At the measured strength even a perfect ephemeris clears the 3-sigma level (paper's own Z-to-sigma mapping) only 68% of the time. So recovery is reported absolute and relative to a no-orbit control.
+Pre-registered predictions (semi-analytic, before simulation):
+- relative recovery < 90% below T/P ~ 0.095 and < 50% below T/P ~ 0.137;
+- at T/P ~ 0.52 (the paragraph's shortest period) recovery < 5%;
+- near the upper limits the Z^2 ratio equals control within 0.05.
+Needed: Alistair's yes to the pilot sbatch (<= 0.75 core-h cap; ~0.1 expected), and what his "second pulsation at Z^2 26.7" means. Full run ~8-11 core-h; if over 10, back to the overseer.
 
-Needed from Alistair (in terminal): the paper's nu/nudot grid ranges and steps and the oversampling, the detection threshold, the donor M_c range, and confirmation of the source position.
-Checklist #55 added (generic wording).
-
-Jobs: none. Core-h: 0 (login, ~1 min, 1 thread).
-Files: study folder outside the repo (path given to Alistair); task2_summary.md there. Nothing in z_sq_weighting changed except checklist #55.
-SETTLED: task 2 analytic. OPEN: tasks 1, 3, 4, 5.
+Jobs: none yet. Core-h: 0 (login ~25 min on 1 thread for the predictions).
+Files: study folder outside the repo (PREREG.md, NOTES.md, scripts/, out/). Repo unchanged except checklist #55.
+SETTLED: tasks 1, 2. OPEN: 3 (pilot pending), 4, 5.
