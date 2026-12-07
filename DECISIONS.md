@@ -929,7 +929,8 @@ The next overseer wake acts on them.
   the pulsed-fraction sentence ("will preclude" should read "will not preclude"), and a write-up. The candidate's
   values come from real data, so they stay off the board, out of summary.txt, CHECKLIST.md and z_sq_weighting
   commits: work and notes live in a study folder outside the repo (default NGC6946-spec/jerk55/). Board reports are
-  dimensionless.
+  dimensionless. Instruction 2 (19:45) replaces 1: the paper's earlier simulations were made elsewhere, so the
+  simulations are fresh, with this project's tools set to the paper's search; the ObsID is also kept off the board.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
