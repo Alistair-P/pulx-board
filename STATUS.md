@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 7 Dec 2026 19:47, by the dispatcher
+Updated: 7 Dec 2026 20:00, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -23,7 +23,9 @@ Updated: 7 Dec 2026 19:47, by the dispatcher
 - **Re-make cost (D158), for information:** the overseer's 40-45 core-h left out rebuilding the 75 sections' products
   (#15's step 2, cap 16). #15 gives expected core-h before step 1; if the total is over 50 it comes back to you.
 
-**Answered 7 Dec:** seal widened to 53 targets in 32 observations (your yes in #52's window, D160).
+**Answered 7 Dec:** seal widened to 53 targets in 32 observations (your yes in #52's window, D160). #52 has since
+found its premise was wrong (the scoping did place M51 ULX-7 in the window). It stays for now; #52 measures which
+targets each MOS window images, and narrowing to that set comes to you (D161).
 
 **Decided by the overseer (D158, D160):** O22 for v1.0 = REVIEW with D2 as a flag that never demotes (demote-only D2 cost
 8-32% in a50). Other-epoch confirmation goes to REVIEW, as pre-registered. Under the seal D2 is fitted on open cells only and
@@ -43,10 +45,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- 52: seq 5 (19:44) step-1 test 12514430 COMPLETED but FAILED on P5 only: no MOS background in Small Window (0870930301, 0830191601; pn background circles fall outside the window). NEEDS YOU: (1) how MOS gets a Small Window background (recommends (a), outer CCDs); (2) keep or reverse the 53-target widening now its premise is corrected (recommends keep; Alistair's call). Held.
-- 55: seq 2 (19:45) task 2 analytic done: residual 1/57.1 of naive (1/6)nuddot T^3; Z2_1 loss at the paper's jerk checks (2.8%); (c) the paper's jerk "bound" is not a bound (exceeded below ~0.9 P_UL), short-period claim unsupported for worst orbits; "will preclude" should be "will not preclude". Task 1 waits for Alistair in #55's terminal (grid, threshold, donor M_c range, source position). Held.
-- Dealt with at 19:50 (7 Dec): #27 seq 15, #52 seq 5 (18:56) (D160). Sent: #27 16, #24 8. Earlier today: D155-D159.
-- Wake path: worked at 17:46 (fired without text). Earlier failures 4-7 Dec at the permission check.
+- Dealt with at 20:00 (7 Dec wake): #52 seq 5 (19:44), #55 seq 2 (D161). Sent: #52 6. Held: #55.
+- Wake path: worked at 17:46 and 19:46 (fired without text). Earlier failures 4-7 Dec at the permission check.
 
 ## Items
 

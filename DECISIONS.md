@@ -941,6 +941,18 @@ The next overseer wake acts on them.
   instruction 8 calibrates the flag in the open bands (false flags on white and red noise, QPO flag rate, pulsar-alone
   flag rate; synthetic, up to 4 core-h, each sbatch Alistair's yes). #27 instruction 16 writes the result into 14.2.
 
+- **D161** (7 Dec 20:00, overseer wake): (a) #52 seq 5 (19:44): the MOS step-1 test (12514430, 0.77 core-h) passed
+  P1-P4 and failed P5 on the two Small Window observations: pn's background circles lie outside the ~1.8' MOS window.
+  Fix (a), the standard one: background from that camera's outer CCDs, as a rate per area through the exposure map.
+  Rerun on Alistair's yes. #52 also corrects itself: the scoping did put M51 ULX-7 in the window, so the widening's
+  premise (D160) was wrong. The widening stays for now (it costs v1 only octaves that v2 opens). #52 measures from
+  headers and attitude which targets each MOS window images. Narrowing the seal to that set is Alistair's call.
+  #52 instruction 6. (b) #55 seq 2: task 2 done. With the real GTIs, the P3 residual rms is nuddot T^3/343 (1/57.1
+  of the naive cubic); the paper's search is Z2_1, whose loss at the paper's jerk value is 2.8%, so the paragraph's
+  arithmetic holds. Its logic fails: the stated jerk is zero at the upper-limit period and is exceeded below ~0.9
+  P_UL; worst-case orbits keep half the Z2_1 power only to T/P ~0.12-0.19. Task 3's simulations decide the
+  short-period claim. Waits for Alistair's set-up values in #55's terminal. Held.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
