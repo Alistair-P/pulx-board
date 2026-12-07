@@ -866,6 +866,14 @@ The next overseer wake acts on them.
   goes through human review in practice. #27 writes (d) and this consequence once #24's power cost is in (one
   instruction, D150).
 
+- **D155** (7 Dec 16:35, overseer): Alistair is reviewing the D103 gallery. He reports the orange model line often misfits
+  the data (e.g. 0657802201 J095533), can't find the verdicts file, and wants the z_sq_weighting folder tidied (no need
+  for every run's PNGs). #15 instruction 54: (1) the exact REVIEW_VERDICTS.txt and params-update paths and the check
+  command; (2) what the orange line is, and a no-job misfit measure over the 37 targets with its class, REVIEW flag,
+  likely cause and effect on S, the count gate and a95 (counts and classes on the board); (3) a metadata-only tidy
+  plan: inventory, superseded galleries, what to tar to archive/ then delete. Tracked code layout stays until after v1
+  (the certificate hashes paths). Every deletion is Alistair's yes to the exact command.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

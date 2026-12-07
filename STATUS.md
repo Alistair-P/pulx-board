@@ -35,7 +35,7 @@ job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branc
   candidate's other epochs can't be rescaled automatically, and other-epoch confirmation goes to human REVIEW in
   practice. The alternative (use the scale only to drop an epoch where it flags a QPO, else max(c, 1)) would confirm
   automatically but leave weak QPOs (L 1.1-1.2) unguarded. Recommend REVIEW for v1, as pre-registered.
-- Later: the D103 gallery review and the params.conf hand merge (blocks the v1 run, not the merge).
+- Later: the D103 gallery review and the params.conf hand merge (blocks the v1 run, not the merge). Alistair started it on 7 Dec; #15 is answering his questions on the file paths and the model-line fit (D155). Tidy plan for z_sq_weighting to follow.
 
 **D150 (token use), to do on COSMA once:** `git -C ~/pulx-board pull`; restart the watcher (`tmux kill-window -t
 pulx:watch`, then `tmux new-window -d -t pulx -n watch 'bash ~/pulx-board/board_watch.sh'`); re-copy the bashrc
@@ -163,6 +163,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     is confirmed and the suite passes; otherwise for overseer. The certificate's final build waits
     for the combined merge (D65).
 - **15**:
+  - `15.25`: instruction 54 (D155: gallery file paths, orange-line misfit over 37 targets, tidy plan). Its report:
+    for overseer, who takes it to Alistair.
   - `15.24`: instruction 47 (D136). Its report: for overseer, who takes the window golden's (c) to Alistair.
   - `15.23`: done (seq 46: gallery 37/37; window golden (d) PASS, (c) FAIL).
   - `15.1`: while downloads, the memory test or the Slurm job are running, hold.
