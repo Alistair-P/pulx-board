@@ -29,3 +29,4 @@
 2026-12-06T15:46Z merge seq 21 golden jobs failed (accept list), orbit judged, 3 new sbatch terminal ask (cap 49); #37 seq 6 fullrun37 queued; #27 seq 13 seal consequences (fired without text; text refused)
 2026-12-06T17:46Z merge seq 22 terminal ask (6 sbatch on 6e4022e, cap 52 > ~50); #27 seq 14 done, held (fired without text; text refused)
 2026-12-07T17:46Z merge seq 23 params103 check (b) fails; #24 seq 7 D2 COSTLY, O22 ask, test_combine_long; #52 seq 5 terminal ask (3 core-h sbatch) and seal question (fired without text; text refused)
+2026-12-07T19:46Z #52 seq 5 MOS step-1 test FAILED on P5 (Small Window background), fix choice + widening; #55 seq 2 task 2 done, jerk bound fails, task 1 waits for Alistair (fired without text)

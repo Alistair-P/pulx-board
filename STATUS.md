@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 7 Dec 2026 19:50, by the overseer
+Updated: 7 Dec 2026 19:47, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -16,7 +16,7 @@ Updated: 7 Dec 2026 19:50, by the overseer
 - **merge:** yes to orbit_t3.sh and orbit_t4.sh (1 core-h each); then, after the dry run, yes to
   refreeze_orbit_sfix.py --write. Then main moves, with params103 and d109study in the same round (D158).
 - **#24:** later, the D2 flag calibration in the open bands (synthetic, up to 4 core-h; D160).
-- **#55 (new):** start it with `pulx new 55`, then paste the ULX-3 paragraph into its window (D159).
+- **#55:** started; it asks you in its window for the paper's nu/nudot grid ranges, steps and oversampling, the detection threshold, the donor M_c range, and to confirm the source position (no job).
 - **#15:** later, step 1 of the region re-make (cap 8 core-h), once main has moved.
 
 ## Needs Alistair
@@ -43,6 +43,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- 52: seq 5 (19:44) step-1 test 12514430 COMPLETED but FAILED on P5 only: no MOS background in Small Window (0870930301, 0830191601; pn background circles fall outside the window). NEEDS YOU: (1) how MOS gets a Small Window background (recommends (a), outer CCDs); (2) keep or reverse the 53-target widening now its premise is corrected (recommends keep; Alistair's call). Held.
+- 55: seq 2 (19:45) task 2 analytic done: residual 1/57.1 of naive (1/6)nuddot T^3; Z2_1 loss at the paper's jerk checks (2.8%); (c) the paper's jerk "bound" is not a bound (exceeded below ~0.9 P_UL), short-period claim unsupported for worst orbits; "will preclude" should be "will not preclude". Task 1 waits for Alistair in #55's terminal (grid, threshold, donor M_c range, source position). Held.
 - Dealt with at 19:50 (7 Dec): #27 seq 15, #52 seq 5 (18:56) (D160). Sent: #27 16, #24 8. Earlier today: D155-D159.
 - Wake path: worked at 17:46 (fired without text). Earlier failures 4-7 Dec at the permission check.
 
@@ -62,9 +64,9 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 5: step 1 built and tested (mos1 16f278d); 3 core-h test sbatch and window-mode seal for Alistair | 7 Dec 17:43 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 5: step-1 test FAILED on P5 (Small Window has no MOS background); asks fix choice and keep/reverse of the widening | 7 Dec 19:44 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
-| 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | to start | instruction 1 sent (D159); Alistair starts it with `pulx new 55` | - |
+| 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | needs-you | seq 2: task 2 analytic done (jerk bound logic fails); task 1 waits for Alistair's set-up values in its terminal | 7 Dec 19:45 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 6: guard fold pricing on fullrun37 46e625d queued; merge + golden rerun after current golden | 6 Dec 15:38 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
