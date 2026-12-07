@@ -19,3 +19,8 @@ The dispatcher adds one block per item it handles. The overseer clears this file
 - Alistair's yes to both step-0 options; structure RANDOM in all 6; step 1 started in wt_mos1 (off main 864930c).
 - for overseer: no plan for 52; next is a ~10 core-h sbatch ask at Alistair's terminal
 - read in full: yes
+
+### 24, report seq 6 (needs-you), 12:45
+- C2 passes (demote-only D2, 0 FAILs); D145: D2 validated at no (f, T) at 10-40 ks; whiten24 8686f89 queued; 13.7 of 39 core-h.
+- for overseer: 4 NEEDS YOU items (REVIEW for other epochs, D2 power-cost run 2-4 core-h, D1 option, CLAUDE.md trap at terminal)
+- read in full: yes

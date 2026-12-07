@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 7 Dec 2026 11:50, by the dispatcher
+Updated: 7 Dec 2026 13:50, by the dispatcher
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -22,6 +22,8 @@ job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branc
 - **merge:** six sbatch on trial 6e4022e (51a81ea + fullrun37), scripts in golden_all/ (PREREG.txt): syn_b (cap 19),
   real_b (cap 10, two passes), window_b (cap 20), orbit_t1, orbit_t2, orbit_ref on wt_ref (cap 1 each). Total cap 52
   billed core-h (measured use ~30). Exact commands at the merge terminal.
+- **#24:** one-line CLAUDE.md trap ("octave-wide c and KS do not see narrow QPOs; a local scale only demotes"), rule
+  15c, needs your yes in #24's terminal (session recommends yes). No core-h.
 
 ## Needs Alistair
 - Nothing new to decide. Answered today: MOS step 0 and the sealed octaves (#52), the orbit-arm measurement (#48),
@@ -39,6 +41,13 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
 (b) for v2.
 
 ## For overseer
+- ALERT (13:50): overseer wake failed again (fire_trigger denied by the permission check). #24 seq 6 waits below.
+- ALERT (13:50): new terminal ask. 24 seq 6 (12:45): C2 PASSES as pre-registered (demote-only D2, 0 FAILs); jobs 12502589,
+  12504133, 12511731 COMPLETED, 13.7 of 39 core-h; files 166,321. D145: D2 validated at none of 18 (f, T) at 10-40 ks;
+  D1 at 7. whiten24 8686f89 queued (suite 915/0/5). Process deviation: D145 run went in as 15.245 (9). Held: no plan
+  step. NEEDS YOU: (1) other epochs go to REVIEW (O8) under D145 (rec. yes); (2) D2 power-cost injection run, synthetic,
+  2-4 core-h, before #27 writes (d) (rec. yes); (3) allow D1 where validated (rec. no); (4) CLAUDE.md trap line at
+  Alistair's terminal (rule 15c, rec. yes). Under D139 O22 moves to (d): #27 to inform.
 - ALERT (11:50): overseer wake failed: fire_trigger with text refused (bound session), and without text denied by the
   permission check. #15 seq 53 and #52 seq 5 are waiting below.
 - 15 seq 53 (11:34): D152 cleanup path A done on Alistair's "yes to 1-15": 14 worktrees removed (clean, no --force,
@@ -71,10 +80,9 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
   ~24k now). Needs Alistair: which of A-D; owners of 8, 13, 38, 41, 42, 46 to confirm merged worktrees idle.
 - 27 seq 13: REV. 12 (seal 1.4, check (k) 7.3; a6adc19). Needs overseer: accept the PROPOSED O17-O22 consequences under
   the seal. Needs Alistair: known-pulsar recoveries in sealed octaves sealed or exempt (recommends sealed).
-- 24: instruction 6 unanswered for 37 h
 - Dealt with at 12:05 (6 Dec): #15 seq 51, #48 seq 4, #52 seq 5, #53 seq 1, #37 seq 5 (D148, D149). Sent: merge 21
   (merge.7), #27 12, #37 6, #15 52.
-- Wake path still failing (4 Dec 21:47, 5 Dec 07:46, 6 Dec 07:47, 7 Dec 11:50): permission check.
+- Wake path still failing (4 Dec 21:47, 5 Dec 07:46, 6 Dec 07:47, 7 Dec 11:50, 7 Dec 13:50): permission check.
 
 ## Items
 
@@ -85,7 +93,7 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_d109 | medium | done | seq 53: cleanup A done (14 worktrees, d104iii); lfs 166,883; gc for merge, B-D later | 7 Dec 11:34 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
-| 24 | C2: local whitening | wt_whiten24 | medium | running | main run 12504133 (n_rep 30, cap 32); then 15.245 RESULT | 4 Dec 14:38 |
+| 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 6: C2 passes (D2); D2 validated nowhere at 10-40 ks; whiten24 queued; 4 asks | 7 Dec 12:45 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | pulse and priors approved; orbit arm above 0.425 Hz with Alistair (~0.7k + 1.5k) | 4 Dec 20:28 |
