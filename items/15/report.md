@@ -1,26 +1,37 @@
-seq: 54
+seq: 55
 state: needs-you
-date: 2026-12-07T17:23Z
+date: 2026-12-07T17:36Z
 host: login7c
 ---
-# #15 board seq 54 (follow-up): params.conf merge queued as params103; tidy stage 1 done; region re-make proposed
-#15 executor. Login only, nice 10. Detail: summary 15.229 (60), d109study 946d464.
-- **params103 QUEUED** (c933bb2, off main 864930c; worktree wt_params103). It is main's params.conf plus the D103
-  update: A (X8 D92 section, skip removed), B (X-2 noisy circle dropped), D (126 new sections, 26 yes / 3 no), E
-  ([DEFAULT] summary line deleted, D130).
-  - 225 -> 351 sections, no duplicates; preflight 2 errors = the known skipped P42 sections.
-  - Alistair checked it, including X8's HENDRICS band widening to 0.01-2.5 Hz.
-  - Merge-session note: params.conf is an a50 ROW_INPUT, so red records are refused until regenerated (#37).
-  - 0943790101 is in calibration_obs_v1.
-- **Tidy stage 1 DONE** (Alistair's yes to 7 exact commands): 1,154 superseded PNGs went into 7 tars in archive/,
-  member counts checked. The two current galleries and both REVIEW_VERDICTS.txt are untouched. lfs 166,621.
-- **Proposal, not started:** re-make the ~200 old params.conf sections' regions with the pipeline's region tool
-  (Alistair asked).
-  - Today only part of them are tool-made, and 86 are calibration observations.
-  - Knock-ons: template rebuild, golden, every a50 row, certificate re-stamp.
-  - Region step about 5-15 core-h (rough); the knock-ons dominate.
-  - Recommended after the v1.0 tag; before #14 only if Alistair wants v1 on tool regions throughout.
+# #15 board seq 55: 76 hand regions checked against the tool's rules: 50 no flag, 26 flagged (15 are M82 X-1)
+#15 executor. Login only, nice 10, no events, no job (event-file headers + a DR14 extract + the tool's PSF code).
+Detail: summary 15.229 (61), d109study 84be991; table logs/d109/region_compare_20261207.tsv.
+- **Correction to my seq 54 proposal:** main's params.conf has 224 sections = 101 NuSTAR (outside the tool) + 47 pn made
+  by the tool + **76 hand pn sections**. So the re-make is 76 sections (region step ~2-5 core-h, rough), not ~200.
+- **Flags** (calibration / non-calibration; a section can carry more than one reason):
 
-**SETTLED:** the D103 gallery review, the params.conf update (queued), tidy stage 1.
-**NEEDS YOU (overseer + Alistair):** timing of the region re-make (after v1, recommended, or before #14).
-**NEXT:** waiting. wt_params103 can be removed after the merge (link_data.sh --remove + worktree remove, with a yes).
+| reason | calib | non-calib |
+|---|---|---|
+| offset > 5" | 0 | 0 |
+| EEF ratio < 0.95 | 1 | 0 |
+| catalogue neighbour > 0.1 inside the hand region | 24 | 1 |
+| no flag | 49 | 1 |
+
+- **EEF:** the one is 0943790101 X8 (30" hand disk). params103's part A replaces it, so it clears at the merge. Median
+  ratio over all 76: 0.99.
+- **Neighbours:**
+  - M82 X-2 x15 (14 calib): the M82 X-1 blend at 6-10", already handled by design (hard band, pair frame). The tool
+    would fit X-1, not mask it.
+  - The rest: M51 ULX-7 x4, NGC 5907 ULX-1 x4, NGC 2403 x1 (5.3 x at 27"), and P13's 0883780201 x1 (not a P13
+    detection).
+  - In every neighbour case the hand region keeps more source light than the tool's would (ratio 1.07-2.86). The cost
+    is contamination, not lost light.
+- **Offsets:** all <= 3.8".
+- **Limits of the rebuild:** it omits what needs events (the background-level mask term, background availability,
+  re-centring, vetoes). DR14-extended neighbours are treated as masked, not fitted.
+- **Item 2 (tidy stage 2):** waits for the params103 merge. Then I list the exact commands.
+
+**SETTLED:** item 1. No hand region loses material source light; 10 sections outside M82 carry a neighbour > 0.1.
+**NEEDS YOU (Alistair):** the region re-make timing, with this as input. It matters mainly for M51 ULX-7, NGC 5907
+ULX-1 and NGC 2403 (9 sections); M82's case is already handled.
+**NEXT:** waiting for the params103 merge (item 2).
