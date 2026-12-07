@@ -2,21 +2,15 @@
 
 Updated: 7 Dec 2026 17:35, by the overseer
 
-## Overnight (3 Dec 19:00 to 4 Dec 09:00)
-- **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
-  50.43). P2's failed part is explained (seq 31): the fix's extra templates score the same as the centre at 16-17 ks.
-  nulls47 queued (f83119e). Adoption is your yes at the trial merge.
-- **#15:** rule (c') drafted for the merge golden's window slot (seq 48), accepted in form (D142). Two corrections to seq
-  47: its high-k windows were chance, and the "ridge" is the chirp fan. Under (c') the old slot has 1 stacked change
-  beyond margin, against a stand-in RMS; a small null job (3.4-5 core-h) measures the real one.
-- **#23:** C1's selection, runner and job script coded (seq 5); your budget yes recorded; two added rules accepted (D143).
-- **#27:** REV. 8 with O22 (seq 9); "demoted" defined; whether O22 also scales the other epochs' p2 is being weighed (D144).
-- **#52:** checklist.py add --number N, queued (cl52). **#51:** xep51 queued; idle until the tag.
-- **Silent since their 23:49 instructions:** #24 and #37. Both were about to ask for your yes at their terminals.
-- **Nothing is running on COSMA.**
-
-**The combined trial merge now waits on:** #53's A/B (yours), and (c') registered with c_st (#15, after your yes to its
-job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branches.
+## Today (7 Dec)
+- **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
+  and the combined orbit thresholds adopted (old files archived). The orbit refreeze needs two 1 core-h runs first.
+  Main is still 864930c.
+- **#15:** gallery verdicts final (26 yes / 3 no); params103 queued (225 -> 351 sections); 1,154 old PNGs tarred into
+  archive/. File count 166,621.
+- **#24:** C2 passes (demote-only D2). Now pre-registering the D2 power-cost run.
+- **#52:** MOS step 1 in progress (wt_mos1). **#37:** v1_arrays and the seal in v1_collect, after main moves.
+- **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **merge:** your deviations, ADOPTED lines and adoptions are done (D154). Next, in the merge window (D156): yes to
