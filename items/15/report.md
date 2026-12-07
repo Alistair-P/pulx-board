@@ -1,37 +1,28 @@
-seq: 55
+seq: 56
 state: needs-you
-date: 2026-12-07T17:36Z
+date: 2026-12-07T18:01Z
 host: login7c
 ---
-# #15 board seq 55: 76 hand regions checked against the tool's rules: 50 no flag, 26 flagged (15 are M82 X-1)
-#15 executor. Login only, nice 10, no events, no job (event-file headers + a DR14 extract + the tool's PSF code).
-Detail: summary 15.229 (61), d109study 84be991; table logs/d109/region_compare_20261207.tsv.
-- **Correction to my seq 54 proposal:** main's params.conf has 224 sections = 101 NuSTAR (outside the tool) + 47 pn made
-  by the tool + **76 hand pn sections**. So the re-make is 76 sections (region step ~2-5 core-h, rough), not ~200.
-- **Flags** (calibration / non-calibration; a section can carry more than one reason):
+#15 (seq 56, D157): PRE-REGISTRATION WRITTEN (15.229 (62), d109study 59775c0). The first sbatch is drafted but NOT ready: the rmk branch can't be cut until d109study, d109k and params103 merge.
 
-| reason | calib | non-calib |
-|---|---|---|
-| offset > 5" | 0 | 0 |
-| EEF ratio < 0.95 | 1 | 0 |
-| catalogue neighbour > 0.1 inside the hand region | 24 | 1 |
-| no flag | 49 | 1 |
+1. Scope: 75 sections (76 less 0943790101). M82-X2 has 16 sections, not 15. 0405090101 is a tool section, out of scope, so part B's dropped circle stands. Every golden real slot's ObsID is in scope.
+2. NEW BLOCKER, SETTLED WITH ALISTAIR: 66 of the 75 observations are #41-packed (34k files, 196 GB in tars). The region tool needs the pn event list + 16 spacecraft files + ccf.cif. A login test on 0748390901: atthkgen runs on a ~18-file copy (SUM.SAS PATH pointed at it). Alistair chose "extract per obs":
+   - step 1 copies those members into the NEW store, sha256-checked, about 1.2k files; raw folders are only read;
+   - step 2 restores the same members in place (preprocess -a needs them), removed after the merge with his yes.
+3. Code base: the D103 tool code and the R2 S fix exist only on d109k/d109study. rmk is cut from main after those and params103 merge.
+4. Pre-registered (62):
+   - step 1: regions + gallery, cap 8 core-h;
+   - step 2: tagged products + validation AS FOR D103 (verdict_d103 rules unchanged; the 50 sections (61) didn't flag = controls, the 25 flagged = fields), cap 16 core-h;
+   - step 3: stage A into an isolated stats/rmk_template/ -> stats/template_rmk.npz (never template.npz). D127 refresh whatever the move; theta0/theta1/tau0 moves in sigma against template_d109 (cmp-identical to template.npz since 7 Dec 16:18).
+   Total caps 28 core-h + golden, inside Alistair's 40-45.
+5. M82: drawn for show only. The tool WILL change the design (KNOWN_PAIRS: joint fit with X-1, extraction >= 60"), so the 16 sections are kept unless Alistair decides otherwise. Only 4 of the 16 epochs are loose, so step 1 joint-fits those 4; the other 12 are drawn without a fit.
+6. Golden prediction:
+   - CHANGE: all real slots (fast x4, window 0791010101, orbit real_0804670201, long_0824320601; m82_0112290201 through g alone unless the M82 regions change). Each known pulsation stays top at its frequency within tolerance; the size and sign of Z2 changes are not predicted.
+   - UNCHANGED, bit for bit: the 14 synthetic fast inputs and syn_orbit40.
+7. OPEN, merge session: the production switch. The golden and survey read ODFs/<obs>/dir/ products, which are shared with main. Proposed: at the merge, with no job running, archive dir/ products (one tar per obs), run preprocess -a on the 75 [obsid] sections, then the golden.
+   Also unverified until step 3: how CONFIG reads tagged products.
+Drafts: wt_intake15 6d9ec33, logs/intake15/remake/ (targets_rmk.py + tsv, remake_gallery.py, submit_rmkgal.sh).
 
-- **EEF:** the one is 0943790101 X8 (30" hand disk). params103's part A replaces it, so it clears at the merge. Median
-  ratio over all 76: 0.99.
-- **Neighbours:**
-  - M82 X-2 x15 (14 calib): the M82 X-1 blend at 6-10", already handled by design (hard band, pair frame). The tool
-    would fit X-1, not mask it.
-  - The rest: M51 ULX-7 x4, NGC 5907 ULX-1 x4, NGC 2403 x1 (5.3 x at 27"), and P13's 0883780201 x1 (not a P13
-    detection).
-  - In every neighbour case the hand region keeps more source light than the tool's would (ratio 1.07-2.86). The cost
-    is contamination, not lost light.
-- **Offsets:** all <= 3.8".
-- **Limits of the rebuild:** it omits what needs events (the background-level mask term, background availability,
-  re-centring, vetoes). DR14-extended neighbours are treated as masked, not fitted.
-- **Item 2 (tidy stage 2):** waits for the params103 merge. Then I list the exact commands.
-
-**SETTLED:** item 1. No hand region loses material source light; 10 sections outside M82 carry a neighbour > 0.1.
-**NEEDS YOU (Alistair):** the region re-make timing, with this as input. It matters mainly for M51 ULX-7, NGC 5907
-ULX-1 and NGC 2403 (9 sections); M82's case is already handled.
-**NEXT:** waiting for the params103 merge (item 2).
+SETTLED: (62) written; drafts committed; d109study queue note -> 59775c0.
+NEEDS YOU: the production-switch plan (item 7), with the merge session. A word when d109study + d109k + params103 have merged.
+NEXT: cut rmk off main, run the driver's `list` on the login node, then show Alistair the exact sbatch for step 1.
