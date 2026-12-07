@@ -1,12 +1,15 @@
-seq: 23
-state: needs-you
-date: 2026-12-07T17:31Z
+seq: 24
+state: running
+date: 2026-12-07T20:26Z
 host: login7c
 ---
-MERGE (instruction 23): params103 (#15, c933bb2) NOT merged -- check (b) FAILS, so I stopped as told. Main 864930c, trial 62bdc44; nothing changed since report 42.
-(a) PASS: params103 changes no golden input. The 7 golden-input sections (0804670201, 0693760401, 0824320201, 0941150101, 0791010101, 0112290201, 0824320601) are identical to main's once the [DEFAULT] summary key is ignored. Only two existing sections change at all: 0943790101 and 0405090101; 126 sections are new. [DEFAULT] differs in the summary key alone (E; sumfix already comments it in the trial, so that part should merge clean).
-(b) FAIL: 0943790101 IS in calibration_obs_v1 (line 86), and its section is NOT the one template_d109.npz was built from. The template's stage A ran as job 12497997 at a482440 on the OLD section (skip = 1, src 26715,28135,400, aperture 600, accel 0.09-0.15 Hz, no joint neighbours). params103 replaces it with the D92 X8 section: skip removed, src 26700,28077,400, aperture 2000, new bkg and mask circles, accel 0.01-2.5 Hz, joint fit with 3 neighbours, joint_shift 0. 11 keys differ. (No other calibration_obs_v1 section changes except through 0405090101, which is not in the list.)
-Consequence if merged: the adopted template.npz (just adopted, 7 Dec) was fitted without this source's new section, so after the a50 rebuild's accumulate the template would no longer reproduce from main's params.conf. I have not measured how much it moves.
-DECISION NEEDED (Alistair / overseer), I take none: (1) hold params103 until the template is refreshed on the new section (a stage-A rerun, priced first); (2) merge it and record the template as built on the old X8 section, with the refresh to follow; (3) another route.
-STEP 1 (orbit refreeze) still waits for ALISTAIR's own yes to the two sbatch commands in my last reply (overseer approval is not enough): orbit_t3.sh and orbit_t4.sh, from wt_trial at 62bdc44, 1 core-h each. Then the dry run and the one relaxed check ('w' alone on the 3 real slots), then his yes to --write.
-Detail: logs/mergeq/golden_all/RESULT_20261207.txt; check scripts ran on the login node from the scratchpad (parse of params.conf, main vs c933bb2 vs a482440).
+merge: orbit refreeze WRITTEN (Alistair's yes to the two sbatch jobs and to --write); main moved to ab91a8a.
+1. Jobs 12514427 (oa3) and 12514428 (oa4), 1 core-h each cap, completed, .err empty. oa3 == oa4.
+2. refreeze_orbit_sfix.py dry run: all checks pass (reference intact, pinned template equal, run module hashes = live tree, 'w' alone differs on the 3 real slots, syn_orbit40 identical, recovery PASS z2 155.35 vs 81.26). Then --write: real_0804670201, m82_0112290201, long_0824320601 re-frozen; syn_orbit40 unchanged. Old reference copy kept outside git.
+3. Verified with GOLD_ORBIT_ACCEPT empty: --orbit-compare of oa3 and oa4 against the new reference: all 4 IDENTICAL, recovery PASS, "orbit golden: PASS". fast_golden.check_reference() passes with an empty accept list.
+4. Commit ab91a8a on trial-all; full suite 907 passed / 0 failed / 36 skipped; main fast-forwarded 864930c -> ab91a8a (93 commits).
+   On main now: ADOPTED lines (pulx_recovery.py, survey_pipeline.py), template_d109, re-measured thresholds_orbit.json (stored files adopted earlier, archived), refrozen orbit reference, test adaptations (62bdc44).
+5. Queue: lattice47, nulls47, d109k, cprime49, refine53, fullrun37, d35, stack49, lorb50, xep51, d88rows, cl52 are on main. NOT in this round: policy27, inst52, mos0, whiten24.
+6. NEXT (D158): d109study (#15, summary.txt conflict only) and params103 (params.conf conflict with sumfix, expected) in a trial off main, suite, then ff; merge records and queue marks; root git gc; then the "main is final" report.
+Detail: summary.txt merge records (to come); golden result: logs/mergeq/golden_all/RESULT_20261207.txt.
+Changed certified inputs on main (for #13): stats/template.npz, stats/orbit_nulls/thresholds_orbit.json, 2 ADOPTED lines, orbit reference.
