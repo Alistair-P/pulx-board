@@ -919,6 +919,18 @@ The next overseer wake acts on them.
   measured, ~50 targets instead of 26) touches blinding, so it is Alistair's (POLICY). Recommend yes: it costs nothing
   before v1 unblinds, and nobody opens those outputs before then.
 
+- **D159** (7 Dec 19:40, Alistair asked; overseer wrote it): new item #55 (wt_jerk55), started by Alistair with `pulx new
+  55`. It tests a paragraph of his NGC 6946 ULX-3 paper with this project's machinery: the jerk neglected by the
+  (nu, nudot) search at T = 23 ks, and simulated recovery in orbits down to 43 ks. Five tasks: inventory, analytic
+  checks (P3 residual sigma = nuddot T^3/(120 sqrt 7) over real GTIs; per-harmonic loss; the circular-orbit jerk
+  |nuddot| = Omega sqrt(A^2 - nudot^2), which vanishes at the longest allowed period and grows at shorter ones, so
+  nudot*Omega there is not an upper bound), simulations conditioned on the measured nudot (full Keplerian phase,
+  synthetic times over real GTIs, the paper's own search; up to 10 core-h on overseer approval, each sbatch his yes),
+  the pulsed-fraction sentence ("will preclude" should read "will not preclude"), and a write-up. The candidate's
+  values come from real data, so they stay off the board, out of summary.txt, CHECKLIST.md and z_sq_weighting
+  commits: work and notes live in a study folder outside the repo (default NGC6946-spec/jerk55/). Board reports are
+  dimensionless.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

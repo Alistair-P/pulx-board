@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 7 Dec 2026 18:45, by the overseer
+Updated: 7 Dec 2026 19:40, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -16,6 +16,7 @@ Updated: 7 Dec 2026 18:45, by the overseer
 - **merge:** yes to orbit_t3.sh and orbit_t4.sh (1 core-h each); then, after the dry run, yes to
   refreeze_orbit_sfix.py --write. Then main moves, with params103 and d109study in the same round (D158).
 - **#52:** yes to the MOS step-1 test, `sbatch slurm/submit_mos1.sh` in wt_mos1 (cap 3 core-h). Recommend yes.
+- **#55 (new):** start it with `pulx new 55`, then paste the ULX-3 paragraph into its window (D159).
 - **#15:** later, step 1 of the region re-make (cap 8 core-h), once main has moved.
 
 ## Needs Alistair
@@ -65,6 +66,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
 | 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 5: step 1 built and tested (mos1 16f278d); 3 core-h test sbatch and window-mode seal for Alistair | 7 Dec 17:43 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
+| 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | to start | instruction 1 sent (D159); Alistair starts it with `pulx new 55` | - |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 6: guard fold pricing on fullrun37 46e625d queued; merge + golden rerun after current golden | 6 Dec 15:38 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
