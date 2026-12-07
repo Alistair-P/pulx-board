@@ -7,7 +7,7 @@ host: login7c
 Alistair said yes in this terminal to each sbatch. D145 was re-asked after the session ended before his first answer.
 Instruction 5 (D145) arrived after the main run was submitted, so it went in as 15.245 (9), its own pre-registered part. This is recorded as a process deviation.
 Jobs: 12502589 pilot, 12504133 main (8 tasks), 12511731 D145 (3 tasks): all COMPLETED, empty .err.
-Core-h: 13.7 billed (pilot 0.06, main 12.0, D145 1.6; caps 39). Files: 185,7xx.
+Core-h: 13.7 billed (pilot 0.06, main 12.0, D145 1.6; caps 39). Files: 166,321 (7 Dec).
 
 Results (synthetic; 15.245 RESULT (10)-(17), fig 183):
 - Octave-wide max(c, 1) plus KS miss narrow QPOs: 9 FAILs of 644 rows (q 0.1 + q 0.01), all at the 0.02 Hz, Q 10 QPO at 1 ct/s; the octave max was over q 0.1 in 21-30 of 30 draws. The KS usability test passed in every QPO octave. The W control was clean.
