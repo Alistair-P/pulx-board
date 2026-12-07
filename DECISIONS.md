@@ -955,6 +955,16 @@ The next overseer wake acts on them.
   20:10: #52 seq 6 measured the MOS windows from headers (24 of 43 measurable sealed targets imaged; one scoping miss,
   0800840201). Alistair kept all 53 sealed. #24's open-band calibration (12514730) runs on his yes.
 
+- **D162** (7 Dec 20:40, Alistair asked; overseer wrote it): new item #56 (wt_dips56), a feasibility study for a dip,
+  flare and wind census after v1.0. Products to judge: (A) long-dip, eclipse and flare catalogue; (B) clump statistics
+  from the high-frequency soft-band power as occultation shots, compared across spectral regimes; (C) transits as a
+  class of dip. Seven tasks: literature and novelty; pre-registered GO/NO-GO criteria; sensitivity per observation
+  (shortest detectable dip, smallest detectable soft rms, transit limit against a_p); false-alarm calibration on
+  synthetic ULX-like light curves (Timmer-Koenig against Emmanoulopoulos et al. 2013, refit-and-resimulate);
+  XMM artefacts from metadata; regime coverage; recommendation with cost and the blinding interface. No real light
+  curves or dip scan in this item; metadata and synthetic data only; board aggregates only; up to 10 core-h on
+  overseer approval, each sbatch Alistair's yes. Priority below the v1 path.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
