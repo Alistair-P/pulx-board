@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 7 Dec 2026 13:50, by the dispatcher
+Updated: 7 Dec 2026 15:50, by the dispatcher
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -19,9 +19,6 @@ Updated: 7 Dec 2026 13:50, by the dispatcher
 job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branches.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **merge:** six sbatch on trial 6e4022e (51a81ea + fullrun37), scripts in golden_all/ (PREREG.txt): syn_b (cap 19),
-  real_b (cap 10, two passes), window_b (cap 20), orbit_t1, orbit_t2, orbit_ref on wt_ref (cap 1 each). Total cap 52
-  billed core-h (measured use ~30). Exact commands at the merge terminal.
 - **#24:** one-line CLAUDE.md trap ("octave-wide c and KS do not see narrow QPOs; a local scale only demotes"), rule
   15c, needs your yes in #24's terminal (session recommends yes). No core-h.
 
@@ -41,6 +38,14 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
 (b) for v2.
 
 ## For overseer
+- ALERT (15:50): overseer wake failed again (fire_trigger denied by the permission check). merge seq 22 golden result waits below.
+- merge seq 22 (14:49): golden on trial 6e4022e done, NOT a clean pass. Six jobs COMPLETED 0:0, ~31 of 52 core-h; main
+  unchanged (864930c). PASS: coherent syn 15/15, real pass 1 = d109k golden, window (c'), refine53, fullrun37 guard,
+  lattice47 (a)(b)(c). FAIL as written: (1) lattice47 (d) long_0824320601 not bit-identical (20 rows, z2 up only, verdict
+  unchanged; old code overflow, inferred); (2) d109k (b)/(c) 0693760401 pulsar ratio off 1.9%/1.65% vs 1% rule (refine
+  ridge, as D109); (3) refine53 (e) fails by design, replaced by (c'). Held: merge.7 says for overseer. NEEDS ALISTAIR:
+  accept/refuse (1) and (2); ADOPTED lines at 6e4022e; per-input orbit refreeze of 3 real slots (guard-only refreeze
+  would refuse); then fast-forward main, template/threshold adoption, a50 rebuild, cert re-stamp. Terminal ask removed.
 - ALERT (13:50): overseer wake failed again (fire_trigger denied by the permission check). #24 seq 6 waits below.
 - ALERT (13:50): new terminal ask. 24 seq 6 (12:45): C2 PASSES as pre-registered (demote-only D2, 0 FAILs); jobs 12502589,
   12504133, 12511731 COMPLETED, 13.7 of 39 core-h; files 166,321. D145: D2 validated at none of 18 (f, T) at 10-40 ks;
@@ -82,13 +87,13 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
   the seal. Needs Alistair: known-pulsar recoveries in sealed octaves sealed or exempt (recommends sealed).
 - Dealt with at 12:05 (6 Dec): #15 seq 51, #48 seq 4, #52 seq 5, #53 seq 1, #37 seq 5 (D148, D149). Sent: merge 21
   (merge.7), #27 12, #37 6, #15 52.
-- Wake path still failing (4 Dec 21:47, 5 Dec 07:46, 6 Dec 07:47, 7 Dec 11:50, 7 Dec 13:50): permission check.
+- Wake path still failing (4 Dec 21:47, 5 Dec 07:46, 6 Dec 07:47, 7 Dec 11:50, 7 Dec 13:50, 7 Dec 15:50): permission check.
 
 ## Items
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | needs-you | seq 22: trial 6e4022e (+fullrun37), suite 953/0/5; 6 sbatch at Alistair's terminal (cap 52) | 6 Dec 16:23 |
+| merge | merge session | root tree | high | needs-you | seq 22: golden on 6e4022e done, not clean: lattice47 (d) and 0693760401 ratio fail as written; accept/refuse, ADOPTED, refreeze with Alistair | 7 Dec 14:49 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_d109 | medium | done | seq 53: cleanup A done (14 worktrees, d104iii); lfs 166,883; gc for merge, B-D later | 7 Dec 11:34 |

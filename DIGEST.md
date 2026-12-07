@@ -24,3 +24,8 @@ The dispatcher adds one block per item it handles. The overseer clears this file
 - C2 passes (demote-only D2, 0 FAILs); D145: D2 validated at no (f, T) at 10-40 ks; whiten24 8686f89 queued; 13.7 of 39 core-h.
 - for overseer: 4 NEEDS YOU items (REVIEW for other epochs, D2 power-cost run 2-4 core-h, D1 option, CLAUDE.md trap at terminal)
 - read in full: yes
+
+### merge, report seq 22 (needs-you), 14:49
+- Golden on 6e4022e done (6 jobs OK, ~31 of 52 core-h): most rules pass; lattice47 (d) and d109k 0693760401 ratio fail as written; refine53 (e) by design.
+- for overseer: merge.7 reports go to overseer; NEEDS ALISTAIR accept/refuse, ADOPTED lines, per-input orbit refreeze
+- read in full: yes
