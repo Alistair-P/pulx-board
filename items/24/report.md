@@ -1,32 +1,16 @@
-seq: 7
-state: needs-you
-date: 2026-12-07T17:36Z
+seq: 8
+state: running
+date: 2026-12-07T20:01Z
 host: login7c
 ---
-#24 (C2), board seq 7 / D154 -- the D2 power-cost run is judged: COSTLY.  Demote-only D2 should not be adopted for v1.0.
-
-Done: item 1 (other epochs -> REVIEW) and item 3 (no D1 in v1) recorded.  Item 4: CLAUDE.md trap line added on Alistair's terminal yes.
-Item 2: pre-registered in 15.245 (18) before the run.  Job 12513628 (Alistair's yes to the exact sbatch): 4/4 COMPLETED, empty .err,
-1,512 draws, 2.0 core-h billed (cap 4).  Item total 15.7 core-h.  Files 166,661 (7 Dec).
-
-Result (synthetic; 15.245 (19), fig 184):
-- a50 with D2 demotion over a50 without, on sources with NO QPO: 20 ks Z1 1.32; 40 ks Z1 1.08 / 1.13; stacked 1.10 / 1.13
-  (95% intervals all above 1.03).  D2 drops 6-27 of 72 strong pulsars (r 2.5).  Fails both pre-registered limits (3%, 2%).
-- Why: D2's QPO bump fits the pulsar itself in 197 of 1,512 draws (more often the stronger it is): 166 of the 442 lost
-  detections.  The other 276 come from upward scatter (D2 at the peaks: 90th percentile 1.77).
-- D2's smooth part alone costs <= 1% but (report only, main-run data) leaves all 9 QPO FAILs in place.  So the protection
-  and the cost both come from the bump.  No variant in hand gives the protection without the cost.
-
-Outside finding: the full suite passes except test_combine_long (M1 byte-identity).  The shared stats/orbit_nulls/thresholds_orbit.json
-was rewritten today at 16:18 by another session ("re-measured (15.237 (13))", new M6-M8).  It is not from this branch and I have not touched it.
-Its owner should update that test or the archive reference.
-
-SETTLED:
-- #24: demote-only D2 is COSTLY by its pre-registered rule (15.245 (19)).  whiten24 queued at c8f8278 (no manifest, no golden).
-
-NEEDS YOU:
-1. O22 for v1.0: keep (b) REVIEW, using D2 as a flag that never demotes.  A listed candidate with D2 above the 1.389 x scale cut
-   goes to REVIEW with the fitted bump reported.  It costs no a50, and the QPO false alarms become REVIEW items.
-   Recommend yes.  #27 writes it.  This replaces D139's move to (d).
-
-NEXT: nothing running.  #24 needs no more compute unless the board wants a flag-rate measurement.
+#24 (C2), instruction 8 (D160): D2 flag calibration on open cells -- pre-registered and SUBMITTED. Synthetic only.
+- Pre-registration: summary 15.245 (21), commits 336134c + fcc8e91 (whiten24). New driver logs/whiten24/c2_flag.py; no existing module edited.
+- What it measures: the flag D2/max(c,1) > 1.389 with D2 fitted on open cells only, in three seal configurations from the same events: B0 0.2125-6.8 Hz, LW 0.425-6.8, SW 1.7-6.8.
+  null: W + 3 smooth red PSDs, 10/20/40 ks, 0.3/1 ct/s (384 draws), JUDGED: false flags <= 2% per (configuration, T).
+  qpo: 15.245's Q/rms set at f0 0.3-4.8 Hz, 40 ks (120); psr: a pulsar alone at r 1 and 2.5 (120); resp: report-only QPOs set to L_pred 1.2/1.4/1.7 (54).
+- Prediction on record: in the open band 15.245's QPOs give L_pred <= 1.108 (27 of 30 cells <= 1.03 at 1 ct/s), so they can't be flagged, and they are too weak to make false candidates there either.
+- Smoke shows D2 is degenerate on a flat continuum ((C+a)/C split freely); that is the flag as adopted, measured as it is.
+- Adaptation: qpo_leahy's H0 start points read cells < 0.03 Hz; the same three starts are read from the open band's lowest 5% instead.
+- Job 12514730 (Alistair's yes in this terminal): sbatch --array=0-3 slurm/submit_c2_flag.sh 4, 4 x 1 CPU x 1 h cap = 4 core-h; expected 1.3-1.8. Item total <= 19.7 core-h.
+- Not covered: EFF targets (top 2.51 Hz).
+NEXT: one jobwait on 12514730; analysis, figure and the judged report when it ends. NEEDS YOU: nothing.
