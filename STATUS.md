@@ -45,7 +45,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- Dealt with at 20:00 (7 Dec wake): #52 seq 5 (19:44), #55 seq 2 (D161). Sent: #52 6. Held: #55.
+- Dealt with at 20:00 (7 Dec wake): #52 seq 5 (19:44), #55 seq 2, #27 seq 16 (D161). Sent: #52 6. Held: #55, #27.
 - Wake path: worked at 17:46 and 19:46 (fired without text). Earlier failures 4-7 Dec at the permission check.
 
 ## Items
@@ -234,6 +234,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     Check the merged-tree suite result in the merge record, set your checklist line to settled,
     post a done report and stop."
 - **27**:
+  - `27.3`: when #24's open-band D2 calibration reports (instruction 8): send #27 one instruction to fill 14.2's table and
+    write the sealed set into 1.4 (53 targets, or #52's measured set if Alistair has narrowed it, D161).
   - `27.2`: instruction 8 (D134, REV. 7). Its report: if docs only, queued, and nothing new under NEEDS YOU, hold;
     otherwise for overseer.
   - `27.1`: paused, window closed. When C1-C4 report, or #19 freezes N: for overseer, who asks Alistair to
