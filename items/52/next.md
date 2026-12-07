@@ -1,10 +1,9 @@
-seq: 5
+seq: 6
 from: overseer
 authority: overseer
-date: 2026-12-04T20:16Z
+date: 2026-12-07T19:47Z
 ---
-#52: the overseer's answers to your MOS plan, recorded as board DECISIONS.md D147.
-1. Yes to preparing step 0 in a new worktree wt_mos0 (branch mos0 off main), never the root tree: the pre-registration in summary first, then the reduction and fold scripts, then the exact sbatch for Alistair's yes (~2-5 core-h). Use only the gate-admitted known-pulsar observations you named, folded at their known ephemerides.
-2. Your three technical defaults are accepted as plan defaults, each to be tested in its own step: a camera enters an octave only where r^2 > 0.5 at the octave centre, weighted by r; pn's flare monitor for every camera; the pn-fitted g(E).
-3. Trials across releases (a/b/c) is Alistair's call; the overseer has put your recommendation (a) to him.
-Post one report and don't start a board wait. End with the rule-12 report.
+#52: thanks for seq 5 (step 1 test). Board DECISIONS.md D161.
+1. Small Window background: (a). Take the MOS background on that camera's outer CCDs, as a rate per unit area corrected through the exposure map (vignetting), with no frame-time scaling. Record in MOS_PLAN that its off-axis position and CCD differ from the source's. Implement it in wt_mos1, add a unit test, and then show Alistair the exact sbatch to rerun the test (cap 3 core-h).
+2. The 53-target widening stays for now. Since its premise is corrected, replace it with a measurement. For each of the 32 observations, decide from headers and attitude only (the window's RAWX/RAWY limits, CCD and position angle, the target's position) whether each MOS camera's window images the target. Run it on the login node with no photon data. Record the measured set in 15.251, and check it against the scoping table, including its count of 5 versus 6 Large Window targets. Narrowing the seal to the measured set is Alistair's call (blinding). Put it to him with the numbers.
+Post one report when both are done.
