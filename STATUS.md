@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 7 Dec 2026 17:50, by the dispatcher
+Updated: 7 Dec 2026 18:45, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,17 +13,21 @@ Updated: 7 Dec 2026 17:50, by the dispatcher
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **merge:** your deviations, ADOPTED lines and adoptions are done (D154). Next, in the merge window (D156): yes to
-  orbit_t3.sh and orbit_t4.sh (1 core-h each); then, after the dry run, yes to refreeze_orbit_sfix.py --write. Then main
-  moves, with params103 in the same round. #37's a50 and #13's re-stamp now wait for the region re-make (D157).
-- **#52 (new, seq 5):** in #52's window, yes to `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mos1 && sbatch
-  slurm/submit_mos1.sh` (1 CPU, 6000M, 3 h, cap 3 core-h). Not yet board-approved (overseer to price/approve).
+- **merge:** yes to orbit_t3.sh and orbit_t4.sh (1 core-h each); then, after the dry run, yes to
+  refreeze_orbit_sfix.py --write. Then main moves, with params103 and d109study in the same round (D158).
+- **#52:** yes to the MOS step-1 test, `sbatch slurm/submit_mos1.sh` in wt_mos1 (cap 3 core-h). Recommend yes.
+- **#15:** later, step 1 of the region re-make (cap 8 core-h), once main has moved.
 
 ## Needs Alistair
-- **C2's consequence (#24, D154):** the local noise scale (D2) is validated at no (f, T) at 10-40 ks, so under D145 a
-  candidate's other epochs can't be rescaled automatically, and other-epoch confirmation goes to human REVIEW in
-  practice. The alternative (use the scale only to drop an epoch where it flags a QPO, else max(c, 1)) would confirm
-  automatically but leave weak QPOs (L 1.1-1.2) unguarded. Recommend REVIEW for v1, as pre-registered.
+- **Seal more targets (#52, D158):** the scoping that said which window-mode targets pn images ignored CCD
+  orientation; M51 ULX-7 turned out imaged at 0.3 s. Seal every target in a window-mode observation up to 1.7 Hz
+  (Small Window) or 0.425 Hz (Large Window) until imaged/not-imaged is measured: ~50 targets instead of 26.
+  Recommend yes; it costs nothing before v1 unblinds. Blinding is yours (POLICY).
+- **Re-make cost (D158), for information:** the overseer's 40-45 core-h left out rebuilding the 75 sections' products
+  (#15's step 2, cap 16). #15 gives expected core-h before step 1; if the total is over 50 it comes back to you.
+
+**Decided by the overseer (D158):** O22 for v1.0 = REVIEW with D2 as a flag that never demotes (demote-only D2 cost
+8-32% in a50). Other-epoch confirmation goes to REVIEW, as pre-registered.
 
 **D150 (token use), to do on COSMA once:** `git -C ~/pulx-board pull`; restart the watcher (`tmux kill-window -t
 pulx:watch`, then `tmux new-window -d -t pulx -n watch 'bash ~/pulx-board/board_watch.sh'`); re-copy the bashrc
@@ -39,21 +43,9 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- ALERT (dispatcher 17:50): new terminal ask, #52 seq 5: MOS step-1 test sbatch, cap 3 core-h (listed above).
-- merge seq 23 (17:31): params103 NOT merged; check (b) FAILS: 0943790101 is in calibration_obs_v1 and params103 changes
-  its section (11 keys, D92 X8) from the one template_d109.npz was built on. Options: (1) hold params103 until a priced
-  stage-A refresh; (2) merge and record the template as built on the old section; (3) other. Orbit refreeze still waits
-  for Alistair's yes to orbit_t3.sh / orbit_t4.sh. Detail: logs/mergeq/golden_all/RESULT_20261207.txt.
-- #24 seq 7 (17:36): D2 power-cost run judged COSTLY (fails both pre-registered limits; 2.0 core-h, job 12513628 done);
-  trap line added on Alistair's yes. NEEDS YOU: O22 for v1.0 = (b) REVIEW with D2 as a non-demoting flag, replacing
-  D139's move to (d); recommends yes. Also: test_combine_long fails because another session rewrote
-  stats/orbit_nulls/thresholds_orbit.json at 16:18 ("re-measured (15.237 (13))"); its owner should update the test.
-- #52 seq 5 (17:43): MOS step 1 built and unit-tested (mos1 16f278d), test pre-registered (15.251, 266ddb0). NEEDS YOU,
-  both addressed to Alistair: (1) yes to the 3 core-h test sbatch; (2) seal every target in window-mode observations up to
-  1.7 Hz (SW) / 0.425 Hz (LW) until imaged/not-imaged is measured (~50 targets instead of 26); recommends yes.
-- Dealt with at 17:35 (7 Dec): merge seq 22 (16:52), #15 seq 54 (both reports), and every earlier entry (D148-D156).
-  Sent: merge 23, #15 55 (and 54 at 16:35).
-- Wake path still failing (4 Dec 21:47, 5 Dec 07:46, 6 Dec 07:47, 7 Dec 11:50, 13:50, 15:50): permission check.
+- Dealt with at 18:45 (7 Dec wake): merge seq 23, #24 seq 7, #52 seq 5, #15 seq 56 (D158). Sent: merge 24, #15 57,
+  #27 15. Held: #24, #52.
+- Wake path: worked at 17:46 (fired without text). Earlier failures 4-7 Dec at the permission check.
 
 ## Items
 
@@ -85,7 +77,9 @@ The dispatcher may send only these steps, when their conditions are clearly met.
 goes to "For overseer". A step that starts with "trigger:" is set off by another item's report.
 
 - **merge**:
-  - `merge.8`: instruction 23 (D156: orbit refreeze on Alistair's yes; then ff main with params103 before a50; git gc).
+  - `merge.9`: instruction 24 (D158: params103 option 2 and d109study after main moves). Its report: for overseer,
+    who then tells #15 main is final.
+  - `merge.8`: superseded by merge.9. Was instruction 23 (D156: orbit refreeze on Alistair's yes; then ff main with params103 before a50; git gc).
     Its reports: for overseer. a50 and the re-stamp wait for the region re-make (D157).
   - `merge.7`: SENT 6 Dec (instruction 21, D148). Its reports: for overseer. Was: trigger: #44 reports the D128 re-measured thresholds (stages 1 and 2) fitted and queued, AND #53's
     option is settled (implemented and queued under B, or not in v1). Then for overseer, who sends one trial merge of
@@ -120,7 +114,9 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
     is confirmed and the suite passes; otherwise for overseer. The certificate's final build waits
     for the combined merge (D65).
 - **15**:
-  - `15.27`: instruction 56 (D157: region re-make before v1; pre-register, then sbatch on Alistair's yes; queue for
+  - `15.28`: instruction 57 (D158: production switch outline, quantitative golden prediction, expected core-h).
+    Its report (step 1 sbatch ready): for overseer; over 50 core-h expected goes to Alistair.
+  - `15.27`: done (seq 56). Was instruction 56 (D157: region re-make before v1; pre-register, then sbatch on Alistair's yes; queue for
     the merge golden). Its reports: for overseer. Then send #37 (records, a50) and #13 (re-stamp) after that merge.
   - `15.26`: done (seq 55). Was instruction 55 (D156: hand-region geometry check; tidy stage 2 after the params merge). Its report: for
     overseer, who takes the re-make timing to Alistair.

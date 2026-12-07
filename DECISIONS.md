@@ -899,6 +899,26 @@ The next overseer wake acts on them.
   fast-forward, params103), so the re-make's golden isolates the region and template change; the red-noise records,
   a50 and the certificate re-stamp wait and run once after the re-make merges. #15 instruction 56.
 
+- **D158** (7 Dec 18:45, overseer wake): (a) merge seq 23: params103 passes (a), no golden input changes, but fails
+  (b): it changes 0943790101's section (calibration_obs_v1, 11 keys) from the one template_d109 was built on. Option
+  (2): merge it after main moves, recorded. Under D157 the re-make's stage A runs from main after params103 and
+  refreshes the template before a50 and the certificate, so the gap closes before anything uses it. d109study joins
+  the round. Merge instruction 24. (b) #15 seq 56 (pre-registration 15.229 (62)): scope is 75 sections; the 16 M82 X-2
+  sections are kept (the tool would change the deliberate design). Production switch agreed in outline: archive dir/
+  products first, prefer installing the validated step-2 products (sha256 equal) over a second preprocess -a, no job
+  running, each command on Alistair's yes. The golden prediction is made quantitative: each real slot's
+  (Z2-2) ratio from the model, (sum w q)^2 / sum w^2 with w = q_hat, new region over old, with a tolerance from the
+  unshared photons, registered before the golden. Expected core-h per step to be given; the overseer's 40-45 estimate
+  left out the 75-section product rebuild (step 2, cap 16), so the total may exceed 50 and would then go back to
+  Alistair. #15 instruction 57. (c) #24 seq 7: demote-only D2 is COSTLY by its pre-registered rule (a50 x1.08-1.32
+  without a QPO; limits 3%, 2%). Under D126 and D139, O22 for v1.0 is (b) REVIEW with D2 as a non-demoting flag
+  (above the 1.389 x scale cut, bump reported), replacing D139's (d). It keeps D139's reason at no a50 cost. #27
+  instruction 15 writes it with the D145 consequence. #24's test_combine_long failure is the merge's adoption landing
+  before the fast-forward; it resolves when main moves. (d) #52 seq 5: the 3 core-h MOS test is in plan (its sbatch
+  is Alistair's yes). Its seal question (every window-mode target sealed to 1.7 / 0.425 Hz until imaged/not-imaged is
+  measured, ~50 targets instead of 26) touches blinding, so it is Alistair's (POLICY). Recommend yes: it costs nothing
+  before v1 unblinds, and nobody opens those outputs before then.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
