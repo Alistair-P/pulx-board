@@ -932,6 +932,15 @@ The next overseer wake acts on them.
   dimensionless. Instruction 2 (19:45) replaces 1: the paper's earlier simulations were made elsewhere, so the
   simulations are fresh, with this project's tools set to the paper's search; the ObsID is also kept off the board.
 
+- **D160** (7 Dec 19:50, overseer, under D126): (a) #52 seq 5 (18:56): Alistair said yes in #52's terminal to the MOS
+  step-1 test (12514430, running) and to widening the seal: every target in an observation with a MOS camera in
+  window mode is sealed to 1.7 Hz (Small Window, 45 targets) or 0.425 Hz (Large Window, 8): 53 targets in 32
+  observations instead of 26 (15.251 (4)). It narrows only by a measured, recorded check. (b) #27 seq 15 (REV. 15,
+  D158 written). D2 under the seal: option (i), fit on open cells only, flag stated uncalibrated until measured. Not
+  (ii): the fit on sealed power could take a sealed pulsar as its bump (197 of 1,512 draws in #24's run). #24
+  instruction 8 calibrates the flag in the open bands (false flags on white and red noise, QPO flag rate, pulsar-alone
+  flag rate; synthetic, up to 4 core-h, each sbatch Alistair's yes). #27 instruction 16 writes the result into 14.2.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

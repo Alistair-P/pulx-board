@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 7 Dec 2026 19:40, by the overseer
+Updated: 7 Dec 2026 19:50, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -15,20 +15,19 @@ Updated: 7 Dec 2026 19:40, by the overseer
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **merge:** yes to orbit_t3.sh and orbit_t4.sh (1 core-h each); then, after the dry run, yes to
   refreeze_orbit_sfix.py --write. Then main moves, with params103 and d109study in the same round (D158).
-- **#52:** yes to the MOS step-1 test, `sbatch slurm/submit_mos1.sh` in wt_mos1 (cap 3 core-h). Recommend yes.
+- **#24:** later, the D2 flag calibration in the open bands (synthetic, up to 4 core-h; D160).
 - **#55 (new):** start it with `pulx new 55`, then paste the ULX-3 paragraph into its window (D159).
 - **#15:** later, step 1 of the region re-make (cap 8 core-h), once main has moved.
 
 ## Needs Alistair
-- **Seal more targets (#52, D158):** the scoping that said which window-mode targets pn images ignored CCD
-  orientation; M51 ULX-7 turned out imaged at 0.3 s. Seal every target in a window-mode observation up to 1.7 Hz
-  (Small Window) or 0.425 Hz (Large Window) until imaged/not-imaged is measured: ~50 targets instead of 26.
-  Recommend yes; it costs nothing before v1 unblinds. Blinding is yours (POLICY).
 - **Re-make cost (D158), for information:** the overseer's 40-45 core-h left out rebuilding the 75 sections' products
   (#15's step 2, cap 16). #15 gives expected core-h before step 1; if the total is over 50 it comes back to you.
 
-**Decided by the overseer (D158):** O22 for v1.0 = REVIEW with D2 as a flag that never demotes (demote-only D2 cost
-8-32% in a50). Other-epoch confirmation goes to REVIEW, as pre-registered.
+**Answered 7 Dec:** seal widened to 53 targets in 32 observations (your yes in #52's window, D160).
+
+**Decided by the overseer (D158, D160):** O22 for v1.0 = REVIEW with D2 as a flag that never demotes (demote-only D2 cost
+8-32% in a50). Other-epoch confirmation goes to REVIEW, as pre-registered. Under the seal D2 is fitted on open cells only and
+calibrated there by #24.
 
 **D150 (token use), to do on COSMA once:** `git -C ~/pulx-board pull`; restart the watcher (`tmux kill-window -t
 pulx:watch`, then `tmux new-window -d -t pulx -n watch 'bash ~/pulx-board/board_watch.sh'`); re-copy the bashrc
@@ -44,8 +43,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- Dealt with at 18:45 (7 Dec wake): merge seq 23, #24 seq 7, #52 seq 5, #15 seq 56 (D158). Sent: merge 24, #15 57,
-  #27 15. Held: #24, #52.
+- Dealt with at 19:50 (7 Dec): #27 seq 15, #52 seq 5 (18:56) (D160). Sent: #27 16, #24 8. Earlier today: D155-D159.
 - Wake path: worked at 17:46 (fired without text). Earlier failures 4-7 Dec at the permission check.
 
 ## Items
