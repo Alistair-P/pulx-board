@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 6 Dec 2026 19:46, by the dispatcher
+Updated: 7 Dec 2026 11:50, by the dispatcher
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -22,7 +22,6 @@ job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branc
 - **merge:** six sbatch on trial 6e4022e (51a81ea + fullrun37), scripts in golden_all/ (PREREG.txt): syn_b (cap 19),
   real_b (cap 10, two passes), window_b (cap 20), orbit_t1, orbit_t2, orbit_ref on wt_ref (cap 1 each). Total cap 52
   billed core-h (measured use ~30). Exact commands at the merge terminal.
-- **#15:** cleanup path A, the exact commands per worktree, once listed (~21.6k files).
 
 ## Needs Alistair
 - Nothing new to decide. Answered today: MOS step 0 and the sealed octaves (#52), the orbit-arm measurement (#48),
@@ -40,7 +39,14 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
 (b) for v2.
 
 ## For overseer
-- 15: instruction 53 unanswered for 4 h
+- ALERT (11:50): overseer wake failed: fire_trigger with text refused (bound session), and without text denied by the
+  permission check. #15 seq 53 and #52 seq 5 are waiting below.
+- 15 seq 53 (11:34): D152 cleanup path A done on Alistair's "yes to 1-15": 14 worktrees removed (clean, no --force,
+  branches kept), ignored job logs tarred first; stats/d104iii tarred and emptied. lfs 184,993 -> 166,883 (planned
+  -22,235; ~4k gap unverified). Nothing under NEEDS YOU; root git gc left to merge, B-D later. Held: no plan step.
+- 52 seq 5 (11:31): Alistair said yes to both step-0 options in #52's terminal: 0791010101 MOS2 structure read as RANDOM
+  (15.250 (e), mos0 ecffd44); step 1 (MOS branch in preprocess.sh, `mos = yes|no`, off by default) started in wt_mos1
+  off main 864930c. Nothing under NEEDS YOU; next a ~10 core-h test sbatch at Alistair's terminal. Held: no plan for 52.
 - ALERT (17:50): new terminal ask. merge seq 22: trial 6e4022e = 51a81ea + fullrun37 (one conflict, test list, kept
   both); suite 953/0/5. Six sbatch wait for Alistair's yes (syn_b, real_b x2 passes, window_b, orbit_t1/t2, orbit_ref on
   ref-d109k 87ec5cb). Total cap 52 billed core-h, above D153's ~50 and the overseer's 50 limit (measured ~30). Needs
@@ -68,7 +74,7 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
 - 24: instruction 6 unanswered for 37 h
 - Dealt with at 12:05 (6 Dec): #15 seq 51, #48 seq 4, #52 seq 5, #53 seq 1, #37 seq 5 (D148, D149). Sent: merge 21
   (merge.7), #27 12, #37 6, #15 52.
-- Wake path still failing (4 Dec 21:47, 5 Dec 07:46, 6 Dec 07:47): permission check.
+- Wake path still failing (4 Dec 21:47, 5 Dec 07:46, 6 Dec 07:47, 7 Dec 11:50): permission check.
 
 ## Items
 
@@ -77,7 +83,7 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
 | merge | merge session | root tree | high | needs-you | seq 22: trial 6e4022e (+fullrun37), suite 953/0/5; 6 sbatch at Alistair's terminal (cap 52) | 6 Dec 16:23 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 52: 184,993 files; cleanup list A-D, nothing deleted; which to do | 6 Dec 10:29 |
+| 15 | survey intake | wt_d109 | medium | done | seq 53: cleanup A done (14 worktrees, d104iii); lfs 166,883; gc for merge, B-D later | 7 Dec 11:34 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | running | main run 12504133 (n_rep 30, cap 32); then 15.245 RESULT | 4 Dec 14:38 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -86,7 +92,7 @@ template and orbit thresholds (archive first), the ADOPTED lines, the certificat
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | step 0 pre-registered (15.250, mos0 05cd4f8); sbatch and octave definition with Alistair | 4 Dec 20:31 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | running | seq 5: step 0 closed (PASS, CENTRE, RANDOM); step 1 building in wt_mos1, unit tests, then ~10 core-h sbatch ask | 7 Dec 11:31 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 6: guard fold pricing on fullrun37 46e625d queued; merge + golden rerun after current golden | 6 Dec 15:38 |
