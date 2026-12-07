@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 7 Dec 2026 15:50, by the dispatcher
+Updated: 7 Dec 2026 16:25, by the overseer
 
 ## Overnight (3 Dec 19:00 to 4 Dec 09:00)
 - **#44:** the orbit-null re-measure is complete (870 of 2,500 core-h). Only M2 0.01-0.0133 Hz moves (threshold 49.24 ->
@@ -19,12 +19,23 @@ Updated: 7 Dec 2026 15:50, by the dispatcher
 job). Everything else is queued: lattice47, d109k, nulls47, d35, plus docs branches.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#24:** one-line CLAUDE.md trap ("octave-wide c and KS do not see narrow QPOs; a local scale only demotes"), rule
-  15c, needs your yes in #24's terminal (session recommends yes). No core-h.
+- **merge:** the combined golden on 6e4022e is done (31 core-h). In the merge window, in order (D154; recommend yes to each):
+  1. accept lattice47 (d) as a deviation: long_0824320601 moved because the old lattice overflowed there (z2 up on 4
+     rows, none down, verdict unchanged);
+  2. accept the 0693760401 miss (1.9% / 1.65% against 1%) as the refine-ridge deviation already accepted on 3 Dec (D121);
+  3. the ADOPTED lines for pulx_recovery.py and survey_pipeline.py;
+  4. the per-input refreeze of the 3 real orbit slots from oa1 (oa1 = oa2);
+  5. fast-forward main to the trial;
+  6. adopt template_d109.npz and thresholds_orbit.json (archive the stored files first).
+  Then #37's a50 rebuild and #13's certificate re-stamp.
+- **#24:** the one-line CLAUDE.md trap (rule 15c); later the D2 power-cost run (2-4 core-h).
 
 ## Needs Alistair
-- Nothing new to decide. Answered today: MOS step 0 and the sealed octaves (#52), the orbit-arm measurement (#48),
-  known pulsars stay sealed (#27), the guard fold pricing joins this golden (#37).
+- **C2's consequence (#24, D154):** the local noise scale (D2) is validated at no (f, T) at 10-40 ks, so under D145 a
+  candidate's other epochs can't be rescaled automatically, and other-epoch confirmation goes to human REVIEW in
+  practice. The alternative (use the scale only to drop an epoch where it flags a QPO, else max(c, 1)) would confirm
+  automatically but leave weak QPOs (L 1.1-1.2) unguarded. Recommend REVIEW for v1, as pre-registered.
+- Later: the D103 gallery review and the params.conf hand merge (blocks the v1 run, not the merge).
 
 **D150 (token use), to do on COSMA once:** `git -C ~/pulx-board pull`; restart the watcher (`tmux kill-window -t
 pulx:watch`, then `tmux new-window -d -t pulx -n watch 'bash ~/pulx-board/board_watch.sh'`); re-copy the bashrc
