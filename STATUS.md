@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 8 Dec 2026 16:45, by the overseer
+Updated: 8 Dec 2026 16:55, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -15,7 +15,8 @@ Updated: 8 Dec 2026 16:45, by the overseer
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#15:** your verdicts on the re-make gallery v3, stats/region_review_gallery_rmk/v3 (59 panels, now with the new
   regions' p, fit-pending neighbours and flux ratios), in REVIEW_VERDICTS.txt (D93). Then step 2, each sbatch on your
-  yes. Also whether to delete the 2 unneeded neighbour files it restored.
+  yes. Also whether to delete the 2 unneeded neighbour files it restored. #15 is checking close unmodelled blends
+  (P13 0804670301 and all targets, D170) before step 2.
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair

@@ -1051,6 +1051,14 @@ The next overseer wake acts on them.
   (the false-alarm rate can't be calibrated from one observation; true rates spread 0-0.07) and A4 PASS; red noise
   makes detectable dips 7-41x longer. Task 7 will set out the options. 8.4 core-h used. Held.
 
+- **D170** (8 Dec 16:55, Alistair's gallery question; overseer wrote it): 0804670301 (P13) passes, but shows extra
+  emission ~10-20" NE of the source. eboxdetect separates nothing within 30" of a bright target, so a close blend is
+  neither masked nor fitted. Its counts enter S and are weighted as source, and only the loose ring guard (0.40) would
+  catch it. #15 instruction 61 (login, QA only): measure this excess as model residuals, test source against PSF
+  structure (fixed on the sky against turning with the PA across P13 epochs; Chandra CSC and 4XMM within 30"); for all
+  59 re-made sections and D103-selected targets, list compact residuals above 5% of S within 30"; give the effect on
+  S, the weights, a95 and attribution; propose a remedy (a real source joining step 2's joint fit is Alistair's call).
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
