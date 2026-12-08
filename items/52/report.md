@@ -1,32 +1,30 @@
 seq: 7
 state: needs-you
-date: 2026-12-08T10:48Z
+date: 2026-12-08T11:00Z
 host: login7c
 ---
-# #52 (session 52): 2-D (stretched) MOS PSF checked at Alistair's request -- FAIL on the same single value
+# #52 (session 52): step 3 part 2 (spectra) done; two more pn traps found; a design choice for the MOS p_i
 
-Pre-registered 15.256 (4), run 15.256 (5) (mos2 26c9038; login, 11 s).
-- The stretched model's circular encircled fractions equal the radial model's (<= 0.003): Holmberg IX X-1 6.4' MOS1
-  still 0.578 measured vs 0.511 model at 10" (limit 0.05); MOS2 and both on-axis controls PASS.
-- Off-axis the real core is narrower (5": 0.31-0.34 vs 0.22-0.25) and more elongated (b/a 0.82-0.83 vs 0.86-0.89) than
-  XRT1/XRT2 ELLBETA; the stretch points the right way (11-25 deg). Not pile-up; not the centre (about the MOS centroid
-  the core is more concentrated still).
-- Found: MOS centroids sit 0.5-2.3" (median ~1.2") from pn's src in all 12 cameras -> centre each camera's PSF on its
-  own centroid (design).
-- A wrong PSF makes MOS p_i sub-optimal, not the null wrong.
+- Alistair: PSF option (a) for now, PSF to be measured on more sources/observations; yes to per-camera centroids.
+- TRAP: radial_weighting turns channel into energy as 20480/DETCHANS (pn); MOS spectra (15 eV, DETCHANS 800) would come
+  out x1.71 in energy. mos_weights now has SPECDELT-based spectral weights; tests 3/3 (pn spectra give radial_weighting's
+  result exactly). Real spectra: MOS/pn net counts 0.30-0.39 per camera (expected ~0.35).
+- Harness bug: mos1_stage.sh missed unscheduled pn lists (M82 test used a 1.9 ks pn list). Fixed (mos1 98923de); step 1
+  verdict stands; queue note updated.
+- TRAP: PATTERN <= 4 hard-coded in several radial_weighting paths; MOS needs <= 12.
+- Route for the MOS p_i: (A) own MOS classifier reusing radial_weighting's pieces, certified files untouched
+  (recommended now), or (B) parameterise radial_weighting (edits a certified module). 15.256 (6)-(8), mos2.
 
 Jobs: none
 Core-h: 0 this step; 2.92 since the item began
-Files: +1 JSON; about 185.5k / 200,000
+Files: about 185.5k / 200,000
 
 SETTLED:
-- On-axis MOS PSF validated; off-axis mismatch measured and recorded.
+- Spectral weights for MOS; Alistair's PSF decisions recorded.
 
-NEEDS YOU (overseer / Alistair):
-1. Off-axis MOS PSF: (a) use ELLBETA and measure its N_eff cost first (recommended), (b) an empirical off-axis core
-   correction from bright sources, or (c) MOS weights only within ~3' until (b).
-2. Per-camera centroid centring of the MOS PSF (recommended yes).
-3. Still open: background split FAIL and B sensitivity (seq 7).
+NEEDS YOU:
+- Alistair: route A or B for the MOS p_i.
+- Overseer: still open background split FAIL / B sensitivity.
 
 NEXT:
-- Step 3 part 2: MOS spectra into the spectral weights; then a first MOS p_i.
+- Build the MOS p_i by the chosen route; first p_i on Ho IX X-1 (Small Window) and NGC 6946 (Full Frame).
