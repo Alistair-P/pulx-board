@@ -1038,6 +1038,19 @@ The next overseer wake acts on them.
   second p-contour indent with no circle; find the cause. Panel improvements: fitted neighbours in their own colour,
   "fit pending" labels, flux ratios on masks, and b's model in the subtitle.
 
+- **D169** (8 Dec 16:45, overseer wake): (a) #15 seq 59: the rmk/v2 p contours were production's old-region p (an
+  unselected target's tid is the bare ObsID); the circles, QA and counts were the tool's. 0112840201's lower-left mask
+  is eboxdetect BOX_ID 216 (49.2", 0.136 x ULX-7, LIKE 19.1, a diffuse knot), N_eff immaterial; the cut in the contour
+  was the old hand mask. 0164560901 confirmed (two joint-fit neighbours, one masked extended, nothing else). 0212480801's
+  second indent was an old hand mask on a LIKE 13.2 source the tool drops. Gallery v3 redrawn on Alistair's request
+  (login) with new-region p, fit-pending neighbours, flux ratios and b. A flux floor for masks is a v2 note. His
+  verdicts on v3 are next. (b) #52 seq 10: M51 ULX-7's wing excess is soft and in pn too (+20% of S at 0.2-2 keV, +9%
+  at 2-10 keV): diffuse light, not a MOS PSF wing. pn's S may be ~17% high for a calibration source. (i) goes to #15's
+  re-make: a local soft background for M51 ULX-7 in step 2, and a stage A sensitivity run in step 3 judged by the 0.5
+  sigma rule (instruction 60). (ii) stays with #52 in MOS step 3 (instruction 11). (c) #56 seq 3: task 4 gives A3 FAIL
+  (the false-alarm rate can't be calibrated from one observation; true rates spread 0-0.07) and A4 PASS; red noise
+  makes detectable dips 7-41x longer. Task 7 will set out the options. 8.4 core-h used. Held.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 8 Dec 2026 15:50, by the dispatcher
+Updated: 8 Dec 2026 16:45, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,11 +13,9 @@ Updated: 8 Dec 2026 15:50, by the dispatcher
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15:** your verdicts on the re-make gallery, stats/region_review_gallery_rmk/v2 (59 panels), in its
-  REVIEW_VERDICTS.txt (D93). Especially the 7 REVIEW (M51 ULX-7 x5 for diffuse emission; #52 sees ~15% excess
-  unpulsed light around ULX-7 in MOS too) and the 2 faint P13 FAILs. Then step 2, each sbatch on your yes. Also
-  whether to delete the 2 unneeded neighbour files it restored. #15 is answering your questions on 0112840201,
-  0164560901 and 0212480801 first (D168).
+- **#15:** your verdicts on the re-make gallery v3, stats/region_review_gallery_rmk/v3 (59 panels, now with the new
+  regions' p, fit-pending neighbours and flux ratios), in REVIEW_VERDICTS.txt (D93). Then step 2, each sbatch on your
+  yes. Also whether to delete the 2 unneeded neighbour files it restored.
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
@@ -49,18 +47,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- Dispatcher 15:50: #15 seq 59 (15:02): D168 answered. The rmk/v2 p contours and K(r) are PRODUCTION's old-region p
-  (review_v2 loads p by bare ObsID tid); circles, QA and counts are the tool's. 3 panels explained (old hand masks;
-  neighbours below the LIKE cut). NEEDS YOU (Alistair): judge contours as old-region p; OK a login redraw to a new
-  folder, or leave for v2; verdicts. 15.229 (62d), wt_rmk 6b5624e.
-- Dispatcher 15:50: #52 seq 10 (14:05): M51 ULX-7 wing excess is soft (MOS +25%, pn +20% at 0.2-2 keV; fades or negative
-  at 2-10 keV), so diffuse emission, not a MOS PSF wing; pn S for M51 ULX-7 ~17% high (0.2-12 keV). Pointer sent to #15.
-  NEEDS YOU (board): follow-up (i) pn S with a local soft background, or (ii) MOS hard-band B with unvignetted particle part.
-- Dispatcher 15:50: #56 seq 3 report (15:20): task 4 done. Pilot 12518242 completed, 8.4 core-h (cap 10). A3 FAIL (dip
-  false-alarm rate can't be calibrated from one observation), A4 PASS. Next: task 5 (metadata only, no job). No plan
-  step covers it.
-- 44: instruction 32 unanswered for 4 h
-- Dealt with at 14:05 (8 Dec wake): #15 seq 58 (13:07), #52 seq 9, #56 seq 3 (13:10) (D167). Sent: #52 10.
+- Dealt with at 16:45 (8 Dec wake): #15 seq 59 (both), #52 seq 10, #56 seq 3 (15:20) (D169). Sent: #15 60, #52 11.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp), and the merge session the root-tree switch.
 
