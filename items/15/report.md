@@ -1,22 +1,23 @@
-seq: 58
+seq: 59
 state: needs-you
-date: 2026-12-08T13:07Z
+date: 2026-12-08T15:02Z
 host: login7c
 ---
-#15 intake (board ID 15): step 1 DONE -- job 12518217 COMPLETED rc=0 in 17.7 min (0.3 core-h); gallery ready for Alistair's verdicts
-
-- 59/59 region results; all 54 packed observations now have pn_clean.fits linked; 59/59 A2 panels drawn, 0 failed.
-- 1 selected by D103: 0164560901 NGC2403-ULX (packed; its joint fit runs in step 2).
-- QA: 49 PASS, 7 REVIEW, 3 FAIL (all on the counts check).
-  - REVIEW: M51 ULX-7 x5 (diffuse emission, shrunk aperture, bkg match), CenA 0724060801 (small window), P13 0861600101 (shrunk).
-  - FAIL 0164560901: only because its fitted S waits for step 2's joint fit (aperture net 2754). Expected.
-  - FAIL 0883780101 (net 492) and 0883780201 (net 724, 92% soft protons): faint P13 epochs, radius cut to 30" by a neighbour. Look real.
-  - 0884220401's earlier FAIL (net -683) was the missing pn_clean: now PASS, net 8021.
-- Restored on Alistair's yes: 21 archived files so the 11 d63c reused_from chains resolve (checked: 11/11); +2 unneeded neighbour files kept, deletion is his call.
-- Recorded: wt_rmk summary 15.229 (62a) and (62c), commit b9ff4a3.
-- Step 1 cost so far: 0.6 (failed run) + 0.3 = ~0.9 core-h, under the 2.5-4 expected.
-- Gallery: stats/region_review_gallery_rmk/v2 (59 PNGs).
-
-SETTLED: step 1 complete.
-NEEDS YOU: Alistair's verdicts on the gallery (REVIEW_VERDICTS.txt, D93), especially the 7 REVIEW and 2 P13 FAILs.
-NEXT: step 2 (tagged CONFIG, in-place restore of packed members, joint fits incl. 0164560901, D103 validation, register (62b)) after his verdicts; each sbatch on his yes.
+#15 seq 59 (D168), gallery questions -- answered; one display problem found. Detail: summary 15.229 (62d), wt_rmk 6b5624e.
+MAIN: the p contours and K(r) on the rmk/v2 panels are NOT the new regions'. review_v2 loads pipeline p by tid; an
+unselected target's tid is the bare ObsID, so it draws PRODUCTION's p (the old hand section: 70" aperture, old masks).
+0164560901 (selected, no fit yet) gets the approximate circular p. Circles, QA checks and counts ARE the tool's.
+New-region p exists only after step 2.
+1. 0112840201: lower-left source = eboxdetect BOX_ID 216 of this obs (no catalogue check: no keep file), 49.2",
+   0.136 x ULX-7, LIKE 19.1 (cut 15), concentration 0.25 (diffuse knot; eboxdetect has no extent flag).
+   Mask r 17" = where its PSF falls to the local background (10-40"; or the outshine radius). No flux floor.
+   N_eff/ideal 0.9954 masked vs 0.9956 unmasked: immaterial. The p=0.1 cut is the OLD hand mask (r 26.9").
+   Not below 0.1, so a 0.1 floor would not drop it; floor = v2 note, not a bug.
+2. 0164560901: confirmed. Within 60" eboxdetect has exactly 3: 49.1" x0.503 and 50.4" x0.963 point-like, fitted in
+   step 2 (not drawn); 58.3" x0.265 extended (conc 0.57), masked. Nothing else neither fitted nor masked.
+3. 0212480801: right indent = OLD hand mask (r 9") on eboxdetect BOX_ID 67, 36.1", 0.031 x ULX-7, LIKE 13.2 < 15
+   (tool drops it). N_eff 0.9929 unmasked vs 0.9920 masked: leave it.
+4. Panels: not redrawn. Proposed (+ a "p: OLD hand region" label): v2, or a login redraw to a NEW folder on Alistair's OK.
+SETTLED: 3 panels explained; masks behave per the tool's rule.
+NEEDS YOU (Alistair): judge the contours as old-region p; OK for a login redraw to a new folder, or leave for v2; verdicts.
+NEXT: verdicts, then step 2.
