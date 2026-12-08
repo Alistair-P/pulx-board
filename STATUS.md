@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 8 Dec 2026 15:05, by the overseer
+Updated: 8 Dec 2026 15:50, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -49,6 +49,17 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- Dispatcher 15:50: #15 seq 59 (15:02): D168 answered. The rmk/v2 p contours and K(r) are PRODUCTION's old-region p
+  (review_v2 loads p by bare ObsID tid); circles, QA and counts are the tool's. 3 panels explained (old hand masks;
+  neighbours below the LIKE cut). NEEDS YOU (Alistair): judge contours as old-region p; OK a login redraw to a new
+  folder, or leave for v2; verdicts. 15.229 (62d), wt_rmk 6b5624e.
+- Dispatcher 15:50: #52 seq 10 (14:05): M51 ULX-7 wing excess is soft (MOS +25%, pn +20% at 0.2-2 keV; fades or negative
+  at 2-10 keV), so diffuse emission, not a MOS PSF wing; pn S for M51 ULX-7 ~17% high (0.2-12 keV). Pointer sent to #15.
+  NEEDS YOU (board): follow-up (i) pn S with a local soft background, or (ii) MOS hard-band B with unvignetted particle part.
+- Dispatcher 15:50: #56 seq 3 report (15:20): task 4 done. Pilot 12518242 completed, 8.4 core-h (cap 10). A3 FAIL (dip
+  false-alarm rate can't be calibrated from one observation), A4 PASS. Next: task 5 (metadata only, no job). No plan
+  step covers it.
+- 44: instruction 32 unanswered for 4 h
 - Dealt with at 14:05 (8 Dec wake): #15 seq 58 (13:07), #52 seq 9, #56 seq 3 (13:10) (D167). Sent: #52 10.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp), and the merge session the root-tree switch.
@@ -60,7 +71,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | done | seq 24: main final at 88e7d95 (D158 round, d109study, params103); suite 907/0/36; for overseer | 7 Dec 20:59 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 58: re-make step 1 done (12518217, 0.3 core-h); gallery v2 waits for Alistair's verdicts, then step 2 | 8 Dec 13:07 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 59: D168 answered; rmk/v2 p contours are old-region p; asks Alistair: redraw or v2, and verdicts | 8 Dec 15:02 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -69,10 +80,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 9: route (A) classifier built; J1, J2 pass; J3 FAIL (M51 ULX-7); asks the board on J3 and the wing test | 8 Dec 12:48 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 10: J3 deviation recorded; M51 wing excess soft, in pn too (diffuse); asks the board: follow-up (i) or (ii) | 8 Dec 14:05 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
-| 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | running | seq 3: task 4 pilot running on Alistair's yes, job 12518242 (cap 10 core-h) | 8 Dec 13:10 |
+| 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | working | seq 3: task 4 done (12518242, 8.4 core-h): A3 FAIL, A4 PASS; next task 5 (metadata, no job) | 8 Dec 15:20 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 6: guard fold pricing on fullrun37 46e625d queued; merge + golden rerun after current golden | 6 Dec 15:38 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
