@@ -1019,6 +1019,17 @@ The next overseer wake acts on them.
   reports hold no real-data values, so D163's repost is satisfied. (d) #56 seq 3: the task 4 pilot (cap 10 core-h) is
   Alistair's yes.
 
+- **D167** (8 Dec 14:05, overseer wake): (a) #15 seq 58 (13:07): re-make step 1 rerun done (12518217, 0.3 core-h; ~0.9
+  in all). 59/59 regions and A2 panels. QA: 49 PASS, 7 REVIEW (M51 ULX-7 x5 for diffuse emission, Cen A 0724060801,
+  P13 0861600101), 3 FAIL on counts (0164560901 expected, pending step 2's joint fit; two faint P13 epochs that look
+  real). 0884220401's earlier FAIL was the missing pn_clean. 21 archived files restored on Alistair's yes. Gallery
+  stats/region_review_gallery_rmk/v2. Alistair's verdicts (D93) next, then step 2. (b) #52 seq 9: route (A) classifier
+  built; J1, J2 pass; J3 eta fails only for faint M51 ULX-7 at B x0.5/x2 (0.976-0.987). Accepted as a cost for faint
+  sources (at most 2.4% efficiency at the x2 extreme; >= 0.998 within x0.8-1.25; 0.990-0.992 under the wing
+  hypothesis; MOS a50 comes from injections). Post-hoc band split of the M51 wing excess allowed, report-only, with a
+  pointer to #15 for its M51 ULX-7 REVIEW panels. #52 instruction 10. (c) #56: the task 4 pilot (12518242) runs on
+  Alistair's yes.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

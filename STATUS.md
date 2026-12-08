@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 8 Dec 2026 13:50, by the dispatcher
+Updated: 8 Dec 2026 14:05, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,8 +13,10 @@ Updated: 8 Dec 2026 13:50, by the dispatcher
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15:** your verdicts on the re-make gallery (stats/region_review_gallery_rmk/v2, 59 PNGs; REVIEW_VERDICTS.txt, D93),
-  especially the 7 REVIEW and the 2 P13 FAILs. Step 1 done (job 12518217, 0.3 core-h). Step 2's sbatches follow, each on your yes.
+- **#15:** your verdicts on the re-make gallery, stats/region_review_gallery_rmk/v2 (59 panels), in its
+  REVIEW_VERDICTS.txt (D93). Especially the 7 REVIEW (M51 ULX-7 x5 for diffuse emission; #52 sees ~15% excess
+  unpulsed light around ULX-7 in MOS too) and the 2 faint P13 FAILs. Then step 2, each sbatch on your yes. Also
+  whether to delete the 2 unneeded neighbour files it restored.
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
@@ -46,10 +48,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- 13:50 dispatcher: #15 seq 58 (re-make step 1 done; gallery verdicts to Alistair; 2 unneeded neighbour files kept, deletion his
-  call; plan 15.28: for overseer). #52 seq 9 (J3 FAIL on M51 ULX-7; asks the board's call on J3 and OK for the post-hoc wing
-  band-split test; no plan). #56 seq 3 (task 4 pilot running, job 12518242, cap 10 core-h; no plan for #56, so held).
-- Dealt with at 12:40 (8 Dec wake): #15 seq 58 (11:51), #52 seq 8, #55 seq 3, #56 seq 3 (D166). Sent: #52 9. Held: #15.
+- Dealt with at 14:05 (8 Dec wake): #15 seq 58 (13:07), #52 seq 9, #56 seq 3 (13:10) (D167). Sent: #52 10.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp), and the merge session the root-tree switch.
 
