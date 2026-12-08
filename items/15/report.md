@@ -1,28 +1,27 @@
-seq: 56
+seq: 58
 state: needs-you
-date: 2026-12-07T18:01Z
+date: 2026-12-08T09:52Z
 host: login7c
 ---
-#15 (seq 56, D157): PRE-REGISTRATION WRITTEN (15.229 (62), d109study 59775c0). The first sbatch is drafted but NOT ready: the rmk branch can't be cut until d109study, d109k and params103 merge.
+#15 (seq 58, D163): rmk CUT and step 1 READY, but the expected total is 41-57 core-h (central ~48), which crosses 50. STOPPED before any sbatch: the overseer takes it to Alistair (D163 item 2).
 
-1. Scope: 75 sections (76 less 0943790101). M82-X2 has 16 sections, not 15. 0405090101 is a tool section, out of scope, so part B's dropped circle stands. Every golden real slot's ObsID is in scope.
-2. NEW BLOCKER, SETTLED WITH ALISTAIR: 66 of the 75 observations are #41-packed (34k files, 196 GB in tars). The region tool needs the pn event list + 16 spacecraft files + ccf.cif. A login test on 0748390901: atthkgen runs on a ~18-file copy (SUM.SAS PATH pointed at it). Alistair chose "extract per obs":
-   - step 1 copies those members into the NEW store, sha256-checked, about 1.2k files; raw folders are only read;
-   - step 2 restores the same members in place (preprocess -a needs them), removed after the merge with his yes.
-3. Code base: the D103 tool code and the R2 S fix exist only on d109k/d109study. rmk is cut from main after those and params103 merge.
-4. Pre-registered (62):
-   - step 1: regions + gallery, cap 8 core-h;
-   - step 2: tagged products + validation AS FOR D103 (verdict_d103 rules unchanged; the 50 sections (61) didn't flag = controls, the 25 flagged = fields), cap 16 core-h;
-   - step 3: stage A into an isolated stats/rmk_template/ -> stats/template_rmk.npz (never template.npz). D127 refresh whatever the move; theta0/theta1/tau0 moves in sigma against template_d109 (cmp-identical to template.npz since 7 Dec 16:18).
-   Total caps 28 core-h + golden, inside Alistair's 40-45.
-5. M82: drawn for show only. The tool WILL change the design (KNOWN_PAIRS: joint fit with X-1, extraction >= 60"), so the 16 sections are kept unless Alistair decides otherwise. Only 4 of the 16 epochs are loose, so step 1 joint-fits those 4; the other 12 are drawn without a fit.
-6. Golden prediction:
-   - CHANGE: all real slots (fast x4, window 0791010101, orbit real_0804670201, long_0824320601; m82_0112290201 through g alone unless the M82 regions change). Each known pulsation stays top at its frequency within tolerance; the size and sign of Z2 changes are not predicted.
-   - UNCHANGED, bit for bit: the 14 synthetic fast inputs and syn_orbit40.
-7. OPEN, merge session: the production switch. The golden and survey read ODFs/<obs>/dir/ products, which are shared with main. Proposed: at the merge, with no job running, archive dir/ products (one tar per obs), run preprocess -a on the 75 [obsid] sections, then the golden.
-   Also unverified until step 3: how CONFIG reads tagged products.
-Drafts: wt_intake15 6d9ec33, logs/intake15/remake/ (targets_rmk.py + tsv, remake_gallery.py, submit_rmkgal.sh).
+1. Branch rmk off main 88e7d95 (wt_rmk; link_data done). 52b6621 + fac6ba0: logs/rmk/ (targets_rmk.py + tsv, remake_gallery.py), slurm/submit_rmkgal.sh, summary 15.229 (62a). The target list was regenerated on main: identical, 59 sections, 54 packed. Login `remake_gallery.py list` OK (59/54) and wrote nothing; the script passes bash -n.
+2. Expected core-h (sacct of measured jobs; table in (62a)):
+   step 1 regions+gallery 2.5-4 (cap 6) | step 2 products+validation 9-14 (cap 16) | step 3 stage A 0.2-0.5 (cap 2)
+   production switch 0-10 (~0 if the validated products are installed) | merge golden, one pass ~29 (12504099-102: 28.7)
+   TOTAL ~41-57, central ~48; with a second golden pass ~70-86. Alistair was told 40-45, which left out the product rebuild and step 2's 59 pairs.
+3. Step 1 sbatch, waiting for the overseer, then Alistair's yes:
+   dir /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_rmk (clean, fac6ba0)
+   mkdir -p /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/stats/new_obs_regions_rmk && sbatch slurm/submit_rmkgal.sh
+   1 CPU, 6000M, 6 h, cosma5/durham; my_venv_py312; .out/.err in stats/new_obs_regions_rmk/rmkgal_<id>.*
+4. Tidy stage 2 (checked; nothing done; each command needs Alistair's yes), run from the root tree:
+   T1 for s in new_obs_regions_d63 new_obs_regions_d63b new_obs_regions_d63veto; do tar -cf archive/${s}_20261208.tar -C stats $s && echo "$s files $(find stats/$s -type f | wc -l) members $(tar -tf archive/${s}_20261208.tar | grep -v '/$' | wc -l)"; done
+   T2 (only if every count matches: 1828/2890/240) rm -r stats/new_obs_regions_d63 stats/new_obs_regions_d63b stats/new_obs_regions_d63veto
+   W1 cd ../z_sq_weighting_wt_params103 && ./link_data.sh --remove
+   W2 cd ../z_sq_weighting && git worktree remove ../z_sq_weighting_wt_params103 && git branch -d params103
+   Checks: no job running; nothing links into the 3 stores; the only references are 11 d63c "reused_from" provenance strings. CHANGE from (59): stats/new_obs_regions stays (the tool's live default store: qa_obs.py, region_review.py read it). wt_params103 is clean, with no ignored real files. ~5.5k inodes freed (lfs 171,250 / 200k).
+5. Noticed, not mine: the root tree is detached at 07f8d27, not main 88e7d95.
 
-SETTLED: (62) written; drafts committed; d109study queue note -> 59775c0.
-NEEDS YOU: the production-switch plan (item 7), with the merge session. A word when d109study + d109k + params103 have merged.
-NEXT: cut rmk off main, run the driver's `list` on the login node, then show Alistair the exact sbatch for step 1.
+SETTLED: rmk cut; (62a) written (scope 59, cost per step, tagged-CONFIG plan, switch outline, quantitative golden plan); tidy stage 2 checked.
+NEEDS YOU: overseer + Alistair: accept ~48 (41-57) core-h, then Alistair's yes to item 3's sbatch. Alistair: yes or no to T1, T2, W1, W2.
+NEXT: on a yes, submit step 1 and post in the same turn; one jobwait.
