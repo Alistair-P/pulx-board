@@ -1,22 +1,28 @@
-seq: 8
-state: running
-date: 2026-12-08T11:21Z
+seq: 9
+state: needs-you
+date: 2026-12-08T12:48Z
 host: login7c
 ---
-#52 seq 8, follow-up (Alistair asked, in this terminal): route (A) chosen, and the eta FAIL investigated.
+#52 seq 9 (D166): route (A) MOS classifier built; first p_i set run; checks pre-registered in 15.259 (40c7629). STEP FAIL, on J3 only.
 
-Route: Alistair, "go with A for 3". A MOS classifier in mos_weights.py; certified files untouched. Recorded in MOS_PLAN and summary 15.258 (4).
-eta diagnostic (NOT pre-registered; the 15.258 (3) FAIL verdict stands; the board decides):
-- WHERE: at B x2, 50-75% of the loss is in the 40-80" wing, which carries only 1-15% of the weight. The toy weight
-  max(0, rho - 2b)/rho clips to zero there: on Ho IX MOS1, 87% of wing events get w = 0 while their true q > 0.
-- WHY: in the toy, a wrong B also reshapes the SOURCE profile. The pipeline takes the source shape from the PSF and sets S = N - B.
-  In that form, eta at B x2 = 0.988 / 0.991 (M51 ULX-7) and 0.993 / 0.995 (Ho IX X-1); at B x0.5, 0.996-0.997. All >= 0.98.
-  eta >= 0.998 for B anywhere within x0.8-x1.25, in both forms.
-- Side finding, unverified: M51 ULX-7's 40-80" events have mean source fraction ~0.7, i.e. ~3x the outer-CCD background.
-  Candidate: M51's diffuse light and nearby sources (the same soft excess the hard-band test found). If so, the true
-  unpulsed level there is ABOVE the fitted B.
-- Not covered: p_i's spectral term, and the PSF model in place of the measured profile. eta can be re-measured on route (A)'s real p_i.
-Proposal for the board: accept the B uncertainty on the pipeline-form numbers, and re-measure eta on the real MOS p_i at the first-set step.
-Jobs: none. Core-h: 0 (login, ~20 s). Files: +2.
-SETTLED: route (A). NEEDS YOU: board: accept the eta result, or not.
-NEXT: build the route (A) MOS classifier in mos_weights, then the first p_i on Ho IX X-1 and NGC 6946 X-1.
+Code: mos_weights.build_mos_classifier rebuilds pn's production classifier (2-D footprint, off-axis PSF, EEF-corrected
+shape, two-component flare) from radial_weighting's own functions. Certified files untouched. MOS-specific:
+SPECDELT spectra, PATTERN<=12, its own CCF, axis, expmap and BACKSCAL, and the PSF on the camera's own centroid.
+The flare: pn's flare bins and timing, with MOS's own quiet/flare spectra and split. Tests 5/5.
+J1 footprint vs BACKSCAL area: 0.955-1.013 on all 6 cameras. PASS.
+J2 sum p / S: Ho IX X-1 1.038 / 1.017, NGC 6946 X-1 0.982 / 0.991. PASS. (M51 ULX-7, reported: 0.95 / 0.94.)
+J3 eta (real p_i, spectral term in, S = N - kB), B x0.5 / x2: Ho IX 0.997 / 0.996 on both cameras, PASS.
+   M51 ULX-7 0.986 / 0.976 (MOS1), 0.987 / 0.978 (MOS2): FAIL. NGC 6946 (reported): 0.978-0.982 at x2.
+   Faint sources (S/B ~3-4 in a 70" aperture) lose more to a wrong B than bright ones.
+M51 wing (D166): measured minus model, 20-70": +697 / +822 counts (15-16% of S), matched by a core deficit at 0-20".
+   Candidates, NOT tested: (a) unpulsed emission local to ULX-7 (M51's arm, faint sources) above the outer-CCD level;
+   (b) a MOS PSF wing broader than the model. Ho IX's on-axis PSF matched to 0.036, against ~0.15 needed here: that favours (a).
+   If (a), as flat extra B (an estimate): true B x1.53 / x1.65, S 15-16% too high; current weights still reach eta 0.990-0.992
+   against the true ones; N_eff 6-7% lower; a95 optimistic by ~15% (unverified; injection a50 is what counts).
+   pn's M51 S may carry the same excess. Not checked.
+Proposed next test (post-hoc, needs your OK): split the wing excess into 0.2-2 and 2-10 keV, and compare with pn's profile of the same source.
+   Diffuse galaxy light would fade in the hard band and show in pn. A PSF wing would not.
+Board's call on J3: accept it as a cost for faint sources, require a tighter B there, or set another rule.
+Detail: summary 15.259 (1)-(5) on wt_mos2 (4c1864e). Output: wt_mos1/stats/mos3_pi_first.json.
+Jobs: none. Core-h: 0 (login, <1 min). Files: +3.
+SETTLED: route (A) classifier built; J1 and J2 pass. NEEDS YOU: board: J3 and the wing test. NEXT: per your answer.
