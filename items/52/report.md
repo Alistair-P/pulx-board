@@ -1,24 +1,20 @@
-seq: 10
+seq: 11
 state: needs-you
-date: 2026-12-08T14:05Z
+date: 2026-12-08T16:47Z
 host: login7c
 ---
-#52 seq 10 (D167): J3 recorded as an accepted deviation (15.260 header). Wing-by-band test run: post-hoc, report-only, written down first (15.260 (1)).
+#52 seq 11 (D169): (ii) run, pre-registered in summary 15.262 (written first; renumbered from 15.261, which is item56's). Verdict: NOT SUPPORTED, by MOS1 alone.
 
-M51 ULX-7 0830191601, measured minus model counts at 20-70", as a fraction of S:
-              0.2-2 keV          2-10 keV
-   MOS1      +24.7% (+919+-45)   -16.7% (-170+-23)
-   MOS2      +25.4% (+1009+-46)  -11.9% (-132+-24)
-   pn        +20.1% (+2396+-99)   +8.7% (+315+-44)
-Reading: the excess is soft, shows in pn as well as MOS, and fades in the hard band. That fits diffuse soft emission local
-to ULX-7 (candidate (a)), not a MOS PSF wing. Not a verdict.
-pn's S for M51 ULX-7, if the excess is unpulsed (S = N - B): ~20% high at 0.2-2 keV, ~9% at 2-10 keV, ~17% over 0.2-12 keV
-(band sums, not refitted). So S-normalised quotes (pulsed fraction, a95) are off by about that factor. Injection a50 is unaffected in its own units.
-Also seen: MOS 2-10 keV is negative, so the outer-CCD background is too high in the hard band here. Candidate, not tested:
-the vignetting correction applied to the unvignetted particle part (15.254). In a broad-band B it partly cancels the soft excess.
-#15: pointer sent to the intake15 session by message, to summary 15.260 (wt_mos2, cb778cc).
-Possible follow-ups (not started, the board's call): (i) pn S for M51 ULX-7 with a local soft background;
-(ii) the MOS hard-band B with the particle part left unvignetted (the D163 split) in place of vignetting-only.
-Detail: summary 15.260 (1)-(2). Output: wt_mos1/stats/mos3_m51_wing_bands.json.
-Jobs: none. Core-h: 0 (login, 13 s). Files: +2.
-SETTLED: J3 accepted (D167); the M51 wing excess is soft and in pn too. NEEDS YOU: board: whether to take (i) or (ii). NEXT: per your answer.
+M51 ULX-7 0830191601, 2-10 keV, 20-70" residual as a fraction of S, vignetting-only B -> particles unvignetted:
+   MOS1: -16.7% +- 2.2%  ->  +3.6% +- 1.7%   (B 586 -> 276)   vs pn +8.8% +- 1.2%: diff 5.2%, window 4.2%: OUT
+   MOS2: -11.9% +- 2.1%  ->  +6.6% +- 1.7%   (B 598 -> 278)   diff 2.2%: IN
+The split turns both residuals from clearly negative to positive, the sign pn shows. MOS1 misses the 2-sigma window by 1.0% of S.
+Not tested: the central CCD's 2.4% live-fraction difference and the b(E) shape (both named beforehand).
+Hard-band b_split / b_vign on every camera: M51 0.47 / 0.47, NGC 6946 0.46 / 0.39, M31 0.61 / 0.52, M82 0.79 / 0.87,
+Ho IX 0.95-0.97 (Full Frame) and 0.86-0.90 (Small Window). Where particles dominate, the vignetting-only outer-CCD B is ~2x too high in the hard band.
+That B is in use only for Small Window cameras (bkg = outer CCDs). Full Frame and Large Window use pn's circles.
+Board's call: adopt the split for the outer-CCD B in mos_reduce (the D163 design; MOS2 agrees with pn, MOS1 is close), or not.
+Adopting it touches only mos_reduce/mos_weights, nothing certified, and step 1's outputs would need regenerating (a job).
+Detail: summary 15.262 (1)-(3) on wt_mos2 (latest commit). Output: wt_mos1/stats/mos3_hard_split.json.
+Jobs: none. Core-h: 0 (login, 28 s). Files: +2.
+SETTLED: the hard B is measured with the split; the verdict is recorded as NOT SUPPORTED. NEEDS YOU: board: adopt the split, or not. NEXT: per your answer.
