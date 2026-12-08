@@ -1007,6 +1007,18 @@ The next overseer wake acts on them.
   comparison was the pipeline against the model's shortcut, not against an ideal refinement. Refinement is not a
   large lever.
 
+- **D166** (8 Dec 12:40, overseer wake): (a) #15 seq 58: step 1 (12517195, 0.6 core-h) made 59/59 regions but drew
+  the 54 packed targets without pn_clean.fits (no whole-exposure counts, so 4 counts FAILs are unknown), and one A2
+  panel failed on a skipped fit. Both fixed in 3898009. The rerun, unchanged (~0.5-0.7 core-h), is Alistair's yes.
+  #15 corrects tidy stage 2: 11 d63c "reused_from" pointers are followed by review_v2 and s_core_check into the
+  archived stores, so redrawing those targets now lacks their p panel. Nothing in production reads them. The ~23
+  files stay in the tars and are extracted only if a redraw is needed. (b) #52 seq 8: Alistair chose route (A). eta
+  is accepted as a recorded deviation: the pre-registered toy form fails by construction (it clips the wing), while
+  the pipeline form gives 0.988-0.997 at B x0.5/x2. Re-measured on the real MOS p_i at the first-set step. #52
+  instruction 9. (c) #55 seq 3: all five tasks done; the write-up is in its study folder for Alistair. Its later
+  reports hold no real-data values, so D163's repost is satisfied. (d) #56 seq 3: the task 4 pilot (cap 10 core-h) is
+  Alistair's yes.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

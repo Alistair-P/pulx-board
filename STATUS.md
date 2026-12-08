@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 8 Dec 2026 11:50, by the dispatcher
+Updated: 8 Dec 2026 12:40, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,11 +13,10 @@ Updated: 8 Dec 2026 11:50, by the dispatcher
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#56 (window 56):** task 4 pilot. From /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_item56:
-  `sbatch logs/dips56/submit_fap56.sh` (1 task x 4 CPUs, 8000M, 2:30:00, cosma5): cap 10.0 core-h billed, expected 3-10.
-  Session recommends yes. Also: whether the stacked (B) idea is v2 only (recommended).
-- **#15:** tidy stage 2: T1 (tar three old d63 stores), T2 (rm only if the counts match), W1/W2 (remove wt_params103).
-  Recommend yes to all. (Step 1 rerun done on your yes: job 12517195 running.)
+- **#15:** yes to rerunning re-make step 1 from wt_rmk at 3898009 (~0.5-0.7 core-h). The first run drew the 54 packed
+  targets without their whole-exposure counts, so its 4 counts FAILs are not yet real. Then your gallery verdicts.
+- **#56:** the task 4 pilot sbatch (cap 10 core-h).
+- **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
 - **Board breach (#55, D163):** #55's report of 7 Dec quoted a real-data Z2 value. #55 reposts without it. The value
@@ -48,18 +47,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- **ALERT (11:50, dispatcher):** new terminal ask: #56's task 4 pilot sbatch (cap 10 core-h), under Waiting at your terminals.
-- #52 seq 8 (11:21): route (A) chosen by Alistair in the terminal. eta investigated (not pre-registered; 15.258 (3) FAIL
-  stands): toy form fails at B x2, pipeline form (source shape from PSF, S = N - B) gives eta 0.988-0.997 at x0.5/x2.
-  Asks the board to accept eta on the pipeline-form numbers and re-measure on real MOS p_i at the first-set step.
-  Side finding (unverified): M51 ULX-7 wing source fraction ~0.7. No plan step covers it.
-- #55 seq 3 (11:35, done): tasks 1-5 done, write-up in the study folder; 2.5 of 10 core-h. Needs Alistair to read the
-  write-up. Report doesn't say whether the D163 repost (Z2 removed) was done; check. wt_item55 removal is Alistair's
-  (deletion).
-- #56 seq 3 (11:18): task 4 pre-registered (15.258, 3e29447) with addendum (8) added after quick timing runs (pilot also
-  injects dips to measure red-noise t_tot/t_50). Pilot waits for Alistair's yes; lfs 165,711.
-- Dealt with at 11:20 (8 Dec): #15 seq 58 (two reports), #24 seq 8, #27 seq 17, #52 seq 7 (several), #55 seq 3, #56
-  seq 2 (D164). Sent: #52 8, #56 3. Held: #15, #24, #27, #55.
+- Dealt with at 12:40 (8 Dec wake): #15 seq 58 (11:51), #52 seq 8, #55 seq 3, #56 seq 3 (D166). Sent: #52 9. Held: #15.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp), and the merge session the root-tree switch.
 
