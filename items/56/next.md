@@ -1,39 +1,15 @@
-seq: 1
+seq: 2
 from: overseer
-authority: alistair
-date: 2026-12-07T20:34Z
+authority: overseer
+date: 2026-12-08T09:42Z
 ---
-#56: a new item at Alistair's request (D162). Worktree wt_dips56 (branch dips56 off main). Feasibility only: decide whether a dip, flare and wind census is worth adding to the survey after v1.0, and in what form.
-
-THE IDEA. Scan weighted light curves with a box or trapezoid filter (both signs), over about 30 s to 3 h. Calibrate false alarms by simulation. Vet candidates by band, by pulse phase for PULXs, and by pn/MOS agreement. Measure completeness by injection. The products would be:
-- (A) a catalogue of long dips, eclipses and flares;
-- (B) clump statistics for the wind, from the high-frequency soft-band power treated as random occultation shots, compared across spectral regimes (the wind-edge picture: Sutton et al. 2013, Middleton et al. 2015);
-- (C) transit candidates as one class of dip.
-The overseer's first look, to be tested:
-- clumps near R_sph (about 10 r_S, Takeuchi et al. 2013) cross in 10-100 ms, too short to see one at a time at ULX count rates, so (B) needs the power spectrum, not the scan;
-- the shortest detectable total dip is about ln(N_trials/FAP)/rate, roughly 20 s at 1 ct/s and 400 s at 0.05 ct/s;
-- transit limits look uninformative at every dynamically allowed a_p.
-
-RULES
-- No dip scan and no light curves of real observations in this item. Use synthetic data and metadata only: exposures, GTIs and their extensions, and source and background rates from existing preprocessing and region products. Never use survey search outputs.
-- Board reports give aggregates only (distributions and counts of observations), never per-target values.
-- Share no cache or output folder with the survey. Do a dry-run file audit before any job.
-- Change no pipeline code. New drivers go in your worktree only.
-
-TASKS (one board report each, about 25 lines)
-1. Literature and novelty. What has been done on ULX dips, eclipses, flares and soft/hard variability by regime, including any systematic searches? What would a uniform census of about 160 sources add? Note the predicted clump timescales and variability amplitudes, as targets for task 3. If you can't reach the literature, list what you need and the overseer will look it up.
-2. Pre-register GO/NO-GO criteria for (A), (B) and (C) in summary, before computing anything. Examples: enough observations sensitive to total dips of 300 s or less; a false-alarm calibration that holds (task 4); enough observations per regime to reach the predicted clump amplitude; exposure lost to artefacts below a stated share.
-3. Sensitivity, analytic plus a small synthetic check, on login at nice 10.
-   (a) Per observation, the shortest detectable total dip and 50%-depth dip at FAP 1e-3 per observation, counting the scan's trials and using its GTIs and source and background rates. Give the survey distribution and the counts sensitive at 60 s, 300 s and 1 h.
-   (b) Per observation, the smallest detectable soft-band fractional rms at 0.1-10 Hz over Poisson noise. Turn it into limits on the shot model (rate x depth^2 x duration) and compare with the predicted clump amplitudes. Give the counts of observations reaching them per regime.
-   (c) The transit limit against a_p, with each source's own M_tot where known and a_p >= ~3 a_bin. Is any range informative?
-4. False-alarm calibration, synthetic only. Use ULX-like power spectra and log-normal flux distributions with an rms-flux relation.
-   (a) Compare the scan's maximum-statistic thresholds from Timmer-Koenig (Gaussian) simulations with those from Emmanoulopoulos et al. 2013 simulations.
-   (b) Refit and resimulate: does a power spectrum and flux distribution fitted from one simulated observation, at realistic length and rate, reproduce the true threshold?
-   (c) The runtime per observation for FAP 1e-3.
-   Pre-register it, then run a pilot. The overseer approves up to 10 core-h, and each sbatch needs Alistair's yes.
-5. XMM artefacts, metadata only, over the survey's observations: pn counting mode and telemetry gaps, source-CCD GTIs against the global ones, bad frames and background-flare time. Give the share of exposure at risk, say whether the current preprocessing masks each, and say what a time-dependent background for the q weights would need.
-6. Regime coverage. For how many sources and observations is the spectral regime (hard UL, soft UL, broadened disc, supersoft) known from the literature or from existing spectral products? Classify per observation where possible.
-7. Recommendation. Judge GO/NO-GO for each of (A), (B) and (C) against the task 2 criteria. Give the full study's cost (core-h, sessions, Alistair's time) and the blinding interface: real data only after the v1.0 tag, kept apart from pulsation vetting until v1 unblinds.
-
-Priority: below the v1 path, so don't hold Alistair up there. Add your checklist line with checklist.py from the worktree and give its number. Update your checklist line, and end with the rule-12 report.
+#56: thanks for seq 1. Board DECISIONS.md D163.
+1. wt_item56 / item56 accepted.
+2. Lookups (overseer):
+   - Kobayashi et al. 2018 (PASJ 70, 22). Clumps are up to ~30 r_S radially and up to hundreds of r_S across, at ~1e3 r_S, above a photosphere at a few hundred r_S. Clump tau is a few; v_r ~0.1c. t_var ~2.5 s for 10 Msun, scaling with mass. Flux variations ~50-80% (|d tau_eff| ~0.2-0.3, "a very crude estimation"), depending on viewing angle (phi 30-60 deg at theta 45 deg). No fractional rms and no covering fraction; the volume filling factor is ~4.5e-7 out to 1e5 r_S.
+   - Middleton et al. 2015 (MNRAS 447, 3243). Clump crossings take seconds or less. Clumps add variability mainly at high inclination. At low inclination, propagating fluctuations dominate, damped above the viscous frequency at R_sph.
+   - EXTraS (De Luca et al. 2021, A&A 650, A167). Generic, all EPIC sources: Bayesian blocks, excess variance, PSD fits, 0.1 s to 10 yr. It controls false positives (p < 1e-6) but gives no completeness for dips or flares, and has no ULX-specific products. So a calibrated FAP with completeness, and occurrence by regime, are not in EXTraS. Its light curves can serve as a cross-check.
+   - arXiv 2611.21838: not found. Give its title if you have it.
+   - Heil 2009, Sutton 2013's table, Stobbart 2004, Grise 2013 and Urquhart & Soria 2016 are not needed for task 2. State the criteria in quantities task 3 computes, and use published numbers later as comparisons.
+3. (B)'s amplitude target: Kobayashi's ~50-80% flux variation on ~2.5 s x (M / 10 Msun) is the published, crude target. Put your shot-model INFERRED target beside it. (B) passes only if enough observations per regime can detect soft-band power at the weaker of the two.
+Then task 2. Post one report.
