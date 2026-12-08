@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 7 Dec 2026 21:46, by the dispatcher
+Updated: 8 Dec 2026 09:45, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,13 +13,18 @@ Updated: 7 Dec 2026 21:46, by the dispatcher
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#55 (window 55):** yes to the task-3 pilot sbatch (cap 0.75 core-h billed, ~0.1 expected; exact command in its window,
-  not in its report). It also asks in its report what your "second pulsation" remark means, and still needs fmin/fmax.
-- **#15:** later, step 1 of the region re-make (cap 8 core-h), once main has moved.
+- **#55:** yes to the pilot sbatch (small, cap under 1 core-h); and say in its window what you meant by the "second
+  pulsation". Full run up to 10 core-h follows on your yes.
+- **#15:** step 1 of the region re-make once it has posted the expected cost (D163); tidy stage 2 commands.
+- **#56:** nothing yet (literature and pre-registration first).
 
 ## Needs Alistair
-- **Re-make cost (D158), for information:** the overseer's 40-45 core-h left out rebuilding the 75 sections' products
-  (#15's step 2, cap 16). #15 gives expected core-h before step 1; if the total is over 50 it comes back to you.
+- **Board breach (#55, D163):** #55's report of 7 Dec quoted a real-data Z2 value. #55 reposts without it. The value
+  stays in the board's git history (commits aa61e74, 07b00d9). Rewriting history needs a force push and every clone
+  reset. Recommend leaving it: the repo is private and survey sessions don't read item 55. Your call.
+- **Root tree (D163):** it is still detached at 07f8d27; its uncommitted signal_summary.csv equals main's, so git won't
+  check out main over it. Before the v1 run the merge session will give exact commands (back up, then check out main)
+  for your yes.
 
 **Answered 7 Dec:** the seal covers 53 targets in 32 observations (your yes in #52's window, D160). #52 then
 measured the MOS windows (24 of 43 measurable targets imaged; one scoping miss, 0800840201); you kept all 53 sealed.
@@ -42,24 +47,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- ALERT 21:46: the overseer wake failed (fire_trigger refused at the permission check, with and without text). New terminal ask: #55's pilot sbatch (~0.1 core-h).
-- 21:46 dispatcher (5 held for overseer):
-  - merge seq 24: MAIN IS FINAL at 88e7d95 (merge.9 done; suite 907/0/36). merge.9 says: overseer tells #15 main is final.
-    Certified inputs changed for #13 (re-stamp) and #37 (a50 rebuild). policy27, inst52 newer commits not merged. Root
-    tree left detached at 07f8d27 (uncommitted signal_summary.csv). Orbit refreeze done, so its terminal line is removed.
-  - #24 seq 8: D2 open-band calibration judged: calibrated in 8 of 9 cells; B0 ordinary at 10 ks false flags 2.66% (limit 2%).
-    NEEDS YOU: (i) state that cell uncalibrated (recommended) or (ii) adopt cut 1.775 (fresh test half needed). 27.3's trigger
-    (this report) is met, but #27's 14.2 table depends on this answer, so 27.3 is not sent.
-  - #52 seq 6: step-1 rerun PASSED (12514773), mos1 queued c4a3155. NEEDS YOU: agree a particle/sky background split for
-    step 3 (Small Window B uncertain up to ~x2). Task 2 of instruction 6 (header-only MOS window measurement) not in this report.
-  - #55 seq 2: tasks 1-2 done; pilot sbatch waits for Alistair (listed above). Donor-range mismatch flagged to Alistair.
-    Rule check: the report quotes a Z^2 value from the paper's real-data search (blinding rule 1, instruction 2's
-    dimensionless-only rule). Overseer to judge whether the report needs scrubbing.
-  - #56 seq 1: task 1 literature done (abstracts). NEEDS YOU: full-text lookups (15.252 (8)); accept wt_item56/item56 in
-    place of wt_dips56/dips56 (it recommends yes).
-- 15: instruction 57 unanswered for 3 h
-- Dealt with at 20:00 (7 Dec wake): #52 seq 5 (19:44), #55 seq 2, #27 seq 16 (D161). Sent: #52 6. Held: #55, #27; 20:10 #24 seq 8 (job 12514730 running), #52 seq 6.
-- Wake path: worked at 17:46 and 19:46 (fired without text). Earlier failures 4-7 Dec at the permission check.
+- Dealt with at 09:45 (8 Dec wake): merge seq 24, #24 seq 8, #52 seq 6, #55 seq 2, #56 seq 1 (D163). Sent: #15 58,
+  #27 17, #52 7, #55 3, #56 2. Held: #24, merge.
+- Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
+  (re-stamp), and the merge session the root-tree switch.
 
 ## Items
 

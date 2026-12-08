@@ -965,6 +965,22 @@ The next overseer wake acts on them.
   curves or dip scan in this item; metadata and synthetic data only; board aggregates only; up to 10 core-h on
   overseer approval, each sbatch Alistair's yes. Priority below the v1 path.
 
+- **D163** (8 Dec 09:45, overseer wake): (a) merge seq 24: main is final at 88e7d95 (D158 round, d109study, params103;
+  suite 907/0/36; orbit refreeze and gc done). The root tree stays detached at 07f8d27: its uncommitted
+  signal_summary.csv (sha256 equal to main's) blocks the checkout. Switching it (back up, then check out main) goes to
+  Alistair as exact commands before the v1 run. #13's re-stamp and #37's a50 wait for the re-make (D157). The
+  newer commits of policy27, inst52, mos0 and whiten24 go in the re-make's merge round. #15 instruction 58: cut the
+  re-make branch, expected core-h first (over 50 goes to Alistair), then step 1; tidy stage 2 commands. (b) #24 seq 8:
+  the open-band D2 flag is calibrated in 8 of 9 cells; for ordinary targets at 10 ks (2.66% against 2%) option (i),
+  stated uncalibrated, not a post-hoc cut. #27 instruction 17 writes 14.2 and the 53-target seal into 1.4 (plan
+  27.3). (c) #52 seq 6: step 1 rerun passed. Particle/sky split for the Small Window background agreed, checked on the
+  quiet fields (0.8-1.25), with the N_eff effect of B x0.5 and x2. #52 instruction 7. (d) #55 seq 2: tasks 1-2 done;
+  pilot sbatch is Alistair's yes; full run up to 10 core-h. The report quoted a real-data Z2 value (a breach of
+  CLAUDE.md, blinding rule 1); #55 reposts without it (instruction 3). The value stays in the board's git history
+  (aa61e74, 07b00d9) unless Alistair wants history rewritten. Paper finding: HENDRICS --fast ignores --fdotmin and
+  --fdotmax. (e) #56 seq 1: wt_item56 accepted; overseer lookups (Kobayashi 2018, Middleton 2015, EXTraS); (B)'s
+  target is the weaker of Kobayashi's ~50-80% on ~2.5 s and the shot-model one. #56 instruction 2.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
