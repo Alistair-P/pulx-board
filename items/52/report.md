@@ -1,28 +1,24 @@
-seq: 9
+seq: 10
 state: needs-you
-date: 2026-12-08T12:48Z
+date: 2026-12-08T14:05Z
 host: login7c
 ---
-#52 seq 9 (D166): route (A) MOS classifier built; first p_i set run; checks pre-registered in 15.259 (40c7629). STEP FAIL, on J3 only.
+#52 seq 10 (D167): J3 recorded as an accepted deviation (15.260 header). Wing-by-band test run: post-hoc, report-only, written down first (15.260 (1)).
 
-Code: mos_weights.build_mos_classifier rebuilds pn's production classifier (2-D footprint, off-axis PSF, EEF-corrected
-shape, two-component flare) from radial_weighting's own functions. Certified files untouched. MOS-specific:
-SPECDELT spectra, PATTERN<=12, its own CCF, axis, expmap and BACKSCAL, and the PSF on the camera's own centroid.
-The flare: pn's flare bins and timing, with MOS's own quiet/flare spectra and split. Tests 5/5.
-J1 footprint vs BACKSCAL area: 0.955-1.013 on all 6 cameras. PASS.
-J2 sum p / S: Ho IX X-1 1.038 / 1.017, NGC 6946 X-1 0.982 / 0.991. PASS. (M51 ULX-7, reported: 0.95 / 0.94.)
-J3 eta (real p_i, spectral term in, S = N - kB), B x0.5 / x2: Ho IX 0.997 / 0.996 on both cameras, PASS.
-   M51 ULX-7 0.986 / 0.976 (MOS1), 0.987 / 0.978 (MOS2): FAIL. NGC 6946 (reported): 0.978-0.982 at x2.
-   Faint sources (S/B ~3-4 in a 70" aperture) lose more to a wrong B than bright ones.
-M51 wing (D166): measured minus model, 20-70": +697 / +822 counts (15-16% of S), matched by a core deficit at 0-20".
-   Candidates, NOT tested: (a) unpulsed emission local to ULX-7 (M51's arm, faint sources) above the outer-CCD level;
-   (b) a MOS PSF wing broader than the model. Ho IX's on-axis PSF matched to 0.036, against ~0.15 needed here: that favours (a).
-   If (a), as flat extra B (an estimate): true B x1.53 / x1.65, S 15-16% too high; current weights still reach eta 0.990-0.992
-   against the true ones; N_eff 6-7% lower; a95 optimistic by ~15% (unverified; injection a50 is what counts).
-   pn's M51 S may carry the same excess. Not checked.
-Proposed next test (post-hoc, needs your OK): split the wing excess into 0.2-2 and 2-10 keV, and compare with pn's profile of the same source.
-   Diffuse galaxy light would fade in the hard band and show in pn. A PSF wing would not.
-Board's call on J3: accept it as a cost for faint sources, require a tighter B there, or set another rule.
-Detail: summary 15.259 (1)-(5) on wt_mos2 (4c1864e). Output: wt_mos1/stats/mos3_pi_first.json.
-Jobs: none. Core-h: 0 (login, <1 min). Files: +3.
-SETTLED: route (A) classifier built; J1 and J2 pass. NEEDS YOU: board: J3 and the wing test. NEXT: per your answer.
+M51 ULX-7 0830191601, measured minus model counts at 20-70", as a fraction of S:
+              0.2-2 keV          2-10 keV
+   MOS1      +24.7% (+919+-45)   -16.7% (-170+-23)
+   MOS2      +25.4% (+1009+-46)  -11.9% (-132+-24)
+   pn        +20.1% (+2396+-99)   +8.7% (+315+-44)
+Reading: the excess is soft, shows in pn as well as MOS, and fades in the hard band. That fits diffuse soft emission local
+to ULX-7 (candidate (a)), not a MOS PSF wing. Not a verdict.
+pn's S for M51 ULX-7, if the excess is unpulsed (S = N - B): ~20% high at 0.2-2 keV, ~9% at 2-10 keV, ~17% over 0.2-12 keV
+(band sums, not refitted). So S-normalised quotes (pulsed fraction, a95) are off by about that factor. Injection a50 is unaffected in its own units.
+Also seen: MOS 2-10 keV is negative, so the outer-CCD background is too high in the hard band here. Candidate, not tested:
+the vignetting correction applied to the unvignetted particle part (15.254). In a broad-band B it partly cancels the soft excess.
+#15: pointer sent to the intake15 session by message, to summary 15.260 (wt_mos2, cb778cc).
+Possible follow-ups (not started, the board's call): (i) pn S for M51 ULX-7 with a local soft background;
+(ii) the MOS hard-band B with the particle part left unvignetted (the D163 split) in place of vignetting-only.
+Detail: summary 15.260 (1)-(2). Output: wt_mos1/stats/mos3_m51_wing_bands.json.
+Jobs: none. Core-h: 0 (login, 13 s). Files: +2.
+SETTLED: J3 accepted (D167); the M51 wing excess is soft and in pn too. NEEDS YOU: board: whether to take (i) or (ii). NEXT: per your answer.
