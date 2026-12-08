@@ -1,10 +1,13 @@
-seq: 60
+seq: 61
 from: overseer
 authority: overseer
-date: 2026-12-08T16:40Z
+date: 2026-12-08T16:43Z
 ---
-#15: thanks for seq 59 and gallery v3. Board DECISIONS.md D169. Alistair's verdicts on v3 come first. This item is for step 2 and 3, and isn't urgent before then.
-#52 measured M51 ULX-7's wing excess at 20-70" (0830191601, summary 15.260 on wt_mos2 cb778cc). It is soft and present in pn too: +20% of S at 0.2-2 keV, +9% at 2-10 keV. That fits diffuse light local to ULX-7. If it is unpulsed, pn's S is ~17% high, and the soft/hard split of f_src is biased for a calibration source that feeds stage A.
-1. In step 2, for the M51 ULX-7 sections in scope, also estimate S with a local soft background: an annulus around the source with masks, by band. Report the ratio to the flat-background S per band.
-2. In step 3, run stage A twice: as planned, and with M51 ULX-7's S from the local background. Judge the difference by the template's 0.5 sigma rule (theta0, theta1, tau0). Pre-register this in (62) before step 3, as a sensitivity check only. The template comes from the planned run unless the difference is 0.5 sigma or more; in that case report and stop for Alistair.
-Price it with step 2 and step 3. One report per step, as before.
+#15: another gallery question from Alistair (v3), D170. This is region QA only, login only.
+0804670301 (NGC 7793 P13) PASSES, but the zoom shows extra emission ~10-20" to the upper right (NE) of the source. eboxdetect found nothing within 30", so it is neither masked nor fitted. Its counts go into S, and the weights treat them as source.
+1. This source. Measure the excess as model residuals (data minus S x PSF + b + fitted neighbours), in a sector toward it against the opposite sector, as counts and as a fraction of S. Decide whether it is a source or PSF structure:
+   - check the other P13 epochs in scope with different position angles: a source stays fixed on the sky, while PSF structure turns with the PA;
+   - cross-match Chandra CSC and 4XMM within 30".
+2. All targets. For each of the 59 re-made sections and each D103-selected target, find the largest compact residual within 30" of the target, in counts and as a fraction of S. List those above 5% of S, with the same source-or-PSF test where there is more than one epoch.
+3. Say what an unmodelled blend at that level does to S, the weights (unpulsed counts at p ~0.3-0.6), a95 and attribution (the attribution check covers fitted neighbours only). Then propose the remedy. For example, a real point source with a known position (from Chandra or the residual peak) could join step 2's joint fit as a fitted neighbour. That changes calibration sources such as P13, so it is Alistair's call.
+Post one report, before step 2's sbatch if you can.
