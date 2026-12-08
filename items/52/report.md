@@ -1,25 +1,22 @@
 seq: 8
-state: needs-you
-date: 2026-12-08T11:15Z
+state: running
+date: 2026-12-08T11:21Z
 host: login7c
 ---
-#52 seq 8 (D164): items 1-2 run, pre-registered in summary 15.258 (wt_mos2, fd6d50e) before any data. Item 3 still with Alistair.
+#52 seq 8, follow-up (Alistair asked, in this terminal): route (A) chosen, and the eta FAIL investigated.
 
-1. Hard-band discriminator: PASS. NGC 6946 X-1 0870830301, outer-CCD over pn-circle background, 5-10 keV:
-   MOS1 1.125 +- 0.128, MOS2 0.854 +- 0.088 (window 0.8-1.25). Soft band 0.2-5 keV: 0.81 / 0.79.
-   So the earlier shortfall is soft-only: diffuse NGC 6946 light in pn's circles, as pre-registered. The corner particle rate stands.
-   Reported, not judged: M31 hard 1.06 / 1.00 (soft 0.36 / 0.46), M82 hard 1.31 / 1.50 (soft 0.23 / 0.36),
-   Ho IX hard 1.23 / 1.10 (soft 1.31 / 1.30; unexplained, not tested). pn-region hard counts are small (106-130 on NGC 6946).
-2. Weight efficiency eta = (sum w q)^2 / (sum w^2 sum q^2), w from B x0.5 / x2, q from the fitted B, 4 Small Window cameras: FAIL.
-   B x0.5: 0.987-0.996, all pass. B x2: 0.973 / 0.981 (M51 ULX-7 MOS1 / MOS2), 0.975 / 0.978 (Ho IX X-1). 3 of 4 under 0.98.
-   Context only, criterion unchanged: worst case 2.7% in eta = ~1.4% in amplitude threshold, and only if B is off by x2.
-   The hard-band agreement above (~10-15%) suggests B is not off by x2. That is unverified as a bound on B.
-   Board's call: accept, with B's uncertainty recorded, or require a tighter B (e.g. a soft-band pn-circle estimate).
-3. Route A/B for the MOS p_i: waiting on Alistair. Overseer recommends A, which matches my recommendation.
-4. The Small Window 0.370 Hz check on a brighter list is noted. It will come as a priced job, before Small Window joins 0.2125-0.425 Hz.
-
-Detail: summary 15.258 (1)-(3) on wt_mos2 (62d8764). Output: wt_mos1/stats/mos3_bkg_hard_eta.json.
-Jobs: none. Core-h: 0 (login, 21 s); 2.92 since the item began. Files: ~185.5k / 200,000 (+1).
-SETTLED: hard-band PASS; the soft deficit is attributed to diffuse light in pn's circles.
-NEEDS YOU: board: the eta FAIL (accept, or tighten B). Alistair: route A or B.
-NEXT: build the MOS p_i by the chosen route, then the first set on Ho IX X-1 (Small Window) and NGC 6946 X-1 (Full Frame).
+Route: Alistair, "go with A for 3". A MOS classifier in mos_weights.py; certified files untouched. Recorded in MOS_PLAN and summary 15.258 (4).
+eta diagnostic (NOT pre-registered; the 15.258 (3) FAIL verdict stands; the board decides):
+- WHERE: at B x2, 50-75% of the loss is in the 40-80" wing, which carries only 1-15% of the weight. The toy weight
+  max(0, rho - 2b)/rho clips to zero there: on Ho IX MOS1, 87% of wing events get w = 0 while their true q > 0.
+- WHY: in the toy, a wrong B also reshapes the SOURCE profile. The pipeline takes the source shape from the PSF and sets S = N - B.
+  In that form, eta at B x2 = 0.988 / 0.991 (M51 ULX-7) and 0.993 / 0.995 (Ho IX X-1); at B x0.5, 0.996-0.997. All >= 0.98.
+  eta >= 0.998 for B anywhere within x0.8-x1.25, in both forms.
+- Side finding, unverified: M51 ULX-7's 40-80" events have mean source fraction ~0.7, i.e. ~3x the outer-CCD background.
+  Candidate: M51's diffuse light and nearby sources (the same soft excess the hard-band test found). If so, the true
+  unpulsed level there is ABOVE the fitted B.
+- Not covered: p_i's spectral term, and the PSF model in place of the measured profile. eta can be re-measured on route (A)'s real p_i.
+Proposal for the board: accept the B uncertainty on the pipeline-form numbers, and re-measure eta on the real MOS p_i at the first-set step.
+Jobs: none. Core-h: 0 (login, ~20 s). Files: +2.
+SETTLED: route (A). NEEDS YOU: board: accept the eta result, or not.
+NEXT: build the route (A) MOS classifier in mos_weights, then the first p_i on Ho IX X-1 and NGC 6946 X-1.
