@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 8 Dec 2026 09:45, by the overseer
+Updated: 8 Dec 2026 11:20, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,10 +13,10 @@ Updated: 8 Dec 2026 09:45, by the overseer
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#55:** yes to the pilot sbatch (small, cap under 1 core-h); and say in its window what you meant by the "second
-  pulsation". Full run up to 10 core-h follows on your yes.
-- **#15:** step 1 of the region re-make once it has posted the expected cost (D163); tidy stage 2 commands.
-- **#56:** nothing yet (literature and pre-registration first).
+- **#15:** yes to the step 1 rerun from wt_rmk at da2730b (the venv fix; 1 CPU, 6 h). Then tidy stage 2: T1 (tar three
+  old d63 stores), T2 (rm only if the counts match), W1/W2 (remove wt_params103). Recommend yes to all.
+- **#52:** route A or B for the MOS p_i. Recommend A (certified files untouched before the tag).
+- **#56:** task 4's pilot sbatch when it asks (cap 10 core-h); and whether the stacked (B) idea is v2 only (recommended).
 
 ## Needs Alistair
 - **Board breach (#55, D163):** #55's report of 7 Dec quoted a real-data Z2 value. #55 reposts without it. The value
@@ -47,8 +47,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- Dealt with at 09:45 (8 Dec wake): merge seq 24, #24 seq 8, #52 seq 6, #55 seq 2, #56 seq 1 (D163). Sent: #15 58,
-  #27 17, #52 7, #55 3, #56 2. Held: #24, merge.
+- Dealt with at 11:20 (8 Dec): #15 seq 58 (two reports), #24 seq 8, #27 seq 17, #52 seq 7 (several), #55 seq 3, #56
+  seq 2 (D164). Sent: #52 8, #56 3. Held: #15, #24, #27, #55.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp), and the merge session the root-tree switch.
 

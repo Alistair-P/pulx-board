@@ -981,6 +981,21 @@ The next overseer wake acts on them.
   --fdotmax. (e) #56 seq 1: wt_item56 accepted; overseer lookups (Kobayashi 2018, Middleton 2015, EXTraS); (B)'s
   target is the weaker of Kobayashi's ~50-80% on ~2.5 s and the shot-model one. #56 instruction 2.
 
+- **D164** (8 Dec 11:20, overseer): (a) #15 seq 58: rmk cut from 88e7d95 (scope 59 sections). Expected cost 41-57
+  core-h, central ~48 (70-86 with a second golden pass), over the 40-45 Alistair was quoted; he said yes to step 1 at
+  #15's terminal, taken as accepting it. Step 1 (12516873) failed in 3 s: the job ran /usr/bin/python3 without the
+  venv. Fixed in da2730b (the script sources my_venv_py312 and checks imports); rerun on his yes. Tidy stage 2 (T1 tar
+  of three old d63 stores, T2 rm only if counts match, W1/W2 remove wt_params103 without --force) goes to his yes.
+  (b) #24 and #27: Alistair chose option (i) himself; REV. 17 written. (c) #52 (several reports): Alistair chose PSF
+  (a), per-camera centroids, and no Large Window MOS above 0.2125 Hz. The split FAIL was on a galaxy field mislabelled
+  quiet, so a hard-band discriminator test is allowed. The B x2 N_eff shift is a prediction uncertainty; the
+  weight-efficiency eta (>= 0.98) is what matters, since a50 comes from injections. MOS p_i route to Alistair,
+  recommend (A), certified files untouched. #52 instruction 8. (d) #56 seq 2: A1/A2 pass on counts; B1 and C1 fail as
+  pre-registered. Task 4 next; stacked (B) per regime recommended as a v2 idea only. #56 instruction 3. (e) Alistair
+  asked whether to raise the orbit arm's weight. The overseer advised keeping v1's split (orbit 0.0005 of 0.01 per
+  target): thresholds move as 2 ln k with the share, so x4 buys ~2% in orbit a50 for ~1% on Z1, while reopening
+  thresholds, the golden, a50, the certificate and the policy. The bigger levers (refinement, coverage) are v2.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
