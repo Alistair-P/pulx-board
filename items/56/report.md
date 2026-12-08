@@ -1,26 +1,33 @@
-seq: 1
+seq: 2
 state: idle
-date: 2026-12-07T20:44Z
+date: 2026-12-08T09:48Z
 host: login7c
 ---
-#56 task 1 (literature and novelty for the dip/flare/wind census): done from abstracts. Full texts still needed; list in (8).
-Jobs: none. Core-h: 0 this step, 0 since the item began. Files: not read (no outputs written).
-Worktree: wt_item56 (branch item56 off main ab91a8a), not wt_dips56. The session started there, and it saves files.
-- Exists: single-source dip/eclipse studies only. NGC 55 (100-300 s dips), NGC 5408 X-1 (quasi-periodic dips), NGC 247 ULX-1 (1-20 ks dips, 5/10 ks preferred, deeper at high E), two eclipsing M51 ULXs. Flares: NGC 4559 X7 (5-10 ks, 2 of >50 obs, only at high L) and NGC 7456 ULX-1 (x10 in minutes).
-- Systematic: EXTraS and a self-organising-map survey (XMM, generic, not ULX-specific); 4XMM ULX catalogue variability; Chandra long-term variability (36 ULXs). Transits: Di Stefano 2021, Chandra only, 238 XRBs in 3 galaxies, 1 candidate. Regime variability: Sutton 2013 (high F_var only in soft UL); Heil 2009 (16 ULXs, PSDs/limits).
-- None gives a calibrated FAP plus injection completeness, or dip/flare occurrence by regime. That, rms limits for ~10x Heil's sample and XMM transit limits are what a ~160-source census adds. Caveat: if EXTraS already publishes ULX dips with completeness, (A) adds less. Needs a check.
-- First-look corrections: clumps form at ~250-1e3 r_S, not ~10 r_S (Takeuchi 2013; Kobayashi 2018: <=30 r_S radial, ~1e3 r_S out, "several s" for 10 Msun). Crossing times are ~0.03-1.5 s for a 10 Msun BH and ~4 ms-0.2 s for a NS (INFERRED). So single clumps are still unresolvable, and (B) needs the PSD; that conclusion stands.
-- Band: pn Full Frame's frame Nyquist is 6.8 Hz, so (B) in FF is 0.1-6.8 Hz. 10 Hz only in window modes. NS clump power lies mostly above 10 Hz.
-- Observed dips (100 s-20 ks) are large structures, not single clumps. They fall in (A)'s 30 s-3 h window.
-- Amplitude targets: (A) total dips, 50% dips of 100 s-20 ks, flares x2-x10. (C) ~3 h total dip. (B) has NO published 0.1-10 Hz prediction: measured F_var is 10-60%, at mHz only. Task 3 must build an INFERRED shot-model target from Kobayashi's geometry. Risk for (B)'s GO criterion.
-Detail: summary.txt 15.252 (0)-(8), worktree wt_item56, commit 7ce2217.
+#56 task 2 (pre-register GO/NO-GO for the census): criteria fixed in summary 15.253 before any task 3-6 number. Commit 0ab28dd.
+Jobs: none. Core-h: 0 this step, 0 since the item began. Files: not read.
+Lookups folded in (D163). arXiv 2611.21838's title from my search result: "Super-Eddington Accretion onto Compact Objects: Theory Meets Observation". Not used.
+Quantities (tasks 3-6): t_tot and t_50 = shortest total and 50%-depth dip found at P 0.5, FAP 1e-3 per observation, scan trials counted. r_min = 3 sigma soft-band rms in 0.1-6.8 Hz (window modes to 10 Hz), frame response applied. Regime per observation: wind = soft UL + supersoft; control = hard UL + broadened disc.
+(B) target, the weaker of two:
+- Published (Kobayashi): 50-80% peak-to-peak. In band 12.8-20.5% (10 Msun), 16.6-26.6% (NS).
+- Shot model (INFERRED): photosphere 300 r_S, clump covers 3% of it, tau ~3, covering 0.1-1. In band 3.8% (10 Msun), 4.9% (NS) at covering 0.1.
+- In-band shares MEASURED by quadrature: 0.527 for 2.5 s shots, 0.885 for 0.35 s.
+- Target = 3.8% / 4.9%. The Kobayashi edge is reported beside it and decides nothing.
+(A) GO if ALL of:
+- A1: >=50 obs from >=20 sources with t_tot <= 300 s.
+- A2: >=30 obs from >=15 sources with t_50 <= 1 h.
+- A3: the refit threshold's true FAP lies in [0.5, 2]e-3 for >=90% of simulated observations.
+- A4: <=1 core-h for the median observation, <=500 core-h for the list.
+- A5: artefact exposure the preprocessing does not mask <=10%.
+- A5 alone failing = CONDITIONAL GO; A3 failing = NO-GO; A1 or A2 failing = NO-GO for that dip class only.
+(B) GO if >=10 wind obs (>=5 sources) AND >=10 control obs (>=5 sources) reach r_min <= target at both masses. CONDITIONAL GO at one mass only.
+(C) GO if a null over all observations gives eta_95 < 1 Saturn-size body per system over some allowed a_p range spanning >=2x. Allowed: a_p >= 3 a_bin, own M_tot else a 10/20 Msun bracket; P_geo x P_window x (transit duration >= t_tot).
+Stated before computing, INFERRED: 3 sigma r_min ~26% at 1 ct/s, 50 ks, so (B) is expected NO-GO. The criteria come from the physics, not from this.
 
 SETTLED:
-- #56 task 1: literature and novelty recorded (abstract-level). 15.252, 7ce2217.
+- #56 task 2: GO/NO-GO criteria for (A), (B), (C) pre-registered. 15.253, 0ab28dd.
 
 NEEDS YOU:
-1. Overseer: full-text lookups, list in 15.252 (8). Heil 2009 limits, Sutton 2013 F_var table, Middleton 2015 F_var(E), Kobayashi 2018 covering fraction and amplitude, EXTraS ULX dip products, Stobbart 2004/Grise 2013 dip depths, Urquhart & Soria 2016 eclipses, arXiv 2611.21838 clump section. Recommend: before task 2 fixes (B)'s amplitude criterion.
-2. Accept wt_item56/item56 in place of wt_dips56/dips56. Recommend yes.
+1. Overseer: object to any threshold in 15.253 before task 3 starts (after that, a change is a deviation). Recommend: accept as written.
 
 NEXT:
-- Task 2: pre-register GO/NO-GO for (A), (B), (C) in summary before computing. (B)'s amplitude target is stated as INFERRED from the shot model unless the lookups give a published one.
+- Task 3: t_tot, t_50, r_min and the transit limits from metadata (GTIs, rates), analytic plus a small synthetic check, login node nice 10.
