@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 8 Dec 2026 11:20, by the overseer
+Updated: 8 Dec 2026 11:35, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -76,7 +76,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 6: guard fold pricing on fullrun37 46e625d queued; merge + golden rerun after current golden | 6 Dec 15:38 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
-| 44 | long-period part (#44, #46, #47) | wt_lattice47 | medium | waiting | done: P2 explained (seq 31); nulls47 f83119e queued; adoption at the trial merge | 4 Dec 00:37 |
+| 44 | long-period part (#44, #46, #47); orbit sensitivity study (D165) | wt_lattice47 | medium | working | instruction 32: what the search is sensitive to (physical terms, known PULXs) and v2 orbit levers | 8 Dec 11:35 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
@@ -310,6 +310,8 @@ goes to "For overseer". A step that starts with "trigger:" is set off by another
   - `42.2`: trigger: a merge report says a95cut is on main. Send: "a95cut is on main. Fill in the
     survey-list cut in 'The blind survey' (a95 < 0.25), commit, update the queue entry and report."
 - **44**:
+  - `44.19`: instruction 32 (D165: sensitivity in physical terms and v2 orbit levers; synthetic, private folders). Its
+    reports: for overseer, who takes Part A to Alistair. Each sbatch is Alistair's yes; over 30 core-h back to the overseer.
   - `44.18`: while 12498186 (stage 1) and 12498206 (stage 2) run, hold. The fitted thresholds and the paired
     comparison against the stored ones: for overseer (they trigger merge.7; adoption of thresholds_orbit.json is
     Alistair's yes).

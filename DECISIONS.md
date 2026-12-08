@@ -996,6 +996,17 @@ The next overseer wake acts on them.
   target): thresholds move as 2 ln k with the share, so x4 buys ~2% in orbit a50 for ~1% on Z1, while reopening
   thresholds, the golden, a50, the certificate and the policy. The bigger levers (refinement, coverage) are v2.
 
+- **D165** (8 Dec 11:35, Alistair asked; overseer wrote it): #44 runs a report-only, synthetic study before the tag
+  (instruction 32). Part A: the v1 search's sensitivity in physical terms (P_det over P_orb, M_c and inclination with
+  #48's priors; lambda turned into pulsed amplitude at the survey's N_eff quartiles; known PULXs with published
+  orbits as synthetic benchmarks; the orbit arm across 0.2125-1.7 Hz). Part B: levers for a v2 orbit stage (alpha
+  share x2 and x4 from Z1; bank, long-period part, segment length, coarse stage, target and octave coverage), ranked
+  by gain per core-h. Private folders only (D99); up to 30 core-h on overseer approval, each sbatch Alistair's yes.
+  Correction to D164 (e): #44's 3 Dec refinement report already found that wider lattices or more refined candidates
+  gain at most +0.01 in P_det at 0.12 d, at 2.5-4x the cost. The 0.087/0.274/0.552 against 0.163/0.463/0.794
+  comparison was the pipeline against the model's shortcut, not against an ideal refinement. Refinement is not a
+  large lever.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
