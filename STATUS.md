@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 8 Dec 2026 14:05, by the overseer
+Updated: 8 Dec 2026 15:05, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -16,7 +16,8 @@ Updated: 8 Dec 2026 14:05, by the overseer
 - **#15:** your verdicts on the re-make gallery, stats/region_review_gallery_rmk/v2 (59 panels), in its
   REVIEW_VERDICTS.txt (D93). Especially the 7 REVIEW (M51 ULX-7 x5 for diffuse emission; #52 sees ~15% excess
   unpulsed light around ULX-7 in MOS too) and the 2 faint P13 FAILs. Then step 2, each sbatch on your yes. Also
-  whether to delete the 2 unneeded neighbour files it restored.
+  whether to delete the 2 unneeded neighbour files it restored. #15 is answering your questions on 0112840201,
+  0164560901 and 0212480801 first (D168).
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair

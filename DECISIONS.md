@@ -1030,6 +1030,14 @@ The next overseer wake acts on them.
   pointer to #15 for its M51 ULX-7 REVIEW panels. #52 instruction 10. (c) #56: the task 4 pilot (12518242) runs on
   Alistair's yes.
 
+- **D168** (8 Dec 15:05, Alistair's gallery questions; overseer wrote them): #15 instruction 59, on three re-make panels.
+  0112840201 (M51 ULX-7): a barely visible masked neighbour inside the aperture cuts the p contour; its catalogue,
+  flux ratio, mask rule and N_eff cost, and whether masks need a flux floor. 0164560901 (NGC 2403): the sources inside
+  60" are D103's joint-fit neighbours (49.1" x0.503, 50.4" x0.963), fitted in step 2, so they are not drawn as masks
+  and the counts FAIL is expected; confirm, and name any source neither fitted nor masked. 0212480801 (M51 ULX-7): a
+  second p-contour indent with no circle; find the cause. Panel improvements: fitted neighbours in their own colour,
+  "fit pending" labels, flux ratios on masks, and b's model in the subtitle.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
