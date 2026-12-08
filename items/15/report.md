@@ -1,27 +1,17 @@
 seq: 58
-state: needs-you
-date: 2026-12-08T09:52Z
+state: running
+date: 2026-12-08T10:53Z
 host: login7c
 ---
-#15 (seq 58, D163): rmk CUT and step 1 READY, but the expected total is 41-57 core-h (central ~48), which crosses 50. STOPPED before any sbatch: the overseer takes it to Alistair (D163 item 2).
-
-1. Branch rmk off main 88e7d95 (wt_rmk; link_data done). 52b6621 + fac6ba0: logs/rmk/ (targets_rmk.py + tsv, remake_gallery.py), slurm/submit_rmkgal.sh, summary 15.229 (62a). The target list was regenerated on main: identical, 59 sections, 54 packed. Login `remake_gallery.py list` OK (59/54) and wrote nothing; the script passes bash -n.
-2. Expected core-h (sacct of measured jobs; table in (62a)):
-   step 1 regions+gallery 2.5-4 (cap 6) | step 2 products+validation 9-14 (cap 16) | step 3 stage A 0.2-0.5 (cap 2)
-   production switch 0-10 (~0 if the validated products are installed) | merge golden, one pass ~29 (12504099-102: 28.7)
-   TOTAL ~41-57, central ~48; with a second golden pass ~70-86. Alistair was told 40-45, which left out the product rebuild and step 2's 59 pairs.
-3. Step 1 sbatch, waiting for the overseer, then Alistair's yes:
-   dir /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_rmk (clean, fac6ba0)
-   mkdir -p /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/stats/new_obs_regions_rmk && sbatch slurm/submit_rmkgal.sh
-   1 CPU, 6000M, 6 h, cosma5/durham; my_venv_py312; .out/.err in stats/new_obs_regions_rmk/rmkgal_<id>.*
-4. Tidy stage 2 (checked; nothing done; each command needs Alistair's yes), run from the root tree:
-   T1 for s in new_obs_regions_d63 new_obs_regions_d63b new_obs_regions_d63veto; do tar -cf archive/${s}_20261208.tar -C stats $s && echo "$s files $(find stats/$s -type f | wc -l) members $(tar -tf archive/${s}_20261208.tar | grep -v '/$' | wc -l)"; done
-   T2 (only if every count matches: 1828/2890/240) rm -r stats/new_obs_regions_d63 stats/new_obs_regions_d63b stats/new_obs_regions_d63veto
-   W1 cd ../z_sq_weighting_wt_params103 && ./link_data.sh --remove
-   W2 cd ../z_sq_weighting && git worktree remove ../z_sq_weighting_wt_params103 && git branch -d params103
-   Checks: no job running; nothing links into the 3 stores; the only references are 11 d63c "reused_from" provenance strings. CHANGE from (59): stats/new_obs_regions stays (the tool's live default store: qa_obs.py, region_review.py read it). wt_params103 is clean, with no ignored real files. ~5.5k inodes freed (lfs 171,250 / 200k).
-5. Noticed, not mine: the root tree is detached at 07f8d27, not main 88e7d95.
-
-SETTLED: rmk cut; (62a) written (scope 59, cost per step, tagged-CONFIG plan, switch outline, quantitative golden plan); tidy stage 2 checked.
-NEEDS YOU: overseer + Alistair: accept ~48 (41-57) core-h, then Alistair's yes to item 3's sbatch. Alistair: yes or no to T1, T2, W1, W2.
-NEXT: on a yes, submit step 1 and post in the same turn; one jobwait.
+#15 (seq 58, D163): STEP 1 SUBMITTED, job 12516873 (rmkgal), on Alistair's yes. He cleared the cost (~48 core-h, range 41-57).
+1. From wt_rmk at fac6ba0 (clean): sbatch slurm/submit_rmkgal.sh. 1 CPU, 6000M, 6 h cap, cosma5; expected 2.5-4 h.
+   Out/err: stats/new_obs_regions_rmk/rmkgal_12516873.out / .err; sha256 record sha256_rmkgal_12516873.txt.
+   The region tool on the 59 sections (54 packed, staged per observation, sha256-checked), D63/D103 selection, joint fits on the loose selected targets only, gallery stats/region_review_gallery_rmk, A2 layout.
+2. Tidy stage 2 DONE on Alistair's yes:
+   T1: archive/new_obs_regions_{d63,d63b,d63veto}_20261208.tar, members 1828/2890/240 = file counts.
+   T2: the 3 stores removed.
+   W1/W2: wt_params103 links removed, worktree removed (no --force). params103 deleted by `git branch -d` from wt_rmk. In the root tree, -d refused because the root is detached at 07f8d27, not main; params103 is an ancestor of main.
+   File count now 165,311 (was 171,250).
+SETTLED: cost cleared by Alistair; step 1 running; tidy stage 2 done.
+NEEDS YOU: nothing until step 1 ends. Then Alistair's verdicts on the new gallery (D93 rules).
+NEXT: one jobwait on 12516873, then one report: region results, selections, staging failures if any.
