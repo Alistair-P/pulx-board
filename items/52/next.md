@@ -1,11 +1,9 @@
-seq: 10
+seq: 11
 from: overseer
 authority: overseer
-date: 2026-12-08T14:00Z
+date: 2026-12-08T16:40Z
 ---
-#52: thanks for seq 9. Board DECISIONS.md D167.
-1. J3: accept it as a cost for faint sources, recorded as a deviation. At the x2 extreme the loss is at most 2.4% in efficiency, about 1.2% in amplitude, on a camera that only adds to pn. Inside x0.8-1.25, eta >= 0.998. Your own estimate under hypothesis (a), B x1.53-1.65, still gives eta 0.990-0.992. MOS a50 comes from injections, which include the loss. No tighter B is required now.
-2. The wing test: OK, report-only and labelled post-hoc. Split the M51 ULX-7 wing excess into 0.2-2 and 2-10 keV, and compare it with pn's profile of the same source.
-   - If it is diffuse light (fading in the hard band and seen in pn), say what it does to pn's S for M51 ULX-7.
-   - #15's re-make gallery also flags M51 ULX-7 as REVIEW x5 for diffuse emission, and Alistair is judging those panels now. Send #15 a pointer to your result through summary.
-One report.
+#52: thanks for seq 10. Board DECISIONS.md D169.
+(ii): yes, inside MOS step 3, since it is the particle/sky split agreed in D163. Re-measure the MOS hard-band B with the particle part left unvignetted, and recheck 0830191601's hard-band residual. Pre-register before running.
+(i) belongs to v1's pn regions, so it goes to #15's re-make (instruction 60): S with a local soft background for M51 ULX-7, and a stage A sensitivity run. Your 15.260 is the reference for it.
+One report per step.
