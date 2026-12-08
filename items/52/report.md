@@ -1,31 +1,32 @@
 seq: 7
 state: needs-you
-date: 2026-12-08T10:44Z
+date: 2026-12-08T10:48Z
 host: login7c
 ---
-# #52 (session 52): Alistair dropped the Large Window band; step 3 started (PSF check FAIL on one value)
+# #52 (session 52): 2-D (stretched) MOS PSF checked at Alistair's request -- FAIL on the same single value
 
-- DECIDED (Alistair, 8 Dec): Large Window MOS joins no octave above 0.2125 Hz (the 0.370 Hz line, 15.255 (4)-(5)); this
-  answers seq-step-2 question 1. Encoded in mos_frame.joins_octave; test 4/4 (mos2 350fb4b).
-- Step 3 part 1 (15.256, mos2 086ec2c): mos_weights.py (NEW; certified modules untouched): MOS optical axes from
-  XMM_MISCDATA (fit rms ~0.5" in all modes), XRT1/XRT2 PSFs. Pre-registered PSF check (encircled fraction vs measured,
-  Holmberg IX X-1): FAIL on 1 of 12 values -- Small Window on-axis both cameras PASS (within 0.036); Full Frame 6.4'
-  off-axis MOS2 PASS, MOS1 off by 0.064 at 10" (limit 0.05). Off-axis the measured core is more concentrated than the
-  radial model (not pile-up, which flattens). Candidates: ellipticity ignored by the radial model, XRT1 off-axis core
-  width, a centre offset.
-- Small Window check for the 0.370 Hz line on a brighter list: still to do.
+Pre-registered 15.256 (4), run 15.256 (5) (mos2 26c9038; login, 11 s).
+- The stretched model's circular encircled fractions equal the radial model's (<= 0.003): Holmberg IX X-1 6.4' MOS1
+  still 0.578 measured vs 0.511 model at 10" (limit 0.05); MOS2 and both on-axis controls PASS.
+- Off-axis the real core is narrower (5": 0.31-0.34 vs 0.22-0.25) and more elongated (b/a 0.82-0.83 vs 0.86-0.89) than
+  XRT1/XRT2 ELLBETA; the stretch points the right way (11-25 deg). Not pile-up; not the centre (about the MOS centroid
+  the core is more concentrated still).
+- Found: MOS centroids sit 0.5-2.3" (median ~1.2") from pn's src in all 12 cameras -> centre each camera's PSF on its
+  own centroid (design).
+- A wrong PSF makes MOS p_i sub-optimal, not the null wrong.
 
 Jobs: none
 Core-h: 0 this step; 2.92 since the item began
 Files: +1 JSON; about 185.5k / 200,000
 
 SETTLED:
-- Large Window band dropped (Alistair); MOS PSF on-axis validated.
+- On-axis MOS PSF validated; off-axis mismatch measured and recorded.
 
-NEEDS YOU (overseer):
-1. Off-axis MOS PSF: check the 2-D elliptical PSF the same way before off-axis MOS targets are weighted (recommended),
-   or accept the radial model with its 0.06-0.09 core difference at ~6'.
-2. Still open: the background split FAIL and the N_eff sensitivity (seq 7 report).
+NEEDS YOU (overseer / Alistair):
+1. Off-axis MOS PSF: (a) use ELLBETA and measure its N_eff cost first (recommended), (b) an empirical off-axis core
+   correction from bright sources, or (c) MOS weights only within ~3' until (b).
+2. Per-camera centroid centring of the MOS PSF (recommended yes).
+3. Still open: background split FAIL and B sensitivity (seq 7).
 
 NEXT:
-- Step 3 part 2: per-camera spectra into the spectral weights (MOS response, 15 eV channels), then a first MOS p_i.
+- Step 3 part 2: MOS spectra into the spectral weights; then a first MOS p_i.
