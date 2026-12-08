@@ -1,19 +1,19 @@
 seq: 3
 state: running
-date: 2026-12-08T10:20Z
+date: 2026-12-08T11:34Z
 host: login7c
 ---
-#55 task 4 (the pulsed-fraction sentence) DONE as a draft; task 3 full run approved by Alistair and running. Dimensionless; no real-data values.
+#55 task 3 (simulations) DONE. The paragraph's short-orbit claim FAILS: at its shortest quoted period (T/P_orb = 0.52), 0/100 orbits recovered (95% UL 0.04). Dimensionless only.
 
-Outcome
-- The sentence as written ("even a 50% loss in Z^2 will preclude detection") contradicts its own argument; the logic needs "will NOT preclude". Tested that corrected claim. It FAILS for typical PULXs.
-- Method: at fixed counts a 50% Z^2 loss needs sqrt2 more pulsed fraction. I computed this observation's detectable pulsed fraction (Z^2_1, 3-sigma by the paper's own mapping, 50% and 90% detection probability) and multiplied by sqrt2. The required value sits above the published pulsed fractions of every known PULX except NGC 300 ULX-1.
-- Published pulsed fractions (soft/broad band; citations in the study folder, each marked verified or to-check):
-  NGC 1313 X-2 ~5-6% (Sathyaprakash+2019, verified); M51 ULX-7 <5-20% (Rodriguez Castillo+2020, verified); NGC 5907 ULX-1 ~10-20% rising with energy (Israel+2017, to check); M82 X-2 ~23% only at 10-30 keV (Bachetti+2014, second-hand, to check); NGC 7793 P13 ~20% (to check); NGC 300 ULX-1 56-57% at 0.2-10 keV (Carpano+2018, verified).
-- At the candidate's own strength, a 50% Z^2 loss cuts the detection probability by about an order of magnitude.
-- Caveat: PF definitions (semi-amplitude, (max-min)/(max+min), rms) and bands differ between papers; the write-up compares like with like.
-Task 3: full run job submitted with Alistair's yes. 2 cores, ~1.7 h, ~3.3 core-h (within the 10 core-h). Report after it ends.
-
-Jobs: full run RUNNING (ID in the study notes). Core-h so far: pilot 0.03.
-Files: study folder outside the repo (out/task4_pulsed_fraction.md). Repo unchanged except checklist #55.
-SETTLED: tasks 1, 2, 4 (draft). OPEN: 3 (running), 5.
+Run: job 12516617 COMPLETED, 2 cores x 1.23 h = 2.45 core-h (pilot 0.03; total 2.5 of the 10 approved), empty .err.
+Each realisation: synthetic times over the real source-CCD GTIs, exact circular Keplerian phase conditioned on the measured nudot (M_c U[5,30], 1.4 Msun NS, isotropic i, both jerk signs), searched with HENDRICS's own --fast routine at the paper's settings. 100 draws per period, 14 periods (the longest has no allowed orbit), two pulse strengths (measured; sqrt2 x amplitude).
+Recovery at the 3-sigma level (paper's own Z-to-sigma mapping), Wilson 95%:
+- no-orbit control 0.62 (measured) and 1.00 (sqrt2). Pulse-free 0/100.
+- measured strength: T/P 0.06-0.09: 0.70-0.73; T/P 0.11: 0.65; 0.15: 0.30; 0.22: 0.11; 0.39: 0.02; 0.52: 0.00.
+- sqrt2 strength: >= 0.95 for T/P <= 0.15; 0.68 at 0.22; 0.13 at 0.39; 0.01 at 0.52.
+- Relative to control, recovery falls below 90% at T/P ~ 0.11 (sqrt2: 0.17) and below 50% at T/P ~ 0.15 (sqrt2: 0.27).
+Z^2 ratio (median search / median perfect fold): 1.00 for T/P <= 0.09; 0.86 at 0.13; 0.65 at 0.22.
+Pre-registered: P2 (90%/50% crossings within x1.25) PASS (x1.20, x1.10). P3 (< 5% at T/P 0.52) PASS. P1 (ratio = control within 0.05 near the upper limits) PASS at sqrt2, and at one of two periods at the measured strength; it misses by 0.008 at the other (recorded).
+Also found: the candidate's nudot is 2 grid steps from the edge of the --fast nudot range. In the no-orbit control, 16% of search peaks land on the edge, so the search's own best nudot is often truncated. Goes in the write-up.
+Files: study folder (WRITEUP.md, out/task3_result.png/.txt/.json, PREREG.md with OUTCOME). Repo unchanged except checklist #55.
+SETTLED: tasks 1-4. OPEN: task 5 write-up (next report).
