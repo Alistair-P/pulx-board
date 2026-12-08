@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 8 Dec 2026 11:35, by the overseer
+Updated: 8 Dec 2026 11:50, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,10 +13,11 @@ Updated: 8 Dec 2026 11:35, by the overseer
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15:** yes to the step 1 rerun from wt_rmk at da2730b (the venv fix; 1 CPU, 6 h). Then tidy stage 2: T1 (tar three
-  old d63 stores), T2 (rm only if the counts match), W1/W2 (remove wt_params103). Recommend yes to all.
-- **#52:** route A or B for the MOS p_i. Recommend A (certified files untouched before the tag).
-- **#56:** task 4's pilot sbatch when it asks (cap 10 core-h); and whether the stacked (B) idea is v2 only (recommended).
+- **#56 (window 56):** task 4 pilot. From /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_item56:
+  `sbatch logs/dips56/submit_fap56.sh` (1 task x 4 CPUs, 8000M, 2:30:00, cosma5): cap 10.0 core-h billed, expected 3-10.
+  Session recommends yes. Also: whether the stacked (B) idea is v2 only (recommended).
+- **#15:** tidy stage 2: T1 (tar three old d63 stores), T2 (rm only if the counts match), W1/W2 (remove wt_params103).
+  Recommend yes to all. (Step 1 rerun done on your yes: job 12517195 running.)
 
 ## Needs Alistair
 - **Board breach (#55, D163):** #55's report of 7 Dec quoted a real-data Z2 value. #55 reposts without it. The value
@@ -47,6 +48,16 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- **ALERT (11:50, dispatcher):** new terminal ask: #56's task 4 pilot sbatch (cap 10 core-h), under Waiting at your terminals.
+- #52 seq 8 (11:21): route (A) chosen by Alistair in the terminal. eta investigated (not pre-registered; 15.258 (3) FAIL
+  stands): toy form fails at B x2, pipeline form (source shape from PSF, S = N - B) gives eta 0.988-0.997 at x0.5/x2.
+  Asks the board to accept eta on the pipeline-form numbers and re-measure on real MOS p_i at the first-set step.
+  Side finding (unverified): M51 ULX-7 wing source fraction ~0.7. No plan step covers it.
+- #55 seq 3 (11:35, done): tasks 1-5 done, write-up in the study folder; 2.5 of 10 core-h. Needs Alistair to read the
+  write-up. Report doesn't say whether the D163 repost (Z2 removed) was done; check. wt_item55 removal is Alistair's
+  (deletion).
+- #56 seq 3 (11:18): task 4 pre-registered (15.258, 3e29447) with addendum (8) added after quick timing runs (pilot also
+  injects dips to measure red-noise t_tot/t_50). Pilot waits for Alistair's yes; lfs 165,711.
 - Dealt with at 11:20 (8 Dec): #15 seq 58 (two reports), #24 seq 8, #27 seq 17, #52 seq 7 (several), #55 seq 3, #56
   seq 2 (D164). Sent: #52 8, #56 3. Held: #15, #24, #27, #55.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
@@ -59,7 +70,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | done | seq 24: main final at 88e7d95 (D158 round, d109study, params103); suite 907/0/36; for overseer | 7 Dec 20:59 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | done | seq 53: cleanup A done (14 worktrees, d104iii); lfs 166,883; gc for merge, B-D later | 7 Dec 11:34 |
+| 15 | survey intake | wt_d109 | medium | running | seq 58: re-make step 1 resubmitted on Alistair's yes, job 12517195 (2.5-4 h) | 8 Dec 11:10 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -68,10 +79,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 6: step-1 rerun PASSED, mos1 queued c4a3155; asks step-3 particle/sky background split | 7 Dec 20:58 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 8: route (A) chosen; eta diagnostic; asks the board to accept eta | 8 Dec 11:21 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
-| 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | needs-you | seq 2: tasks 1-2 done, task 3 pre-registered; pilot sbatch (~0.1 core-h) waits for Alistair's yes | 7 Dec 20:14 |
-| 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | idle | seq 1: task 1 literature done (15.252); asks full-text lookups and wt_item56 in place of wt_dips56 | 7 Dec 20:44 |
+| 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
+| 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | needs-you | seq 3: task 4 pre-registered (3e29447); pilot sbatch waits for Alistair's yes | 8 Dec 11:18 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 6: guard fold pricing on fullrun37 46e625d queued; merge + golden rerun after current golden | 6 Dec 15:38 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
