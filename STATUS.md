@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 8 Dec 2026 16:55, by the overseer
+Updated: 8 Dec 2026 17:50, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -15,8 +15,8 @@ Updated: 8 Dec 2026 16:55, by the overseer
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#15:** your verdicts on the re-make gallery v3, stats/region_review_gallery_rmk/v3 (59 panels, now with the new
   regions' p, fit-pending neighbours and flux ratios), in REVIEW_VERDICTS.txt (D93). Then step 2, each sbatch on your
-  yes. Also whether to delete the 2 unneeded neighbour files it restored. #15 is checking close unmodelled blends
-  (P13 0804670301 and all targets, D170) before step 2.
+  yes. Also whether to delete the 2 unneeded neighbour files it restored. #15 checked close unmodelled blends (seq 61, D170):
+  your yes/no to fitting the P13 0804670301 neighbour (RA 359.45569, Dec -32.62125) in step 2's joint fit for 0804670201-0601.
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
@@ -48,6 +48,12 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- #15 seq 61 (16:59, D170): P13 0804670301 excess is a sky-fixed variable uncatalogued source 22.9" NW (not PSF);
+  others chance-level or catalogued, NGC5907 effects <= ~1%. Proposes fitting it as a neighbour in step 2's joint fit
+  for 0804670201-0601 (calibration source: Alistair's call). NEEDS YOU: Alistair yes/no on that, plus gallery verdicts. Held.
+- #52 seq 11 (16:47, D169): (ii) run, pre-registered 15.262: NOT SUPPORTED (MOS1 misses window by 1.0% of S; MOS2 in).
+  Asks the board: adopt the particle/sky split for outer-CCD B in mos_reduce (step 1 outputs then need a regenerating job), or not. Held.
+- 44: instruction 32 unanswered for 6 h
 - Dealt with at 16:45 (8 Dec wake): #15 seq 59 (both), #52 seq 10, #56 seq 3 (15:20) (D169). Sent: #15 60, #52 11.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp), and the merge session the root-tree switch.
@@ -59,7 +65,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | done | seq 24: main final at 88e7d95 (D158 round, d109study, params103); suite 907/0/36; for overseer | 7 Dec 20:59 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 59: D168 answered; rmk/v2 p contours are old-region p; asks Alistair: redraw or v2, and verdicts | 8 Dec 15:02 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 61: D170 blends: P13 0301 excess is a variable uncatalogued source; proposes fitted neighbour (Alistair's call); for overseer | 8 Dec 16:59 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -68,7 +74,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 10: J3 deviation recorded; M51 wing excess soft, in pn too (diffuse); asks the board: follow-up (i) or (ii) | 8 Dec 14:05 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 11: (ii) NOT SUPPORTED (MOS1 out by 1.0% of S, MOS2 in); asks the board: adopt the split in mos_reduce or not; for overseer | 8 Dec 16:47 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | working | seq 3: task 4 done (12518242, 8.4 core-h): A3 FAIL, A4 PASS; next task 5 (metadata, no job) | 8 Dec 15:20 |
