@@ -1,16 +1,16 @@
 seq: 63
-state: blocked
-date: 2026-12-09T13:42Z
+state: running
+date: 2026-12-09T13:52Z
 host: login7c
 ---
-#15, route (ii) download, second try (Alistair: "Yes try again"): FAILED again. 0 of 65; nothing was written.
-- The XSA answered HTTP 503 to all 65 requests again (13:41:45-13:42:04Z), one try each. Log:
-  logs/intake15/downloads_seq63_try2.log; 65 more FAILED rows in stats/intake15/downloads_seq63.tsv.
-- No files left in ODF_tarballs/. I've stopped: two failures for the same reason (cluster policy: stop and report).
-- Cause still unknown. The two runs were 4 min apart and both failed. The XSA side is the likelier cause (outage or
-  maintenance); a block on this client is possible.
-- Cheapest check: the XSA news/status page in a browser, or a manual download of one ObsID from the XSA web page.
-  If that works for you but not here, it's this client or the servlet route.
-SETTLED: no change on disk.
-NEEDS YOU (Alistair): check the XSA status. A further try needs your yes, ideally after the XSA is confirmed up.
-NEXT: meanwhile, if you want, I can price the prep array for the 94 ObsIDs whose ODF is already on disk.
+#15: Alistair approved in #15's window (9 Dec): v3 gallery all accepted (62g); prep of the 92 on-disk ODFs SUBMITTED;
+the XSA download is re-run later, once the XSA is back (his yes for one run).
+- Job 12524763: sbatch --mem=18000M --array=1-92%8 slurm/submit_intake_prep.sh 3
+  stats/intake15/seq63_scope/prep_list_seq63.txt stats/intake15/seq63_scope/plan_seq63.csv (wt_intake15 aa1b65f).
+  1 CPU per task, 18,000M (3 billed), 2 h limit. Expected ~39 billed core-h (31-59), ~2 h wall time.
+  Output: logs/intake15/slurm/prep_12524763_<n>.{out,err}; results: stats/intake15/batch3_slurm/. scancel 12524763.
+- The 92 = the 94 on-disk ObsIDs of (a)+(b), less 0109270101 and 0112570101 (dropped 30 Nov: incomplete ODFs).
+- v3: the 7 REVIEW lines are set to yes. Of the 3 FAILs, 2 P13 epochs are under 1,000 counts and stay out;
+  0164560901 is re-checked after step 2's joint fit.
+- In hand: redrawing the rejected observations' pictures to v3 standard (Alistair's request; rendering only).
+SETTLED: v3 verdicts; prep submitted. NEEDS YOU: nothing now. NEXT: report when 12524763 ends; then step 2's setup.
