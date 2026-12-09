@@ -1071,6 +1071,11 @@ The next overseer wake acts on them.
   recorded as a deviation and the remainder carried as uncertainty; step 1 regenerated on Alistair's yes. #52
   instruction 12.
 
+- **D172** (9 Dec 11:05, Alistair to the overseer: "Yes fit it for 7793"): the variable source 22.9" NW of P13 is fitted
+  as a neighbour in step 2's joint fit for 0804670201-0601 and included in the re-make's golden prediction for
+  real_0804670201. #15 instruction 62. Alistair also asked where the MOS weighting's energy terms come from (only NGC
+  300 ULX-1 and the other slow PULXs?). #52 instruction 13 asks which g(E) MOS uses and in which energy frame.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

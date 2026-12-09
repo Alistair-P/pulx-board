@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 9 Dec 2026 11:00, by the overseer
+Updated: 9 Dec 2026 11:05, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,11 +13,9 @@ Updated: 9 Dec 2026 11:00, by the overseer
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15:** (1) yes or no to fitting the new variable source 22.9" NW of P13 (RA 359.45569, Dec -32.62125) as a
-  neighbour in step 2's joint fit for 0804670201-0601 (D171). Recommend yes: best N_eff, removes up to ~5% dilution
-  and S bias, and stops a blend pulse being credited to P13. (2) Your verdicts on gallery v3,
-  stats/region_review_gallery_rmk/v3, in REVIEW_VERDICTS.txt (D93). Then step 2, each sbatch on your yes. (3) Whether
-  to delete the 2 unneeded neighbour files it restored.
+- **#15:** your verdicts on gallery v3, stats/region_review_gallery_rmk/v3, in REVIEW_VERDICTS.txt (D93). Then step 2,
+  each sbatch on your yes. Whether to delete the 2 unneeded neighbour files it restored. (P13's new neighbour: fitted,
+  your yes, D172.)
 - **#52:** later, the MOS step 1 regeneration with the particle/sky split (cap 3 core-h).
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
