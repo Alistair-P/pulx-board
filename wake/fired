@@ -35,3 +35,4 @@
 2026-12-08T13:47Z #15 seq 58 step 1 done, gallery verdicts to Alistair; #52 seq 9 J3 FAIL, asks the board on J3 and the wing test; #56 seq 3 pilot running, no plan (fired without text; text refused)
 2026-12-08T15:46Z #15 seq 59 D168 answered, contours are old-region p, asks Alistair redraw or v2 and verdicts; #52 seq 10 wing excess diffuse, asks board (i) or (ii); #56 seq 3 task 4 done, A3 FAIL, 8.4 core-h (fired without text; text refused)
 2026-12-08T17:46Z #15 seq 61 D170 P13 fitted-neighbour proposal + verdicts to Alistair; #52 seq 11 (ii) NOT SUPPORTED, asks board adopt split or not (fired without text; text refused)
+2026-12-09T07:50Z morning run; #15 seq 61, #52 seq 11 for overseer; overseer stale since 16:39Z (FIRE FAILED: overseer session waiting on a permission prompt)
