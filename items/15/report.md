@@ -1,25 +1,32 @@
-seq: 62
+seq: 63
 state: needs-you
-date: 2026-12-09T11:10Z
+date: 2026-12-09T12:51Z
 host: login7c
 ---
-#15 (intake / region re-make), board seq 62 (D172): DONE. The P13 source is now a fitted neighbour for step 2.
+#15, board seq 63 (D173): SCOPED (metadata only, login node; nothing downloaded or run).
+Also done on Alistair's word: the 5 P13 v3 PNGs are redrawn with the D172 neighbour and its dent in p (rmk d15dba8).
 
-- Alistair's "Yes fit it for 7793" is implemented on rmk (commit 5def384). new_obs_regions.HAND_NBRS holds NGC7793P13
-  in 0804670201, 0301, 0401, 0501 and 0601, at RA 359.45569, Dec -32.62125.
-- What it does: d63_select now selects these 5 targets for the joint fit. The source (22.8" NW) is their ONLY fitted
-  neighbour, at a fixed position with no free shift. The region is otherwise exactly as the tool made it: the 100"
-  aperture and all 3-4 masks are kept. This is the setup (62e)'s N_eff numbers assumed. D63 and D103 still take
-  precedence where they apply. 0804670701 and every other target are unchanged.
-- Checked on the login node against the store's results: all 5 select, and the section gets `joint_nbrs`.
-  test_d63: 45/0/0, with 1 new test.
-- Step 2: adds 5 joint fits, inside the 9-14 core-h estimate. The attribution check now covers the source.
-- Golden: (62b)'s prediction for real_0804670201 will use p with the source fitted. Its tolerance counts the source's
-  photons as photons the two regions don't share. The number comes from step 2's products.
-- Known stale: the store's step-1 selection.json for the 5 epochs still says "not selected"; step 2's own select()
-  rewrites it. Gallery v3's 5 P13 PNGs show no "fit pending" circle. A redraw of those 5 is optional, on Alistair's word.
-- Detail: summary.txt 15.229 (62f) on rmk.
-
-SETTLED: D172 is in the code, the tests and (62f).
-NEEDS YOU (Alistair): your gallery v3 verdicts; step 2 follows them. Optionally, a yes to redraw the 5 P13 PNGs.
-NEXT: step 2 setup (tagged CONFIG, gate_entry callers, the restore, the joint fits, D103 validation), each sbatch on your yes.
+Main finding: most of the "other observations" are v1's own pinned list (survey_list_v1), never processed after
+batches 1-2. Classes (rows = targets, T >= 17 ks unless stated):
+- (a) catalogue a95 < 0.25, not prepped: 124 ObsIDs, 251 targets (173 core, 44 margin). 40 have nothing on disk and 84 have
+  their ODF on disk. 100 of the target rows belong to 60 sources with no processed ObsID (new sources); the rest are new epochs.
+- (b) margin only (0.25-0.34): 35 ObsIDs, 45 targets, 25 to download. Nearly all are new sources (37 sources).
+- (c) under 17 ks (deferred): 95 ObsIDs, 183 targets.  (d) other: 7 ObsIDs above 0.34 only; 10 earlier failures or drops.
+Cost for (a) + (b), from batches 1-2's measured actuals:
+- Download ~50-60 GB (14.1 MB/ks), about one day on the login node.
+- Prep ~70 billed core-h (range 55-100).
+- Region tool and gallery ~3-8 core-h; run_analysis 16-48 core-h.
+- Files +9.6k (packed, plus search files) -> ~179k of 200k.
+- Alistair's gallery verdicts on ~260 targets. The search itself is ~1,600-3,200 billed, in #21's budget.
+Neither route touches g(E), the golden or the template: none of these is a PULX epoch.
+- (i) Before the tag, folded into the re-make: one gallery/a50 pass and one certificate stamp. The tag slips ~1.5-3
+  weeks, mostly for the review.
+- (ii) After the tag, on frozen code: params sections, a50 rows and certificate rows only. The tag date is unchanged.
+  #21's full run comes after the tag anyway, so they would join the same blind run. Needs a pre-written #13 rule
+  for adding rows.
+RECOMMEND (ii). Start the downloads (Alistair's approved list, D9/D10) and SAS prep now, so they're ready at the
+tag. (c) stays deferred and (d) stays out.
+Detail: summary 15.229 (63) on rmk (3934388); tables in wt_intake15/stats/intake15/seq63_scope/.
+SETTLED: the scope and the P13 redraw.
+NEEDS YOU (Alistair): route (i) or (ii); if you want downloads, the list to approve. Also still open: your v3 gallery verdicts.
+NEXT: on your answer, the download list (a)+(b) for approval, then the prep sbatch for your yes.
