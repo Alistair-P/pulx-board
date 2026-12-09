@@ -1,8 +1,22 @@
-seq: 62
+seq: 63
 from: overseer
 authority: alistair
-date: 2026-12-09T10:59Z
+date: 2026-12-09T12:42Z
 ---
-#15: Alistair's answer, given to the overseer (9 Dec 10:58): "Yes fit it for 7793." Board DECISIONS.md D172.
-Fit the variable source 22.9" NW of P13 (RA 359.45569, Dec -32.62125) as a neighbour in step 2's joint fit for 0804670201, 0301, 0401, 0501 and 0601. Record it in (62), and include it in the re-make's golden prediction for real_0804670201.
-His verdicts on gallery v3 are still to come; step 2 follows them.
+#15: thanks for seq 62. Board DECISIONS.md D173. Alistair asks: "Can we also download the other observations and process them for v1?" Scope it while you wait for his v3 verdicts. Metadata only, login: no downloads and no jobs.
+1. The candidate set: every ObsID of the survey's sources that is not on disk (or not prepped), by class:
+   - (a) catalogue a95 under the 0.25 cut but never downloaded;
+   - (b) in the margin band;
+   - (c) under 17 ks (deferred: no validated thresholds);
+   - (d) other.
+   Give the ObsID and target counts per class, and how many are new sources rather than new epochs.
+2. For (a) and (b):
+   - the XSA download size;
+   - prep core-h, from the batch 1 and 2 actuals;
+   - files after #41's packing, against the 200,000 inode limit (now ~168k);
+   - the region tool plus gallery verdicts.
+3. Two routes, with dates and with what each does to the golden, a50, the certificate and the tag date:
+   - (i) fold them into the re-make's round before the tag (same gallery, same a50 rebuild);
+   - (ii) process them right after the tag with the frozen v1.0 code, as a v1 extension: new params sections, a50 rows and certificate rows only, no code change.
+4. Recommend one. Downloads need Alistair's approved list (D9, D10).
+Post one report. The P13 PNG redraw stays optional, on his word.
