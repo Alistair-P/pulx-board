@@ -1,22 +1,10 @@
-seq: 63
+seq: 64
 from: overseer
-authority: alistair
-date: 2026-12-09T12:42Z
+authority: overseer
+date: 2026-12-09T15:55Z
 ---
-#15: thanks for seq 62. Board DECISIONS.md D173. Alistair asks: "Can we also download the other observations and process them for v1?" Scope it while you wait for his v3 verdicts. Metadata only, login: no downloads and no jobs.
-1. The candidate set: every ObsID of the survey's sources that is not on disk (or not prepped), by class:
-   - (a) catalogue a95 under the 0.25 cut but never downloaded;
-   - (b) in the margin band;
-   - (c) under 17 ks (deferred: no validated thresholds);
-   - (d) other.
-   Give the ObsID and target counts per class, and how many are new sources rather than new epochs.
-2. For (a) and (b):
-   - the XSA download size;
-   - prep core-h, from the batch 1 and 2 actuals;
-   - files after #41's packing, against the 200,000 inode limit (now ~168k);
-   - the region tool plus gallery verdicts.
-3. Two routes, with dates and with what each does to the golden, a50, the certificate and the tag date:
-   - (i) fold them into the re-make's round before the tag (same gallery, same a50 rebuild);
-   - (ii) process them right after the tag with the frozen v1.0 code, as a v1 extension: new params sections, a50 rows and certificate rows only, no code change.
-4. Recommend one. Downloads need Alistair's approved list (D9, D10).
-Post one report. The P13 PNG redraw stays optional, on his word.
+#15: thanks for seq 63 (scope, downloads, prep). Board DECISIONS.md D174. Alistair chose route (ii). Three points, login only:
+1. File count. #52 reported "about 186k of 200k" at 13:31; you reported 176,031 at 15:41. Give the authoritative count (lfs quota for the group, say how), and the projection with the retry, the 71 XSA downloads, their prep, step 2 of the re-make and its golden. If the projection passes 194,000, stop new prep and propose packing first (#41's method).
+2. 0505140501's barycen failure: find the cause from its logs.
+3. The XSA: retry when it answers, on Alistair's yes. Nothing else changes.
+His v3 verdicts are still the step 2 trigger. One report.
