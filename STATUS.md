@@ -75,7 +75,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
   with task 6 per instruction 3; no plan step, so listed here.
 - 44: instruction 32 unanswered for 26 h
 - Dealt with at 12:50 (9 Dec wake): #15 seq 62 (D173). Sent: #15 63 (download scoping).
-- Wake path: failed 8 Dec 17:46 and 9 Dec 07:50 (permission prompt); worked 9 Dec 11:46.
+- **ALERT (dispatcher 15:50):** wake failed: the overseer's session is waiting on a permission prompt; not woken.
+- Wake path: failed 8 Dec 17:46, 9 Dec 07:50 and 9 Dec 15:50 (permission prompt); worked 9 Dec 11:46.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp), and the merge session the root-tree switch.
 
