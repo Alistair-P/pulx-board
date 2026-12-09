@@ -13,10 +13,12 @@ Updated: 9 Dec 2026 11:00, by the overseer
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15:** your verdicts on the re-make gallery v3, stats/region_review_gallery_rmk/v3 (59 panels, now with the new
-  regions' p, fit-pending neighbours and flux ratios), in REVIEW_VERDICTS.txt (D93). Then step 2, each sbatch on your
-  yes. Also whether to delete the 2 unneeded neighbour files it restored. #15 checked close unmodelled blends (seq 61, D170):
-  your yes/no to fitting the P13 0804670301 neighbour (RA 359.45569, Dec -32.62125) in step 2's joint fit for 0804670201-0601.
+- **#15:** (1) yes or no to fitting the new variable source 22.9" NW of P13 (RA 359.45569, Dec -32.62125) as a
+  neighbour in step 2's joint fit for 0804670201-0601 (D171). Recommend yes: best N_eff, removes up to ~5% dilution
+  and S bias, and stops a blend pulse being credited to P13. (2) Your verdicts on gallery v3,
+  stats/region_review_gallery_rmk/v3, in REVIEW_VERDICTS.txt (D93). Then step 2, each sbatch on your yes. (3) Whether
+  to delete the 2 unneeded neighbour files it restored.
+- **#52:** later, the MOS step 1 regeneration with the particle/sky split (cap 3 core-h).
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
