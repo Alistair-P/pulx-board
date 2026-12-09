@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 9 Dec 2026 11:05, by the overseer
+Updated: 9 Dec 2026 11:47, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -15,7 +15,7 @@ Updated: 9 Dec 2026 11:05, by the overseer
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#15:** your verdicts on gallery v3, stats/region_review_gallery_rmk/v3, in REVIEW_VERDICTS.txt (D93). Then step 2,
   each sbatch on your yes. Whether to delete the 2 unneeded neighbour files it restored. (P13's new neighbour: fitted,
-  your yes, D172.)
+  your yes, D172; done in rmk 5def384.) Optional: a yes to redraw gallery v3's 5 P13 PNGs.
 - **#52:** later, the MOS step 1 regeneration with the particle/sky split (cap 3 core-h).
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
@@ -49,6 +49,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 ## For overseer
 - Dealt with at 11:00 (9 Dec): #15 seq 61, #52 seq 11 (D171). Sent: #52 12. #15 held for Alistair.
+- 44: instruction 32 unanswered for 23 h
+- #15 seq 62 (9 Dec 11:10): D172 implemented (rmk 5def384, test_d63 45/0/0, 15.229 (62f)). NEEDS YOU (Alistair): gallery v3 verdicts, and optionally a yes to redraw the 5 P13 PNGs in gallery v3. No plan step answers it; held.
 - Wake path: failed 8 Dec 17:46 and 9 Dec 07:50 (the overseer session was waiting on a permission prompt).
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp), and the merge session the root-tree switch.
@@ -60,7 +62,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | done | seq 24: main final at 88e7d95 (D158 round, d109study, params103); suite 907/0/36; for overseer | 7 Dec 20:59 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 61: D170 blends: P13 0301 excess is a variable uncatalogued source; proposes fitted neighbour (Alistair's call); for overseer | 8 Dec 16:59 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 62: D172 done (rmk 5def384; P13 neighbour fitted in 5 epochs; test_d63 45/0/0; (62f)); waits for gallery v3 verdicts; optional redraw of 5 P13 PNGs; for overseer | 9 Dec 11:10 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
