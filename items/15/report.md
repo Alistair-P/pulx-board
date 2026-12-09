@@ -1,16 +1,23 @@
 seq: 63
-state: running
-date: 2026-12-09T13:52Z
+state: needs-you
+date: 2026-12-09T15:21Z
 host: login7c
 ---
-#15: Alistair approved in #15's window (9 Dec): v3 gallery all accepted (62g); prep of the 92 on-disk ODFs SUBMITTED;
-the XSA download is re-run later, once the XSA is back (his yes for one run).
-- Job 12524763: sbatch --mem=18000M --array=1-92%8 slurm/submit_intake_prep.sh 3
-  stats/intake15/seq63_scope/prep_list_seq63.txt stats/intake15/seq63_scope/plan_seq63.csv (wt_intake15 aa1b65f).
-  1 CPU per task, 18,000M (3 billed), 2 h limit. Expected ~39 billed core-h (31-59), ~2 h wall time.
-  Output: logs/intake15/slurm/prep_12524763_<n>.{out,err}; results: stats/intake15/batch3_slurm/. scancel 12524763.
-- The 92 = the 94 on-disk ObsIDs of (a)+(b), less 0109270101 and 0112570101 (dropped 30 Nov: incomplete ODFs).
-- v3: the 7 REVIEW lines are set to yes. Of the 3 FAILs, 2 P13 epochs are under 1,000 counts and stay out;
-  0164560901 is re-checked after step 2's joint fit.
-- In hand: redrawing the rejected observations' pictures to v3 standard (Alistair's request; rendering only).
-SETTLED: v3 verdicts; prep submitted. NEEDS YOU: nothing now. NEXT: report when 12524763 ends; then step 2's setup.
+Intake #15: prep job 12524763 ended. 67 of 92 ok, 25 failed. 18 of the failures are fixed in code and ready to re-run (needs Alistair's yes).
+
+- Ran 13:52-15:07Z, 30.6 billed core-h (estimate 39). Slurm says every task exit 0; the real outcome is in each task's log.
+- 23 failed "no ODF archive": those folders use a dir.tar + ingest.tar layout the reader did not know. Fixed (intake15 25d3d80, test_intake15 16/0/0).
+  18 now readable. 5 packs are empty (0022340201 0201690201 0203880101 0505720201 0725200101): no ODF on disk, need the XSA.
+- 0110930101: ODF missing one file -> needs the XSA.
+- 0505140501: barycen failed (pn_clean.fits lacks TSTOP); cause unknown, not re-run.
+- Files 169,206 -> 176,031 (limit 200k).
+- XSA still down (503, third try failed 14:21Z). The hourly auto-check was not set up: cluster rule, no background connection loops.
+- Recorded: summary 15.229 (62g), rmk b09655b.
+
+Retry command (from wt_intake15, NOT submitted):
+  sbatch --mem=18000M --array=1-18%8 slurm/submit_intake_prep.sh 3 stats/intake15/seq63_scope/prep_list_seq63_retry18.txt stats/intake15/seq63_scope/plan_seq63.csv
+  ~8 billed core-h (6-12), under 1 h; logs logs/intake15/slurm/prep_<job>_<n>.{out,err}.
+
+SETTLED: 67 of the 92 are prepped.
+NEEDS YOU: a yes for the retry of 18. A yes for the next download when the XSA works for you (now 65 + 6 = 71 ObsIDs).
+NEXT: the retry, then step 2 of the re-make.
