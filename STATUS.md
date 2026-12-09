@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 9 Dec 2026 11:47, by the dispatcher
+Updated: 9 Dec 2026 12:50, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -16,6 +16,9 @@ Updated: 9 Dec 2026 11:47, by the dispatcher
 - **#15:** your verdicts on gallery v3, stats/region_review_gallery_rmk/v3, in REVIEW_VERDICTS.txt (D93). Then step 2,
   each sbatch on your yes. Whether to delete the 2 unneeded neighbour files it restored. (P13's new neighbour: fitted,
   your yes, D172; done in rmk 5def384.) Optional: a yes to redraw gallery v3's 5 P13 PNGs.
+- **#44:** reopen it: `mkdir /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_longpext` (its launch folder, removed
+  in the cleanup), then `pulx reopen 44`, then tell it to work in z_sq_weighting_wt_lattice47 and read instruction 32
+  (`board.sh show 44`).
 - **#52:** later, the MOS step 1 regeneration with the particle/sky split (cap 3 core-h).
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
@@ -48,10 +51,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- Dealt with at 11:00 (9 Dec): #15 seq 61, #52 seq 11 (D171). Sent: #52 12. #15 held for Alistair.
-- 44: instruction 32 unanswered for 23 h
-- #15 seq 62 (9 Dec 11:10): D172 implemented (rmk 5def384, test_d63 45/0/0, 15.229 (62f)). NEEDS YOU (Alistair): gallery v3 verdicts, and optionally a yes to redraw the 5 P13 PNGs in gallery v3. No plan step answers it; held.
-- Wake path: failed 8 Dec 17:46 and 9 Dec 07:50 (the overseer session was waiting on a permission prompt).
+- Dealt with at 12:50 (9 Dec wake): #15 seq 62 (D173). Sent: #15 63 (download scoping).
+- Wake path: failed 8 Dec 17:46 and 9 Dec 07:50 (permission prompt); worked 9 Dec 11:46.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp), and the merge session the root-tree switch.
 

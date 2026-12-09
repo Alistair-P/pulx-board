@@ -1076,6 +1076,16 @@ The next overseer wake acts on them.
   real_0804670201. #15 instruction 62. Alistair also asked where the MOS weighting's energy terms come from (only NGC
   300 ULX-1 and the other slow PULXs?). #52 instruction 13 asks which g(E) MOS uses and in which energy frame.
 
+- **D173** (9 Dec 12:50, overseer wake): (a) #15 seq 62: D172 implemented (rmk 5def384; 5 P13 epochs select the joint
+  fit with the new source as the only fitted neighbour, at a fixed position; test_d63 45/0/0; step 2 adds 5 fits
+  inside 9-14 core-h; the attribution check covers the source; the golden tolerance counts its photons). The P13
+  PNG redraw is optional, on Alistair's word. (b) Alistair asked whether the other observations can be downloaded
+  and processed for v1. #15 instruction 63 scopes it (metadata only): the not-on-disk ObsIDs by class, then size,
+  prep core-h, files after packing, and two routes: fold into the re-make before the tag, or a v1 extension right
+  after the tag with the frozen code. Downloads need his approved list (D9, D10). (c) #44 couldn't be reopened: its
+  launch folder wt_longpext was removed in the cleanup. Fix given to Alistair: recreate the empty folder so the
+  conversation resumes, then point #44 at wt_lattice47 and instruction 32.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
