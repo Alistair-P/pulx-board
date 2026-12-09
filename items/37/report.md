@@ -1,29 +1,20 @@
-seq: 6
+seq: 7
 state: done
-date: 2026-12-09T12:47Z
+date: 2026-12-09T16:15Z
 host: login7c
 ---
-#37: the v1 job sizing re-priced with the guard's fold term, and the summary section written (Alistair 9 Dec in #37's terminal: "Go ahead with 2 and 3"). Code only; no job.
-Jobs: none.
-Core-h: 0 (login node, ~2 min of pricing).
-Files: fullrun37 at 7c672f0 = main 88e7d95 + 1 commit: logs/fullrun37/v1_arrays.py, tests/test_fullrun37.py (+4), summary.txt 15.265.
-
-- The guard degrades the search (drops Z3, lowers the orbit ceiling) when --time or --mem is under its estimate. So each target's --time is now at least the larger of 1.1x the guard's hours and 1.5x the pilot-calibrated wall. --mem is at least the guard's GB / 0.6.
-- Photon counts come from a50.csv (same loader and config as the survey). The band top comes from the survey's own frame rule. Lists are span bin x time tier (6/12/24/48/72 h). A target needing over 72 h goes in no list and is flagged.
-- Bug fixed: the old version read spans in seconds where survey_list gives ks, so every bin was empty. It never submitted anything.
-- On the 73 targets IN today: 19 arrays, none over 72 h, longest need 34.9 h (0791010101). Predicted billed: 535 search + 119 sensitivity core-h. The calibrated wall is above the measured one on all 3 pilots (+12/+24/+15%).
-- 4 Large Window targets read a 47.7 ms frame time, so #52's trap T1 (2.6 s in window modes) doesn't fire on them. Small Window is untested (none IN yet).
-- Tests: test_fullrun37 8/0/0, test_guard_folds 4/0/0. Full suite not rerun (no module changed).
-- Detail: summary.txt 15.265 (pilot, fold model, guard term, revised ~5,600 core-h, sizing, seal design).
-
-SETTLED
-- Seal definition confirmed again by Alistair 9 Dec (as 15.248 (5)).
-- Guard fold term on main (ADOPTED ad84a86d); the golden moved as predicted.
-- Job sizing re-priced and tested; queued (fullrun37 7c672f0, golden not needed).
-
-NEEDS YOU
-- Merge session: merge fullrun37 7c672f0 (a fast-forward of main). Recommend yes: no certified module touched.
-
-NEXT
-- Build the D149 seal into v1_collect (--seal SEAL.json) with a synthetic-JSON test, once Alistair or the board says go.
-- 37.3 (the a50 and --list rerun) waits for its triggers.
+#37 seq 7 (D174): built the D149 seal into v1_collect, tested it on synthetic JSONs, queued it. Done.
+Jobs: none.  Core-h: 0.  Files: logs/fullrun37/v1_collect.py, data/seal_v1.json, tests/test_fullrun37.py, summary.txt 15.265 (9). Branch fullrun37 b246023 (main 88e7d95 + 2, a fast-forward; includes 7c672f0).
+- SEAL FILE data/seal_v1.json, from #52's sealed_window_targets.csv: 53 targets in 32 observations, 45 to 1.7 Hz and 8 to 0.425 Hz; every target to 0.2125 Hz. Same counts as REV. 17 1.4. sha256 26ac03bc...a97a.
+- Keyed by obsid, not source: the widened rule is per observation, and each observation has one top. No source-to-section map needed. A target added later to one of the 32 is sealed too.
+- Today's 73 IN targets: 58 sealed to 0.2125, 11 to 1.7, 4 to 0.425 Hz. 17 of the 32 observations have no IN target yet.
+- --collect now needs --seal. Before any write or print, it drops in memory every sealed octave's threshold, red-noise, usability and orbit-bank rows. It also drops every candidate (refined, follow-up, deep, stacked, orbit, long-part) whose sweep, refined or peak f is at or below top + 10 cells, plus n_cand and red_c (red_c's band, 0.005-0.05 Hz, is inside every seal).
+- It then re-derives the verdict and f_min_red from the open octaves. Thresholds are not re-split (D151). JSONs are never rewritten. Outputs: two sealed CSVs (each row has sealed_to_hz and the seal sha256) and a record JSON.
+- Why a 10-cell guard: deep rows keep only the refined f, and refinement moves f at most 6.5 cells. The collector refuses if the refine window ever widens past the guard. Cost: an open candidate within 10 cells above a seal (0.25 mHz at 40 ks) is also hidden until v2.
+- Sensitivity rows sealed the same way: their usability notes come from the real data's red-noise test, so they could hint at a strong signal.
+- Tests: test_fullrun37 14/0/0 (+6), synthetic only. Checks: no sealed f or sealed marker value in the CSVs, the record or stdout; the verdict moves off a winning sealed candidate; input JSONs byte-identical; refusals without a seal or with a bad one. No survey output read.
+SETTLED: seal built to D149/D151/D163 and REV. 17 1.4; queued (line updated to b246023).
+NEEDS YOU:
+- Alistair: two design choices, both on the blind side: the 10-cell guard above each seal, and sealing the sensitivity rows. Recommend keep both.
+- Merge session: if round 25 already took 7c672f0, b246023 fast-forwards it. Recommend taking b246023.
+NEXT: none for #37 until the tag. At the v1.0 tag, rerun --make-seal on the frozen list (same CSV gives the same sha256). 37.3 waits for its triggers.
