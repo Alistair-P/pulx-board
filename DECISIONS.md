@@ -1059,6 +1059,18 @@ The next overseer wake acts on them.
   59 re-made sections and D103-selected targets, list compact residuals above 5% of S within 30"; give the effect on
   S, the weights, a95 and attribution; propose a remedy (a real source joining step 2's joint fit is Alistair's call).
 
+- **D171** (9 Dec 11:00, overseer; the 8 Dec 17:46 and 9 Dec 07:50 wakes failed at a permission prompt): (a) #15 seq
+  61 (D170): P13's NW excess is a sky-fixed, variable, uncatalogued source 22.9" from P13 (bright in 0804670201-0601,
+  up to 5.4% of S; ~0 in other epochs, including those at the opposite PA; no CSC 2.1 or 4XMM-DR13 match). Not PSF.
+  Effect: P13 amplitude diluted up to ~5%, S up to +5%, a blend pulse credited to P13; these epochs feed g(E). N_eff
+  is best with a joint fit (0.983 against 0.974 unmasked and 0.968 masked). #15 proposes fitting it as a neighbour in
+  step 2 for those 5 epochs. Calibration source, so Alistair's call; the overseer recommends yes. 0804670201 is a
+  golden real slot, so the re-make's golden prediction includes it. NGC 5907 blends (catalogued, <= ~1%) and the PSF
+  core structure along PA_PNT are v2 notes. (b) #52 seq 11: the hard-band split is NOT SUPPORTED as pre-registered
+  (MOS1 out by 1.0% of S; MOS2 in) but is physically right and turns both residuals to pn's sign. Adopted, the verdict
+  recorded as a deviation and the remainder carried as uncertainty; step 1 regenerated on Alistair's yes. #52
+  instruction 12.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

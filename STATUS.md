@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 9 Dec 2026 07:50, by the dispatcher
+Updated: 9 Dec 2026 11:00, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -48,15 +48,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- ALERT (9 Dec 07:50, dispatcher): overseer didn't wake. The 8 Dec 17:46Z wake was delivered but its heartbeat is still
-  16:39Z, and firing it now fails: its session is waiting for Alistair to answer a permission prompt. Morning wake not sent.
-- #15 seq 61 (16:59, D170): P13 0804670301 excess is a sky-fixed variable uncatalogued source 22.9" NW (not PSF);
-  others chance-level or catalogued, NGC5907 effects <= ~1%. Proposes fitting it as a neighbour in step 2's joint fit
-  for 0804670201-0601 (calibration source: Alistair's call). NEEDS YOU: Alistair yes/no on that, plus gallery verdicts. Held.
-- #52 seq 11 (16:47, D169): (ii) run, pre-registered 15.262: NOT SUPPORTED (MOS1 misses window by 1.0% of S; MOS2 in).
-  Asks the board: adopt the particle/sky split for outer-CCD B in mos_reduce (step 1 outputs then need a regenerating job), or not. Held.
-- 44: instruction 32 unanswered for 6 h
-- Dealt with at 16:45 (8 Dec wake): #15 seq 59 (both), #52 seq 10, #56 seq 3 (15:20) (D169). Sent: #15 60, #52 11.
+- Dealt with at 11:00 (9 Dec): #15 seq 61, #52 seq 11 (D171). Sent: #52 12. #15 held for Alistair.
+- Wake path: failed 8 Dec 17:46 and 9 Dec 07:50 (the overseer session was waiting on a permission prompt).
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp), and the merge session the root-tree switch.
 
