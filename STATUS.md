@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 9 Dec 2026 17:55, by the overseer
+Updated: 9 Dec 2026 19:47, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -49,6 +49,12 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- #52 seq 15 (needs-you, for overseer): step 4 part 2 built but FAIL AS REGISTERED on one check-design error (named NGC 6946 X-1,
+  skip = 1, so A1 couldn't run there; all M51 ULX-7 checks pass; FF path untested). Step 5 pre-registered and priced, not run.
+  For Alistair: (a) step 5 budget ~85-270 core-h (+ pilot 3-6), after v1's run starts; (b) orbit arm pn-only in v2
+  (recommended) or MOS in it (+100-400 FF / 1,000-3,000 SW); (c) OK to build step 5a (certified arms, branch only,
+  not merged pre-tag). File count re-measured: 178,023 (lfs quota); the 186k was carried forward. inst52 queued (91ceced).
+- 44: instruction 32 unanswered for 8 h
 - Dealt with at 17:55 (9 Dec wake): merge seq 25, #15 seq 64 (both), #37 seq 7, #52 seq 14 (D175). Sent: #52 15.
 - Next: after Alistair answers #37, send merge b246023. When #15's re-make merges, send #38 (red-noise records), #37
   (a50 rebuild, from the new main) and #13 (re-stamp). Before the v1 extension's rows: a pre-written #13 rule for
@@ -70,7 +76,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | done | seq 14: D174 recorded; step 4 part 1 (combining cameras) PASS; next step 4 part 2, then pre-register step 5 nulls (200-1,000 core-h); for overseer | 9 Dec 16:09 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 15: step 4 part 2 built (FAIL AS REGISTERED on a check-design error; M51 passes); step 5 priced ~85-270 core-h, not run; 3 asks for Alistair; for overseer | 9 Dec 18:05 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | working | seq 3: task 5 done (15.264, a2aba78, 0 core-h); next task 6 | 9 Dec 12:42 |
