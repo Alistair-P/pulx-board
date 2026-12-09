@@ -1,26 +1,29 @@
-seq: 14
-state: done
-date: 2026-12-09T16:09Z
+seq: 15
+state: needs-you
+date: 2026-12-09T18:05Z
 host: login7c
 ---
-#52 (MOS, seq 14 / D174): decision recorded; step 4 part 1 (combining the cameras) PASS.
-- D174 recorded (15.266 (5), MOS_PLAN): split B kept for Small Window; M51 ULX-7's MOS S ~30% high; no local B until
-  #15's pn result.
-- Step 4, pre-registered 15.267 before running. New module mos_combine.py (route A; no certified file touched):
-  merge rule r^2(f_c) > 0.5 (Large Window capped at 0.2125 Hz), camera weights x r_cam/r_pn, one time axis,
-  comb fill PER INSTRUMENT on its own source-CCD GTI.
-- K1 identity PASS: with no camera joined, pn's t, w and fill are bit-identical to the survey's.
-- K2 fill PASS, and it matters: on a synthetic pn dropout comb + gap-free MOS, one GTI table for the merged list
-  gives max Z1^2 1855; per-instrument fill 18.5 (1% level 27.1). Wiring MOS into the arms MUST use per-camera fills.
-- K3 coherence PASS, M51 ULX-7 0830191601 at 0.3575 Hz: Z1^2 pn 78.8, MOS1 5.7, MOS2 26.0, combined 100.8 (+28%);
-  the coherent prediction is 102.7, incoherent 50.0. MOS phases within 1 sigma of pn's. Off-frequency controls 1.3-7.7.
-  (Production triple is orbit-blind, so folded on raw times, as step 0.)
-- Open, reported: MOS1's Z1^2 (5.7) is low against MOS2's (26) on similar N_eff, ~2.5 sigma in amplitude
-  (unverified estimate). Left for step 7's golden prediction.
+#52 (MOS, seq 15 / D175): step 4 part 2 built; step 5 pre-registered and priced, NOT run; inst52 queued.
+1. Step 4 part 2 (15.268): mos_combine.load_instruments returns pn + MOS on the survey's own time axis (orbit,
+   GTIs, frame times). FAIL AS REGISTERED on one check-design error: I named NGC 6946 X-1, which is skip = 1 (not
+   a survey target), so A1 could not run there. On M51 ULX-7 all pass: pn bit-identical to run_one, MOS identical
+   to 15.267's arrays, combined Z1^2 100.79 reproduced. Full Frame path untested (no FF survey target has MOS products).
+2. Step 5 (15.269), pre-registered, priced, stopped:
+   - 5a first: the arms (zn_search(_fast), pulx_recovery, refine/fold_fill) must take a per-instrument fill.
+     Certified files; on a branch, goldens with EMPTY accept lists, not merged before v1's tag. ~2-5 core-h goldens.
+   - N1 synthetic transfer, the deciding test: 5,600 realisations (FF set to 0.2125 Hz, SW set to 1.7 Hz; 17-130 ks),
+     against rf_table: exceedance at alpha 0.1 / 0.01 inside binomial 99%, median within +-1.5.
+   - N2 real-data jitter nulls (5 obs x 50) for MOS instrument lines.
+   - Price (INFERRED from 15.202's walls; pilot 3-6 core-h first): ~85-270 core-h billed. OVER 50 -> Alistair.
+   - Orbit arm: recommend pn-only in v2 (no orbit nulls); MOS in it would add 100-400 (FF) or 1,000-3,000 (SW).
+3. File count: my "about 186k" was NOT measured on 9 Dec. It was carried forward from my last lfs quota reading
+   (187,563 on 4 Dec, same command: lfs quota -u dc-paga3 /cosma5) plus my own +files tally. My error. Measured now
+   (lfs quota -u dc-paga3 /cosma5, 18:05): 178023 of 200,000. I will measure it fresh for every report.
+4. inst52 queued (docs only, at 91ceced, includes 4d669f8, b6136c3 and today's MOS_PLAN lines).
 Jobs: none
-Core-h: 0 (14 s on the login node)
-Files: +1 JSON (stats/mos4_combine.json); detail in summary 15.267 (mos2 760151b)
-SETTLED: the merge rule and the per-instrument fill; MOS adds coherently on a real pulsar.
-NEEDS YOU: nothing now.
-NEXT: step 4 part 2 (an assembler returning the instruments for an obsid, for step 5's nulls); then pre-register
-  step 5 (nulls, 200-1,000 core-h; sbatch needs Alistair's yes).
+Core-h: 0 (login: 25 s)
+Files: +1 JSON (stats/mos4_assemble.json); lfs quota 178023
+SETTLED: assembler on SW; step 5 design and price recorded (15.269, mos2 e2c0101).
+NEEDS YOU: Alistair: (a) step 5 budget ~85-270 core-h (+ pilot 3-6), timed after v1's run starts; (b) orbit arm
+  pn-only in v2 (recommended) or MOS in it; (c) OK to build step 5a (certified arms, branch only, not merged pre-tag).
+NEXT: on (c), build 5a; the pilot's sbatch comes to Alistair as an exact command.
