@@ -1,30 +1,32 @@
 seq: 3
 state: running
-date: 2026-12-08T15:20Z
+date: 2026-12-09T12:42Z
 host: login7c
 ---
-#56 task 4 DONE: the dip scan's false-alarm rate can NOT be calibrated from one observation (A3 FAIL); cost is tiny (A4 PASS).
+#56 task 5 DONE: the pipeline already masks the small artefacts (2% of span); the big one is background-flare time (26%), kept by design.
 
-Pilot job 12518242 COMPLETED, 2:06 on 4 CPUs = 8.4 core-h (cap 10). Synthetic only. Summary 15.261, commit 738a224.
+Metadata only: catalogue columns for all 571 targets; per-CCD GTI tables + header keywords (no photons) for the
+121 v1 ObsIDs on disk (8.2 Ms). No job, 0 core-h. Summary 15.264, commit a2aba78.
 
-(a) Simulators, with the true noise model given: TK (Gaussian) hits the 1e-3 false-alarm rate (0.50-0.95e-3 in
-    the three usable cases); E13 is outside in two of three (1.2-4.2e-3). TK selected, by the rule.
-(b) Refit from ONE observation, then simulate: refits with the true rate in [0.5, 2]e-3: TK 5, 4, 4, 0 of 20;
-    E13 7, 3, 0, 0 (need 18 of 20 in every case). A3 FAIL. True rates spread 0 to 0.07. Cause: one observation
-    gets the flux variance to only 0.5-1.2x, and the threshold moves steeply with it (Spearman -0.54 to -0.90).
-(c) Cost: ~0.01 core-h per observation, ~4-7 core-h for the whole list. A4 PASS (moot while A3 fails).
-Case 3 (1.05 ct/s, 30% rms): no threshold at all; p underflows double precision in 3% of nulls (median -log10 p 119).
-Red-noise dip lengths (injections, 50% detected), vs task 3's photon-noise-only values:
-    total dips x7 to x41 longer; 50%-deep dips x8 to >x24; at 0.24 ct/s / 30% rms a 50% dip is never found (3 h).
-    Task 7 rescales A1/A2 with these, as pre-registered.
+- Catalogue good time / span: median 0.77; 27% of all span is outside it. On the disk sample this splits into:
+    source-CCD GTI gaps 2.0% (telemetry 0.7%, quadrant-wide = counting mode 1.4%, single CCD ~0) and
+    background-flare time 26% (the catalogue cuts it; our pipeline keeps it and down-weights it in time).
+- Gap lengths: 2160 of 2747 gaps are 30-300 s, which are exactly the scan's shortest windows and A1's 300 s dips.
+  Counting-mode gaps follow high rate.
+- Wrong-GTI risk: a census on CCD 1's (default) GTI instead of the source CCD's would see 0.8% of span as zero-count
+  "eclipses", >1% in 30 of 127 cases. The pipeline uses the source CCD's GTI (15.51), so it is safe if (A) does too.
+- Masked by preprocessing? telemetry gaps YES; counting mode YES (source-CCD GTI only); bad frames YES as far as
+  metadata shows (inferred); background flares NO (by design); dead time is a constant per mode, harmless.
+- A time-dependent background in the q weights would need: B(t) at 30 s (today 60 bins per span, ~670 s);
+  its noise carried into each window's expected count; q built from background data only; for (B) the
+  flare's own spectrum per epoch. The cheap alternative: (A) on quiet time only, losing 26% of on-time.
+- The disk sample is an earlier-processed, Full-Frame-heavy subset; the gap split is measured there only.
 
 SETTLED:
-- #56 task 4: A3 FAIL, A4 PASS; red-noise t ratios measured (15.261, 738a224). Item core-h so far: 8.4.
+- #56 task 5: artefact shares and masking measured from metadata (15.264, a2aba78). Item core-h still 8.4.
 
 NEEDS YOU:
-- nothing now. (Task 7 will set out the options: a population noise model, an inflated threshold, or (A) for
-  quiet sources only; each would be a new design pre-registered afresh.)
+- nothing now. (Task 7 will ask: 30 s background model in q, or quiet-time-only (A).)
 
 NEXT:
-- Task 5: XMM artefacts from metadata only (counting mode, telemetry gaps, CCD vs global GTIs, bad frames,
-  flare time), no job needed.
+- Task 6 (light, (A) only): dip/flare occurrence by regime and the wind-edge test, from metadata/literature.
