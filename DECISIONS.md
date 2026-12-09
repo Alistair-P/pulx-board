@@ -1086,6 +1086,22 @@ The next overseer wake acts on them.
   launch folder wt_longpext was removed in the cleanup. Fix given to Alistair: recreate the empty folder so the
   conversation resumes, then point #44 at wt_lattice47 and instruction 32.
 
+- **D174** (9 Dec 16:05, overseer; the 15:46 wake failed at a permission prompt): (a) #15 seq 63: scope done. Most of
+  the "other observations" are v1's own pinned list never prepped after batches 1-2: (a) 124 ObsIDs / 251 targets
+  under the cut (60 new sources), (b) 35 / 45 in the margin, (c) 95 / 183 under 17 ks (deferred), (d) 17 others.
+  Alistair chose route (ii) in #15's terminal: prep now, search after the tag on frozen code. Prep job 12524763: 67 of
+  92 ok, 25 failed (18 fixed and retried as 12525225 on his yes; 6 need the XSA; 0505140501 barycen unknown); 30.6
+  core-h. The XSA download returned 503 twice: an outage, retry on his yes. #15 reports 176,031 files, #52 "about 186k";
+  #15 instruction 64 asks for the authoritative count and projection, stopping new prep above 194,000. (b) #52 seq 13:
+  split adopted, step 1 regenerated (1.72 core-h), J1-J3 pass; MOS uses pn's g(E) unchanged (pulsed fraction per pn
+  PI energy; area cancels). M51 ULX-7's soft excess is sky-fixed local emission; a local MOS B is NOT BETTER as
+  pre-registered. Keep the split B, record M51's MOS S ~30% high, wait for #15's pn result; step 4 next (instruction
+  14). (c) #37 seq 6: v1 job sizing re-priced (19 arrays, 535 + 119 core-h on the 73 IN targets). Merge round
+  (instruction 25): fullrun37, policy27, whiten24, inst52, with no MOS before the tag. #37 instruction 7: build the
+  D149 seal into v1_collect. (d) #48 seq 4: orbit cells on the He-donor bank (16 cells) on Alistair's yes; pilot after
+  the tag (~6,300-8,200 billed). (e) #56 seq 3: task 5 done (small artefacts masked, 2%; flare time 26% kept by design);
+  task 6 next.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
