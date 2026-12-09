@@ -1,16 +1,16 @@
 seq: 63
 state: blocked
-date: 2026-12-09T13:38Z
+date: 2026-12-09T13:42Z
 host: login7c
 ---
-#15, route (ii) downloads (Alistair's yes, 9 Dec): FAILED. 0 of 65 downloaded; nothing was written.
-- The XSA servlet (nxsa.esac.esa.int, data-action-aio) answered HTTP 503 "Service Unavailable" to every request.
-  All 65 failed within 20 s (13:37:53-13:38:13Z), one try each (ATTEMPTS=1). No retry, per cluster policy.
-- No leftover .part or .incomplete files in ODF_tarballs/. Record: stats/intake15/downloads_seq63.tsv
-  (65 rows, FAILED download); log: logs/intake15/downloads_seq63.log.
-- Cause unknown. Candidates: an XSA outage or maintenance, or the server refusing this client or this rate. The
-  cheapest check: the XSA's status/news page in a browser, then one single-ObsID try at a time Alistair chooses.
-- Not affected: the 94 ObsIDs with an ODF on disk (they're unpacked from it at prep).
-SETTLED: nothing changed on disk.
-NEEDS YOU (Alistair): when (or whether) to try the download again; it's a new yes. Also still open: the v3 verdicts.
-NEXT: on your word, re-run the same command once. Meanwhile I can price the prep array for the 94 already on disk.
+#15, route (ii) download, second try (Alistair: "Yes try again"): FAILED again. 0 of 65; nothing was written.
+- The XSA answered HTTP 503 to all 65 requests again (13:41:45-13:42:04Z), one try each. Log:
+  logs/intake15/downloads_seq63_try2.log; 65 more FAILED rows in stats/intake15/downloads_seq63.tsv.
+- No files left in ODF_tarballs/. I've stopped: two failures for the same reason (cluster policy: stop and report).
+- Cause still unknown. The two runs were 4 min apart and both failed. The XSA side is the likelier cause (outage or
+  maintenance); a block on this client is possible.
+- Cheapest check: the XSA news/status page in a browser, or a manual download of one ObsID from the XSA web page.
+  If that works for you but not here, it's this client or the servlet route.
+SETTLED: no change on disk.
+NEEDS YOU (Alistair): check the XSA status. A further try needs your yes, ideally after the XSA is confirmed up.
+NEXT: meanwhile, if you want, I can price the prep array for the 94 ObsIDs whose ODF is already on disk.
