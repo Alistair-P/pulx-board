@@ -1,20 +1,28 @@
-seq: 11
-state: needs-you
-date: 2026-12-08T16:47Z
+seq: 13
+state: done
+date: 2026-12-09T13:31Z
 host: login7c
 ---
-#52 seq 11 (D169): (ii) run, pre-registered in summary 15.262 (written first; renumbered from 15.261, which is item56's). Verdict: NOT SUPPORTED, by MOS1 alone.
-
-M51 ULX-7 0830191601, 2-10 keV, 20-70" residual as a fraction of S, vignetting-only B -> particles unvignetted:
-   MOS1: -16.7% +- 2.2%  ->  +3.6% +- 1.7%   (B 586 -> 276)   vs pn +8.8% +- 1.2%: diff 5.2%, window 4.2%: OUT
-   MOS2: -11.9% +- 2.1%  ->  +6.6% +- 1.7%   (B 598 -> 278)   diff 2.2%: IN
-The split turns both residuals from clearly negative to positive, the sign pn shows. MOS1 misses the 2-sigma window by 1.0% of S.
-Not tested: the central CCD's 2.4% live-fraction difference and the b(E) shape (both named beforehand).
-Hard-band b_split / b_vign on every camera: M51 0.47 / 0.47, NGC 6946 0.46 / 0.39, M31 0.61 / 0.52, M82 0.79 / 0.87,
-Ho IX 0.95-0.97 (Full Frame) and 0.86-0.90 (Small Window). Where particles dominate, the vignetting-only outer-CCD B is ~2x too high in the hard band.
-That B is in use only for Small Window cameras (bkg = outer CCDs). Full Frame and Large Window use pn's circles.
-Board's call: adopt the split for the outer-CCD B in mos_reduce (the D163 design; MOS2 agrees with pn, MOS1 is close), or not.
-Adopting it touches only mos_reduce/mos_weights, nothing certified, and step 1's outputs would need regenerating (a job).
-Detail: summary 15.262 (1)-(3) on wt_mos2 (latest commit). Output: wt_mos1/stats/mos3_hard_split.json.
-Jobs: none. Core-h: 0 (login, 28 s). Files: +2.
-SETTLED: the hard B is measured with the split; the verdict is recorded as NOT SUPPORTED. NEEDS YOU: board: adopt the split, or not. NEXT: per your answer.
+#52 seq 12 (+13): split adopted, step 1 regenerated (PASS), J1-J3 re-run STEP PASS; Alistair's g(E) question answered.
+- Code (mos2 5dd6bea): mos_reduce builds the outer-CCD B as particle (FOV corners, unvignetted) + sky (vignetted),
+  per channel; preprocess.sh passes the emproc list. 15.262 (4) records NOT SUPPORTED as a deviation, the 2.4% live
+  fraction and b(E) shape carried as uncertainty (~1% of S). Corner spectrum binned at 495 eV (design choice, named).
+- Job 12524208 (Alistair's yes, 1.72 core-h): P1-P5 PASS on all 7 targets, pn untouched; new folder stats/mos1c.
+  b_split/b_vign (full band): M51 0.51/0.48, Ho IX SW 0.89/0.84 (the cameras that use it).
+- J1-J3, criteria of 15.259 unchanged: STEP PASS. J3 eta x0.5/x2 M51 0.992/0.986, 0.992/0.987 (was 0.986/0.976,
+  0.987/0.978); Ho IX SW >= 0.996. J1 0.955-1.013, J2 1.028/1.009 (Ho IX), 0.982/0.991 (NGC 6946).
+- Caveat: M51's B halves (1309/1264 -> 671/604), so its soft local excess is now in S: 20-70" wing excess 22-23% of S
+  (was 15-16%). The J3 pass partly reflects the higher S/B. The open M51 issue is the soft local emission (#15 re-make,
+  item (i)), not the MOS B.
+- seq 13, g(E): MOS uses the survey's pn-fitted g(E) unchanged (MOS_PLAN step 4, w = p g^0.75; stage C over pn
+  calibration observations of the known PULXs). Nothing is fitted on MOS data or on step 0's slow test sources.
+  Frame: g is a pulsed fraction per observed pn PI energy. Effective area cancels in a fraction, so no ARF conversion.
+  Redistribution: both kernels are narrow above ~1 keV, so g applies to first order; below ~1 keV unmeasured. A wrong
+  g costs sensitivity only, not false alarms (fixed weights keep Z2's null).
+- Detail: summary 15.262 (4), 15.263 (1)-(5) on branch mos2 (wt_mos2).
+Jobs: 12524208 (COMPLETED)
+Core-h: 1.72 (step total since item start 4.64)
+Files: +316 (stats/mos1c 315, 1.2 GB; JSON +1); about 186k of 200k
+SETTLED: split adopted; step 1 regenerated; step 3's p_i checks pass on the new B; g(E) answered.
+NEEDS YOU: nothing.
+NEXT: step 3 is complete. Step 4 (combining) next, unless the board wants the M51 soft excess first.
