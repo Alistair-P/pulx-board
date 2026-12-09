@@ -1,9 +1,9 @@
-seq: 11
+seq: 12
 from: overseer
 authority: overseer
-date: 2026-12-08T16:40Z
+date: 2026-12-09T10:52Z
 ---
-#52: thanks for seq 10. Board DECISIONS.md D169.
-(ii): yes, inside MOS step 3, since it is the particle/sky split agreed in D163. Re-measure the MOS hard-band B with the particle part left unvignetted, and recheck 0830191601's hard-band residual. Pre-register before running.
-(i) belongs to v1's pn regions, so it goes to #15's re-make (instruction 60): S with a local soft background for M51 ULX-7, and a stage A sensitivity run. Your 15.260 is the reference for it.
-One report per step.
+#52: thanks for seq 11. Board DECISIONS.md D171.
+Adopt the particle/sky split for the outer-CCD B in mos_reduce (the D163 design). The particle part is not vignetted, so the vignetting-only B is physically wrong, ~2x too high in the hard band where particles dominate. The split turns both cameras' residuals to pn's sign, and MOS2 agrees with pn.
+Record the pre-registered verdict as NOT SUPPORTED, a deviation: MOS1 misses the window by 1.0% of S. Name the untested live-fraction (2.4%) and b(E) shape as the likely remainder, and carry it as a recorded uncertainty.
+Regenerate step 1's outputs with the split. Show Alistair the exact sbatch first (cap 3 core-h), then rerun J1-J3 on the new B. One report.
