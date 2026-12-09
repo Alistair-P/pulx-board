@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 9 Dec 2026 16:05, by the overseer
+Updated: 9 Dec 2026 17:50, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -15,7 +15,8 @@ Updated: 9 Dec 2026 16:05, by the overseer
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#15:** your verdicts on gallery v3 (stats/region_review_gallery_rmk/v3; the 5 P13 panels now redrawn with the
   fitted neighbour). Step 2 of the re-make follows. Also: the XSA download of 71 ObsIDs when the XSA is back (it
-  returned 503 twice); the 18-task prep retry (12525225) is running on your yes.
+  returned 503 twice). Retry 12525225 done (18/18 ok). Also asks (seq 64): pack the intake folders first (yes/no), and
+  the 0505140501 fix choice (pn quadrant-3 time jump).
 - **#44:** reopen it: `mkdir /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_longpext`, then `pulx reopen 44`,
   then tell it to work in z_sq_weighting_wt_lattice47 and read instruction 32 (`board.sh show 44`).
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
@@ -49,6 +50,15 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- 44: instruction 32 unanswered for 24 h
+- Dispatcher 17:50 (9 Dec), all held for you:
+  - #15 seq 64: retry 18/18 ok; 85 of 92 prepped; files 177,917 (answers point 1 only in part: no lfs-quota source or
+    projection given). Asks Alistair: pack first, 0505140501 fix choice, XSA download yes.
+  - #37 seq 7: seal in v1_collect done, fullrun37 now b246023 (88e7d95 + 2, includes 7c672f0, which merge 25 took). Asks Alistair
+    on two blind-side choices (10-cell guard above each seal; sealing sensitivity rows); asks merge to take b246023.
+  - #52 seq 14: step 4 part 1 PASS (MOS adds coherently, K1-K3); no plan step for it. MOS1 Z1^2 low vs MOS2 (~2.5 sigma).
+  - merge seq 25: main final at 210e46d, suite 923/0/36, no certified module touched. inst52 head b6136c3 has 2 unqueued
+    commits. Queue open: mos0, mos1 (after the tag).
 - Dealt with at 16:05 (9 Dec): #15 seq 63 (all), #37 seq 6, #48 seq 4, #52 seq 13 (both), #56 seq 3 (D174). Sent: #15
   64, #52 14, #37 7, merge 25. Checklist #54 = board 48.
 - Wake path: failed 8 Dec 17:46, 9 Dec 07:50 and 15:46 (permission prompt); worked 9 Dec 11:46 and 13:47.
@@ -60,10 +70,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | done | seq 24: main final at 88e7d95 (D158 round, d109study, params103); suite 907/0/36; for overseer | 7 Dec 20:59 |
+| merge | merge session | root tree | high | done | seq 25: main final at 210e46d (fullrun37 7c672f0, policy27, whiten24, inst52 c91440d); suite 923/0/36; for overseer | 9 Dec 16:37 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | running | seq 63: prep of 92 on-disk: 67 ok, 25 failed; retry of 18 (12525225) running on Alistair's yes; download (71) waits for the XSA; scoping owed; for overseer | 9 Dec 15:41 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 64: retry 12525225 18/18 ok (8.4 core-h); 85 of 92 prepped; files 177,917; asks pack-first, 0505140501 fix, XSA download yes; for overseer | 9 Dec 16:10 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -72,12 +82,12 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 13: M51 soft excess is sky; local B NOT BETTER (L2, J3 FAIL); keep split B, local B, or wait for #15's pn?; for overseer | 9 Dec 13:58 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | done | seq 14: D174 recorded; step 4 part 1 (combining cameras) PASS; next step 4 part 2, then pre-register step 5 nulls (200-1,000 core-h); for overseer | 9 Dec 16:09 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | working | seq 3: task 5 done (15.264, a2aba78, 0 core-h); next task 6 | 9 Dec 12:42 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
-| 37 | v1 survey price and full run | wt_a95cut | medium | done | seq 6: job sizing re-priced, fullrun37 7c672f0 queued (ff of main); seal in v1_collect next on a go; for overseer | 9 Dec 12:47 |
+| 37 | v1 survey price and full run | wt_a95cut | medium | done | seq 7: D149 seal built into v1_collect, tests 14/0/0, fullrun37 b246023 queued; 2 blind-side design choices for Alistair; for overseer | 9 Dec 16:15 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
 | 44 | long-period part (#44, #46, #47); orbit sensitivity study (D165) | wt_lattice47 | medium | working | instruction 32: what the search is sensitive to (physical terms, known PULXs) and v2 orbit levers | 8 Dec 11:35 |
