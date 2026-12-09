@@ -1102,6 +1102,20 @@ The next overseer wake acts on them.
   the tag (~6,300-8,200 billed). (e) #56 seq 3: task 5 done (small artefacts masked, 2%; flare time 26% kept by design);
   task 6 next.
 
+- **D175** (9 Dec 17:55, overseer wake): (a) merge seq 25: main final at 210e46d (fullrun37 7c672f0, policy27 REV. 17,
+  whiten24, inst52 c91440d; suite 923/0/36; no certified module touched). The root tree is now detached at main.
+  mos0/mos1 held until after the tag. (b) #15 seq 64: 85 of 92 prepped (retry 18/18, 8.4 core-h); 6 need the XSA.
+  Files 179,299 (lfs quota, user quota 200k); the projection's upper end (~195k after the 71 downloads, step 2 and
+  the golden) passes the 194k guard. #15 proposes extending #41's packing to the 169 bare-ObsID intake folders (tar
+  + SHA256SUMS, hash-checked; ~10-12k freed) before more prep. Recommend yes. 0505140501 has a pn quadrant-3 time jump
+  (+32,401 s, running 9 h past the end): recommend cutting Q3 after the jump rather than dropping CCDs 10-12, which
+  would also lose Q3's clean data. Both are Alistair's. (c) #37 seq 7: the D149 seal is built into v1_collect
+  (data/seal_v1.json; 53 targets in 32 observations; tests 14/0/0); b246023 queued. Two blind-side choices for
+  Alistair: a 10-cell guard above each seal, and sealing the sensitivity rows. Recommend keeping both (the guard hides
+  at most 10 cells, 0.25 mHz at 40 ks). The merge takes b246023 after his answer. (d) #52 seq 14: step 4 part 1
+  passes (camera combination; coherence +28% on M51 ULX-7). Step 5's nulls (200-1,000 core-h) are pre-registered and
+  priced, then go to Alistair, by default after v1's run starts (instruction 15).
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

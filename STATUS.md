@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 9 Dec 2026 17:50, by the dispatcher
+Updated: 9 Dec 2026 17:55, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,10 +13,12 @@ Updated: 9 Dec 2026 17:50, by the dispatcher
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15:** your verdicts on gallery v3 (stats/region_review_gallery_rmk/v3; the 5 P13 panels now redrawn with the
-  fitted neighbour). Step 2 of the re-make follows. Also: the XSA download of 71 ObsIDs when the XSA is back (it
-  returned 503 twice). Retry 12525225 done (18/18 ok). Also asks (seq 64): pack the intake folders first (yes/no), and
-  the 0505140501 fix choice (pn quadrant-3 time jump).
+- **#15:** (1) your verdicts on gallery v3 (stats/region_review_gallery_rmk/v3); step 2 of the re-make follows.
+  (2) Pack the intake folders first: yes to extending #41's packing to them, then to each pack (recommend yes; files
+  179,299 of 200k, and the projection reaches ~195k). (3) 0505140501's pn time jump: recommend cutting quadrant 3
+  after the jump. (4) The XSA download (71 ObsIDs) when the archive answers.
+- **#37:** the seal's two blind-side choices: the 10-cell guard above each seal, and sealing the sensitivity rows.
+  Recommend keep both. Then the merge session takes b246023.
 - **#44:** reopen it: `mkdir /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_longpext`, then `pulx reopen 44`,
   then tell it to work in z_sq_weighting_wt_lattice47 and read instruction 32 (`board.sh show 44`).
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
@@ -25,9 +27,6 @@ Updated: 9 Dec 2026 17:50, by the dispatcher
 - **Board breach (#55, D163):** #55's report of 7 Dec quoted a real-data Z2 value. #55 reposts without it. The value
   stays in the board's git history (commits aa61e74, 07b00d9). Rewriting history needs a force push and every clone
   reset. Recommend leaving it: the repo is private and survey sessions don't read item 55. Your call.
-- **Root tree (D163):** it is still detached at 07f8d27; its uncommitted signal_summary.csv equals main's, so git won't
-  check out main over it. Before the v1 run the merge session will give exact commands (back up, then check out main)
-  for your yes.
 
 **Answered 7 Dec:** the seal covers 53 targets in 32 observations (your yes in #52's window, D160). #52 then
 measured the MOS windows (24 of 43 measurable targets imaged; one scoping miss, 0800840201); you kept all 53 sealed.
@@ -50,20 +49,9 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- 44: instruction 32 unanswered for 24 h
-- Dispatcher 17:50 (9 Dec), all held for you:
-  - #15 seq 64: retry 18/18 ok; 85 of 92 prepped; files 177,917 (answers point 1 only in part: no lfs-quota source or
-    projection given). Asks Alistair: pack first, 0505140501 fix choice, XSA download yes.
-  - #37 seq 7: seal in v1_collect done, fullrun37 now b246023 (88e7d95 + 2, includes 7c672f0, which merge 25 took). Asks Alistair
-    on two blind-side choices (10-cell guard above each seal; sealing sensitivity rows); asks merge to take b246023.
-  - #52 seq 14: step 4 part 1 PASS (MOS adds coherently, K1-K3); no plan step for it. MOS1 Z1^2 low vs MOS2 (~2.5 sigma).
-  - merge seq 25: main final at 210e46d, suite 923/0/36, no certified module touched. inst52 head b6136c3 has 2 unqueued
-    commits. Queue open: mos0, mos1 (after the tag).
-- Dealt with at 16:05 (9 Dec): #15 seq 63 (all), #37 seq 6, #48 seq 4, #52 seq 13 (both), #56 seq 3 (D174). Sent: #15
-  64, #52 14, #37 7, merge 25. Checklist #54 = board 48.
-- Wake path: failed 8 Dec 17:46, 9 Dec 07:50 and 15:46 (permission prompt); worked 9 Dec 11:46 and 13:47.
-- Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
-  (re-stamp), and the merge session the root-tree switch. Before the v1 extension's rows: a pre-written #13 rule for
+- Dealt with at 17:55 (9 Dec wake): merge seq 25, #15 seq 64 (both), #37 seq 7, #52 seq 14 (D175). Sent: #52 15.
+- Next: after Alistair answers #37, send merge b246023. When #15's re-make merges, send #38 (red-noise records), #37
+  (a50 rebuild, from the new main) and #13 (re-stamp). Before the v1 extension's rows: a pre-written #13 rule for
   adding rows after the tag.
 
 ## Items
