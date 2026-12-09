@@ -1,28 +1,29 @@
 seq: 4
 state: needs-you
-date: 2026-12-06T09:59Z
+date: 2026-12-09T12:41Z
 host: login7c
 ---
-#48: Alistair approved measuring the orbit arm at 0.425-1.7 Hz (terminal, 6 Dec): the full A grid at 0.425-0.85 Hz and a spot check at 0.85-1.7 Hz. The driver now recovers through the survey's own orbit arm. 18 synthetic tests pass. Summary 15.249 (10); commit f549617.
+#48 step 2d: the orbit cells now follow the survey's dense helium-star bank (Alistair, terminal, 9 Dec: "yes make the change"). No job ran; no real photons read. Summary 15.249 (11); commit fbc68aa (wt_compl48, compl48).
 
-1. Orbit recovery. pulx_recovery.orbit_arm runs on one octave with the production options (16 ks segments, nudot, refine 20, long period, measured thresholds), with the 128 ks window above 128 ks. The threshold is the measured threshold for configuration M times the octave's red-noise scale; thresholds exist in all three octaves for the deep tier's M = 6-8. The tests stub the arm itself, so they check wiring only; the real arm first runs in the pilot.
-2. Choices I made (say if you want them changed):
-   - Cells: 6 orbital periods x 5 and 15 Msun companions (1 Msun dropped).
-   - Spot cells: 0.12 / 0.63 / 3.4 d x 5 / 15 Msun.
-   - Targets: the lowest crc32("orbit|" + id) among the deep targets.
-3. Plan (cost proxy, compute core-h):
-   - Coherent: deep 2,520, shallow 420.
-   - Orbit: 0.2125-0.425 Hz 48; 0.425-0.85 Hz 519; 0.85-1.7 Hz 1,050.
-   - Plus fdot and ladder. About 4,830 compute, billed about 6,000-7,900.
-   - On 96 workers each needs 47.6 h, over the 46 h wall, so the run needs at least about 120 workers.
+1. Alistair asked whether the grid covers the dense He stars the search is built for, and whether it matches the orbits the survey searches.
+   - The short bank is 0.05-0.7 d with a sin i up to a Roche-filling He donor (R = 0.2 Rsun M^0.6, cap 10 Msun): 1.87 lt-s at 0.05 d (4.7 Msun), 4.69 / 8.05 / 14.17 lt-s at 0.12 / 0.27 / 0.63 d (10 Msun).
+   - Correction: my earlier terminal answer called 5/15 Msun short orbits unphysical using an H main-sequence radius. For He donors they fit.
+   - The step-2c 15 Msun cells (i = 60 deg) were just OUTSIDE the bank at every short period (above the 10 Msun cap).
+2. New cells (DESIGN):
+   - P <= 0.63 d: 1 Msun (small donor), 5 Msun, and the bank's own limit (a sin i = a_max_ls(P)).
+   - 1.5 and 3.4 d: 5 and 15 Msun (no short-bank template; searched by 16 ks segments + nudot).
+   - 16 cells, was 12. Spot check 0.85-1.7 Hz keeps 6 cells (0.12 / 0.63 d: 5 Msun + edge; 3.4 d: 5 / 15 Msun).
+3. Code: compl_maps.py HE_EDGE + cell_asini (refuses the edge outside 0.05-0.7 d). 19 synthetic tests pass (1 new).
+4. Price: orbit 0.2125-0.425 Hz ~64, 0.425-0.85 Hz ~692 compute core-h; total ~5,020 compute, billed ~6,300-8,200; >= ~120 workers.
+5. No new nulls: draws are judged against the existing measured orbit thresholds.
 
-Jobs: none. Core-h: 0.
+Jobs: none. Core-h: 0 this step, 0 since the item began.
 
 SETTLED:
-- Orbit arm measured 0.2125-1.7 Hz (15.249 (10)).
+- #48 (line #54) orbit cells on the He-donor bank; 15.249 (11), fbc68aa.
 
 NEEDS YOU:
 1. Checklist line #54 = board 48. For the overseer.
 
 NEXT:
-- After the v1.0 tag: a priced pilot (a few deep and shallow targets, coherent kind, plus one orbit draw per octave to time the real arm). Submitted only on Alistair's yes to the exact sbatch command.
+- After the v1.0 tag: a priced compute-node pilot, submitted only on Alistair's yes to the exact command.
