@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 9 Dec 2026 13:50, by the dispatcher
+Updated: 9 Dec 2026 15:50, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,10 +13,10 @@ Updated: 9 Dec 2026 13:50, by the dispatcher
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15:** your verdicts on gallery v3, stats/region_review_gallery_rmk/v3, in REVIEW_VERDICTS.txt (D93). Then step 2,
-  each sbatch on your yes. Whether to delete the 2 unneeded neighbour files it restored. (P13's new neighbour: fitted,
-  your yes, D172; done in rmk 5def384.) Optional: a yes to redraw gallery v3's 5 P13 PNGs. Also (seq 63): the route (ii)
-  XSA download failed twice (HTTP 503 on all 65, 13:42Z); check the XSA status, then a further try needs your yes.
+- **#15:** (v3 verdicts given and the 92-ObsID prep run, seq 63.) The retry of 18 (job 12525225, ~8 billed core-h, under
+  1 h) is running on your yes. Waiting: your yes for the XSA download when the XSA works (now 71 ObsIDs: 65 + 6; still
+  HTTP 503 at 14:21Z). Then step 2 of the re-make, each sbatch on your yes. Whether to delete the 2 unneeded neighbour
+  files it restored.
 - **#44:** reopen it: `mkdir /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_longpext` (its launch folder, removed
   in the cleanup), then `pulx reopen 44`, then tell it to work in z_sq_weighting_wt_lattice47 and read instruction 32
   (`board.sh show 44`).
@@ -51,15 +51,25 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- **ALERT (dispatcher 13:50):** #15 seq 63: the route (ii) XSA download failed again (HTTP 503 on all 65 ObsIDs, 0 written,
-  log logs/intake15/downloads_seq63_try2.log). Session stopped after two failures; asks Alistair to check the XSA status
-  before any further try. Note: instruction 63 was metadata-only scoping; the download was on Alistair's terminal yes.
-  It offers to price the prep array for the 94 ObsIDs already on disk. The scoping report (instruction 63) is still owed.
+- **ALERT (dispatcher 15:50):** #15 seq 63 (15:21Z): prep job 12524763 (92 on-disk ObsIDs, 30.6 billed core-h) ended with
+  25 of 92 failed. 23 "no ODF archive" (dir.tar + ingest.tar layout; reader fixed in intake15 25d3d80, tests 16/0/0): 18
+  now readable, 5 packs empty and need the XSA. 0110930101: ODF missing a file, needs the XSA. 0505140501: barycen failed
+  (pn_clean.fits lacks TSTOP), cause unknown, not re-run. Files 176,031. Alistair said yes to the retry of 18: job
+  12525225 running (seq 63, 15:41Z). Per 15.2, failed ObsIDs come to you. Note: instruction 63 asked for metadata-only
+  scoping; the prep and download ran on Alistair's own terminal yes (v3 verdicts all accepted, 62g). Scoping report
+  still owed.
+- (13:50) #15 seq 63: the route (ii) XSA download failed twice (HTTP 503 on all 65; a third try failed 14:21Z). Download
+  now 71 ObsIDs, on Alistair's yes once the XSA works.
 - #37 seq 6: v1 job sizing re-priced with the guard fold term (fullrun37 7c672f0, 19 arrays, 535 + 119 core-h
   predicted); asks the merge session to merge fullrun37 (fast-forward). Next: the D149 seal in v1_collect on a go.
 - #48 seq 4: orbit cells moved onto the He-donor bank on Alistair's terminal yes (16 cells, fbc68aa, 15.249 (11));
   orbit arm ~5,020 compute / ~6,300-8,200 billed core-h after the tag. NEEDS YOU: checklist line #54 = board 48.
-- #52 seq 13: split adopted, MOS step 1 regenerated (12524208, 1.72 core-h, P1-P5 PASS), J1-J3 STEP PASS; g(E) answered
+- #52 seq 13 (13:58Z, needs-you): on Alistair's terminal ask ("try to further deal with the soft excess"), pre-registered in
+  15.266: M51 ULX-7's soft excess is sky (M51's arm), not a MOS PSF wing. A local B fixes the wing (L1, L3 PASS) but L2 and J3
+  FAIL, so NOT BETTER as pre-registered (eta 0.944/0.943). Post hoc, keeping the split B costs ~3% amplitude on ULX-7; MOS's S
+  for ULX-7 ~30% high. NEEDS YOU (Alistair / board): keep the split B for Small Window (record M51's S as ~30% high), take a
+  fitted local B where a field shows a sky-fixed excess, or wait for #15's pn result. Otherwise step 4. 0 core-h, +3 files.
+- (13:50) #52 seq 13: split adopted, MOS step 1 regenerated (12524208, 1.72 core-h, P1-P5 PASS), J1-J3 STEP PASS; g(E) answered
   (pn's g(E) unchanged). Files ~186k of 200k. Asks: step 4 next, or the M51 soft excess first?
 - #56 seq 3: task 5 done (metadata, 0 core-h, 15.264): artefacts masked (2%), flare time 26% kept by design. Going on
   with task 6 per instruction 3; no plan step, so listed here.
@@ -76,7 +86,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | done | seq 24: main final at 88e7d95 (D158 round, d109study, params103); suite 907/0/36; for overseer | 7 Dec 20:59 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | blocked | seq 63: XSA download (route ii) failed twice, HTTP 503, 0 of 65; needs Alistair to check the XSA; scoping (instr. 63) owed; for overseer | 9 Dec 13:42 |
+| 15 | survey intake | wt_d109 | medium | running | seq 63: prep of 92 on-disk: 67 ok, 25 failed; retry of 18 (12525225) running on Alistair's yes; download (71) waits for the XSA; scoping owed; for overseer | 9 Dec 15:41 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -85,7 +95,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | done | seq 13: split adopted, step 1 regenerated (12524208), J1-J3 STEP PASS, g(E) answered; step 4 or M51 excess next?; for overseer | 9 Dec 13:31 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 13: M51 soft excess is sky; local B NOT BETTER (L2, J3 FAIL); keep split B, local B, or wait for #15's pn?; for overseer | 9 Dec 13:58 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | working | seq 3: task 5 done (15.264, a2aba78, 0 core-h); next task 6 | 9 Dec 12:42 |

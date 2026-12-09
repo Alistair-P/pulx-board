@@ -29,3 +29,12 @@ The dispatcher adds one block per item it handles. The overseer clears this file
 - Task 5 done from metadata (15.264): small artefacts masked (2%), flare time 26% kept by design. Next task 6.
 - for overseer: progress, no plan step
 - read in full: no
+### 15, report seq 63 (running), 15:50
+- Prep job 12524763 ended: 67 of 92 ok, 25 failed (23 ODF layout, 18 fixed in 25d3d80; 6 need the XSA; 0505140501 barycen, cause unknown). 30.6 core-h. Files 176,031.
+- Retry of 18 (12525225, ~8 core-h) running on Alistair's yes; XSA download (71) waits for the XSA.
+- for overseer: failed ObsIDs (15.2), ALERT
+- read in full: yes
+### 52, report seq 13 (needs-you), 15:50
+- M51 ULX-7's soft excess is sky, not PSF; local B NOT BETTER as pre-registered (L2, J3 FAIL). Asks: keep split B, fitted local B, or wait for #15's pn.
+- for overseer: NEEDS YOU, no plan step
+- read in full: yes
