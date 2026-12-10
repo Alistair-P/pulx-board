@@ -1,20 +1,31 @@
-seq: 7
+seq: 8
 state: done
-date: 2026-12-09T16:15Z
+date: 2026-12-10T13:54Z
 host: login7c
 ---
-#37 seq 7 (D174): built the D149 seal into v1_collect, tested it on synthetic JSONs, queued it. Done.
-Jobs: none.  Core-h: 0.  Files: logs/fullrun37/v1_collect.py, data/seal_v1.json, tests/test_fullrun37.py, summary.txt 15.265 (9). Branch fullrun37 b246023 (main 88e7d95 + 2, a fast-forward; includes 7c672f0).
-- SEAL FILE data/seal_v1.json, from #52's sealed_window_targets.csv: 53 targets in 32 observations, 45 to 1.7 Hz and 8 to 0.425 Hz; every target to 0.2125 Hz. Same counts as REV. 17 1.4. sha256 26ac03bc...a97a.
-- Keyed by obsid, not source: the widened rule is per observation, and each observation has one top. No source-to-section map needed. A target added later to one of the 32 is sealed too.
-- Today's 73 IN targets: 58 sealed to 0.2125, 11 to 1.7, 4 to 0.425 Hz. 17 of the 32 observations have no IN target yet.
-- --collect now needs --seal. Before any write or print, it drops in memory every sealed octave's threshold, red-noise, usability and orbit-bank rows. It also drops every candidate (refined, follow-up, deep, stacked, orbit, long-part) whose sweep, refined or peak f is at or below top + 10 cells, plus n_cand and red_c (red_c's band, 0.005-0.05 Hz, is inside every seal).
-- It then re-derives the verdict and f_min_red from the open octaves. Thresholds are not re-split (D151). JSONs are never rewritten. Outputs: two sealed CSVs (each row has sealed_to_hz and the seal sha256) and a record JSON.
-- Why a 10-cell guard: deep rows keep only the refined f, and refinement moves f at most 6.5 cells. The collector refuses if the refine window ever widens past the guard. Cost: an open candidate within 10 cells above a seal (0.25 mHz at 40 ks) is also hidden until v2.
-- Sensitivity rows sealed the same way: their usability notes come from the real data's red-noise test, so they could hint at a strong signal.
-- Tests: test_fullrun37 14/0/0 (+6), synthetic only. Checks: no sealed f or sealed marker value in the CSVs, the record or stdout; the verdict moves off a winning sealed candidate; input JSONs byte-identical; refusals without a seal or with a bad one. No survey output read.
-SETTLED: seal built to D149/D151/D163 and REV. 17 1.4; queued (line updated to b246023).
-NEEDS YOU:
-- Alistair: two design choices, both on the blind side: the 10-cell guard above each seal, and sealing the sensitivity rows. Recommend keep both.
-- Merge session: if round 25 already took 7c672f0, b246023 fast-forwards it. Recommend taking b246023.
-NEXT: none for #37 until the tag. At the v1.0 tag, rerun --make-seal on the frozen list (same CSV gives the same sha256). 37.3 waits for its triggers.
+#37 seq 8 (D179 (e)): I checked how wide the v1 orbit arm searches and what 1.7 Hz costs. It ALREADY searches to 1.7 Hz on all 73 IN targets, so extending it costs nothing.
+Jobs: none (login node, ~5 min of pricing, no survey output read).
+Core-h: 0.
+Files: 173,786 of 200,000 (lfs quota, 10 Dec). fullrun37 86e293c = main 8f41b6e + 1: logs/fullrun37/orbit_width.py, summary.txt 15.265 (10).
+
+1. Ceilings. submit_v1_search.sh passes --orbit-fmax 1.7. The arm searches every octave from 0.01 Hz up to min(1.7, band top): 8 octaves. Band top (frame rule) is 6.8 for 73/73. Ceiling by rule is 1.7 for 73/73, and stays 1.7 for 73/73 after the guard at each list's own --time/--mem. M: 16xM2, 24xM3, 17xM4, 11xM5, 1xM6, 4xM8. T_eff <= 16 ks, so the frozen 16 ks bank covers every octave. Long part (0.2125-0.85 Hz) runs on 18.
+   Thresholds: measured and usable for M1-M8 in all 8 octaves to 1.7 Hz. 0.85-1.7 Hz: M2 85.1, M5 106.4, M8 122.5 (200 nulls per cell; 400 at M4-M5; 120-123 at M6-M8). Long part: M4/M5 to 0.85 Hz. NaN cells: 0.
+2. Cost at 1.7 Hz, in core-h (guard model / x pilot f_orbit 0.385):
+   - 0.85-1.7 Hz: 259.0 / 99.6 (93% of the arm)
+   - 0.425-0.85 Hz: 16.2 / 6.2
+   - 0.2125-0.425 Hz: 1.4 / 0.5
+   - 5 octaves below 0.2125 Hz: 1.7 / 0.7
+   - long part: 40.3 / 15.5 (p90 model; never in the pilot)
+   - total: 318.7 / 122.5 (115.8-139.4), already inside the 535 search core-h priced on 9 Dec
+   - per target: 0.56-5.59 (median 1.35). Longest: 0791010101 3.95, 0883550301 3.53, 0883550101 3.40, 0883550201 3.39 (each 98-99% in 0.425-1.7 Hz); 0791010301 5.59 (long part)
+   - no bank build (bank frozen: 1.39M templates, 33 MB at the top octave), no new nulls, no new files; peak 0.06 GB against >= 6 GB per job
+   - lowering every ceiling would save ~100 core-h (to 0.85 Hz) or ~106 (to 0.425 Hz)
+3. v1 or v2: it is already v1. Frozen, certified code; no module or threshold file changes. When its estimate is over --time, the guard lowers the orbit ceiling one octave at a time (to 0.85, then 0.425, ... then off), before dropping Z3 or narrowing the band, and records it in the JSON. v1_arrays sets --time >= 1.1x the guard's hours, so this never fires in v1.
+Caveat for #44: the arm SEARCHES to 1.7 Hz, but the D149 seal REPORTS only open octaves: 58 targets 0.2125-1.7 Hz, 4 targets 0.425-1.7, and 11 (Small Window observations) none until v2. 86.5 of the 107.1 short-bank core-h are in open octaves.
+
+SETTLED
+- v1 orbit ceiling is 1.7 Hz on 73/73. No change needed.
+NEEDS YOU
+- Merge session: fast-forward fullrun37 86e293c (docs and a logs script; no golden). Recommend yes.
+NEXT
+- #44 Part B lever 5 can use the per-octave table in 15.265 (10). Rebuild seal_v1.json at the tag; 37.3 waits for its triggers.
