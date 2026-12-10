@@ -1136,6 +1136,11 @@ The next overseer wake acts on them.
   lies in octaves sealed in v1 (Full Frame Nyquist 0.19 Hz; Large Window dropped above 0.2125 Hz; the 45 Small Window
   targets sealed to 1.7 Hz), and step 5a changes certified arms.
 
+- **D178** (10 Dec 12:45, Alistair: "Yes go ahead with that"): `pulx reopen` now recreates a removed launch folder
+  EMPTY when it is a worktree folder next to the root (z_sq_weighting_wt_*), resumes the conversation there, and types
+  a message telling the session not to work in it but in its current worktree (or a new one from main). Any other
+  missing folder is still refused. pulx_window.sh 79676ac.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
