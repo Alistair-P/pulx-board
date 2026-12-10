@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 10 Dec 2026 07:47, by the dispatcher
+Updated: 10 Dec 2026 10:15, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -24,6 +24,8 @@ Updated: 10 Dec 2026 07:47, by the dispatcher
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
+- **MOS step 5 (#52, D176):** (a) budget ~85-270 core-h billed plus a 3-6 core-h pilot, run after v1's run starts.
+  Recommend yes. (b) Orbit arm pn-only in v2 (recommended), or with MOS (adds 100-3,000 core-h of orbit nulls).
 - **Board breach (#55, D163):** #55's report of 7 Dec quoted a real-data Z2 value. #55 reposts without it. The value
   stays in the board's git history (commits aa61e74, 07b00d9). Rewriting history needs a force push and every clone
   reset. Recommend leaving it: the repo is private and survey sessions don't read item 55. Your call.
@@ -49,15 +51,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- ALERT (10 Dec 07:47, dispatcher): overseer didn't wake. Last fire 19:46Z; heartbeat 13.9 h old. The 07:45 morning fire
-  failed: its session is waiting on a permission prompt (text also refused). Alistair: answer the prompt in the overseer session.
-- #52 seq 15 (needs-you, for overseer): step 4 part 2 built but FAIL AS REGISTERED on one check-design error (named NGC 6946 X-1,
-  skip = 1, so A1 couldn't run there; all M51 ULX-7 checks pass; FF path untested). Step 5 pre-registered and priced, not run.
-  For Alistair: (a) step 5 budget ~85-270 core-h (+ pilot 3-6), after v1's run starts; (b) orbit arm pn-only in v2
-  (recommended) or MOS in it (+100-400 FF / 1,000-3,000 SW); (c) OK to build step 5a (certified arms, branch only,
-  not merged pre-tag). File count re-measured: 178,023 (lfs quota); the 186k was carried forward. inst52 queued (91ceced).
-- 44: instruction 32 unanswered for 8 h
-- Dealt with at 17:55 (9 Dec wake): merge seq 25, #15 seq 64 (both), #37 seq 7, #52 seq 14 (D175). Sent: #52 15.
+- Dealt with at 10:15 (10 Dec): #52 seq 15 (D176). Sent: #52 16.
+- Wake path: failed 9 Dec 15:46, 19:46 and 10 Dec 07:46 (the overseer session waits on a permission prompt).
 - Next: after Alistair answers #37, send merge b246023. When #15's re-make merges, send #38 (red-noise records), #37
   (a50 rebuild, from the new main) and #13 (re-stamp). Before the v1 extension's rows: a pre-written #13 rule for
   adding rows after the tag.

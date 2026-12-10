@@ -1116,6 +1116,16 @@ The next overseer wake acts on them.
   passes (camera combination; coherence +28% on M51 ULX-7). Step 5's nulls (200-1,000 core-h) are pre-registered and
   priced, then go to Alistair, by default after v1's run starts (instruction 15).
 
+- **D176** (10 Dec 10:15, overseer; the 9 Dec 19:46 and 10 Dec 07:46 wakes failed at a permission prompt): #52 seq 15.
+  Step 4 part 2 (mos_combine.load_instruments) FAILS AS REGISTERED only because the named check target (NGC 6946 X-1)
+  is skip = 1; on M51 ULX-7 all pass (pn bit-identical, MOS identical, combined Z1^2 reproduced). Accepted as a
+  check-design deviation; the Full Frame path stays untested. Step 5 pre-registered and priced (15.269): 5a
+  (per-instrument fill in the certified arms, branch only, goldens 2-5 core-h), N1 synthetic transfer (5,600
+  realisations), N2 real-data jitter nulls; ~85-270 core-h billed plus a 3-6 core-h pilot. Overseer: (c) build 5a on
+  its branch, not merged before the tag (instruction 16). To Alistair: (a) the step 5 budget (recommend yes, after
+  v1's run starts, pilot first); (b) orbit arm pn-only in v2 (recommended; MOS in it adds 100-3,000 core-h of nulls).
+  #52's "186k" was a carried tally; the measured figure was 178,023 at 18:05.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
