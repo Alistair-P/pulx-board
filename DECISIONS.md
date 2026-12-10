@@ -1188,6 +1188,18 @@ The next overseer wake acts on them.
   q41intake a507bd5; suite 931/0/36). The root tree's quota_pack.py is byte-identical to main's, so `git restore
   quota_pack.py; git switch --detach main` in the root tree is on Alistair's yes; recommend yes.
 
+- **D183** (10 Dec 18:00, overseer wake): (a) #52 seq 18: 5a's golden runs 3 of 4 (syn, win, orb). g5areal 12534429
+  hit NODE_FAIL on m5008 before its script ran; the resubmit is Alistair's yes. Step 5's price was wrong by ~10x: the
+  pn null walls it scaled from have no GTI fill. Measured: comb-fill refinement 7.2 s per fold against 1.1 s, x40 per
+  filled octave. N1 as registered ~3,000 core-h, N1-short ~180, the pilot ~53. Routes: (A) mini-pilot ~5-6 core-h to
+  measure the T scaling; (B) N1 on sweep maxima for all 400 per cell (~30-60) plus refined maxima on 50 per cell at 3
+  spans (~200), and N1-short the same way (~40); (C) as registered at 3 spans x 200 (~1,000). Overseer recommends (A)
+  then (B), ~300 core-h, inside the ~450 of D180; the route is Alistair's. (b) #56 task 7 (15.275): every product is
+  NO-GO as pre-registered. (A) fails A1 under red noise, A3 (refits) and A5 (flare time); A2 passes only at
+  sigma 0.1. (B) fails B1; (C) fails C1. Blinding interface written. Overseer recommends closing all three as NO-GO in
+  docs/TODO.md v2, and recording the rescue (population noise model, quiet sources, quiet time; 10-25 core-h, 4-6
+  sessions) and the stacked filter and soft/supersoft list as v2 ideas only, not a commitment. Alistair's word.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 10 Dec 2026 17:50, by the dispatcher
+Updated: 10 Dec 2026 18:00, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -51,12 +51,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- **ALERT (17:50 dispatcher):** #52 seq 18: golden job g5areal 12534429 NODE_FAIL (resubmit needs Alistair's yes); step 5
-  re-priced ~10x: N1 as registered ~3,000 core-h, N1-short ~180, pilot ~53, all over D180's ~450. Options (A) mini-pilot
-  ~5-6 core-h, (B) sweep maxima + refined subset ~300, (C) ~1,000; session recommends (A) then (B). Nothing submitted.
-- #56 seq 3: task 6 done (15.274, 0 core-h; regimes found, wind-edge test not feasible with this list). No plan step for
-  task 7 (recommendation, rescale, cost, blinding interface); session says that is next. Held.
-- Dealt with at 16:10 (10 Dec wake): #44 seq 35, merge seq 27 (D182).
+- Dealt with at 18:00 (10 Dec wake): #52 seq 18, #56 seq 3 (task 7) (D183). Held both for Alistair.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp). After the tag: one MOS merge round (mos0, mos1, 5a).
 
