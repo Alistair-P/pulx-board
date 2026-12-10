@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 10 Dec 2026 18:00, by the overseer
+Updated: 10 Dec 2026 21:50, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -18,8 +18,6 @@ Updated: 10 Dec 2026 18:00, by the overseer
   8f41b6e -> f758bf9; nothing else touched). Overseer to confirm before your yes.
 - **#52 (wt_mos2), resubmit:** `sbatch slurm/submit_golden_mos5a_real.sh` (4 CPU, 20G, 1:30:00; ~6 core-h). g5areal 12534429
   NODE_FAIL on m5008 (never ran). The other 3 golden jobs are running. Step 5 is NOT to be submitted: re-priced ~10x (seq 18).
-- **#44 (wt_lattice47):** Part B, `sbatch slurm/submit_phys165c.sh` (1 task, 4 CPU, 22G, 10 h, cosma5); ~32 core-h
-  expected, cap 40; study then ~43.5 of the 50 approved (D181), cap 51.5. Seq 35; overseer to confirm before your yes.
 - **#38:** yes to the D35 pool, `sbatch slurm/submit_d35nulls.sh pool` from wt_d35 (~140 core-h, cap 149.3; within
   D35's 150). Recommend yes.
 - **#15:** step 2 of the re-make, each sbatch on your yes; the XSA download (71 ObsIDs) when the archive answers.
@@ -51,6 +49,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- #44 seq 35 (done): D165 Part B finished (12533476, 13.8 core-h billed, study 25.3/50). Lever 5 measured: physical-units model confirmed; no coverage lever gives a measurable gain; rule c FLAG on the one 0.85-1.7 Hz 100 ks entry (v20 +2.87 vs limit 1.0). OPEN: (1) noise runs at 0.85-1.7 Hz 100 ks (~14 core-h each, not proposed); (2) population-test alpha x4 (~15 core-h)?; (3) queue phys165 (27b4c2e) for merge?; (4) delete 2 empty codetest files + wrong items5ab.* (Alistair's OK). Plan 44.19: for overseer. Its terminal ask is done (removed).
 - Dealt with at 18:00 (10 Dec wake): #52 seq 18, #56 seq 3 (task 7) (D183). Held both for Alistair.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp). After the tag: one MOS merge round (mos0, mos1, 5a).
@@ -79,7 +78,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 37 | v1 survey price and full run | wt_a95cut | medium | done | seq 7: D149 seal built into v1_collect, tests 14/0/0, fullrun37 b246023 queued; 2 blind-side design choices for Alistair; for overseer | 9 Dec 16:15 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
-| 44 | long-period part (#44, #46, #47); orbit sensitivity study (D165) | wt_lattice47 | medium | needs-you | seq 35: Part B priced, one sbatch submit_phys165c.sh (~32 core-h, cap 40; study 43.5/50, cap 51.5); a sin i limit physical; for overseer | 10 Dec 15:29 |
+| 44 | long-period part (#44, #46, #47); orbit sensitivity study (D165) | wt_lattice47 | medium | done | seq 35: Part B done (job 12533476, 13.8 core-h; study 25.3/50); physical-units model confirmed; #57 settled; 4 OPEN asks; for overseer | 10 Dec 20:14 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
