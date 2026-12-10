@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 10 Dec 2026 10:15, by the overseer
+Updated: 10 Dec 2026 11:46, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -51,6 +51,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- 44: instruction 32 unanswered for 23 h
 - Dealt with at 10:15 (10 Dec): #52 seq 15 (D176). Sent: #52 16.
 - Wake path: failed 9 Dec 15:46, 19:46 and 10 Dec 07:46 (the overseer session waits on a permission prompt).
 - Next: after Alistair answers #37, send merge b246023. When #15's re-make merges, send #38 (red-noise records), #37
