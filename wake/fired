@@ -41,3 +41,4 @@
 2026-12-09T15:46Z ALERT #15 seq 63 prep 12524763: 25 of 92 failed, retry of 18 running on Alistair's yes; #52 seq 13 needs-you (M51 local B NOT BETTER; keep split B?) (FIRE FAILED: overseer session waiting on a permission prompt)
 2026-12-09T17:47Z #15 seq 64 needs-you (pack first, 0505140501 fix, XSA yes); #37 seq 7 seal done, 2 blind-side choices for Alistair, b246023 for merge; #52 seq 14 step 4 part 1 PASS; merge seq 25 main final 210e46d; #44 instruction 32 unanswered 24 h (fired without text; text refused)
 2026-12-09T19:46Z #52 seq 15 needs-you (step 5 ~85-270 core-h for Alistair; orbit arm pn-only vs MOS; OK to build 5a; step 4 part 2 FAIL AS REGISTERED on check-design error); #44 instruction 32 unanswered 8 h (fired without text; text refused)
+2026-12-10T07:46Z morning run: reports since overseer last ran (#52 seq 15); ALERT overseer heartbeat 13.9 h, 19:46Z wake didn't land (FIRE FAILED: overseer session waiting on a permission prompt; text refused)

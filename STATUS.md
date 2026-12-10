@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 9 Dec 2026 19:47, by the dispatcher
+Updated: 10 Dec 2026 07:47, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -49,6 +49,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- ALERT (10 Dec 07:47, dispatcher): overseer didn't wake. Last fire 19:46Z; heartbeat 13.9 h old. The 07:45 morning fire
+  failed: its session is waiting on a permission prompt (text also refused). Alistair: answer the prompt in the overseer session.
 - #52 seq 15 (needs-you, for overseer): step 4 part 2 built but FAIL AS REGISTERED on one check-design error (named NGC 6946 X-1,
   skip = 1, so A1 couldn't run there; all M51 ULX-7 checks pass; FF path untested). Step 5 pre-registered and priced, not run.
   For Alistair: (a) step 5 budget ~85-270 core-h (+ pilot 3-6), after v1's run starts; (b) orbit arm pn-only in v2
