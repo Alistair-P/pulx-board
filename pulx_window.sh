@@ -6,8 +6,9 @@
 #                                               idle (not working, no question on screen); then closes
 #                                               the window. The conversation stays on disk.
 #   bash ~/pulx-board/pulx_window.sh reopen ID   reopens ID's saved conversation (from
-#                                               ~/pulx_last_restore.txt) in a new window, in the folder
-#                                               it was started in.
+#                                               ~/pulx_last_restore.txt, else ID's latest conversation as
+#                                               restore_sessions.py --find picks it) in a new window, in
+#                                               the folder it was started in.
 #   bash ~/pulx-board/pulx_window.sh new ID [WT] [EFFORT]
 #                                               starts a NEW session for item ID: makes its worktree
 #                                               <root>_WT from main (WT defaults to the wt_ name in the
@@ -133,9 +134,13 @@ fi
 # reopen
 [[ -z $idx ]] || { echo "$id already has a window (pulx $id)."; exit 1; }
 line=$(awk -F'\t' -v k="$id" '$1 == k' "$SAVED" 2>/dev/null | tail -n 1)
-if [[ -z $line ]]; then
-    echo "No saved conversation for $id in $SAVED. Find it with: python3 ~/restore_sessions.py --pick $id=<id start>"
-    exit 1
+if [[ -z $line ]]; then   # not opened by the last restore: look it up in the saved conversations
+    RESTORE=${PULX_RESTORE:-$ROOT/restore_sessions.py}
+    echo "$id isn't in $SAVED; looking for its latest conversation..."
+    line=$(python3 "$RESTORE" --find "$id") || {
+        echo "Found none. See the candidates with: pulx --check  (then add ITEM=<id start> to PULX_PICK in ~/.pulx_bashrc)"
+        exit 1; }
+    printf '%s\n' "$line" >> "$SAVED"
 fi
 IFS=$'\t' read -r _ sid cwd <<<"$line"
 [[ -d $cwd ]] || { echo "Its folder $cwd no longer exists."; exit 1; }
