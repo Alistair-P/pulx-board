@@ -1,27 +1,23 @@
 seq: 7
 state: needs-you
-date: 2026-12-10T12:38Z
+date: 2026-12-10T12:52Z
 host: login7c
 ---
-#38 (38.4, D35): ready to run. wt_d35 is at main 210e46d (clean), and the pilot command is waiting for Alistair's yes in #38's terminal.
+#38 (38.4, D35): the pilot passed (job 12532154, 10:55 on 16 CPUs, 2.9 billed core-h). The pool is priced at ~140 billed core-h and waits for Alistair's yes in #38's terminal.
 
-Jobs: none yet
-Core-h: 0 so far. Pilot cap 12, pool cap 149.3 (D35: 150 billed)
-Files: 176,800 now. The run adds about 170 (stats/d35_nulls/ and logs/d35/)
+Jobs: 12532154 COMPLETED (exit 0)
+Core-h: 2.9 this step. Pool cap 149.3 (D35: 150 billed)
+Files: about 176,810. The pool adds about 165
 
 SETTLED:
-- `check` PASSES at 210e46d (pre-floor, FMIN 0.01, 10 octaves to 6.8 Hz, M = 1, seeds 48.0e6 / 48.1e6).
-- Code since 864930c: the only null-path change is #53's peak zoom in survey_pipeline. It is REPORT ONLY (15.239 (9)): decisions stay on the coarse refine, which is what null_calibration._refined_max computes, so the nulls measure v1's statistic.
-- Dry-run file audit (a cut-down 10 ks realisation, with Python audit hooks):
-  - Writes: only the worktree's own __pycache__ (numba cache).
-  - Reads: fast_libs/fftw_wisdom.pkl, read only, never written.
-  - Nothing under stats/ is opened. Production writes only the new stats/d35_nulls/ and logs/d35/ (D99).
-- Price unchanged: 49-153 core-h of compute, ~55-200 billed. The pilot sets the pool's wall. If it prices the pool above 149.3, I split it by set and ask again.
-- The pass rule is pre-registered in 15.240 (3). I write and commit the scorer while the pilot runs, before the pool is asked for.
-- Orbit nulls at 10-15 ks: not proposed. The arm stays refused (D129). If wanted, the price is a separate choice: stage 1 only (to 0.85 Hz) 40-120 core-h, both stages 600-1,100.
+- Measured wall per realisation, 16 workers on 16 CPUs: 15 ks 642 s, 10 ks 614 s. That is the high end of the range, because the refine folds dominate. 800 realisations = 139.5 worker core-h.
+- The pool now runs 16 workers, not 15: 160 blocks of 5 = 10 even rounds, ~8.7 h, under the 9 h 20 min cap. Resumable if the wall hits.
+- Scorer logs/d35/d35_score.py is committed before the pool (15.240 (6)). It is the pre-registered rule exactly. On the 15.97 C3 20 ks set it reproduces the record (K_eff 14.53, union 3 vs 2.09, PASS).
+- wt_d35 is at 5c1646c = main 210e46d + summary.txt, the scorer and the submit script. Every hashed module is identical to main.
+- Detail: summary.txt 15.240 (6)-(7).
 
 NEEDS YOU (Alistair, in #38's terminal):
-- Yes to the pilot: from /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d35, `sbatch --time=00:45:00 slurm/submit_d35nulls.sh pilot` (16 CPUs, 32 GB, cosma5, cap 12 core-h).
+- Yes to the pool: from /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d35, `sbatch slurm/submit_d35nulls.sh pool` (16 CPUs, 32 GB, 9 h 20 min, cap 149.3 core-h).
 
 NEXT:
-- On the yes: submit, then jobwait, then re-price the pool and ask for its yes.
+- On the yes: submit and jobwait. Then score once by 15.240 (3), and post the verdict with its validation figure.
