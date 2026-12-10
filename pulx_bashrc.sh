@@ -23,7 +23,7 @@
 # Edit PULX_SKIP and PULX_PICK below as items finish or conversations change.
 export PULX_HOME=/cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting   # restore script and saved node file
 export PULX_RESTORE=${PULX_RESTORE:-$PULX_HOME/restore_sessions.py}
-PULX_SKIP="8 12 13 25 31 36 39 40 41 45"   # finished or paused items (45 is #42's conversation;
+PULX_SKIP="8 11 12 13 25 31 36 39 40 41 45 49 50"   # finished or paused items (11, 49, 50 added 10 Dec) (45 is #42's conversation;
                                            # 13 and 41 are paused: pulx reopen 13, and so on)
 PULX_PICK="merge=eadb4f1b 42=615b52a3"    # conversations the script can't place by itself
 PULX_ASKS=${PULX_ASKS:-$HOME/pulx-board/pulx_asks.sh}       # the window scripts stay in the board repo
