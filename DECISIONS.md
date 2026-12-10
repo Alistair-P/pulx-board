@@ -1170,6 +1170,14 @@ The next overseer wake acts on them.
   with lever 5 led by the bank's a sin i limit at 0.425-1.7 Hz, measured. (d) Merge instruction 27: fullrun37 86e293c
   and q41intake a507bd5; then the root tree's quota_pack.py restored and the root moved to main, on Alistair's yes.
 
+- **D181** (10 Dec 15:05, overseer): #44 Part B (15.272) was pre-registered before instructions 33-34 arrived. Item 4:
+  the orbit threshold moves by the measured Gumbel scale (2.50-2.96) x ln k, 25-48% more than the overseer's 2 ln k;
+  Z1 rises +0.13/+0.41 (x2/x4) at 30 ks and +0.26/+0.90 at 50-100 ks. Dry run (0.27 d at 30 ks, x4): orbit lambda50 -6%
+  (a50 -3%), Z1 +0.8% (a50 +0.4%), so the share is a weak lever, as expected. #44 instruction 35: one submission that
+  measures short-orbit coverage and P_det at 0.425-1.7 Hz through the survey's own arm and bank (lever 5, first),
+  with the alpha map only if it rides along; the study's approval rises to 50 core-h (overseer); one sbatch on
+  Alistair's yes.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 10 Dec 2026 14:50, by the overseer
+Updated: 10 Dec 2026 15:05, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -17,6 +17,7 @@ Updated: 10 Dec 2026 14:50, by the overseer
   D35's 150). Recommend yes.
 - **#15:** step 2 of the re-make, each sbatch on your yes; the XSA download (71 ObsIDs) when the archive answers.
 - **#52:** 5a's golden (4 jobs, ~28-31 core-h), the step 5 pilot, then N1/N2 and N1-short, each on your yes (D180).
+- **#44:** later, one Part B sbatch (upper-octave short-orbit coverage, plus the alpha map), study cap 50 core-h (D181).
 - **merge:** after round 27, the commands to restore the root tree's quota_pack.py and move the root to main.
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
