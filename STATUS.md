@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 10 Dec 2026 15:05, by the overseer
+Updated: 10 Dec 2026 15:47, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,12 +13,15 @@ Updated: 10 Dec 2026 15:05, by the overseer
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
+- **merge (root tree z_sq_weighting), seconds:** main is final at f758bf9 (seq 27). The root's uncommitted quota_pack.py is
+  byte-identical to main's, so nothing is lost: `git restore quota_pack.py` then `git switch --detach main` (root moves
+  8f41b6e -> f758bf9; nothing else touched). Overseer to confirm before your yes.
+- **#52:** 5a's golden (4 jobs, ~28-31 core-h), the step 5 pilot, then N1/N2 and N1-short, each on your yes (D180).
+- **#44 (wt_lattice47):** Part B, `sbatch slurm/submit_phys165c.sh` (1 task, 4 CPU, 22G, 10 h, cosma5); ~32 core-h
+  expected, cap 40; study then ~43.5 of the 50 approved (D181), cap 51.5. Seq 35; overseer to confirm before your yes.
 - **#38:** yes to the D35 pool, `sbatch slurm/submit_d35nulls.sh pool` from wt_d35 (~140 core-h, cap 149.3; within
   D35's 150). Recommend yes.
 - **#15:** step 2 of the re-make, each sbatch on your yes; the XSA download (71 ObsIDs) when the archive answers.
-- **#52:** 5a's golden (4 jobs, ~28-31 core-h), the step 5 pilot, then N1/N2 and N1-short, each on your yes (D180).
-- **#44:** later, one Part B sbatch (upper-octave short-orbit coverage, plus the alpha map), study cap 50 core-h (D181).
-- **merge:** after round 27, the commands to restore the root tree's quota_pack.py and move the root to main.
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
@@ -47,6 +50,13 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- ALERT (15:47, 10 Dec): two new terminal asks. #44 seq 35: Part B sbatch priced (~32 core-h, cap 40), but its cap 51.5 for
+  the study is above D181's 50. merge seq 27: main final at f758bf9 (suite 931/0/36); root-tree restore + switch on your yes.
+- #44 seq 35 (needs-you): bank's a sin i limit is physical (a_max_ls); real gap only M_c > 10 Msun at 0.12-0.63 d and
+  M_c > 4.7 Msun at 0.05 d; no bank above 0.7 d. Full alpha map dropped (~15 core-h, not "little"); 0.85-1.7 Hz cut to
+  30 ks 4 orbits + 100 ks 1 orbit (full coverage ~670 core-h). Price extrapolated +-40% at 0.85-1.7 Hz. Plan 44.19: for overseer.
+- merge seq 27 (needs-you): round 27 done (fullrun37 86e293c, q41intake a507bd5; manifest clean, no golden); files 173,902.
+  Asks Alistair's yes for the root-tree commands. No plan step covers it (merge.9 superseded by D180's round).
 - Dealt with at 13:55 (10 Dec): #15 (several), #38 seq 7, #44 seq 32 (running), #52 seq 16, merge seq 26 (D179).
   Sent: #37 8, #52 17, #15 65.
 - Root tree: uncommitted quota_pack.py change (#15 asked to move it to a branch); restore later on Alistair's yes.
@@ -57,7 +67,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | done | seq 25: main final at 210e46d (fullrun37 7c672f0, policy27, whiten24, inst52 c91440d); suite 923/0/36; for overseer | 9 Dec 16:37 |
+| merge | merge session | root tree | high | needs-you | seq 27: main final at f758bf9 (fullrun37 86e293c, q41intake a507bd5); suite 931/0/36; root-tree restore + switch on Alistair's yes; for overseer | 10 Dec 15:20 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_d109 | medium | needs-you | seq 64: retry 12525225 18/18 ok (8.4 core-h); 85 of 92 prepped; files 177,917; asks pack-first, 0505140501 fix, XSA download yes; for overseer | 9 Dec 16:10 |
@@ -77,7 +87,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 37 | v1 survey price and full run | wt_a95cut | medium | done | seq 7: D149 seal built into v1_collect, tests 14/0/0, fullrun37 b246023 queued; 2 blind-side design choices for Alistair; for overseer | 9 Dec 16:15 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
-| 44 | long-period part (#44, #46, #47); orbit sensitivity study (D165) | wt_lattice47 | medium | working | instruction 32: what the search is sensitive to (physical terms, known PULXs) and v2 orbit levers | 8 Dec 11:35 |
+| 44 | long-period part (#44, #46, #47); orbit sensitivity study (D165) | wt_lattice47 | medium | needs-you | seq 35: Part B priced, one sbatch submit_phys165c.sh (~32 core-h, cap 40; study 43.5/50, cap 51.5); a sin i limit physical; for overseer | 10 Dec 15:29 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
