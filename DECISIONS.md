@@ -1126,6 +1126,16 @@ The next overseer wake acts on them.
   v1's run starts, pilot first); (b) orbit arm pn-only in v2 (recommended; MOS in it adds 100-3,000 core-h of nulls).
   #52's "186k" was a carried tally; the measured figure was 178,023 at 18:05.
 
+- **D177** (10 Dec 12:40, Alistair asked; overseer): Alistair answered #15's and #37's asks in their terminals
+  (gallery v3, packing, 0505140501, the seal's guard and sensitivity rows) and reopened #44. He wants the spans below
+  17 ks calibrated as soon as possible. #38 instruction 7: run D35's null jobs from main 210e46d (coherent Z1 + Z3,
+  400 at each of 15 and 10 ks, a transfer validation of rf_model.json); pilot (cap 12 core-h) then pool (cap 149.3)
+  on his yes; orbit nulls below 16 ks only as a priced choice; the thresholds enter after the tag as a separate stage
+  (D35). Merge instruction 26: take #37's seal head once its queue line records his answer. #44 seq 32: Part A
+  pre-registered (15.270, phys165), ~15-17 core-h (cap 30) on his yes. MOS in v1: advised against. Everything MOS adds
+  lies in octaves sealed in v1 (Full Frame Nyquist 0.19 Hz; Large Window dropped above 0.2125 Hz; the 45 Small Window
+  targets sealed to 1.7 Hz), and step 5a changes certified arms.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 10 Dec 2026 11:46, by the dispatcher
+Updated: 10 Dec 2026 12:40, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,14 +13,11 @@ Updated: 10 Dec 2026 11:46, by the dispatcher
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15:** (1) your verdicts on gallery v3 (stats/region_review_gallery_rmk/v3); step 2 of the re-make follows.
-  (2) Pack the intake folders first: yes to extending #41's packing to them, then to each pack (recommend yes; files
-  179,299 of 200k, and the projection reaches ~195k). (3) 0505140501's pn time jump: recommend cutting quadrant 3
-  after the jump. (4) The XSA download (71 ObsIDs) when the archive answers.
-- **#37:** the seal's two blind-side choices: the 10-cell guard above each seal, and sealing the sensitivity rows.
-  Recommend keep both. Then the merge session takes b246023.
-- **#44:** reopen it: `mkdir /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_longpext`, then `pulx reopen 44`,
-  then tell it to work in z_sq_weighting_wt_lattice47 and read instruction 32 (`board.sh show 44`).
+- **#44:** yes to Part A, `sbatch --array=0-8 slurm/submit_phys165.sh` from wt_lattice47 (~15-17 core-h, cap 30).
+- **#38:** (when it asks) the D35 null pilot (cap 12 core-h), then the pool (cap 149.3). Reopen #38 if its window is
+  closed (`pulx reopen 38`).
+- **#15:** step 2 of the re-make, each sbatch on your yes; the packing commands; the XSA download when it answers.
+- **#52:** later, 5a's goldens (2-5 core-h).
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
@@ -51,12 +48,9 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- 44: instruction 32 unanswered for 23 h
-- Dealt with at 10:15 (10 Dec): #52 seq 15 (D176). Sent: #52 16.
-- Wake path: failed 9 Dec 15:46, 19:46 and 10 Dec 07:46 (the overseer session waits on a permission prompt).
-- Next: after Alistair answers #37, send merge b246023. When #15's re-make merges, send #38 (red-noise records), #37
-  (a50 rebuild, from the new main) and #13 (re-stamp). Before the v1 extension's rows: a pre-written #13 rule for
-  adding rows after the tag.
+- Dealt with at 12:40 (10 Dec): #44 seq 32 (D177). Sent: #38 7, merge 26.
+- Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
+  (re-stamp). Before the v1 extension's rows: a pre-written #13 rule for adding rows after the tag.
 
 ## Items
 
@@ -69,7 +63,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
-| 38 | D35: spans below 17 ks | wt_d35 | medium | waiting | seq 6: M1 guard below 16 ks (d35 591dd5b) queued with the combined golden; nulls prepared, after the merge | 3 Dec 14:42 |
+| 38 | D35: spans below 17 ks | wt_d35 | medium | working | instruction 7 (D177): D35 nulls from main 210e46d, pilot then pool on Alistair's yes; records rebuild after the re-make | 10 Dec 12:40 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | seq 4: orbit cells on the He-donor bank (16 cells, fbc68aa); checklist #54 = board 48; for overseer | 9 Dec 12:41 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
