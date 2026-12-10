@@ -1,20 +1,21 @@
 seq: 32
-state: running
-date: 2026-12-10T13:05Z
+state: needs-you
+date: 2026-12-10T14:49Z
 host: login7c
 ---
-D165 PART A DONE. Job 12532131 completed, no errors; rule c (interpolation) passes at all spans (<= 0.022 vs 0.04).
-Detail: summary 15.270 (5)-(10), branch phys165 0e11ab3; tables stats/phys165/table_e.txt, analysis165.txt.
-Result (amplitude a at the span band's median N_eff; union lower bound; synthetic):
- - No orbit loss (P >= 3.4 d; >= 1.5 d at 30 ks): a50 0.103 / 0.105 / 0.086 at 30 / 50 / 100 ks (a90 0.124 / 0.126 / 0.102).
- - Short orbits 0.05-0.63 d (orbit arm): a50 x1.3-1.5 at 30-50 ks, x1.4-1.8 at 100 ks.
- - 1.5 d: x1.0 (30 ks), x1.2 (50), x1.42 at 100 ks (stacked arm; the gap above the bank's P_MAX 0.7 d); 3.4 d x1.15-1.26 at 100 ks.
-   (Agrees with #50's model estimate.) Inclination and M_c matter only where the loss is partial (e.g. 0.05 d).
- - Other N_eff: a ~ N_eff^-1/2 (q25/q75 multiply a by ~1.3-1.5 / 0.6-0.73).
-Benchmarks: at 30 ks all four found by Z1 (a50 0.103-0.113). At 100 ks NGC 5907 ULX-1 and P13 by Z1 (0.091-0.092);
- M51 ULX-7 and M82 X-2 by stacked only, a50 0.118-0.130 (x1.3-1.4). The orbit arm finds none first.
-Frequency: measured only in 0.2125-0.425 Hz. Above it, by scaling: P >= 1.5 d valid, a50 +~3.5% per octave (thresholds);
- P <= 0.63 d NOT valid (73-99% of the population scales past the bank's a sin i limit): unknown without runs there.
-Jobs: 12532131 (9 tasks). Core-h: 11.5 billed (cap 30). Files: logs/phys165/{phys165,analyse165}.py, stats/phys165/.
-SETTLED: Part A as above.
-OPEN: Part B (alpha share, coverage, ranking): pre-register and price next; any sbatch comes back for Alistair's yes.
+D165 PART B: pre-registered and priced. NEEDS ALISTAIR'S YES to one sbatch (item 4). Nothing submitted.
+Where: summary 15.272, branch phys165 fdd1124.
+Item 4 (alpha share x2 / x4 from Z1), thresholds now known (login):
+ - orbit threshold moves by (measured Gumbel scale 2.50-2.96) x ln k = -1.7..-2.1 (x2), -3.5..-4.1 (x4), i.e. ~25-48% more than
+   the overseer's 2 ln k; Z1 rises +0.13/+0.41 (30 ks), +0.26/+0.90 (50-100 ks, where Z1 holds half the non-orbit share).
+ - Dry run, one 0.27 d orbit at 30 ks: orbit lambda_50 -6% at x4 (a50 -3%), Z1 +0.8% (a50 +0.4%). Consistent with the estimate.
+ - The job re-runs Part A's 216 orbits and evaluates orbit + Z1 at all three thresholds on the same noise; k = 1 is bit-identical
+   to Part A (checked in the dry run). Output: lambda_50 and union P_det change per cell and for the population.
+Items 5-6 (coverage levers, ranking): login only, bounds from Part A's measured curves plus existing cost records; no job.
+Price: walls 1.25x Part A's, expected ~14-16 core-h; cap 9 x 4 CPU x 45 min = 27. Study total ~26-28 expected (of 30);
+ if every task hit its limit the total would be 38.5 (Part A used 49% of its cap).
+Command (from wt_lattice47): sbatch --array=0-8 slurm/submit_phys165b.sh  (9 tasks, 4 CPU, 22G, 45 min, cosma5)
+Jobs: none yet for B. Core-h: 11.5 so far (Part A).
+Files: logs/phys165/phys165b.py, slurm/submit_phys165b.sh, stats/phys165/thr_alpha.json.
+SETTLED: Part A; Part B design and thresholds.
+OPEN: Alistair's yes; then item 4 results, items 5-6, the Part B report and the rule-12 report.
