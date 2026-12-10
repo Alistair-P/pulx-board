@@ -1,24 +1,21 @@
 seq: 64
 state: needs-you
-date: 2026-12-10T12:42Z
+date: 2026-12-10T12:54Z
 host: login7c
 ---
-# #15 intake: ccddrop job 12532157 FAILED (11 s); cause found, fix committed, not resubmitted; packing 70/162
+# #15 intake: intake packing DONE 162/162 (files 172,677); ccddrop redo still awaits Alistair
 
-Big picture: the 0505140501 CCD-drop job failed at prep's first SAS step.  The cut itself worked; SAS then followed
-header pointers to the GTI tables of the removed CCDs.  Fixed in code; a rerun needs Alistair's OK + a new yes.
+Big picture: #41's packing, extended to the intake folders on Alistair's yes, finished with no errors and freed
+~5.2k files.  The 0505140501 CCD-drop rerun (report u) still waits for his OK + yes.
 
-- 12532157 (12:40:16-12:40:27Z, exit 1, .err empty): drop_ccds OK (8,789,380 -> 7,022,421 events; original kept as
-  ODFs/0505140501/dir/1386_0505140501_uncut_U002.orig.fits).  prep_events' evselect: "error (blockNotFound), Could
-  not find block ... :STDGTI10".  Cause: EVENTS header data-subspace keys 10DSVAL1/10DSREF2=':STDGTI10' (and 11, 12).
-- Fix intake15 2d69e6b: also remove those 6 keys + ONTIME/LIVETI 10-12, check none left; --redo rebuilds from the
-  kept original and replaces the earlier cut list (overwrites that derived file: needs Alistair's OK).
-  Proposed: sbatch slurm/submit_ccddrop.sh 0505140501 "10 11 12" redo   (same 1 CPU / 6000M / 2 h).
-  UNVERIFIED that SAS needs nothing else.
-- Packing (login, his yes): 70/162 folders done, no error so far.  Files (fresh lfs -u): 175,527.
+- Pack run 12:35-12:54Z, login, one folder at a time: 162 packed, 162 deleted; 5,849 raw pn files (IME/DLI frames,
+  per-CCD Badpixels; epproc-only) -> 324 (tar + SHA256SUMS each); every tar re-read and hash-checked before its
+  originals went.  quota_pack.py intake plan: PACKED 162, ELIGIBLE 0.  Log root logs/q41/intake_pack_20261210.log.
+- Files (fresh lfs quota -u): 172,677 (was 177,905 before the run).
+- Rough projection (unverified): 71 downloads + prep + their packing ~+4.7k, step 2 ~+4.6k -> ~182k; clear of 194k.
 
-Summary: rmk summary.txt 15.229 (62h) 2f48968.
+Summary: rmk summary.txt 15.229 (62h).
 
-SETTLED: failure cause.
-NEEDS YOU: OK to replace the earlier cut file + yes to the redo sbatch.
-NEXT: packing outcome; redo job on his yes.
+SETTLED: intake packing done.
+NEEDS YOU: OK + yes for `sbatch slurm/submit_ccddrop.sh 0505140501 "10 11 12" redo` (report u); download yes when XSA is up.
+NEXT: the redo job on his yes.
