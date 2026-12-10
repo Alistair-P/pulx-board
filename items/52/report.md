@@ -1,26 +1,25 @@
-seq: 16
-state: needs-you
-date: 2026-12-10T12:49Z
+seq: 18
+state: running
+date: 2026-12-10T17:00Z
 host: login7c
 ---
-#52 seq 16 (D176): step 5a BUILT on branch mos5a (wt_mos2, 265d2e9), not queued, not merged. Detail: summary 15.271 (wt_mos2).
-- Code: comb_fill.CombParts = one GTI table per instrument for the gap fill; grid_fill / fold_fill sum them; take() re-slices
-  for segments and windows; a mismatched length is refused. Wired into zn_search(_fast), stack_slide, the windowed stacked arm,
-  fold_fill. One table = the old call (byte-identical by construction). Orbit arm not wired (pn-only in v2).
-- mos2 was 136 commits behind main: main merged into mos5a first (conflicts summary/run_all_tests only, both kept).
-- Tests: test_comb_parts 4/4. Comb case through the real arms (top Z1^2, per-instrument / one table / no fill): coherent
-  18 / 459 / 1,250; stacked 40 / 421 / 1,387; direct fold 2.6 / 527 / 1,381. 11 suites, 126/0. Full suite not run.
-- Golden pre-registered vs the 7 Dec merged golden (syn 15/15, real 4/4, window, orbit 4/4 all identical predicted).
-  PRICE CORRECTION: 15.269's "2-5 core-h" was wrong (left out window slot + 19-CPU syn): ~28-31 core-h, caps 42; or ~15 without window.
-- Alistair (chat 10 Dec): "happy for your plan" read as step 5 budget YES (pilot first, after v1 starts) and orbit arm pn-only.
-- Alistair also asked for MOS below 17 ks. pn itself has no calibration there (15.240's s15/s10 nulls, after the tag). Pre-registered
-  N1-short (15.271 (4)): FF + SW sets at 15 and 10 ks, 1,600 realisations, judged by 15.240's rule, usable only where pn's
-  15.240 set also passes. ~20-130 core-h more; step 5 total ~105-400.
-- Summary number: 15.270 was taken (lattice47); I used 15.271.
-Jobs: none
-Core-h: 0 (login: ~6 min of tests, 1 thread)
-Files: lfs quota 174,142 at 12:48 (+~8: tests, scripts, logs/mos5a)
-SETTLED: 5a built; D176 items 1 and 4 recorded.
-NEEDS YOU: Alistair: (1) yes to the 4 golden jobs (from wt_mos2 at 265d2e9: sbatch slurm/submit_golden_mos5a_{syn,real,win,orb}.sh), or
-  the 3 without window; (2) confirm my reading of "happy for your plan"; (3) N1-short budget (~20-130 core-h).
-NEXT: on (1), submit and one jobwait; step 5 pilot sbatch to Alistair after v1's run starts.
+#52 seq 18 (D180): step 5a golden SUBMITTED, 4 jobs on Alistair's yes in this terminal (17:00). Detail: summary 15.271 (wt_mos2).
+- Jobs from wt_mos2, branch mos5a, clean at 46e530b: g5asyn 12534428 (19 CPU, 1 h), g5areal 12534429 (4 CPU, 1.5 h),
+  g5awin 12534430 (4 CPU, 4 h), g5aorb 12534431 (1 CPU, 1 h). Logs wt_mos2/logs/mos5a/ (.out/.err separate).
+- Pre-registered PASS (15.271 (3)): syn 15/15 and real 4/4 bit-identical to the 7 Dec merged golden (tag all); window slot
+  identical to otcheck_A3w_wall; orbit-compare 4/4 IDENTICAL, recovery PASS, only the 5 accepted modules differ.
+- D99 privacy: each job runs under logs/mos5a/guard.py, an audit hook that refuses any write/rename/delete under stats/,
+  fast_libs/, speedup_reference/, ODFs/ (worktree and root, path and resolved target) outside the job's own new output
+  folder; numba and matplotlib caches private; every write logged.
+- Dry-run file audit (login, 1 thread, scratchpad output, stats/ fully refused): coherent lowcount40 (296 s) and orbit
+  real_0804670201 (133 s): 0 writes under any shared folder (62 / 30 writes, all scratchpad). lowcount40's output was
+  byte-identical to the 7 Dec golden (JSON + 190 arrays): an early pass on 1 of 15 synthetic inputs.
+- Expected new files ~80 (outputs 45, logs 16, private caches ~20).
+- After this: the step 5 pilot (3-6 core-h; needs its driver and a Full Frame MOS reduction built first), then N1/N2 and
+  N1-short, each to Alistair as exact commands. N1-short judged only after #38's 15.240 verdict.
+Jobs: 12534428 12534429 12534430 12534431 (pending)
+Core-h: ~28-31 billed expected, caps 42 (D180 budget ~450)
+Files: lfs quota 173,960 at 17:00
+SETTLED: 5a golden submitted as registered.
+NEEDS YOU: nothing now.
+NEXT: one jobwait for the 4; judge; report. Meanwhile build the step 5 pilot (login only).
