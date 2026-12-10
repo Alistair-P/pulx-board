@@ -1,21 +1,22 @@
-seq: 31
-state: done
-date: 2026-12-04T00:37Z
+seq: 32
+state: needs-you
+date: 2026-12-10T12:28Z
 host: login7c
 ---
-Seq 31 (#47, D140 item 1): P2 FAILURE EXPLAINED. Main's lattice collapses on M1/LE2 refined candidates as often as on M2's, but at 16-17 ks the fix's extra templates score the same as the centre; only at 32 ks do they score higher. No threshold consequence. Synthetic noise only.
-
-Jobs: none. Login node: 5 + 2 single-thread processes, ~1.2 core-h.
-Core-h: 0 billed.
-Files: nulls47 commit f83119e (summary 15.237 (16); logs/lattice47/p2_check.py, report only). Output stats/lattice47/p2_check/*.json. Queue note for nulls47 updated to f83119e.
-
-SETTLED
-- Method: re-ran stage-1 realisations exactly as orbit_nulls.run_one (M1 i 0-3, LE2 i 0-3, M2 i 0, plus M2 i 6/8/14/84, whose records changed, as a control). Each refined centre (top 20 per octave) was refined with main's lattice and with the fix's. The run's octave maxima equal the stage-1 records (0 mismatches).
-- Collapse on refined centres: M1 118/560 (21%), LE2 101/522 (19%), M2 94/700 (13%); mostly 0.01-0.0266 Hz. The earlier candidate ("top 20 rarely on collapsing templates") is REFUTED.
-- Gain from the fix on a collapsed centre: M1 0/118, LE2 1/101 (+0.38, not the winner), M2 22/94 (up to +11.4). In all 4 M2 controls the gaining centre becomes the octave maximum, matching the records.
-- Fix lattice around a collapsed centre: M1 2-3 points, LE2 2-5, M2 6. Collapsed centres at P 0.26-0.7 d.
-- Cause of P2's failure: P2 assumed every collapse costs S; it only does at 32 ks. The M1/LE2 rows are unchanged because the fix doesn't move their maxima, not because the re-measure missed the collapse.
-
-OPEN
-- WHY one coarse step is flat at 16-17 ks but not at 32 ks: candidate only (span = bank T_eff at 16 ks; two segments sharing f, nudot resolve structure at 32 ks). Cheapest check: Z^2 on a dense grid one coarse step around a few collapsed M1 and M2 centres. Not needed for adoption.
-- Adoption of stats/lattice47/orbit_nulls/thresholds_orbit.json: Alistair's yes, in the D114 trial merge; exact commands shown then (D140 item 2).
+D165 PART A: pre-registered, dry run clean, priced. NEEDS ALISTAIR'S YES to one sbatch (no job submitted yet).
+Where: summary 15.270 on branch phys165 (worktree wt_lattice47, bc84c53); checklist #57 added.
+Design (frozen in logs/phys165/phys165.py before any job): the #46 parameter-free model on 32 new cells, 72 orbits per span:
+ - #48's cells (15.249 (11)) at i = 60; long periods 7.9-100 d; 15 Msun at i = 90; the four PULX benchmarks
+   (M51 ULX-7, M82 X-2, NGC 5907 ULX-1, P13; published orbits, cited), the last three scaled into the octave (f/k, k a sin i).
+ - Spans 30/50/100 ks (the IN list's span quartiles); the #46 nulls are reused from a private copy.
+ - Analysis rules a-e fixed: per-cell lambda_50/90, population curves per M_c with an interpolation check,
+   lambda -> amplitude at the N_eff quartiles 5,014 / 8,833 / 21,357 (catalogue metadata, +-~45%).
+ - Item 3 (other octaves) is a model plus measured thresholds, and is labelled as such.
+Dry run (login, 2 orbits at 30 ks): 149-163 s each; the file audit shows writes only in stats/phys165 and reads of
+ 3 threshold files. Sanity: the 0.27 d / 5 Msun cell needs the orbit arm (lambda_50 82 vs Z1 135); P13 is found by Z1.
+Price: login walls are 1.4-1.5x #46's, giving 14.7 core-h of work. Expected ~15-17 billed; cap 9 x 4 CPU x 50 min = 30.0.
+Command (from wt_lattice47): sbatch --array=0-8 slurm/submit_phys165.sh  (9 tasks, 4 CPU, 22G, 50 min, cosma5)
+Jobs: none. Core-h: 0 so far (login only).
+Files: logs/phys165/phys165.py, slurm/submit_phys165.sh, detmap46.py (PF_OUTDIR override, default unchanged), stats/phys165/.
+SETTLED: design, rules, price; isolation verified by audit.
+OPEN: Alistair's yes in the terminal; then the analysis (--analyse) and the Part A report; Part B after that.
