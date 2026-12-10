@@ -1,29 +1,26 @@
-seq: 15
+seq: 16
 state: needs-you
-date: 2026-12-09T18:05Z
+date: 2026-12-10T12:49Z
 host: login7c
 ---
-#52 (MOS, seq 15 / D175): step 4 part 2 built; step 5 pre-registered and priced, NOT run; inst52 queued.
-1. Step 4 part 2 (15.268): mos_combine.load_instruments returns pn + MOS on the survey's own time axis (orbit,
-   GTIs, frame times). FAIL AS REGISTERED on one check-design error: I named NGC 6946 X-1, which is skip = 1 (not
-   a survey target), so A1 could not run there. On M51 ULX-7 all pass: pn bit-identical to run_one, MOS identical
-   to 15.267's arrays, combined Z1^2 100.79 reproduced. Full Frame path untested (no FF survey target has MOS products).
-2. Step 5 (15.269), pre-registered, priced, stopped:
-   - 5a first: the arms (zn_search(_fast), pulx_recovery, refine/fold_fill) must take a per-instrument fill.
-     Certified files; on a branch, goldens with EMPTY accept lists, not merged before v1's tag. ~2-5 core-h goldens.
-   - N1 synthetic transfer, the deciding test: 5,600 realisations (FF set to 0.2125 Hz, SW set to 1.7 Hz; 17-130 ks),
-     against rf_table: exceedance at alpha 0.1 / 0.01 inside binomial 99%, median within +-1.5.
-   - N2 real-data jitter nulls (5 obs x 50) for MOS instrument lines.
-   - Price (INFERRED from 15.202's walls; pilot 3-6 core-h first): ~85-270 core-h billed. OVER 50 -> Alistair.
-   - Orbit arm: recommend pn-only in v2 (no orbit nulls); MOS in it would add 100-400 (FF) or 1,000-3,000 (SW).
-3. File count: my "about 186k" was NOT measured on 9 Dec. It was carried forward from my last lfs quota reading
-   (187,563 on 4 Dec, same command: lfs quota -u dc-paga3 /cosma5) plus my own +files tally. My error. Measured now
-   (lfs quota -u dc-paga3 /cosma5, 18:05): 178023 of 200,000. I will measure it fresh for every report.
-4. inst52 queued (docs only, at 91ceced, includes 4d669f8, b6136c3 and today's MOS_PLAN lines).
+#52 seq 16 (D176): step 5a BUILT on branch mos5a (wt_mos2, 265d2e9), not queued, not merged. Detail: summary 15.271 (wt_mos2).
+- Code: comb_fill.CombParts = one GTI table per instrument for the gap fill; grid_fill / fold_fill sum them; take() re-slices
+  for segments and windows; a mismatched length is refused. Wired into zn_search(_fast), stack_slide, the windowed stacked arm,
+  fold_fill. One table = the old call (byte-identical by construction). Orbit arm not wired (pn-only in v2).
+- mos2 was 136 commits behind main: main merged into mos5a first (conflicts summary/run_all_tests only, both kept).
+- Tests: test_comb_parts 4/4. Comb case through the real arms (top Z1^2, per-instrument / one table / no fill): coherent
+  18 / 459 / 1,250; stacked 40 / 421 / 1,387; direct fold 2.6 / 527 / 1,381. 11 suites, 126/0. Full suite not run.
+- Golden pre-registered vs the 7 Dec merged golden (syn 15/15, real 4/4, window, orbit 4/4 all identical predicted).
+  PRICE CORRECTION: 15.269's "2-5 core-h" was wrong (left out window slot + 19-CPU syn): ~28-31 core-h, caps 42; or ~15 without window.
+- Alistair (chat 10 Dec): "happy for your plan" read as step 5 budget YES (pilot first, after v1 starts) and orbit arm pn-only.
+- Alistair also asked for MOS below 17 ks. pn itself has no calibration there (15.240's s15/s10 nulls, after the tag). Pre-registered
+  N1-short (15.271 (4)): FF + SW sets at 15 and 10 ks, 1,600 realisations, judged by 15.240's rule, usable only where pn's
+  15.240 set also passes. ~20-130 core-h more; step 5 total ~105-400.
+- Summary number: 15.270 was taken (lattice47); I used 15.271.
 Jobs: none
-Core-h: 0 (login: 25 s)
-Files: +1 JSON (stats/mos4_assemble.json); lfs quota 178023
-SETTLED: assembler on SW; step 5 design and price recorded (15.269, mos2 e2c0101).
-NEEDS YOU: Alistair: (a) step 5 budget ~85-270 core-h (+ pilot 3-6), timed after v1's run starts; (b) orbit arm
-  pn-only in v2 (recommended) or MOS in it; (c) OK to build step 5a (certified arms, branch only, not merged pre-tag).
-NEXT: on (c), build 5a; the pilot's sbatch comes to Alistair as an exact command.
+Core-h: 0 (login: ~6 min of tests, 1 thread)
+Files: lfs quota 174,142 at 12:48 (+~8: tests, scripts, logs/mos5a)
+SETTLED: 5a built; D176 items 1 and 4 recorded.
+NEEDS YOU: Alistair: (1) yes to the 4 golden jobs (from wt_mos2 at 265d2e9: sbatch slurm/submit_golden_mos5a_{syn,real,win,orb}.sh), or
+  the 3 without window; (2) confirm my reading of "happy for your plan"; (3) N1-short budget (~20-130 core-h).
+NEXT: on (1), submit and one jobwait; step 5 pilot sbatch to Alistair after v1's run starts.
