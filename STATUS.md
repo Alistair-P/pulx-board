@@ -14,8 +14,9 @@ Updated: 10 Dec 2026 12:40, by the overseer
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#44:** yes to Part A, `sbatch --array=0-8 slurm/submit_phys165.sh` from wt_lattice47 (~15-17 core-h, cap 30).
-- **#38:** (when it asks) the D35 null pilot (cap 12 core-h), then the pool (cap 149.3). Reopen #38 if its window is
-  closed (`pulx reopen 38`).
+- **#38:** reopen it: `mkdir /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_rednoise` (its launch folder, removed
+  in the cleanup), then `pulx reopen 38`, then tell it its worktree is gone. Then the D35 null pilot (cap 12 core-h)
+  and the pool (cap 149.3) when it asks.
 - **#15:** step 2 of the re-make, each sbatch on your yes; the packing commands; the XSA download when it answers.
 - **#52:** later, 5a's goldens (2-5 core-h).
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
