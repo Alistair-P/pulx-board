@@ -1,32 +1,30 @@
 seq: 3
-state: running
-date: 2026-12-09T12:42Z
+state: needs-you
+date: 2026-12-10T17:06Z
 host: login7c
 ---
-#56 task 5 DONE: the pipeline already masks the small artefacts (2% of span); the big one is background-flare time (26%), kept by design.
+#56 task 6 BLOCKED on one input: the hard-UL anchor for the regime split is missing from the catalogue on disk. No count computed yet.
 
-Metadata only: catalogue columns for all 571 targets; per-CCD GTI tables + header keywords (no photons) for the
-121 v1 ObsIDs on disk (8.2 Ms). No job, 0 core-h. Summary 15.264, commit a2aba78.
+Started by Alistair in #56's terminal ("Yes start 6"). Metadata only; DR15 variability columns deliberately not read.
+Rule fixed and committed BEFORE counting (summary 15.274 (0), dad7feb): supersoft = <10% of counts above 1 keV;
+broadened disc = L < 3e39; hard vs soft UL by the 2-12 / 1-12 keV count ratio, split halfway (geometric) between
+two Sutton 2013 prototypes, Ho IX X-1 (hard UL) and NGC 5408 X-1 (soft UL).
 
-- Catalogue good time / span: median 0.77; 27% of all span is outside it. On the disk sample this splits into:
-    source-CCD GTI gaps 2.0% (telemetry 0.7%, quadrant-wide = counting mode 1.4%, single CCD ~0) and
-    background-flare time 26% (the catalogue cuts it; our pipeline keeps it and down-weights it in time).
-- Gap lengths: 2160 of 2747 gaps are 30-300 s, which are exactly the scan's shortest windows and A1's 300 s dips.
-  Counting-mode gaps follow high rate.
-- Wrong-GTI risk: a census on CCD 1's (default) GTI instead of the source CCD's would see 0.8% of span as zero-count
-  "eclipses", >1% in 30 of 127 cases. The pipeline uses the source CCD's GTI (15.51), so it is safe if (A) does too.
-- Masked by preprocessing? telemetry gaps YES; counting mode YES (source-CCD GTI only); bad frames YES as far as
-  metadata shows (inferred); background flares NO (by design); dead time is a constant per mode, harmless.
-- A time-dependent background in the q weights would need: B(t) at 30 s (today 60 bins per span, ~670 s);
-  its noise carried into each window's expected count; q built from background data only; for (B) the
-  flare's own spectrum per epoch. The cheap alternative: (A) on quiet time only, losing 26% of on-time.
-- The disk sample is an earlier-processed, Full-Frame-heavy subset; the gap split is measured there only.
+- Problem: Ho IX X-1 is a literature row with no DR15 ID, and the DR15 file on disk is the galaxy-disc (D25) extract,
+  which does not contain it. A positional fallback (deviation, stated, made before any count) recovers 1 target only.
+- Colour coverage now: 409 / 571 targets, 308 / 386 ObsIDs, 97 / 127 sources. The soft anchor is fine.
+- Options (15.274 (1)):
+  (a) colours for unmatched rows from the full 4XMM-DR14 on disk, by position (same pn bands). RECOMMENDED.
+  (b) a physical split: an absorbed Gamma = 2 power law through a pn response (INFERRED reading of Sutton).
+  (c) another hard-UL prototype from Sutton 2013's table (needs the full text).
+- Cost of (a): one read of a 1 GB gzipped file on the login node, one thread, a few minutes; no job.
 
 SETTLED:
-- #56 task 5: artefact shares and masking measured from metadata (15.264, a2aba78). Item core-h still 8.4.
+- 15.274 (0) rule, (1) blocker; commits dad7feb, 1d0e98b. Item core-h still 8.4.
+- Files: 174,039 / 200,000 (lfs quota, fresh).
 
 NEEDS YOU:
-- nothing now. (Task 7 will ask: 30 s background model in q, or quiet-time-only (A).)
+- Alistair: pick (a), (b) or (c) for the hard/soft UL split.
 
 NEXT:
-- Task 6 (light, (A) only): dip/flare occurrence by regime and the wind-edge test, from metadata/literature.
+- On the choice: per-regime A1/A2 counts (Poisson, x7, x40) and the wind-edge test power; then task 7.
