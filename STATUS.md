@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 10 Dec 2026 12:40, by the overseer
+Updated: 10 Dec 2026 13:55, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,12 +13,9 @@ Updated: 10 Dec 2026 12:40, by the overseer
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#44:** yes to Part A, `sbatch --array=0-8 slurm/submit_phys165.sh` from wt_lattice47 (~15-17 core-h, cap 30).
-- **#38:** reopen it: `mkdir /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_rednoise` (its launch folder, removed
-  in the cleanup), then `pulx reopen 38`, then tell it its worktree is gone. Then the D35 null pilot (cap 12 core-h)
-  and the pool (cap 149.3) when it asks.
-- **#15:** step 2 of the re-make, each sbatch on your yes; the packing commands; the XSA download when it answers.
-- **#52:** later, 5a's goldens (2-5 core-h).
+- **#38:** yes to the D35 pool, `sbatch slurm/submit_d35nulls.sh pool` from wt_d35 (~140 core-h, cap 149.3; within
+  D35's 150). Recommend yes.
+- **#15:** step 2 of the re-make, each sbatch on your yes; the XSA download (71 ObsIDs) when the archive answers.
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
@@ -49,9 +46,11 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- Dealt with at 12:40 (10 Dec): #44 seq 32 (D177). Sent: #38 7, merge 26.
+- Dealt with at 13:55 (10 Dec): #15 (several), #38 seq 7, #44 seq 32 (running), #52 seq 16, merge seq 26 (D179).
+  Sent: #37 8, #52 17, #15 65.
+- Root tree: uncommitted quota_pack.py change (#15 asked to move it to a branch); restore later on Alistair's yes.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
-  (re-stamp). Before the v1 extension's rows: a pre-written #13 rule for adding rows after the tag.
+  (re-stamp). After the tag: one MOS merge round (mos0, mos1, 5a) with 5a's golden.
 
 ## Items
 

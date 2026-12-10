@@ -1141,6 +1141,20 @@ The next overseer wake acts on them.
   a message telling the session not to work in it but in its current worktree (or a new one from main). Any other
   missing folder is still refused. pulx_window.sh 79676ac.
 
+- **D179** (10 Dec 13:55, overseer): (a) merge seq 26: main final at 8f41b6e with #37's D149 seal (Alistair OK'd it as
+  built); suite 929/0/36; files 172,718. The root tree shows an uncommitted quota_pack.py change (+61/-6) that isn't
+  the merge session's, likely #15's intake-packing extension, a breach of the root-tree rule. #15 instruction 65:
+  move it to a branch, test and queue it; the root file is restored to main later on Alistair's yes. (b) #15: intake
+  packing done (162 folders, ~5.2k files freed); 0505140501 prepped with pn CCDs 10-12 dropped (all three targets on
+  CCD 4); 86 of 92 prepped; XSA still down. (c) #38 seq 7: D35 pilot passed (2.9 core-h); pool ~140 core-h (cap 149.3,
+  within D35's 150) on Alistair's yes. (d) #52 seq 16: 5a built on mos5a (not queued). Its golden is ~28-31 core-h
+  (cap 42), not 2-5. Alistair asked whether something near merging could share it. Nothing before the tag can: the
+  re-make's golden must judge exactly the tree v1 adopts, and 5a stays out of v1. So hold it and run it once after the
+  tag with mos0 and mos1 in one MOS round. N1-short (MOS below 17 ks, ~20-130 core-h) waits for #38's pn verdict.
+  #52 instruction 17. (e) Alistair asked how wide v1's orbit arm searches in frequency and what 1.7 Hz would cost.
+  #37 instruction 8 (login): the ceiling rule and the actual ceilings per target, the thresholds by octave, the cost
+  of raising every ceiling to 1.7 Hz, and whether that is a configuration change on frozen code or v2.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
