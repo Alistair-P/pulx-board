@@ -1155,6 +1155,21 @@ The next overseer wake acts on them.
   #37 instruction 8 (login): the ceiling rule and the actual ceilings per target, the thresholds by octave, the cost
   of raising every ceiling to 1.7 Hz, and whether that is a configuration change on frozen code or v2.
 
+- **D180** (10 Dec 14:50, Alistair: run MOS now, and MOS below 17 ks too; overseer wrote the rest): (a) #52 instruction
+  18 replaces 17's hold: 5a's golden (~28-31 core-h) now, step 5's pilot and N1/N2 (~85-270) now, N1-short (~20-130)
+  now, each on his yes, judged after #38's pn verdict where pre-registered; up to ~450 core-h at the caps. 5a stays
+  unmerged before the tag. (b) #37 seq 8: v1's orbit arm already searches every octave to 1.7 Hz on 73/73 targets
+  (--orbit-fmax 1.7; band top 6.8), with thresholds measured in all 8 octaves, the frozen 16 ks bank (1.39M
+  templates), ~122 core-h (93% at 0.85-1.7 Hz), inside the 535 priced. The guard would lower the ceiling an octave at
+  a time, but v1_arrays' --time means it never fires. The seal reports only open octaves (58 targets from 0.2125 Hz,
+  4 from 0.425 Hz, 11 none). (c) #44 Part A (15.270, 11.5 core-h): a50 at median N_eff 0.103 / 0.105 / 0.086 at
+  30 / 50 / 100 ks with no orbit loss; short orbits x1.3-1.8; 1.5 d x1.0-1.42 (the stacked arm's gap above the bank's
+  0.7 d); a ~ N_eff^-1/2. Benchmarks: all four PULXs found by Z1 at 30 ks; at 100 ks M51 ULX-7 and M82 X-2 by the
+  stacked arm only (x1.3-1.4); the orbit arm finds none first. Above 0.425 Hz, 73-99% of the short-orbit population
+  scales past the bank's a sin i limit, so short-orbit sensitivity there is unknown. #44 instruction 33: Part B,
+  with lever 5 led by the bank's a sin i limit at 0.425-1.7 Hz, measured. (d) Merge instruction 27: fullrun37 86e293c
+  and q41intake a507bd5; then the root tree's quota_pack.py restored and the root moved to main, on Alistair's yes.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

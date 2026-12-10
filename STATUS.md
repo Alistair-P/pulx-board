@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 10 Dec 2026 13:55, by the overseer
+Updated: 10 Dec 2026 14:50, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -16,11 +16,11 @@ Updated: 10 Dec 2026 13:55, by the overseer
 - **#38:** yes to the D35 pool, `sbatch slurm/submit_d35nulls.sh pool` from wt_d35 (~140 core-h, cap 149.3; within
   D35's 150). Recommend yes.
 - **#15:** step 2 of the re-make, each sbatch on your yes; the XSA download (71 ObsIDs) when the archive answers.
+- **#52:** 5a's golden (4 jobs, ~28-31 core-h), the step 5 pilot, then N1/N2 and N1-short, each on your yes (D180).
+- **merge:** after round 27, the commands to restore the root tree's quota_pack.py and move the root to main.
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
-- **MOS step 5 (#52, D176):** (a) budget ~85-270 core-h billed plus a 3-6 core-h pilot, run after v1's run starts.
-  Recommend yes. (b) Orbit arm pn-only in v2 (recommended), or with MOS (adds 100-3,000 core-h of orbit nulls).
 - **Board breach (#55, D163):** #55's report of 7 Dec quoted a real-data Z2 value. #55 reposts without it. The value
   stays in the board's git history (commits aa61e74, 07b00d9). Rewriting history needs a force push and every clone
   reset. Recommend leaving it: the repo is private and survey sessions don't read item 55. Your call.
