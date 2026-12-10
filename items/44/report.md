@@ -1,21 +1,23 @@
-seq: 32
+seq: 35
 state: needs-you
-date: 2026-12-10T14:49Z
+date: 2026-12-10T15:29Z
 host: login7c
 ---
-D165 PART B: pre-registered and priced. NEEDS ALISTAIR'S YES to one sbatch (item 4). Nothing submitted.
-Where: summary 15.272, branch phys165 fdd1124.
-Item 4 (alpha share x2 / x4 from Z1), thresholds now known (login):
- - orbit threshold moves by (measured Gumbel scale 2.50-2.96) x ln k = -1.7..-2.1 (x2), -3.5..-4.1 (x4), i.e. ~25-48% more than
-   the overseer's 2 ln k; Z1 rises +0.13/+0.41 (30 ks), +0.26/+0.90 (50-100 ks, where Z1 holds half the non-orbit share).
- - Dry run, one 0.27 d orbit at 30 ks: orbit lambda_50 -6% at x4 (a50 -3%), Z1 +0.8% (a50 +0.4%). Consistent with the estimate.
- - The job re-runs Part A's 216 orbits and evaluates orbit + Z1 at all three thresholds on the same noise; k = 1 is bit-identical
-   to Part A (checked in the dry run). Output: lambda_50 and union P_det change per cell and for the population.
-Items 5-6 (coverage levers, ranking): login only, bounds from Part A's measured curves plus existing cost records; no job.
-Price: walls 1.25x Part A's, expected ~14-16 core-h; cap 9 x 4 CPU x 45 min = 27. Study total ~26-28 expected (of 30);
- if every task hit its limit the total would be 38.5 (Part A used 49% of its cap).
-Command (from wt_lattice47): sbatch --array=0-8 slurm/submit_phys165b.sh  (9 tasks, 4 CPU, 22G, 45 min, cosma5)
-Jobs: none yet for B. Core-h: 11.5 so far (Part A).
-Files: logs/phys165/phys165b.py, slurm/submit_phys165b.sh, stats/phys165/thr_alpha.json.
-SETTLED: Part A; Part B design and thresholds.
-OPEN: Alistair's yes; then item 4 results, items 5-6, the Part B report and the rule-12 report.
+D165 PART B (seqs 33-35): priced, ONE sbatch for Alistair. Nothing submitted. Detail: summary 15.273, phys165 d74d46e.
+1. THE BANK'S a sin i LIMIT IS PHYSICAL. build_bank lays templates under a_max_ls(P) (Roche-filling He donor, lt-s), the
+   same in every octave; templates grow ~8x per octave (21,944 / 174,709 / 1.39M), a_hi 13.0 / 15.2 / 14.6 lt-s, P 0.05-0.7 d.
+   Part A's "73-99% past the limit" was the octave-SCALING method, not the search (as instruction 34 suspected).
+   Real gap (same at every octave): only M_c > 10 Msun at 0.12-0.63 d (a_max_ls's cap; 53% of a 15 Msun population) and
+   M_c > 4.7 Msun at 0.05 d (the Roche limit: unphysical for He donors). 1-5 Msun covered from 0.12 d. P > 0.7 d: no bank.
+   So an a sin i extension buys little; the measurement below is of P_det inside the coverage.
+2. MEASUREMENT (one job, the survey's own bank and thresholds per octave, Part A's short-orbit cells):
+   0.425-0.85 Hz: 30 ks all 24 orbits + 20 noise runs; 100 ks 8 orbits + 4 noise runs.
+   0.85-1.7 Hz: a noise run costs ~4 core-h (30 ks) / ~14 (100 ks), so base runs shifted by the threshold difference
+   (checked against the measured 0.425-0.85 Hz runs); 30 ks 4 orbits, 100 ks 1 orbit (~7.5 core-h alone).
+   Full 30+100 ks coverage at 0.85-1.7 Hz would cost ~670 core-h: not in this study.
+3. Item 4: full map dropped (D181; ~15 core-h, not "little"); answer stands from the dry run (15.272).
+Price: orbit wall measured at 0.425-0.85 Hz (760 s login); 0.85-1.7 Hz extrapolated (+-40%). Expected ~32 core-h
+ (30-40); cap 40. Study ~43.5 of the 50 approved; cap 51.5.
+Command (wt_lattice47): sbatch slurm/submit_phys165c.sh  (1 task, 4 CPU, 22G, 10 h, cosma5)
+Jobs: none yet. Core-h: 11.5 so far. Files: logs/phys165/phys165c.py, slurm/submit_phys165c.sh, stats/phys165/coverage_amax.txt.
+SETTLED: bank coverage in physical units. OPEN: Alistair's yes; then results, items 5-6, the Part B report.
