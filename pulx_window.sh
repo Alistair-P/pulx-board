@@ -8,7 +8,9 @@
 #   bash ~/pulx-board/pulx_window.sh reopen ID   reopens ID's saved conversation (from
 #                                               ~/pulx_last_restore.txt, else ID's latest conversation as
 #                                               restore_sessions.py --find picks it) in a new window, in
-#                                               the folder it was started in.
+#                                               the folder it was started in. If that worktree folder
+#                                               was removed, it is recreated EMPTY so the conversation
+#                                               can resume, and the session is told to work elsewhere.
 #   bash ~/pulx-board/pulx_window.sh new ID [WT] [EFFORT]
 #                                               starts a NEW session for item ID: makes its worktree
 #                                               <root>_WT from main (WT defaults to the wt_ name in the
@@ -53,9 +55,9 @@ tmux has-session -t "$SESS" 2>/dev/null || { echo "No tmux session '$SESS' on $(
 idx=$(bash "$B/pulx_asks.sh" index "$id")
 shell_only() { [[ $(tmux display-message -p -t "$SESS:$1" '#{pane_current_command}' 2>/dev/null) =~ ^-?(bash|zsh|sh|tcsh|ksh)$ ]]; }
 
-kick() {  # kick <window index>: type the start message once Claude is ready
+kick() {  # kick <window index> [message]: type the start message (or the given one) once Claude is ready
     local i=$1 screen msg n
-    msg="You are PULX session #$id. Run \`bash ~/pulx-board/board.sh show $id\` and carry out the instruction."
+    msg=${2:-"You are PULX session #$id. Run \`bash ~/pulx-board/board.sh show $id\` and carry out the instruction."}
     for n in $(seq 1 90); do
         screen=$(tmux capture-pane -p -t "$SESS:$i" 2>/dev/null | grep -v '^[[:space:]]*$' | tail -n 15)
         if grep -qE "$READY_RE" <<<"$screen"; then          # Claude's empty input box is showing
@@ -143,11 +145,27 @@ if [[ -z $line ]]; then   # not opened by the last restore: look it up in the sa
     printf '%s\n' "$line" >> "$SAVED"
 fi
 IFS=$'\t' read -r _ sid cwd <<<"$line"
-[[ -d $cwd ]] || { echo "Its folder $cwd no longer exists."; exit 1; }
+placeholder=0
+if [[ ! -d $cwd ]]; then
+    # A conversation resumes only from the folder it was started in. When that worktree was removed (e.g. by a
+    # cleanup), recreate it EMPTY so the conversation can resume, and tell the session to work elsewhere
+    # (Alistair, 10 Dec). Only for worktree folders next to the root, never anything else.
+    if [[ $cwd == "${ROOT}_wt_"* && -d $(dirname "$cwd") && ! -e $cwd ]]; then
+        mkdir "$cwd" || { echo "Its folder $cwd no longer exists, and I couldn't recreate it."; exit 1; }
+        placeholder=1
+        echo "Its folder $cwd no longer existed: recreated it EMPTY, only so the conversation can resume."
+    else
+        echo "Its folder $cwd no longer exists (not a worktree folder next to $ROOT, so I won't recreate it)."; exit 1
+    fi
+fi
 effort=medium; [[ $HIGH == *" $id "* ]] && effort=high
 model=""; [[ $SONNET == *" $id "* ]] && model=" --model sonnet"
 tmux new-window -d -t "$SESS" -n "$id" -c "$cwd"
 idx=$(bash "$B/pulx_asks.sh" index "$id")
 tmux send-keys -t "$SESS:$idx" "claude-b --resume $sid --effort $effort$model" Enter
 echo "Reopened $id (conversation ${sid:0:8}, effort $effort${model:+, Sonnet}) in $cwd."
-echo "Its latest board instruction: bash ~/pulx-board/board.sh show $id"
+if (( placeholder )); then
+    kick "$idx" "Your launch folder $cwd was removed in a cleanup and has been recreated EMPTY, only so this conversation could resume. Don't work or write there. Work in your current worktree if it still exists (bring it up to main if your instruction needs it), else make a new one from main. Then run \`bash ~/pulx-board/board.sh show $id\` and carry out the instruction."
+else
+    echo "Its latest board instruction: bash ~/pulx-board/board.sh show $id"
+fi
