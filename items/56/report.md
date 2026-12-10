@@ -1,30 +1,32 @@
 seq: 3
-state: needs-you
-date: 2026-12-10T17:06Z
+state: running
+date: 2026-12-10T17:13Z
 host: login7c
 ---
-#56 task 6 BLOCKED on one input: the hard-UL anchor for the regime split is missing from the catalogue on disk. No count computed yet.
+#56 task 6 DONE: (A) holds per regime as in the totals, but the wind-edge test is NOT feasible with this list (too few soft/supersoft sources).
 
-Started by Alistair in #56's terminal ("Yes start 6"). Metadata only; DR15 variability columns deliberately not read.
-Rule fixed and committed BEFORE counting (summary 15.274 (0), dad7feb): supersoft = <10% of counts above 1 keV;
-broadened disc = L < 3e39; hard vs soft UL by the 2-12 / 1-12 keV count ratio, split halfway (geometric) between
-two Sutton 2013 prototypes, Ho IX X-1 (hard UL) and NGC 5408 X-1 (soft UL).
+Alistair chose (a): colours for unmatched rows from the full 4XMM-DR14 by position. Metadata only; DR15/DR14
+variability columns not read. No job, 0 core-h. Summary 15.274, commit 2be1c96.
 
-- Problem: Ho IX X-1 is a literature row with no DR15 ID, and the DR15 file on disk is the galaxy-disc (D25) extract,
-  which does not contain it. A positional fallback (deviation, stated, made before any count) recovers 1 target only.
-- Colour coverage now: 409 / 571 targets, 308 / 386 ObsIDs, 97 / 127 sources. The soft anchor is fine.
-- Options (15.274 (1)):
-  (a) colours for unmatched rows from the full 4XMM-DR14 on disk, by position (same pn bands). RECOMMENDED.
-  (b) a physical split: an absorbed Gamma = 2 power law through a pn response (INFERRED reading of Sutton).
-  (c) another hard-UL prototype from Sutton 2013's table (needs the full text).
-- Cost of (a): one read of a 1 GB gzipped file on the login node, one thread, a few minutes; no job.
+- Regimes (catalogue colours + L, proxy for Sutton 2013; rule fixed before counting): hard UL 59 sources,
+  broadened disc 54, soft UL 12, supersoft 2, unknown 24. Colours for 452 / 571 targets.
+- A fix before reading results: task 3's CSV stores raw lengths; 15.257's grid-loss factors are applied here and
+  the totals reproduce 15.257 exactly (A1 334 ObsIDs / 91 sources, A2 377 / 121).
+- (A) per regime, sources passing A1 (total dip <= 300 s): Poisson 46 hard / 10 soft / 32 disc / 1 supersoft;
+  at task 4's red-noise factor x7: 11 / 3 / 6 / 0 (all 23); at x40: 3 sources in all.
+  A1 and A2 pass at Poisson and x7, fail at x40, as in the totals. Task 7 does the formal rescale.
+- Wind-edge test (wind 0.4 vs control 0.1 dip probability per source, Fisher p < 0.05): power 0.63-0.75 at
+  Poisson, 0.11-0.31 at x7, ~0 at x40; never the 0.8 needed. The wind group is 10-14 sources against 70-96.
+- So (A) can report occurrence per regime, but cannot test the wind-edge picture. A soft/supersoft-selected
+  list would be a v2 question (the list was chosen for pulsation sensitivity, favouring bright, hard sources).
+- The regime is a colour proxy, not a spectral fit (INFERRED); sources can change class between observations.
 
 SETTLED:
-- 15.274 (0) rule, (1) blocker; commits dad7feb, 1d0e98b. Item core-h still 8.4.
-- Files: 174,039 / 200,000 (lfs quota, fresh).
+- #56 task 6 (15.274, dad7feb / 1d0e98b / 2be1c96). Item core-h 8.4. Files: 174,050 / 200,000 (fresh).
 
 NEEDS YOU:
-- Alistair: pick (a), (b) or (c) for the hard/soft UL split.
+- nothing now. Task 7 brings the noise-model and background choices, and the v2 ideas ((B) stacked filter,
+  a soft/supersoft list) for docs/TODO.md.
 
 NEXT:
-- On the choice: per-regime A1/A2 counts (Poisson, x7, x40) and the wind-edge test power; then task 7.
+- Task 7: recommendation, A1/A2 rescale, full cost, blinding interface.
