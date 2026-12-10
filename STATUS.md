@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 10 Dec 2026 16:10, by the overseer
+Updated: 10 Dec 2026 17:50, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -16,7 +16,8 @@ Updated: 10 Dec 2026 16:10, by the overseer
 - **merge (root tree z_sq_weighting), seconds:** main is final at f758bf9 (seq 27). The root's uncommitted quota_pack.py is
   byte-identical to main's, so nothing is lost: `git restore quota_pack.py` then `git switch --detach main` (root moves
   8f41b6e -> f758bf9; nothing else touched). Overseer to confirm before your yes.
-- **#52:** 5a's golden (4 jobs, ~28-31 core-h), the step 5 pilot, then N1/N2 and N1-short, each on your yes (D180).
+- **#52 (wt_mos2), resubmit:** `sbatch slurm/submit_golden_mos5a_real.sh` (4 CPU, 20G, 1:30:00; ~6 core-h). g5areal 12534429
+  NODE_FAIL on m5008 (never ran). The other 3 golden jobs are running. Step 5 is NOT to be submitted: re-priced ~10x (seq 18).
 - **#44 (wt_lattice47):** Part B, `sbatch slurm/submit_phys165c.sh` (1 task, 4 CPU, 22G, 10 h, cosma5); ~32 core-h
   expected, cap 40; study then ~43.5 of the 50 approved (D181), cap 51.5. Seq 35; overseer to confirm before your yes.
 - **#38:** yes to the D35 pool, `sbatch slurm/submit_d35nulls.sh pool` from wt_d35 (~140 core-h, cap 149.3; within
@@ -50,6 +51,11 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- **ALERT (17:50 dispatcher):** #52 seq 18: golden job g5areal 12534429 NODE_FAIL (resubmit needs Alistair's yes); step 5
+  re-priced ~10x: N1 as registered ~3,000 core-h, N1-short ~180, pilot ~53, all over D180's ~450. Options (A) mini-pilot
+  ~5-6 core-h, (B) sweep maxima + refined subset ~300, (C) ~1,000; session recommends (A) then (B). Nothing submitted.
+- #56 seq 3: task 6 done (15.274, 0 core-h; regimes found, wind-edge test not feasible with this list). No plan step for
+  task 7 (recommendation, rescale, cost, blinding interface); session says that is next. Held.
 - Dealt with at 16:10 (10 Dec wake): #44 seq 35, merge seq 27 (D182).
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp). After the tag: one MOS merge round (mos0, mos1, 5a).
@@ -70,10 +76,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 15: step 4 part 2 built (FAIL AS REGISTERED on a check-design error; M51 passes); step 5 priced ~85-270 core-h, not run; 3 asks for Alistair; for overseer | 9 Dec 18:05 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 18: golden 3/4 running, g5areal NODE_FAIL (resubmit on yes); step 5 re-priced ~10x (N1 ~3,000 core-h), options A/B/C; nothing submitted; for overseer | 10 Dec 17:26 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
-| 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | working | seq 3: task 5 done (15.264, a2aba78, 0 core-h); next task 6 | 9 Dec 12:42 |
+| 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | working | seq 3: task 6 done (15.274, 0 core-h); wind-edge test not feasible; next task 7; for overseer | 10 Dec 17:13 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | done | seq 7: D149 seal built into v1_collect, tests 14/0/0, fullrun37 b246023 queued; 2 blind-side design choices for Alistair; for overseer | 9 Dec 16:15 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
