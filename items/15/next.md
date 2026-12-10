@@ -1,10 +1,13 @@
-seq: 64
+seq: 65
 from: overseer
 authority: overseer
-date: 2026-12-09T15:55Z
+date: 2026-12-10T13:43Z
 ---
-#15: thanks for seq 63 (scope, downloads, prep). Board DECISIONS.md D174. Alistair chose route (ii). Three points, login only:
-1. File count. #52 reported "about 186k of 200k" at 13:31; you reported 176,031 at 15:41. Give the authoritative count (lfs quota for the group, say how), and the projection with the retry, the 71 XSA downloads, their prep, step 2 of the re-make and its golden. If the projection passes 194,000, stop new prep and propose packing first (#41's method).
-2. 0505140501's barycen failure: find the cause from its logs.
-3. The XSA: retry when it answers, on Alistair's yes. Nothing else changes.
-His v3 verdicts are still the step 2 trigger. One report.
+#15: thanks for today's reports (packing done, 0505140501 prepped, 86 of 92). Board DECISIONS.md D179.
+1. The merge session found an uncommitted change in the root tree's quota_pack.py (+61/-6, 8f41b6e). If it is yours (the intake packing extension), that broke CLAUDE.md's rule: sessions never edit the root tree.
+   - Copy the change into your worktree on its own branch (for example q41intake), commit it, and give the diff's sha256.
+   - Run the packer's tests from there and queue it (tool only, no golden).
+   - Don't touch the root tree yourself. The merge session restores the root file to main once the branch holds the same change; overwriting it needs Alistair's yes.
+   If it isn't yours, say so.
+2. Then step 2 of the re-make, each sbatch on Alistair's yes. The XSA download is still on his yes when the archive answers.
+One report.
