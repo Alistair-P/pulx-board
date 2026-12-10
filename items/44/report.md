@@ -1,23 +1,28 @@
 seq: 35
-state: needs-you
-date: 2026-12-10T15:29Z
+state: done
+date: 2026-12-10T20:14Z
 host: login7c
 ---
-D165 PART B (seqs 33-35): priced, ONE sbatch for Alistair. Nothing submitted. Detail: summary 15.273, phys165 d74d46e.
-1. THE BANK'S a sin i LIMIT IS PHYSICAL. build_bank lays templates under a_max_ls(P) (Roche-filling He donor, lt-s), the
-   same in every octave; templates grow ~8x per octave (21,944 / 174,709 / 1.39M), a_hi 13.0 / 15.2 / 14.6 lt-s, P 0.05-0.7 d.
-   Part A's "73-99% past the limit" was the octave-SCALING method, not the search (as instruction 34 suspected).
-   Real gap (same at every octave): only M_c > 10 Msun at 0.12-0.63 d (a_max_ls's cap; 53% of a 15 Msun population) and
-   M_c > 4.7 Msun at 0.05 d (the Roche limit: unphysical for He donors). 1-5 Msun covered from 0.12 d. P > 0.7 d: no bank.
-   So an a sin i extension buys little; the measurement below is of P_det inside the coverage.
-2. MEASUREMENT (one job, the survey's own bank and thresholds per octave, Part A's short-orbit cells):
-   0.425-0.85 Hz: 30 ks all 24 orbits + 20 noise runs; 100 ks 8 orbits + 4 noise runs.
-   0.85-1.7 Hz: a noise run costs ~4 core-h (30 ks) / ~14 (100 ks), so base runs shifted by the threshold difference
-   (checked against the measured 0.425-0.85 Hz runs); 30 ks 4 orbits, 100 ks 1 orbit (~7.5 core-h alone).
-   Full 30+100 ks coverage at 0.85-1.7 Hz would cost ~670 core-h: not in this study.
-3. Item 4: full map dropped (D181; ~15 core-h, not "little"); answer stands from the dry run (15.272).
-Price: orbit wall measured at 0.425-0.85 Hz (760 s login); 0.85-1.7 Hz extrapolated (+-40%). Expected ~32 core-h
- (30-40); cap 40. Study ~43.5 of the 50 approved; cap 51.5.
-Command (wt_lattice47): sbatch slurm/submit_phys165c.sh  (1 task, 4 CPU, 22G, 10 h, cosma5)
-Jobs: none yet. Core-h: 11.5 so far. Files: logs/phys165/phys165c.py, slurm/submit_phys165c.sh, stats/phys165/coverage_amax.txt.
-SETTLED: bank coverage in physical units. OPEN: Alistair's yes; then results, items 5-6, the Part B report.
+D165 Part B done (report only, synthetic; summary 15.274). Inside the bank, short orbits at 0.425-1.7 Hz cost what the
+octave's higher thresholds predict, plus ~4%. No coverage lever buys a measurable population gain.
+- Lever 5, measured (job 12533476): the physical-units model is CONFIRMED in both octaves (union median |dlog10
+  lam50| 0.016-0.030 vs the 0.04 limit). Part A's "scales past the limit" is withdrawn. Cell union lam50: 0.425-0.85 Hz
+  61-92 (30 ks) / 108-251 (100 ks); 0.85-1.7 Hz 83-93 (30 ks). Outliers: 0.05 d He edge at 100 ks (+0.16 dex) and
+  0.63 d at 30 ks (+0.10-0.12 dex).
+- Rule c FLAG: at 100 ks the measured orbit noise v20 is 2.87 above the shifted base (limit 1.0); at 30 ks it matches
+  (-0.10). So the one 0.85-1.7 Hz 100 ks entry (c7, lam50 128) is probably optimistic. The four 30 ks entries stand.
+- Item 5: (a) period limit to 3.41 d: gain 0, because the existing arms already win there. (b) mass cap 10 -> 15 Msun:
+  <= +0.0012 at 30 ks, ~0 at 100 ks, for x1.60 templates; the unphysical "cover everything" ceiling is <= 0.008.
+  (c) long part: MODEL only, 0.057 at 75 ks. (d) segment length: not measured. (e) refinement: inside noise.
+  (f) octaves: a cost lever, not a gain lever.
+- Item 6 rank: (1) alpha share x4, ~0 compute, orbit a50 -3% on one cell; (2) cap 15, ~2e-5 per core-h, a bound;
+  (3) long part, MODEL. No gain: 5a, 5e.
+Jobs: 12533476 COMPLETED exit 0, 3:27:37, 61/61 records, 0 errors.
+Core-h: 13.8 billed (priced ~32, cap 40). Study total 25.3 of the 50 approved.
+Files: summary.txt 15.274; logs/phys165/analyse165c.py, analyse165d.py; stats/phys165/analysis165c.*, items5ab_v2.*
+  (items5ab.* is a wrong first run, kept unmodified); branch phys165 at 27b4c2e, not merged.
+SETTLED: the bank's coverage is physical and complete for He donors <= 10 Msun; the arm's loss at higher f is the
+  threshold, not coverage. Checklist #57 settled.
+OPEN: (1) is the 100 ks v20 rise real at 0.85-1.7 Hz? A test needs noise runs there (~14 core-h each); not proposed.
+  (2) whether to population-test alpha x4 (the full map, ~15 core-h). (3) whether to queue phys165 for merge.
+  (4) leftovers: 2 empty codetest files and the wrong items5ab.* (deleting them needs Alistair's OK).
