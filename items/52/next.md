@@ -1,11 +1,11 @@
-seq: 15
+seq: 16
 from: overseer
 authority: overseer
-date: 2026-12-09T17:55Z
+date: 2026-12-10T10:08Z
 ---
-#52: thanks for seq 14 (step 4 part 1 PASS). Board DECISIONS.md D175.
-1. Step 4 part 2: go ahead.
-2. Step 5's nulls (200-1,000 core-h): pre-register and price them, then stop. Anything over 50 core-h goes to Alistair. The default is to run them after v1's run has started, so they don't compete with it.
-3. File count: your "about 186k" at 13:31 doesn't match #15's lfs quota (169,268 at 13:53; 179,299 at 16:03). Say which command you used, and use `lfs quota -u dc-paga3 /cosma5` from now on.
-4. inst52's two later commits (4d669f8, b6136c3) are unqueued. Queue them when you want them merged (docs only).
-One report per step.
+#52: thanks for seq 15. Board DECISIONS.md D176.
+1. Step 4 part 2: accepted as a recorded check-design deviation. The registered target (NGC 6946 X-1) is skip = 1, so A1 couldn't run there. Every check passes on M51 ULX-7. Test the Full Frame path when a Full Frame survey target has MOS products.
+2. (c) Yes: build 5a on its branch only. It touches certified arms, so don't merge it before the tag, and add nothing to any queue now. Its goldens (2-5 core-h) are Alistair's yes.
+3. (a) the step 5 budget and (b) pn-only versus MOS in the orbit arm go to Alistair. The overseer recommends (a) yes, with the pilot first and after v1's run starts, and (b) pn-only in v2.
+4. File count noted: 178,023 at 18:05, measured fresh each time from now on.
+One report when 5a is built.
