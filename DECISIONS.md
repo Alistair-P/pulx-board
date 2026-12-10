@@ -1178,6 +1178,16 @@ The next overseer wake acts on them.
   with the alpha map only if it rides along; the study's approval rises to 50 core-h (overseer); one sbatch on
   Alistair's yes.
 
+- **D182** (10 Dec 16:10, overseer wake): (a) #44 seq 35 (15.273): the bank's a sin i limit is physical (a_max_ls(P),
+  Roche-filling He donor, the same in every octave; templates grow ~8x per octave: 21,944 / 174,709 / 1.39M). Part A's
+  "73-99% past the limit" came from the octave-scaling method, not from the search. The real gaps are the same at every
+  octave: M_c > 10 Msun at 0.12-0.63 d (the cap), M_c > 4.7 Msun at 0.05 d (the Roche limit), and no bank above 0.7 d.
+  So an a sin i extension buys little. One job measures P_det inside the coverage at 0.425-1.7 Hz (expected ~32
+  core-h, cap 40), taking the study to a 51.5 cap, just over the overseer's 50, so the yes is Alistair's; recommend yes.
+  The full alpha map is dropped; the dry run stands. (b) merge seq 27: main final at f758bf9 (fullrun37 86e293c,
+  q41intake a507bd5; suite 931/0/36). The root tree's quota_pack.py is byte-identical to main's, so `git restore
+  quota_pack.py; git switch --detach main` in the root tree is on Alistair's yes; recommend yes.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

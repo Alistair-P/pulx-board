@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 10 Dec 2026 15:47, by the dispatcher
+Updated: 10 Dec 2026 16:10, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -50,18 +50,9 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- ALERT (15:47, 10 Dec): two new terminal asks. #44 seq 35: Part B sbatch priced (~32 core-h, cap 40), but its cap 51.5 for
-  the study is above D181's 50. merge seq 27: main final at f758bf9 (suite 931/0/36); root-tree restore + switch on your yes.
-- #44 seq 35 (needs-you): bank's a sin i limit is physical (a_max_ls); real gap only M_c > 10 Msun at 0.12-0.63 d and
-  M_c > 4.7 Msun at 0.05 d; no bank above 0.7 d. Full alpha map dropped (~15 core-h, not "little"); 0.85-1.7 Hz cut to
-  30 ks 4 orbits + 100 ks 1 orbit (full coverage ~670 core-h). Price extrapolated +-40% at 0.85-1.7 Hz. Plan 44.19: for overseer.
-- merge seq 27 (needs-you): round 27 done (fullrun37 86e293c, q41intake a507bd5; manifest clean, no golden); files 173,902.
-  Asks Alistair's yes for the root-tree commands. No plan step covers it (merge.9 superseded by D180's round).
-- Dealt with at 13:55 (10 Dec): #15 (several), #38 seq 7, #44 seq 32 (running), #52 seq 16, merge seq 26 (D179).
-  Sent: #37 8, #52 17, #15 65.
-- Root tree: uncommitted quota_pack.py change (#15 asked to move it to a branch); restore later on Alistair's yes.
+- Dealt with at 16:10 (10 Dec wake): #44 seq 35, merge seq 27 (D182).
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
-  (re-stamp). After the tag: one MOS merge round (mos0, mos1, 5a) with 5a's golden.
+  (re-stamp). After the tag: one MOS merge round (mos0, mos1, 5a).
 
 ## Items
 
