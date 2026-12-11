@@ -1243,6 +1243,15 @@ The next overseer wake acts on them.
   stage: Z1 at 10-17 ks; Z3 held at 10-17 ks until a registered fix (a refine width tied to the sweep range, or rf
   fit points at short T).
 
+- **D188** (11 Dec 14:30, overseer): (a) #52 seq 18: 5a's golden PASSES on every pre-registered rule. syn 15/15 and
+  real 4/4 are bit-identical to the 7 Dec golden; the window and orbit slots are identical; orbit recovery passes.
+  ~30.7 core-h; the guard refused nothing. 5a stays unmerged. Route (A) mini-pilot 12538458 is running on Alistair's
+  yes (~6-8 core-h); (B) follows with a price. (b) #56 seq 4: closures and v2 ideas written (51d8e61). R1's input:
+  the survey's red-noise products sit mostly in sealed octaves, and a quiet cut on an observation's own variability
+  would remove the dips sought. Options: (a) open red-noise octaves only, weak; (b) catalogue variability (4XMM
+  FVAR, chi2 constancy) judged leave-one-out by source; (c) unseal low-octave red-noise levels, a seal question.
+  Overseer recommends (b) with leave-one-out, not (c). Alistair's choice.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

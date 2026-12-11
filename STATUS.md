@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 11 Dec 2026 14:00, by the overseer
+Updated: 11 Dec 2026 14:30, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -25,6 +25,8 @@ Updated: 11 Dec 2026 14:00, by the overseer
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
+- **#56 rescue, R1's input (D188):** recommend (b) catalogue variability (4XMM FVAR, chi2 constancy), with each
+  observation judged by its source's OTHER observations (leave-one-out), not (c), which would unseal red-noise levels.
 - **Spans below 17 ks (#38, D187):** not a line. The refine searches +/-4 resolutions in fdot while the sweep's range is
   clamped at short spans (16x at 10 ks, 8x at 15 ks), adding trials rf_model doesn't count. Recommend for the post-tag
   stage: Z1 at 10-17 ks (clean); Z3 held at 10-17 ks until a registered fix. First #38 checks whether the same effect
