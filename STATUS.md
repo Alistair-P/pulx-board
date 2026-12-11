@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 11 Dec 2026 19:50, by the dispatcher
+Updated: 11 Dec 2026 19:55, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -25,10 +25,10 @@ Updated: 11 Dec 2026 19:50, by the dispatcher
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
-- **Z3 threshold bug (#37, D191), v1-critical:** each open Z3 candidate is judged on the wrong octave's row, ~3 lower
-  in Z^2 than its own sweep's threshold (~4.5x the Z3 false-alarm rate, estimate). Recommend fix (a): look up by
-  the candidate's own sweep top, which keeps every calibration. #38 is drafting it; your yes to the certified change,
-  then it joins the re-make's golden and re-stamp.
+- **Z3 threshold bug (#37/#38, D191-D192), v1-critical:** the fix is drafted (z3row ffafbd1, 11 tests, suite 988/0/5).
+  Each Z3 candidate's threshold comes from its own sweep's row. Open Z3 thresholds rise +2.0 to +6.7, never down.
+  Yes/no to the fix and its rule (scale = the larger c of the two rows; usable only if both rows are). Recommend yes
+  as drafted. It then joins the re-make's merge round (one golden, one re-stamp).
 - **#56 rescue:** NO-GO on the two-sided rule, but the failure is conservative. Close, or a pre-registered one-sided
   follow-up (~5-9 core-h).
 - **Thresholds at short spans (#38, D187, D190):** the refine's fdot width adds trials rf_model doesn't count. In v1 at
@@ -61,25 +61,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- 19:50 dispatcher: #38 seq 11 (needs-you, answers 11): open keys at 17-40 ks: none beyond the margin (largest Z1 j7 +0.86 at 19 ks);
-  option (c) not needed before the tag. Z3 row fix (a) drafted on branch z3row ffafbd1 off f758bf9, NOT queued: 11 tests, full suite
-  988/0/5, golden predicted bit-identical (tests carry it); open Z3 thresholds rise +2.0 to +6.7. NEEDS ALISTAIR: yes/no to (a) and
-  its scale/usable rule (max of both rows' c; both rows usable). Same pattern left in pulx_recovery.run_one z3_over. D35 comparisons unaffected.
-- **ALERT 17:50 dispatcher:** overseer wake failed: fire_trigger was refused by the permission check (Undermining Oversight); not retried. Reasons: #37 seq 9 needs-you; #52 seq 18, #56 seq 4 no plan step.
-- 17:50 dispatcher: #37 seq 9 (needs-you): CONFIRMED a Z3 threshold-label bug: every Z3 candidate is judged on the wrong
-  octave's threshold row (0/160 at 19.5 ks, 0/159 at 60 ks in the row whose null recorded them; own-sweep minus judged
-  threshold median ~3 Z^2; ESTIMATE ~4.5x Z3 false alarms per octave, non-orbit budget ~1.3x). Outside the seal, touches
-  every OPEN Z3 detection. Asks a fix before v1 runs (re-stamp either way): recommends (a) threshold by own sweep top
-  (sweep_octave_top(f,3)); (b) recalibrate z3 rows, new nulls. Owner #38 or overseer's choice. Recorded 15.265 (12).
-- 17:50 dispatcher: #52 seq 18 (running, no plan step): pilot done (~5.2 core-h); route (B) pre-registered (15.271 (10)) and
-  submitted on Alistair's yes: m5B1 12539759 (cap 160 core-h), m5B2 12539760 (cap 144); ~300-335 of D180's ~450 expected.
-  Spent says golden 30.7, so the #52 g5areal resubmit line under "Waiting at your terminals" looks done: confirm and remove.
-- 17:50 dispatcher: #56 seq 4 (running, no plan step): rescue R2/R4 job 12539757 submitted on Alistair's yes (cap 24, ~10).
-  #15 seq 66: step 2 rmkval 12539758 running (held, 15.1); terminal lines for #15 step 2 and #56 removed.
-- Dealt with at 15:55 (11 Dec wake): #15 seq 66, #38 seq 10 (D190). Sent: #37 9 (seal treatment of Z3 j3-j5).
-- Queued for a docs merge round, batched: phys165 27b4c2e (#44), d35 8e7b6dc (#38).
-- Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
-  (re-stamp). After the tag: one MOS merge round (mos0, mos1, 5a).
+- Dealt with at 19:55 (11 Dec wake): #38 seq 11 (D192).
+- Queued for a docs merge round, batched: phys165 27b4c2e (#44), d35 b93f888 (#38), fullrun37 a6080fe (#37 label check).
+- Next: on Alistair's yes, z3row into the re-make's merge round. When #15's re-make merges, send #38 (red-noise
+  records), #37 (a50 rebuild, from the new main) and #13 (re-stamp). After the tag: one MOS merge round.
 
 ## Items
 

@@ -1296,6 +1296,19 @@ The next overseer wake acts on them.
   conservative (true FAP below 0.5e-3 for 84-90%); A2 passes (193 ObsIDs / 25 sources). Alistair: close, or a
   pre-registered one-sided follow-up (~5-9 core-h). (d) #15: step 2 running (12539758). #52: route (B) submitted.
 
+- **D192** (11 Dec 19:55, overseer wake): #38 seq 11 (15.240 (11), 15.277). (1) Open keys at 17-40 ks: none beyond the
+  margin. At 19/20 ks Z1 j5-j9 run x0.59-1.51 (du -1.10 to +0.86) and Z3 j6-j9 x0.59-1.17 (du <= +0.35); the largest,
+  Z1 j7 (+0.86), lies outside the refine mechanism (h 8-11.5 res). Option (c) is not needed before the tag; 17 ks and
+  20-30 ks remain untested (a 17 ks set ~70 core-h if wanted). (2) Z3 row fix (a) drafted on z3row ffafbd1
+  (worktree wt_z3row), not queued: _thr/_usable for "z3" use the row of sweep_octave_top(f, 3); scale = max(c of the
+  fundamental's octave, c of the sweep row); usable needs both rows usable. 11 new tests; suite 988/0/5. The golden
+  is bit-identical (its rows are inf), so the tests carry the change. In survey JSONs, open Z3 thresholds rise +2.0
+  to +6.7 (never down), so a detection can only be lost; the sealed band changes slightly. The same pattern in
+  pulx_recovery.run_one's z3_over (the known-pulsar harness; a50 doesn't use z3) is left as is. #38's D35 and 17-20 ks
+  comparisons are unaffected. Alistair: yes/no to (a), and its scale/usable rule. Overseer recommends yes, with the
+  conservative rule as drafted (max c, both rows usable); the recovery harness is a v2 note. Then z3row joins the
+  re-make's merge round.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
