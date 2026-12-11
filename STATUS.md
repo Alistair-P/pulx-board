@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 11 Dec 2026 15:55, by the overseer
+Updated: 11 Dec 2026 17:50, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -21,10 +21,7 @@ Updated: 11 Dec 2026 15:55, by the overseer
   8f41b6e -> f758bf9; nothing else touched). Overseer to confirm before your yes.
 - **#52 (wt_mos2), resubmit:** `sbatch slurm/submit_golden_mos5a_real.sh` (4 CPU, 20G, 1:30:00; ~6 core-h). g5areal 12534429
   NODE_FAIL on m5008 (never ran). The other 3 golden jobs are running. Step 5 is NOT to be submitted: re-priced ~10x (seq 18).
-- **#15 (wt_rmk), step 2, up to 8 h, cap 16 core-h (expected 10-15):** `sbatch slurm/submit_rmkval.sh` (2 CPU, 12000M, 8 h),
-  shown in its terminal (seq 66, rmk f2f1419). Your yes also confirms (1) the D172 P13 epochs as fields (14 fields, 43 controls).
-  (2) is done: own-photon pairs judged on the paired-bootstrap interval (D189). The XSA download when the archive answers.
-- **#56:** the R2/R4 synthetic job (cap 24 core-h, expected ~10).
+- **#15 (wt_rmk):** the XSA download when the archive answers.
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
@@ -58,6 +55,16 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- 17:50 dispatcher: #37 seq 9 (needs-you): CONFIRMED a Z3 threshold-label bug: every Z3 candidate is judged on the wrong
+  octave's threshold row (0/160 at 19.5 ks, 0/159 at 60 ks in the row whose null recorded them; own-sweep minus judged
+  threshold median ~3 Z^2; ESTIMATE ~4.5x Z3 false alarms per octave, non-orbit budget ~1.3x). Outside the seal, touches
+  every OPEN Z3 detection. Asks a fix before v1 runs (re-stamp either way): recommends (a) threshold by own sweep top
+  (sweep_octave_top(f,3)); (b) recalibrate z3 rows, new nulls. Owner #38 or overseer's choice. Recorded 15.265 (12).
+- 17:50 dispatcher: #52 seq 18 (running, no plan step): pilot done (~5.2 core-h); route (B) pre-registered (15.271 (10)) and
+  submitted on Alistair's yes: m5B1 12539759 (cap 160 core-h), m5B2 12539760 (cap 144); ~300-335 of D180's ~450 expected.
+  Spent says golden 30.7, so the #52 g5areal resubmit line under "Waiting at your terminals" looks done: confirm and remove.
+- 17:50 dispatcher: #56 seq 4 (running, no plan step): rescue R2/R4 job 12539757 submitted on Alistair's yes (cap 24, ~10).
+  #15 seq 66: step 2 rmkval 12539758 running (held, 15.1); terminal lines for #15 step 2 and #56 removed.
 - Dealt with at 15:55 (11 Dec wake): #15 seq 66, #38 seq 10 (D190). Sent: #37 9 (seal treatment of Z3 j3-j5).
 - Queued for a docs merge round, batched: phys165 27b4c2e (#44), d35 8e7b6dc (#38).
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
@@ -70,7 +77,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | needs-you | seq 27: main final at f758bf9 (fullrun37 86e293c, q41intake a507bd5); suite 931/0/36; root-tree restore + switch on Alistair's yes; for overseer | 10 Dec 15:20 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 66: D189 points handled (own pairs on bootstrap interval; rmk f2f1419; tests 23/0/0); step 2 sbatch (cap 16 core-h) waits for Alistair's yes; files 174,310; for overseer | 11 Dec 14:47 |
+| 15 | survey intake | wt_d109 | medium | running | seq 66: step 2 rmkval 12539758 running on Alistair's yes (cap 16 core-h); files 174,403; XSA download waiting | 11 Dec 16:32 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -79,12 +86,12 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 18: golden 3/4 running, g5areal NODE_FAIL (resubmit on yes); step 5 re-priced ~10x (N1 ~3,000 core-h), options A/B/C; nothing submitted; for overseer | 10 Dec 17:26 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | running | seq 18: pilot done; route (B) registered (15.271 (10)), m5B1 12539759 + m5B2 12539760 submitted (~265-300 core-h); files 174,404; for overseer | 11 Dec 16:32 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
-| 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | working | seq 3: task 6 done (15.274, 0 core-h); wind-edge test not feasible; next task 7; for overseer | 10 Dec 17:13 |
+| 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | running | seq 4: rescue R2/R4 job 12539757 submitted on Alistair's yes (cap 24 core-h, ~10); for overseer | 11 Dec 16:31 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
-| 37 | v1 survey price and full run | wt_a95cut | medium | done | seq 7: D149 seal built into v1_collect, tests 14/0/0, fullrun37 b246023 queued; 2 blind-side design choices for Alistair; for overseer | 9 Dec 16:15 |
+| 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 9: Z3 threshold-label bug confirmed (judged on wrong octave row, ~4.5x Z3 FA est.); fix (a)/(b) before v1; fullrun37 a6080fe; for overseer | 11 Dec 17:23 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
 | 44 | long-period part (#44, #46, #47); orbit sensitivity study (D165) | wt_lattice47 | medium | done | seq 36: #57 closed (D184); phys165 queued 27b4c2e (stats not in git: force-add is Alistair's call); rm of 4 leftovers waits for Alistair's yes; 25.3/50 core-h; for overseer | 11 Dec 11:41 |
