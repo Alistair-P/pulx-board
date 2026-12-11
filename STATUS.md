@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 10 Dec 2026 21:50, by the dispatcher
+Updated: 11 Dec 2026 07:50, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -18,8 +18,6 @@ Updated: 10 Dec 2026 21:50, by the dispatcher
   8f41b6e -> f758bf9; nothing else touched). Overseer to confirm before your yes.
 - **#52 (wt_mos2), resubmit:** `sbatch slurm/submit_golden_mos5a_real.sh` (4 CPU, 20G, 1:30:00; ~6 core-h). g5areal 12534429
   NODE_FAIL on m5008 (never ran). The other 3 golden jobs are running. Step 5 is NOT to be submitted: re-priced ~10x (seq 18).
-- **#38:** yes to the D35 pool, `sbatch slurm/submit_d35nulls.sh pool` from wt_d35 (~140 core-h, cap 149.3; within
-  D35's 150). Recommend yes.
 - **#15:** step 2 of the re-make, each sbatch on your yes; the XSA download (71 ObsIDs) when the archive answers.
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
@@ -49,6 +47,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- ALERT: the overseer didn't wake. wake/fired last line 10 Dec 21:47Z (10 h ago); overseer heartbeat 10 Dec 17:56Z, older than it. The three 10 Dec firings went without text ("text refused"). 11 Dec 07:50: firing failed: "This routine's session is waiting for you to answer a permission prompt." The overseer's session needs Alistair to answer a prompt there before it can wake.
+- #38 seq 7 (needs-you): D35 pool done (12532380 COMPLETED, 143.0 core-h, cap 149.3). 15 ks and 10 ks both PASS the pre-registered rule (0/13 rejected), so by the rule the coherent Z1+Z3 range moves to 10-17 ks. But Z3 octave 5 (0.21-0.43 Hz) at 10 ks is off at every depth (+7.3 sigma at q 1e-3), diluted in the pooled test, like Z1 j0-2 after A1. NEEDS: take 10-17 ks as the rule says, or hold back Z3 octave 5 (or all of 10-15 ks): science, Alistair's call. Also flagged: 186_d35_nulls.png written into the root tree's validation/ (gitignored, untracked). Its terminal ask is done (removed).
 - #44 seq 35 (done): D165 Part B finished (12533476, 13.8 core-h billed, study 25.3/50). Lever 5 measured: physical-units model confirmed; no coverage lever gives a measurable gain; rule c FLAG on the one 0.85-1.7 Hz 100 ks entry (v20 +2.87 vs limit 1.0). OPEN: (1) noise runs at 0.85-1.7 Hz 100 ks (~14 core-h each, not proposed); (2) population-test alpha x4 (~15 core-h)?; (3) queue phys165 (27b4c2e) for merge?; (4) delete 2 empty codetest files + wrong items5ab.* (Alistair's OK). Plan 44.19: for overseer. Its terminal ask is done (removed).
 - Dealt with at 18:00 (10 Dec wake): #52 seq 18, #56 seq 3 (task 7) (D183). Held both for Alistair.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
@@ -65,7 +65,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
-| 38 | D35: spans below 17 ks | wt_d35 | medium | working | instruction 7 (D177): D35 nulls from main 210e46d, pilot then pool on Alistair's yes; records rebuild after the re-make | 10 Dec 12:40 |
+| 38 | D35: spans below 17 ks | wt_d35 | medium | needs-you | D35 pool done, both spans PASS; Z3 octave 5 at 10 ks off: take 10-17 ks or hold part back (for overseer / Alistair) | 10 Dec 22:42 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | seq 4: orbit cells on the He-donor bank (16 cells, fbc68aa); checklist #54 = board 48; for overseer | 9 Dec 12:41 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
