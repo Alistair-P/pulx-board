@@ -1,27 +1,29 @@
 seq: 4
 state: needs-you
-date: 2026-12-11T14:21Z
+date: 2026-12-11T14:32Z
 host: login7c
 ---
-#56 seq 4 (D185): NO-GO closures and v2 ideas written; the rescue's R1 needs a choice before the pre-registration.
+#56 rescue of (A): pre-registered (15.276), R1 and R3 done from metadata; R2/R4 job ready, needs Alistair's yes.
 
-- docs/TODO.md v2 (commit 51d8e61): (A), (B), (C) closed NO-GO citing 15.252-15.275; the (B) stacked matched filter
-  and a soft/supersoft list recorded as v2 ideas.
-- R1 problem 1, data: the survey's red-noise products are stats/a50/red_records (89 of 571 targets), Z2 medians per
-  octave from 0.0066 Hz up; nothing at 1e-3 Hz. The octaves that carry red noise (top <= 0.2125 Hz) are the D149
-  sealed ones; the open octaves above 0.2125 Hz are at Poisson level for ULXs (INFERRED), so they barely tell
-  quiet from loud.
-- R1 problem 2, bias: any "quiet" cut on an observation's own variability removes observations with dips, which
-  is what the census looks for. Mitigation: judge each observation by the OTHER observations of its source.
-- Options for R1's input:
-  (a) open red-noise octaves only (> 0.2125 Hz, 89 targets): weak, small;
-  (b) catalogue variability (4XMM/5XMM FVAR, chi2 constancy) per detection, leave-one-out by source; covers most
-      targets; RECOMMENDED;
-  (c) unseal red_c (noise level only, no search result) of the low octaves for the census: Alistair's call.
-- No job, no core-h. Files: 174309 / 200,000 (fresh).
+Alistair's choices (terminal, 11 Dec): "quiet" from catalogue variability, judged leave-one-out by source.
+Pre-registration b1a9c84 (before any count); R1/R3 93ee6de; job code 1322c40. No job yet, 0 core-h.
+
+- R1 quiet set (median catalogue F_var of the source's OTHER observations <= 0.10): 240 ObsIDs / 41 sources
+  (0.05: 89 / 13; 0.20: 312 / 61). 56 single-observation sources cannot be judged. Quiet rates: median 0.40 ct/s,
+  90th percentile 2.09 ct/s. Population spread for R2: F_var ~ 0.065, ln-sd 0.40.
+- R3 quiet time (catalogue's flare-filtered on-time, metadata): 71% of the quiet set's span; median 20 ks per
+  observation; 57 ObsIDs below 10 ks. The 0.4 ct/s rule on our own background light curves was NOT applied
+  (a real-data light curve: needs Alistair's OK under seq 1).
+- R2/R4 job (synthetic): 2 rate cases x 20 populations of 100 observations; one joint fit (shared PSD shape,
+  amplitudes shrunk across the population); thresholds from the population posterior; true FAP from 20000
+  truths. PASS if >= 90% of observations have true FAP in [0.5, 2]e-3 in both cases. R4: 50% dips into truths.
+- Price: 6 CPUs, 4 h wall, CAP 24 core-h (D185 allows 25), expected ~10. 15 files, own folder; audit done.
+
+SETTLED:
+- 15.276 (0)-(8). Item core-h 8.4. Files: 174328 / 200,000 (fresh).
 
 NEEDS YOU:
-- Alistair: R1 input (a), (b) or (c); and whether leave-one-out by source is the quiet rule.
+- Alistair: yes to  sbatch logs/dips56/submit_rescue56.sh  (from wt_item56, 6 CPUs, 4 h, 12 GB, cap 24 core-h).
 
 NEXT:
-- Pre-registration of R1-R5 (new summary section), then R1 from metadata.
+- Job, then collect on the login node -> A3-rescue, A2-rescue, R5 verdict; one report.
