@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 11 Dec 2026 14:30, by the overseer
+Updated: 11 Dec 2026 14:45, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -21,12 +21,13 @@ Updated: 11 Dec 2026 14:30, by the overseer
   8f41b6e -> f758bf9; nothing else touched). Overseer to confirm before your yes.
 - **#52 (wt_mos2), resubmit:** `sbatch slurm/submit_golden_mos5a_real.sh` (4 CPU, 20G, 1:30:00; ~6 core-h). g5areal 12534429
   NODE_FAIL on m5008 (never ran). The other 3 golden jobs are running. Step 5 is NOT to be submitted: re-priced ~10x (seq 18).
-- **#15:** step 2 of the re-make, each sbatch on your yes; the XSA download (71 ObsIDs) when the archive answers.
+- **#15:** (1) the D172 P13 epochs as fields (recommend yes); (2) the own-photon pairing for 39 non-nested pairs
+  (recommend accept, with the tolerance covering unshared photons); (3) the step 2 sbatch (cap 16 core-h). The XSA
+  download when the archive answers.
+- **#56:** the R2/R4 synthetic job (cap 24 core-h, expected ~10).
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
-- **#56 rescue, R1's input (D188):** recommend (b) catalogue variability (4XMM FVAR, chi2 constancy), with each
-  observation judged by its source's OTHER observations (leave-one-out), not (c), which would unseal red-noise levels.
 - **Spans below 17 ks (#38, D187):** not a line. The refine searches +/-4 resolutions in fdot while the sweep's range is
   clamped at short spans (16x at 10 ks, 8x at 15 ks), adding trials rf_model doesn't count. Recommend for the post-tag
   stage: Z1 at 10-17 ks (clean); Z3 held at 10-17 ks until a registered fix. First #38 checks whether the same effect

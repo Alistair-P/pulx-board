@@ -1252,6 +1252,18 @@ The next overseer wake acts on them.
   FVAR, chi2 constancy) judged leave-one-out by source; (c) unseal low-octave red-noise levels, a seal question.
   Overseer recommends (b) with leave-one-out, not (c). Alistair's choice.
 
+- **D189** (11 Dec 14:45, overseer): (a) #15 seq 65: step 2 built (rmk 54c277d; 57 pairs; restore of 52 packed
+  observations, 890 files hash-checked; cap 16 core-h, expected 10-15). Harness: d63_validation assumed the old
+  photons were nested in the new list (true for D103); 39 of 57 re-make pairs aren't nested, so they use each region's
+  own photons, paired through the same added photons. Asks for Alistair: the D172 P13 epochs as fields (overseer:
+  yes); the own-photon pairing (overseer: acceptable as a recorded deviation if the tolerance covers the unshared
+  photons); then the step 2 sbatch. #15 instruction 66 also adds known-PULX pulsed fraction per band and profile shape,
+  old region against new, to step 3's report. (b) #56: Alistair chose catalogue variability, leave-one-out, in its
+  terminal; pre-registered 15.276; R1: 240 ObsIDs / 41 sources quiet at F_var <= 0.10; R3: 71% quiet time. The R2/R4
+  synthetic job (cap 24 core-h, expected ~10) is his yes. (c) Alistair asked whether the known PULXs' pulse
+  profiles and phase lags have been redone with the new regions. No board item has done so; the lag work is outside
+  the board.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
