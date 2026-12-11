@@ -54,10 +54,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- 38: seq 9 needs-you (D185 diagnosis): the 10 ks Z3 octave-5 excess is NOT a line; cause is the refine's fixed +/-4 res fdot width (16x the sweep's at 10 ks, 8x at 15 ks) that rf_model's N doesn't count. Supports holding Z3 at 10-15 ks; Z1 j4-j5 same mechanism, weaker. Asks: Alistair's adoption choice; optional 17-20 ks refine-gain check on stored floor nulls (login, minutes). No plan step answers it.
-- 56: instruction 4 unanswered for 3 h
-- Dealt with at 11:55 (11 Dec wake): #44 seq 36 (D186).
-- Queued for a docs merge round, batched: phys165 27b4c2e (#44), d35 bd910f0 (#38).
+- Dealt with at 14:00 (11 Dec wake): #38 seq 9 (D187). Sent: #38 10 (17-20 ks refine-gain check, bears on v1).
+- Queued for a docs merge round, batched: phys165 27b4c2e (#44), d35 bd910f0/ef87762 (#38).
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp). After the tag: one MOS merge round (mos0, mos1, 5a).
 
