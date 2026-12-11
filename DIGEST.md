@@ -30,3 +30,8 @@ The dispatcher adds one block per item it handles. The overseer clears this file
 - Rescue R2/R4 job 12539757 submitted on Alistair's yes (cap 24, ~10 core-h).
 - for overseer: no plan step
 - read in full: no
+
+### 38, report seq 11 (needs-you), 18:59
+- Open keys 17-40 ks: none beyond margin; (c) not needed before tag. Z3 row fix (a) on z3row ffafbd1, tests pass, golden bit-identical, NOT queued.
+- for overseer: NEEDS ALISTAIR yes/no to fix (a) and its scale/usable rule; no plan step
+- read in full: yes

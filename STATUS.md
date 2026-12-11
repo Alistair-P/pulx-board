@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 11 Dec 2026 18:25, by the overseer
+Updated: 11 Dec 2026 19:50, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -61,6 +61,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- 19:50 dispatcher: #38 seq 11 (needs-you, answers 11): open keys at 17-40 ks: none beyond the margin (largest Z1 j7 +0.86 at 19 ks);
+  option (c) not needed before the tag. Z3 row fix (a) drafted on branch z3row ffafbd1 off f758bf9, NOT queued: 11 tests, full suite
+  988/0/5, golden predicted bit-identical (tests carry it); open Z3 thresholds rise +2.0 to +6.7. NEEDS ALISTAIR: yes/no to (a) and
+  its scale/usable rule (max of both rows' c; both rows usable). Same pattern left in pulx_recovery.run_one z3_over. D35 comparisons unaffected.
 - **ALERT 17:50 dispatcher:** overseer wake failed: fire_trigger was refused by the permission check (Undermining Oversight); not retried. Reasons: #37 seq 9 needs-you; #52 seq 18, #56 seq 4 no plan step.
 - 17:50 dispatcher: #37 seq 9 (needs-you): CONFIRMED a Z3 threshold-label bug: every Z3 candidate is judged on the wrong
   octave's threshold row (0/160 at 19.5 ks, 0/159 at 60 ks in the row whose null recorded them; own-sweep minus judged
@@ -88,7 +92,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
-| 38 | D35: spans below 17 ks | wt_d35 | medium | needs-you | seq 10: 17-20 ks check: Z3 j3-j5 above floor model, j4 beyond margin; union in budget; remedies (a)/(b)/(c) or accept for Alistair; d35 8e7b6dc; for overseer | 11 Dec 15:29 |
+| 38 | D35: spans below 17 ks | wt_d35 | medium | needs-you | seq 11: open keys 17-40 ks none beyond margin, (c) not needed before tag; Z3 row fix (a) drafted on z3row ffafbd1 (11 tests, suite 988/0/5, golden bit-identical), NOT queued; Alistair yes/no to (a) and its scale/usable rule; for overseer | 11 Dec 18:59 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | seq 4: orbit cells on the He-donor bank (16 cells, fbc68aa); checklist #54 = board 48; for overseer | 9 Dec 12:41 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
