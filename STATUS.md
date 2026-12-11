@@ -55,6 +55,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- **ALERT 17:50 dispatcher:** overseer wake failed: fire_trigger was refused by the permission check (Undermining Oversight); not retried. Reasons: #37 seq 9 needs-you; #52 seq 18, #56 seq 4 no plan step.
 - 17:50 dispatcher: #37 seq 9 (needs-you): CONFIRMED a Z3 threshold-label bug: every Z3 candidate is judged on the wrong
   octave's threshold row (0/160 at 19.5 ks, 0/159 at 60 ks in the row whose null recorded them; own-sweep minus judged
   threshold median ~3 Z^2; ESTIMATE ~4.5x Z3 false alarms per octave, non-orbit budget ~1.3x). Outside the seal, touches
