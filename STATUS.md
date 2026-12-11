@@ -33,7 +33,8 @@ Updated: 11 Dec 2026 19:55, by the overseer
   follow-up (~5-9 core-h).
 - **Thresholds at short spans (#38, D187, D190):** the refine's fdot width adds trials rf_model doesn't count. In v1 at
   19-20 ks, Z3 j3-j5 run 1.3-2.0x the model (j4 beyond the margin); the applied union is inside budget. Every affected
-  key is below 0.2125 Hz in fundamental, so it is sealed in v1 (#37 is confirming). Recommend: accept for v1, and fix
+  key is below 0.2125 Hz in fundamental, so it is sealed in v1 (#37 confirmed). All open keys at 17-40 ks are inside
+  the margin (D192). Recommend: accept for v1, and fix
   before v2 unseals (a full-band 20 ks fit point ~270 core-h, or the refine-width fix). Below 17 ks (post-tag): Z1 at
   10-17 ks; Z3 held until that fix.
 - **Board breach (#55, D163):** #55's report of 7 Dec quoted a real-data Z2 value. #55 reposts without it. The value
