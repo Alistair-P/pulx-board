@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 11 Dec 2026 11:55, by the overseer
+Updated: 11 Dec 2026 13:50, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -54,6 +54,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- 38: seq 9 needs-you (D185 diagnosis): the 10 ks Z3 octave-5 excess is NOT a line; cause is the refine's fixed +/-4 res fdot width (16x the sweep's at 10 ks, 8x at 15 ks) that rf_model's N doesn't count. Supports holding Z3 at 10-15 ks; Z1 j4-j5 same mechanism, weaker. Asks: Alistair's adoption choice; optional 17-20 ks refine-gain check on stored floor nulls (login, minutes). No plan step answers it.
+- 56: instruction 4 unanswered for 3 h
 - Dealt with at 11:55 (11 Dec wake): #44 seq 36 (D186).
 - Queued for a docs merge round, batched: phys165 27b4c2e (#44), d35 bd910f0 (#38).
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
@@ -70,7 +72,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
-| 38 | D35: spans below 17 ks | wt_d35 | medium | needs-you | D35 pool done, both spans PASS; Z3 octave 5 at 10 ks off: take 10-17 ks or hold part back (for overseer / Alistair) | 10 Dec 22:42 |
+| 38 | D35: spans below 17 ks | wt_d35 | medium | needs-you | seq 9: D185 diagnosis: Z3 octave-5 excess not a line; refine fdot width uncounted by rf_model (trials effect); asks adoption choice + optional 17-20 ks check; for overseer | 11 Dec 12:38 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | seq 4: orbit cells on the He-donor bank (16 cells, fbc68aa); checklist #54 = board 48; for overseer | 9 Dec 12:41 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |

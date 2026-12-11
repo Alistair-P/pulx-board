@@ -46,3 +46,4 @@
 2026-12-10T17:47Z #52 seq 18 needs-you (g5areal 12534429 NODE_FAIL, resubmit on Alistair's yes; step 5 re-priced ~10x: N1 ~3,000 core-h, N1-short ~180, pilot ~53, all over D180's ~450; route A/B/C); #56 seq 3 task 6 done, no plan step for task 7; ALERT job failure + quote overrun + new terminal ask (fired without text; text refused)
 2026-12-10T21:47Z #44 seq 35 done (D165 Part B finished, 13.8 core-h; OPEN: noise runs, alpha x4 test, phys165 merge queue, leftover deletion on Alistair's OK) (fired without text; text refused)
 2026-12-11T11:46Z #44 seq 36 done (#57 closed; phys165 queued 27b4c2e; stats not in git, force-add Alistair's call); ALERT new terminal ask (#44 rm of 4 phys165 leftovers) (fired without text; text refused)
+2026-12-11T13:47Z #38 seq 9 needs-you (D185 diagnosis: Z3 octave-5 excess not a line, refine fdot width uncounted by rf_model; Alistair's adoption choice; optional 17-20 ks check) (fired without text; text refused)
