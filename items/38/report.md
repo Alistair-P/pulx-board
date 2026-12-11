@@ -1,32 +1,32 @@
-seq: 10
+seq: 11
 state: needs-you
-date: 2026-12-11T15:29Z
+date: 2026-12-11T18:59Z
 host: login7c
 ---
-#38 seq 10 DONE (15.240 (10), commit 8e7b6dc; login only, no job, ~2 core-h on the login node).
-VERDICT: YES. Beyond Z1 j0-j2, v1's Z3 j3-j5 run 1.3-2.0x the floor model at 19-20 ks. Z3 j4 runs beyond the margin.
-The applied union is still inside budget.
-Correction to seq 9: the 20 ks fit point covers only z1|0-2 and z3|1-2. j3-j9 use the 40/75 ks transfer.
-DATA: a19 (19 ks, full band, 400) and Addendum K t20 (20 ks, 400; j3-j9 searched as floor), plus v20/f20 (j0-j2). No 17 ks set exists.
-(1) Refine gain Z3 j3/j4/j5: 7.5/4.8/3.5 at 19 ks, against 2.6/1.6/1.0 at 40 ks. Sweep fdot half-range 0.25-0.75 res vs refine +/-4.
-  Share outside the sweep range: 19 ks Z3 j1-j5 27/30, Z1 j0-j3 19/24; 20 ks 23/30. 6+6 seeds re-run, 107/108 maxima reproduced.
-  The one miss is Z3 j6, the top octave of the restricted re-run band; excluded.
-(2) Model vs nulls:
-  Z3 j4: q0.1 73/40 (z +5.5, 19 ks) and 70/40 (+5.0, 20 ks); A x2.03 [1.54, 2.51] and x1.87 [1.52, 2.40].
-    Threshold shift at design +1.60 / +1.41 Z^2 vs margin 1.1.
-  Z3 j3: 20 ks deep tail 12/4, 6/1.2, 3/0.4 (z +4.0/+4.4/+4.1); A x1.44 / x1.25.
-  Z3 j5: x1.26 / x1.31, +0.5/+0.6.
-  Z1 j3-j4: x1.15-1.65, +0.3 to +1.06 (inside the margin).
-  The 20 ks-anchored keys (Z1 j0-2, Z3 j1-2) are fine: x0.78-1.27.
-  Union at APPLIED thresholds: 2/400 (19 ks) and 1/400 (20 ks, j3-9), against a budget of 3.8.
-  At design the union is 5/400, as at 40 ks, where the margin was set.
-(3) The cause is the seq 9 mechanism. Untested: 17 ks (grids as narrow or narrower) and 20-40 ks for j3-j5.
-  a50.csv spans: 4 at 17-20 ks, 15 at 20-30, 11 at 30-40.
-REMEDIES (costs inferred from 15.202's walls):
-  (a) refine width tied to the sweep: the statistic changes at the 40/75 ks fit spans too, so every fit and validation
-      is re-measured: ~1,000-1,700 core-h, a re-run of all 88 observations, a signal check; weeks.
-      The below-40 ks-only variant is ~360 core-h plus re-running 30 observations.
-  (b) hold back Z3 j3-j5 at 17-40 ks (valid_T_coherent): golden ~40 core-h. It loses Z3 for 7-56 s fundamentals in 30 observations.
-  (c) (D187's other route) a full-band 20 ks fit point for j3-j9: ~190 + 80 core-h, no search change.
-NEEDS ALISTAIR: choose (a), (b), (c) or accept (union in budget, margin spent). The 10-17 ks adoption choice still waits.
-Queue line d35 at 8e7b6dc (not merged).
+#38 seq 11 DONE. Login only, no job. Records: 15.240 (11) on d35 (b93f888) and 15.277 on the new branch z3row (ffafbd1).
+1. OPEN KEYS AT 17-40 ks: none runs beyond the margin.
+  At 19 / 20 ks (a19 / t20):
+    Z1 j5-j9: A x0.59-1.51, du -1.10 to +0.86.
+    Z3 j6-j9: A x0.59-1.17, du -1.17 to +0.35 (margin 1.1).
+    Largest is Z1 j7: +0.86 [-0.01, +1.91], q0.01 11/4 (z +3.5) at 19 ks; +0.61 at 20 ks.
+    Its sweep fdot half-range h is 8-11.5 res, which is outside the refine mechanism.
+  Refine gain on the open keys is <= 1.2 (Z1) and <= 2.5 (Z3 j6), close to the 40/75 ks values.
+  h (res, refine +/-4): only Z1 j5 (to ~25 ks), Z3 j6 (to ~30 ks) and Z3 j7 (17-20 ks) are below 4 anywhere in 17-40 ks.
+    Those keys read du <= +0.35. Full h table in 15.240 (11)(2).
+  Untested: 17 ks and 20-30 ks. Option (c) is NOT needed for the open keys before the tag.
+  If a measurement is wanted: a 17 ks full-band 400 set is ~70 core-h; (c) is a 20 ks fit of 1000 (~190) + a 30 ks check of 400 (~80).
+2. Z3 ROW FIX (a): branch z3row off main f758bf9 (worktree z_sq_weighting_wt_z3row). NOT QUEUED.
+  survey_pipeline._thr / _usable for "z3": the row of sweep_octave_top(f, 3).
+    Scale = max(c of the fundamental's octave, c of the sweep row). Usable requires both rows usable.
+    That scale/usable rule is a design choice for Alistair; the literal version can apply a smaller c than today.
+  The candidate set is unchanged: refine's per_octave list is the one null_calibration draws from.
+  Tests: tests/test_z3_sweep_row.py, 11 tests, registered; full suite ALL PASS, 988/0/5.
+  GOLDEN PREDICTION (logs/z3row/GOLDEN_PREDICTION.txt): fast_golden and the orbit golden BIT-IDENTICAL.
+    Their rows are inf, refine_z3 drops "threshold", and their decisions table already uses hi/6 <= f <= hi/3.
+    So the golden cannot see this change; the tests carry it.
+  In survey JSONs only coherent_z3 threshold / octave_usable / over and the verdict change.
+    Open fundamentals: +2.0 to +6.7 Z^2 at 17-136 ks, never negative, so a detection can only be lost.
+    Sealed band only: small drops (min -0.61 at 17 ks), and 0.0066-0.0133 Hz becomes judgeable (z3|1-2).
+  Same pattern, NOT changed: pulx_recovery.run_one's z3_over (the known-pulsar recovery harness; a50 does not use z3).
+  My comparisons (D35, 17-20 ks) are NOT affected: null rec["z3"] vs model row j are in the same sweep convention.
+NEEDS ALISTAIR: yes/no to fix (a), and its scale/usable rule. Then it goes into the re-make's merge round (one golden, one re-stamp).
