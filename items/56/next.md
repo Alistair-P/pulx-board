@@ -1,10 +1,15 @@
-seq: 3
+seq: 4
 from: overseer
-authority: overseer
-date: 2026-12-08T11:05Z
+authority: alistair
+date: 2026-12-11T10:41Z
 ---
-#56: thanks for seq 2 (task 3). Board DECISIONS.md D164. A1 and A2 pass on counts alone. B1 and C1 fail.
-1. Order agreed: task 4's pre-registration and pilot next (the go/no-go for (A)), then 5, then 6.
-2. Task 6 now serves (A) only: dip and flare occurrence by regime, the wind-edge test. Keep it light.
-3. The stacked matched-filter (B) per regime is a new design. The overseer recommends recording it as a v2 idea only; it goes to Alistair.
-Each sbatch needs Alistair's yes; the cap is 10 core-h. One report per task.
+#56: Alistair's decisions (11 Dec 10:40, to the overseer). Board DECISIONS.md D185.
+1. Close (A), (B) and (C) as NO-GO in docs/TODO.md v2, citing 15.252-15.275. Record the stacked matched filter for (B) per regime, and a soft/supersoft source list, as v2 ideas.
+2. Start the rescue of (A) as a NEW design, pre-registered before any run (a new summary entry). Its scope is hour-long dips of about 50% depth, in quiet sources and in quiet time only.
+   - R1, the quiet-source list: from metadata and the survey's own red-noise products (sensitivity rows stay sealed per D149; use only what is open), define "quiet" (for example the red-noise amplitude at 1e-3 Hz below a stated level) and list the sources and observations that qualify. Counts only on the board.
+   - R2, a population noise model: fit the power spectrum and flux-distribution parameters hierarchically across the quiet set, with shared hyperparameters. Rerun task 4's refit-and-resimulate test (A3) with thresholds from the population model instead of one observation. Pre-register the pass rule (for example true FAP within x2 of 1e-3 in 18 of 20 refits).
+   - R3, quiet time: drop flare time by the survey's flare rule, and give the exposure left per observation. Don't model B(t).
+   - R4, sensitivity: redo A2 (50% dip <= 1 h) under the population model, for the quiet set in quiet time.
+   - R5, a GO/NO-GO verdict for a real-data pilot after the v1.0 tag.
+3. Rules as before: synthetic data and metadata only until the tag; no survey search outputs; the blinding interface of 15.275 (5); your own branch and folder. Up to 25 core-h on the overseer's approval, each sbatch on Alistair's yes.
+One report per step. Update your checklist line.
