@@ -47,3 +47,4 @@
 2026-12-10T21:47Z #44 seq 35 done (D165 Part B finished, 13.8 core-h; OPEN: noise runs, alpha x4 test, phys165 merge queue, leftover deletion on Alistair's OK) (fired without text; text refused)
 2026-12-11T11:46Z #44 seq 36 done (#57 closed; phys165 queued 27b4c2e; stats not in git, force-add Alistair's call); ALERT new terminal ask (#44 rm of 4 phys165 leftovers) (fired without text; text refused)
 2026-12-11T13:47Z #38 seq 9 needs-you (D185 diagnosis: Z3 octave-5 excess not a line, refine fdot width uncounted by rf_model; Alistair's adoption choice; optional 17-20 ks check) (fired without text; text refused)
+2026-12-11T15:47Z #15 seq 66 needs-you (D189 done; ALERT new terminal ask: step 2 sbatch submit_rmkval.sh, cap 16 core-h); #38 seq 10 needs-you (17-20 ks: Z3 j3-j5 above floor model, j4 beyond margin; union in budget; remedies a/b/c or accept for Alistair) (fired without text; text refused)

@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 11 Dec 2026 14:45, by the overseer
+Updated: 11 Dec 2026 15:50, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -21,9 +21,9 @@ Updated: 11 Dec 2026 14:45, by the overseer
   8f41b6e -> f758bf9; nothing else touched). Overseer to confirm before your yes.
 - **#52 (wt_mos2), resubmit:** `sbatch slurm/submit_golden_mos5a_real.sh` (4 CPU, 20G, 1:30:00; ~6 core-h). g5areal 12534429
   NODE_FAIL on m5008 (never ran). The other 3 golden jobs are running. Step 5 is NOT to be submitted: re-priced ~10x (seq 18).
-- **#15:** (1) the D172 P13 epochs as fields (recommend yes); (2) the own-photon pairing for 39 non-nested pairs
-  (recommend accept, with the tolerance covering unshared photons); (3) the step 2 sbatch (cap 16 core-h). The XSA
-  download when the archive answers.
+- **#15 (wt_rmk), step 2, up to 8 h, cap 16 core-h (expected 10-15):** `sbatch slurm/submit_rmkval.sh` (2 CPU, 12000M, 8 h),
+  shown in its terminal (seq 66, rmk f2f1419). Your yes also confirms (1) the D172 P13 epochs as fields (14 fields, 43 controls).
+  (2) is done: own-photon pairs judged on the paired-bootstrap interval (D189). The XSA download when the archive answers.
 - **#56:** the R2/R4 synthetic job (cap 24 core-h, expected ~10).
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
@@ -57,6 +57,9 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- ALERT: new terminal ask: #15 step 2 sbatch (`slurm/submit_rmkval.sh`, cap 16 core-h) shown in wt_rmk (seq 66).
+- 15: seq 66 needs-you: D189's three points handled (own pairs judged on the bootstrap interval, test_d63_validation 23/0/0, rmk f2f1419); waits for Alistair's yes to the step 2 sbatch. No plan step.
+- 38: seq 10 needs-you: 17-20 ks verdict YES: Z3 j3-j5 run 1.3-2.0x the floor model, Z3 j4 beyond the margin (+1.60/+1.41 vs 1.1); union at applied thresholds 2/400 and 1/400, within 3.8. Remedies (a) ~360-1,700 core-h, (b) ~40, (c) ~270; Alistair to choose or accept. d35 at 8e7b6dc.
 - Dealt with at 14:00 (11 Dec wake): #38 seq 9 (D187). Sent: #38 10 (17-20 ks refine-gain check, bears on v1).
 - Queued for a docs merge round, batched: phys165 27b4c2e (#44), d35 bd910f0/ef87762 (#38).
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
@@ -69,11 +72,11 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | needs-you | seq 27: main final at f758bf9 (fullrun37 86e293c, q41intake a507bd5); suite 931/0/36; root-tree restore + switch on Alistair's yes; for overseer | 10 Dec 15:20 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 64: retry 12525225 18/18 ok (8.4 core-h); 85 of 92 prepped; files 177,917; asks pack-first, 0505140501 fix, XSA download yes; for overseer | 9 Dec 16:10 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 66: D189 points handled (own pairs on bootstrap interval; rmk f2f1419; tests 23/0/0); step 2 sbatch (cap 16 core-h) waits for Alistair's yes; files 174,310; for overseer | 11 Dec 14:47 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
-| 38 | D35: spans below 17 ks | wt_d35 | medium | needs-you | seq 9: D185 diagnosis: Z3 octave-5 excess not a line; refine fdot width uncounted by rf_model (trials effect); asks adoption choice + optional 17-20 ks check; for overseer | 11 Dec 12:38 |
+| 38 | D35: spans below 17 ks | wt_d35 | medium | needs-you | seq 10: 17-20 ks check: Z3 j3-j5 above floor model, j4 beyond margin; union in budget; remedies (a)/(b)/(c) or accept for Alistair; d35 8e7b6dc; for overseer | 11 Dec 15:29 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | seq 4: orbit cells on the He-donor bank (16 cells, fbc68aa); checklist #54 = board 48; for overseer | 9 Dec 12:41 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
