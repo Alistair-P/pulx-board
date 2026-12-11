@@ -1278,6 +1278,24 @@ The next overseer wake acts on them.
   the paired-bootstrap interval; rmk f2f1419, tests 23/0/0); the step 2 sbatch (submit_rmkval.sh, cap 16 core-h) is
   Alistair's yes.
 
+- **D191** (11 Dec 18:25, overseer): (a) #37 seq 9 (Alistair: "go ahead with the check"; 15.265 (11)-(12)): the seal
+  drops every Z3 j3-j5 and Z1 j3-j4 candidate (73/73), so D190's keys can't reach v1's open output. But it found a
+  BUG outside the seal. survey_pipeline judges each Z3 candidate on the row of the octave containing its fundamental,
+  while row j's z3 is calibrated for the sweep with fundamentals [hi_j/6, hi_j/3]. 0/160 and 0/159 Z3 candidates
+  are judged on their own row; the judged threshold is lower by a median 2.7 (19.5 ks) / 3.2 (60 ks), up to 6.3. The
+  ESTIMATE is ~4.5x the Z3 false-alarm rate, so the non-orbit alpha runs ~1.3x its stated value. It touches every
+  open Z3 detection in v1, so it must be fixed before the run. Fix (a), threshold by its own sweep top
+  (sweep_octave_top(f, 3)), keeps every calibration and is recommended over (b), new nulls. #38 drafts it on a branch
+  with tests and a golden prediction (instruction 11). It changes a certified module, so it waits for Alistair's yes,
+  then joins the re-make's merge round with one golden and one re-stamp. (b) Alistair asked whether the higher
+  octaves need recalibrating (the 1,000 core-h option). The overseer's view: option (a)'s 1,000-1,700 core-h is the
+  cost of changing the refine statistic everywhere, not of recalibrating. The refine-width effect fades as the sweep's
+  fdot range (~f T^2) passes the refine's +/-4 res. #38's full-band 19-20 ks nulls flagged only sealed keys. #38 now
+  gives the open keys' numbers at 17-40 ks; if any runs beyond the margin, option (c) fit points (~270 core-h for
+  20 ks) recalibrate them before the tag. (c) #56 rescue R5: NO-GO on the two-sided rule, but the failure is
+  conservative (true FAP below 0.5e-3 for 84-90%); A2 passes (193 ObsIDs / 25 sources). Alistair: close, or a
+  pre-registered one-sided follow-up (~5-9 core-h). (d) #15: step 2 running (12539758). #52: route (B) submitted.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

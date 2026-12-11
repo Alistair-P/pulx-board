@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 11 Dec 2026 17:50, by the dispatcher
+Updated: 11 Dec 2026 18:25, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -25,6 +25,12 @@ Updated: 11 Dec 2026 17:50, by the dispatcher
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
+- **Z3 threshold bug (#37, D191), v1-critical:** each open Z3 candidate is judged on the wrong octave's row, ~3 lower
+  in Z^2 than its own sweep's threshold (~4.5x the Z3 false-alarm rate, estimate). Recommend fix (a): look up by
+  the candidate's own sweep top, which keeps every calibration. #38 is drafting it; your yes to the certified change,
+  then it joins the re-make's golden and re-stamp.
+- **#56 rescue:** NO-GO on the two-sided rule, but the failure is conservative. Close, or a pre-registered one-sided
+  follow-up (~5-9 core-h).
 - **Thresholds at short spans (#38, D187, D190):** the refine's fdot width adds trials rf_model doesn't count. In v1 at
   19-20 ks, Z3 j3-j5 run 1.3-2.0x the model (j4 beyond the margin); the applied union is inside budget. Every affected
   key is below 0.2125 Hz in fundamental, so it is sealed in v1 (#37 is confirming). Recommend: accept for v1, and fix
