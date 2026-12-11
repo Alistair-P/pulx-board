@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 11 Dec 2026 15:50, by the dispatcher
+Updated: 11 Dec 2026 15:55, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -28,10 +28,11 @@ Updated: 11 Dec 2026 15:50, by the dispatcher
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
-- **Spans below 17 ks (#38, D187):** not a line. The refine searches +/-4 resolutions in fdot while the sweep's range is
-  clamped at short spans (16x at 10 ks, 8x at 15 ks), adding trials rf_model doesn't count. Recommend for the post-tag
-  stage: Z1 at 10-17 ks (clean); Z3 held at 10-17 ks until a registered fix. First #38 checks whether the same effect
-  touches v1 at 17-20 ks (login, minutes).
+- **Thresholds at short spans (#38, D187, D190):** the refine's fdot width adds trials rf_model doesn't count. In v1 at
+  19-20 ks, Z3 j3-j5 run 1.3-2.0x the model (j4 beyond the margin); the applied union is inside budget. Every affected
+  key is below 0.2125 Hz in fundamental, so it is sealed in v1 (#37 is confirming). Recommend: accept for v1, and fix
+  before v2 unseals (a full-band 20 ks fit point ~270 core-h, or the refine-width fix). Below 17 ks (post-tag): Z1 at
+  10-17 ks; Z3 held until that fix.
 - **Board breach (#55, D163):** #55's report of 7 Dec quoted a real-data Z2 value. #55 reposts without it. The value
   stays in the board's git history (commits aa61e74, 07b00d9). Rewriting history needs a force push and every clone
   reset. Recommend leaving it: the repo is private and survey sessions don't read item 55. Your call.
@@ -57,11 +58,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- ALERT: new terminal ask: #15 step 2 sbatch (`slurm/submit_rmkval.sh`, cap 16 core-h) shown in wt_rmk (seq 66).
-- 15: seq 66 needs-you: D189's three points handled (own pairs judged on the bootstrap interval, test_d63_validation 23/0/0, rmk f2f1419); waits for Alistair's yes to the step 2 sbatch. No plan step.
-- 38: seq 10 needs-you: 17-20 ks verdict YES: Z3 j3-j5 run 1.3-2.0x the floor model, Z3 j4 beyond the margin (+1.60/+1.41 vs 1.1); union at applied thresholds 2/400 and 1/400, within 3.8. Remedies (a) ~360-1,700 core-h, (b) ~40, (c) ~270; Alistair to choose or accept. d35 at 8e7b6dc.
-- Dealt with at 14:00 (11 Dec wake): #38 seq 9 (D187). Sent: #38 10 (17-20 ks refine-gain check, bears on v1).
-- Queued for a docs merge round, batched: phys165 27b4c2e (#44), d35 bd910f0/ef87762 (#38).
+- Dealt with at 15:55 (11 Dec wake): #15 seq 66, #38 seq 10 (D190). Sent: #37 9 (seal treatment of Z3 j3-j5).
+- Queued for a docs merge round, batched: phys165 27b4c2e (#44), d35 8e7b6dc (#38).
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp). After the tag: one MOS merge round (mos0, mos1, 5a).
 

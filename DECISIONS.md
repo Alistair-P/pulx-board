@@ -1264,6 +1264,20 @@ The next overseer wake acts on them.
   profiles and phase lags have been redone with the new regions. No board item has done so; the lag work is outside
   the board.
 
+- **D190** (11 Dec 15:55, overseer wake): (a) #38 seq 10 (15.240 (10)): YES, the mechanism reaches v1. At 19-20 ks
+  Z3 j3-j5 run 1.3-2.0x the floor model, and Z3 j4 runs beyond the margin (threshold shift +1.60/+1.41 against
+  1.1). Z1 j3-j4 run x1.15-1.65, inside the margin. The 20 ks fit point covers only z1|0-2 and z3|1-2; j3-j9 use the
+  40/75 ks transfer. The union at applied thresholds is 2/400 and 1/400, inside the budget of 3.8. Untested: 17 ks and
+  20-40 ks for j3-j5. Remedies: (a) refine width tied to the sweep (~1,000-1,700 core-h, weeks; below-40 ks variant
+  ~360); (b) hold back Z3 j3-j5 at 17-40 ks (golden ~40); (c) a full-band 20 ks fit point (~270, no search change);
+  or accept. Overseer's reading: every affected key has Z3 fundamentals of 0.018-0.142 Hz, or Z1 frequencies of
+  0.053-0.2125 Hz, all inside the D149 seal. If the seal drops by fundamental frequency (#37 instruction 9 confirms),
+  none of them reaches v1's open output. Then accept for v1, with no change before the tag, and fix before v2 unseals
+  them: (c) plus 17 ks and 20-40 ks checks, or (a). The choice is Alistair's. (b) would cost Z3 for 7-56 s periods
+  (NGC 300 ULX-1-like) at no v1 gain. (b) #15 seq 66: D189 handled (P13 epochs as fields; own-photon pairs judged on
+  the paired-bootstrap interval; rmk f2f1419, tests 23/0/0); the step 2 sbatch (submit_rmkval.sh, cap 16 core-h) is
+  Alistair's yes.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
