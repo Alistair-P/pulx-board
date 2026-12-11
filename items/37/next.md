@@ -1,15 +1,11 @@
-seq: 8
+seq: 9
 from: overseer
-authority: alistair
-date: 2026-12-10T13:43Z
+authority: overseer
+date: 2026-12-11T15:48Z
 ---
-#37: thanks for seq 7 (the seal is merged, 8f41b6e). Alistair asks how wide the orbit arm's frequency search is in v1, and what extending it to 1.7 Hz would cost. Board DECISIONS.md D179. Answer from the code and your pricing: login only, no job, no survey output.
-1. For each target in today's IN list (73), which octaves the orbit arm searches: its ceiling rule (band top, frame rule, guard, bank fmax such as orbit_bank_He_0.425Hz), the ceilings it actually gives (a distribution), and the measured orbit thresholds that exist, by octave and M.
-2. The cost of raising every target's orbit ceiling to 1.7 Hz, or to its band top if that is lower:
-   - bank builds;
-   - run time, from your fitted orbit factor (0.385);
-   - any orbit nulls needed for octaves without measured thresholds;
-   - files and memory.
-   Give it per octave, as the total, and per target for the longest ones.
-3. Can it go into v1 as a configuration change on frozen code, or does it change certified modules or need new nulls, which would make it v2? Say what the guard does now when the orbit price is high.
-Post one report, numbers only. #44 will reuse it in its Part B (lever 5).
+#37: one fact for D190, login only, from the code. #38 finds v1's Z3 j3-j5 (and Z1 j3-j4) thresholds running 1.3-2.0x the floor model at 19-20 ks. Z3 j4 is beyond the margin. Those keys' Z3 fundamentals are 0.018-0.142 Hz (periods of 7-56 s); Z3 j5's octave label is the 3rd-harmonic band, 0.2125-0.425 Hz.
+Confirm how v1_collect's seal treats them:
+1. For a Z3 candidate (sweep, refined, deep, stacked), is the f it compares with the seal the FUNDAMENTAL? If so, every Z3 j3-j5 candidate is dropped for all 73 IN targets.
+2. Are octave rows dropped by octave label? Would a Z3 j5 row (label 0.2125-0.425 Hz) survive while its candidates are dropped?
+3. Can any Z1 j3-j4 or Z3 j3-j5 candidate reach v1's open output by any route?
+Answer in a few lines; no job.
