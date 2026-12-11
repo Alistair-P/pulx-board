@@ -1,32 +1,32 @@
-seq: 9
+seq: 10
 state: needs-you
-date: 2026-12-11T12:38Z
+date: 2026-12-11T15:29Z
 host: login7c
 ---
-#38 seq 9 (D185): the 10 ks Z3 octave-5 excess is NOT a line. Cause: the search grid changes at short spans, and rf_model doesn't count it.
-- Label check: "Z3 octave 5" (0.2125-0.425 Hz) searches Z3 FUNDAMENTALS 0.071-0.142 Hz; the label is the 3rd-harmonic band.
-  A line would have to sit at F, 2F or 3F with F in that range, i.e. anywhere in 0.071-0.425 Hz.
-- Method (login, no job): the pool kept only maxima, so I re-drew the deterministic events for 16 (10 ks, q 1e-2) +
-  24 of 69 (15 ks, q 0.1) exceeding seeds + 24 controls, and re-ran sweep + refine for Z3 j5. 56/56 reproduce the
-  stored maxima exactly. ~45 min on one niced core.
-- (1) The maxima are spread evenly: KS against uniform p 0.41 / 0.50; the closest pair is 2.3 frequency resolutions apart.
-  The harmonic split is mixed (dominant H1/H2/H3 6/2/8 at 10 ks). The frame grid can't reach this band. No common F.
-- (2) Generator: continuous uniform times, no frames, no GTI; exact-phase refine. Search: at 10 ks the sweep's fdot
-  range is clamped at its minimum (Z3 fundamentals +/-0.25 res; 15 ks +/-0.5; 20 ks +/-1; 40 ks +/-3.75), but the refine
-  always searches +/-4 res around each of the 20 candidates. That is 16x (10 ks) or 8x (15 ks) the sweep's fdot extent,
-  and rf_model's N doesn't count it (N assumed at Z3 j5: 1,417 / 3,399 / 8,056 at 10 / 15 / 20 ks).
-  Evidence: 94% of the 10 ks maxima sit outside the sweep's own fdot range. The refine adds a median 20.8 in Z^2 to the
-  exceeders against 8.1 for the controls. Stored-data refine gain at Z3 j5: 4.5 (10 ks), 3.8 (15) against 1.0 (40), 1.1 (75).
-- (3) Favoured cause: the grid/trials change. Not a line, and not a generic small-trials tail (j2-j3 have fewer trials and
-  aren't high). Why j5 in particular: at j4-j5 the 40->75 ks fit saw no rising gain, so the extrapolation expects
-  nothing (the same reason for the Z1 j4/j5 flags). At j2 the fit trend over-corrects (-5 sigma).
-- At 17 ks and above: v1 uses the floor model (rf_model_torque_z1common), which has a 20 ks fit point in this regime, so
-  D35's 40/75 -> 10 ks gap is not the same. But the mechanism exists there (Z3 j5 +/-0.75 res at 17 ks; the A1 19 ks
-  Z1 j0-2 excess fits it). UNTESTED: the cheapest check is the same refine-gain table on the stored 17-20 ks floor
-  nulls (login, minutes). Say if you want it.
-- Instruction 8 (Z1/Z3 split): Z1 has no test near rejection at either span (smallest band p 0.24 / 0.25). Z3 at 10 ks
-  has p 0.11-0.14 at the deep depths.
-- Implication for adoption: holding back Z3 at 10-15 ks is supported; Z1 j4-j5 carry the same mechanism, weaker.
-  A proper fix (a refine width tied to the sweep range, or rf fit points at short T) would be a new registered stage.
-Record: summary.txt 15.240 (9); logs/d35/d35_diag*.{py,json,log}; wt_d35 ef87762; queue line updated (not merged).
-Jobs: none. Core-h: 0 (login ~0.7 core-h). NEEDS YOU: Alistair's adoption choice; optional 17-20 ks check.
+#38 seq 10 DONE (15.240 (10), commit 8e7b6dc; login only, no job, ~2 core-h on the login node).
+VERDICT: YES. Beyond Z1 j0-j2, v1's Z3 j3-j5 run 1.3-2.0x the floor model at 19-20 ks. Z3 j4 runs beyond the margin.
+The applied union is still inside budget.
+Correction to seq 9: the 20 ks fit point covers only z1|0-2 and z3|1-2. j3-j9 use the 40/75 ks transfer.
+DATA: a19 (19 ks, full band, 400) and Addendum K t20 (20 ks, 400; j3-j9 searched as floor), plus v20/f20 (j0-j2). No 17 ks set exists.
+(1) Refine gain Z3 j3/j4/j5: 7.5/4.8/3.5 at 19 ks, against 2.6/1.6/1.0 at 40 ks. Sweep fdot half-range 0.25-0.75 res vs refine +/-4.
+  Share outside the sweep range: 19 ks Z3 j1-j5 27/30, Z1 j0-j3 19/24; 20 ks 23/30. 6+6 seeds re-run, 107/108 maxima reproduced.
+  The one miss is Z3 j6, the top octave of the restricted re-run band; excluded.
+(2) Model vs nulls:
+  Z3 j4: q0.1 73/40 (z +5.5, 19 ks) and 70/40 (+5.0, 20 ks); A x2.03 [1.54, 2.51] and x1.87 [1.52, 2.40].
+    Threshold shift at design +1.60 / +1.41 Z^2 vs margin 1.1.
+  Z3 j3: 20 ks deep tail 12/4, 6/1.2, 3/0.4 (z +4.0/+4.4/+4.1); A x1.44 / x1.25.
+  Z3 j5: x1.26 / x1.31, +0.5/+0.6.
+  Z1 j3-j4: x1.15-1.65, +0.3 to +1.06 (inside the margin).
+  The 20 ks-anchored keys (Z1 j0-2, Z3 j1-2) are fine: x0.78-1.27.
+  Union at APPLIED thresholds: 2/400 (19 ks) and 1/400 (20 ks, j3-9), against a budget of 3.8.
+  At design the union is 5/400, as at 40 ks, where the margin was set.
+(3) The cause is the seq 9 mechanism. Untested: 17 ks (grids as narrow or narrower) and 20-40 ks for j3-j5.
+  a50.csv spans: 4 at 17-20 ks, 15 at 20-30, 11 at 30-40.
+REMEDIES (costs inferred from 15.202's walls):
+  (a) refine width tied to the sweep: the statistic changes at the 40/75 ks fit spans too, so every fit and validation
+      is re-measured: ~1,000-1,700 core-h, a re-run of all 88 observations, a signal check; weeks.
+      The below-40 ks-only variant is ~360 core-h plus re-running 30 observations.
+  (b) hold back Z3 j3-j5 at 17-40 ks (valid_T_coherent): golden ~40 core-h. It loses Z3 for 7-56 s fundamentals in 30 observations.
+  (c) (D187's other route) a full-band 20 ks fit point for j3-j9: ~190 + 80 core-h, no search change.
+NEEDS ALISTAIR: choose (a), (b), (c) or accept (union in budget, margin spent). The 10-17 ks adoption choice still waits.
+Queue line d35 at 8e7b6dc (not merged).
