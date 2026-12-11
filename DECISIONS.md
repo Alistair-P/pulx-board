@@ -1231,6 +1231,18 @@ The next overseer wake acts on them.
   them: the numbers are in summary, as is the practice for other studies. Alistair's call. The rm of 4 leftovers
   waits for his yes in #44's terminal. phys165 and d35's record (bd910f0) go in the next docs merge round, batched.
 
+- **D187** (11 Dec 14:00, overseer wake): #38 seq 9 (15.240 (9)): the 10 ks Z3 octave 5 excess is not a line. The
+  maxima are uniform (KS p 0.41/0.50, no common F, mixed harmonic split), and the generator has continuous times with
+  no frames or GTI. Cause: the refine always searches +/-4 resolutions in fdot around its 20 candidates, while the
+  sweep's fdot range is clamped at short spans (Z3 fundamentals +/-0.25 res at 10 ks, +/-0.5 at 15 ks). That is
+  16x / 8x the sweep's extent, which rf_model's N doesn't count. 94% of the 10 ks maxima lie outside the sweep's fdot
+  range; refine gain at Z3 j5 is 4.5 / 3.8 at 10 / 15 ks against 1.0-1.1 at 40-75 ks. Z1: no test near rejection
+  (p >= 0.24); Z1 j4-j5 have the same mechanism, weaker. The mechanism also exists at 17 ks and above, where v1 uses
+  the floor model with a 20 ks fit point (A1's 19 ks Z1 j0-j2 excess fits it). Untested, so #38 instruction 10 runs
+  the 17-20 ks refine-gain check (login) before Alistair's adoption choice. Updated recommendation for the post-tag
+  stage: Z1 at 10-17 ks; Z3 held at 10-17 ks until a registered fix (a refine width tied to the sweep range, or rf
+  fit points at short T).
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

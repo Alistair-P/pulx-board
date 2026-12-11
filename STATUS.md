@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 11 Dec 2026 13:50, by the dispatcher
+Updated: 11 Dec 2026 14:00, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -25,10 +25,10 @@ Updated: 11 Dec 2026 13:50, by the dispatcher
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
-- **Spans below 17 ks (#38, D184):** both spans pass the pre-registered rule, but at 10 ks Z3 octave 5 is +7.3 sigma
-  off and the thresholds run low. Recommend: adopt 15-17 ks for Z1 and Z3; at 10-15 ks Z1 only if its own tests are
-  clean (#38 is splitting them); hold Z3 at 10-15 ks for a later correction. Post-tag stage either way. #38 first
-  diagnoses whether the excess is a line or a trials effect (D185).
+- **Spans below 17 ks (#38, D187):** not a line. The refine searches +/-4 resolutions in fdot while the sweep's range is
+  clamped at short spans (16x at 10 ks, 8x at 15 ks), adding trials rf_model doesn't count. Recommend for the post-tag
+  stage: Z1 at 10-17 ks (clean); Z3 held at 10-17 ks until a registered fix. First #38 checks whether the same effect
+  touches v1 at 17-20 ks (login, minutes).
 - **Board breach (#55, D163):** #55's report of 7 Dec quoted a real-data Z2 value. #55 reposts without it. The value
   stays in the board's git history (commits aa61e74, 07b00d9). Rewriting history needs a force push and every clone
   reset. Recommend leaving it: the repo is private and survey sessions don't read item 55. Your call.
