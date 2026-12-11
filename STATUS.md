@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 11 Dec 2026 11:46, by the dispatcher
+Updated: 11 Dec 2026 11:55, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -54,10 +54,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- ALERT: new terminal ask, #44's rm of 4 phys165 leftovers (see Waiting at your terminals).
-- #44 seq 36 (done, D165/#57 closed): phys165 queued for merge at 27b4c2e. DEVIATION: the stats are not in git (.gitignore rule of 3 Nov keeps /logs/** run output out); copies of the 14 result files (0.7 MB) sit untracked in logs/phys165/results/. Asks whether to `git add -f logs/phys165/results` (Alistair's call). No plan step covers seq 36.
-- Dealt with at 10:40 (11 Dec): #38 seq 7 (D35 verdict), #44 seq 35 (Part B done) (D184). Sent: #38 8, #44 36.
-- Wake path: 10 Dec 21:47 and 11 Dec 07:47 waited on a permission prompt until Alistair returned.
+- Dealt with at 11:55 (11 Dec wake): #44 seq 36 (D186).
+- Queued for a docs merge round, batched: phys165 27b4c2e (#44), d35 bd910f0 (#38).
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp). After the tag: one MOS merge round (mos0, mos1, 5a).
 

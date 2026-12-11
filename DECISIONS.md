@@ -1225,6 +1225,12 @@ The next overseer wake acts on them.
   description of the generator and of the search at octave 5, and the trials rf_model assumes, before Alistair's
   adoption choice.
 
+- **D186** (11 Dec 11:55, overseer wake): #44 seq 36: #57 (D165) closed; phys165 queued at 27b4c2e (summary
+  15.270-15.274, scripts, one PF_OUTDIR line in detmap46.py); 25.3 of 50 core-h. Its stats aren't in git because of the
+  /logs/** ignore rule; the copies are kept untracked in logs/phys165/results/. Overseer recommends not force-adding
+  them: the numbers are in summary, as is the practice for other studies. Alistair's call. The rm of 4 leftovers
+  waits for his yes in #44's terminal. phys165 and d35's record (bd910f0) go in the next docs merge round, batched.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
