@@ -1200,6 +1200,18 @@ The next overseer wake acts on them.
   docs/TODO.md v2, and recording the rescue (population noise model, quiet sources, quiet time; 10-25 core-h, 4-6
   sessions) and the stacked filter and soft/supersoft list as v2 ideas only, not a commitment. Alistair's word.
 
+- **D184** (11 Dec 10:40, overseer; the 21:47 and 07:47 wakes waited on a permission prompt): (a) #38 D35 pool
+  (12532380, 143.0 core-h, fig 186): both 15 and 10 ks PASS the pre-registered rule (0 of 13 tests rejected; union
+  4 and 6 against 2.09). Flags: at 10 ks, 11 of 13 ratios are above 1, the deep Z3 ratios are x1.8-2.5, and Z3 octave 5
+  (0.21-0.43 Hz) is off at every depth (+7.3 sigma at q 1e-3); at 15 ks the same octave is +4.8 at q 0.1 only.
+  Overseer recommends, by the A1 precedent: adopt 15-17 ks for Z1 and Z3 as the post-tag stage; at 10-15 ks Z1 only
+  if Z1's own tests are clean, with Z3 held back and a later pre-registered correction. Thresholds are Alistair's.
+  #38 instruction 8: the Z1/Z3 split of the 13 tests. (b) #44 Part B done (15.274, 13.8 core-h; study 25.3 of 50):
+  physical-units coverage confirmed at 0.425-1.7 Hz; the loss there is the threshold plus ~4%; no coverage lever
+  gives a measurable gain (mass cap 15 Msun <= +0.0012; period limit 0; refinement inside noise); alpha x4 is the
+  only lever (orbit a50 -3%, ~0 compute) and stays a v2 option. #44 instruction 36: no further runs; queue phys165;
+  leftovers deleted on Alistair's OK; close.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

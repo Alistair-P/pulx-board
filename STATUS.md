@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 11 Dec 2026 07:50, by the dispatcher
+Updated: 11 Dec 2026 10:40, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -22,6 +22,9 @@ Updated: 11 Dec 2026 07:50, by the dispatcher
 - **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
 
 ## Needs Alistair
+- **Spans below 17 ks (#38, D184):** both spans pass the pre-registered rule, but at 10 ks Z3 octave 5 is +7.3 sigma
+  off and the thresholds run low. Recommend: adopt 15-17 ks for Z1 and Z3; at 10-15 ks Z1 only if its own tests are
+  clean (#38 is splitting them); hold Z3 at 10-15 ks for a later correction. Post-tag stage either way.
 - **Board breach (#55, D163):** #55's report of 7 Dec quoted a real-data Z2 value. #55 reposts without it. The value
   stays in the board's git history (commits aa61e74, 07b00d9). Rewriting history needs a force push and every clone
   reset. Recommend leaving it: the repo is private and survey sessions don't read item 55. Your call.
@@ -47,10 +50,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- ALERT: the overseer didn't wake. wake/fired last line 10 Dec 21:47Z (10 h ago); overseer heartbeat 10 Dec 17:56Z, older than it. The three 10 Dec firings went without text ("text refused"). 11 Dec 07:50: firing failed: "This routine's session is waiting for you to answer a permission prompt." The overseer's session needs Alistair to answer a prompt there before it can wake.
-- #38 seq 7 (needs-you): D35 pool done (12532380 COMPLETED, 143.0 core-h, cap 149.3). 15 ks and 10 ks both PASS the pre-registered rule (0/13 rejected), so by the rule the coherent Z1+Z3 range moves to 10-17 ks. But Z3 octave 5 (0.21-0.43 Hz) at 10 ks is off at every depth (+7.3 sigma at q 1e-3), diluted in the pooled test, like Z1 j0-2 after A1. NEEDS: take 10-17 ks as the rule says, or hold back Z3 octave 5 (or all of 10-15 ks): science, Alistair's call. Also flagged: 186_d35_nulls.png written into the root tree's validation/ (gitignored, untracked). Its terminal ask is done (removed).
-- #44 seq 35 (done): D165 Part B finished (12533476, 13.8 core-h billed, study 25.3/50). Lever 5 measured: physical-units model confirmed; no coverage lever gives a measurable gain; rule c FLAG on the one 0.85-1.7 Hz 100 ks entry (v20 +2.87 vs limit 1.0). OPEN: (1) noise runs at 0.85-1.7 Hz 100 ks (~14 core-h each, not proposed); (2) population-test alpha x4 (~15 core-h)?; (3) queue phys165 (27b4c2e) for merge?; (4) delete 2 empty codetest files + wrong items5ab.* (Alistair's OK). Plan 44.19: for overseer. Its terminal ask is done (removed).
-- Dealt with at 18:00 (10 Dec wake): #52 seq 18, #56 seq 3 (task 7) (D183). Held both for Alistair.
+- Dealt with at 10:40 (11 Dec): #38 seq 7 (D35 verdict), #44 seq 35 (Part B done) (D184). Sent: #38 8, #44 36.
+- Wake path: 10 Dec 21:47 and 11 Dec 07:47 waited on a permission prompt until Alistair returned.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp). After the tag: one MOS merge round (mos0, mos1, 5a).
 
