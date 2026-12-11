@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 11 Dec 2026 10:50, by the overseer
+Updated: 11 Dec 2026 11:46, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,6 +13,9 @@ Updated: 11 Dec 2026 10:50, by the overseer
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
+- **#44 (wt_lattice47, run from z_sq_weighting_wt_lattice47), seconds, 0 core-h:** delete the D165 leftovers (D184):
+  `rm stats/phys165/codetest30_oct2_1_0.json stats/phys165/codetest100_oct2_1_0.json stats/phys165/items5ab.json stats/phys165/items5ab.txt`
+  (two 0-byte files from killed tests, and the first items-5ab run with the wrong mask). Shown in its terminal (seq 36).
 - **merge (root tree z_sq_weighting), seconds:** main is final at f758bf9 (seq 27). The root's uncommitted quota_pack.py is
   byte-identical to main's, so nothing is lost: `git restore quota_pack.py` then `git switch --detach main` (root moves
   8f41b6e -> f758bf9; nothing else touched). Overseer to confirm before your yes.
@@ -51,6 +54,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- ALERT: new terminal ask, #44's rm of 4 phys165 leftovers (see Waiting at your terminals).
+- #44 seq 36 (done, D165/#57 closed): phys165 queued for merge at 27b4c2e. DEVIATION: the stats are not in git (.gitignore rule of 3 Nov keeps /logs/** run output out); copies of the 14 result files (0.7 MB) sit untracked in logs/phys165/results/. Asks whether to `git add -f logs/phys165/results` (Alistair's call). No plan step covers seq 36.
 - Dealt with at 10:40 (11 Dec): #38 seq 7 (D35 verdict), #44 seq 35 (Part B done) (D184). Sent: #38 8, #44 36.
 - Wake path: 10 Dec 21:47 and 11 Dec 07:47 waited on a permission prompt until Alistair returned.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
@@ -80,7 +85,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 37 | v1 survey price and full run | wt_a95cut | medium | done | seq 7: D149 seal built into v1_collect, tests 14/0/0, fullrun37 b246023 queued; 2 blind-side design choices for Alistair; for overseer | 9 Dec 16:15 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
-| 44 | long-period part (#44, #46, #47); orbit sensitivity study (D165) | wt_lattice47 | medium | done | seq 35: Part B done (job 12533476, 13.8 core-h; study 25.3/50); physical-units model confirmed; #57 settled; 4 OPEN asks; for overseer | 10 Dec 20:14 |
+| 44 | long-period part (#44, #46, #47); orbit sensitivity study (D165) | wt_lattice47 | medium | done | seq 36: #57 closed (D184); phys165 queued 27b4c2e (stats not in git: force-add is Alistair's call); rm of 4 leftovers waits for Alistair's yes; 25.3/50 core-h; for overseer | 11 Dec 11:41 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
 ## Plans
