@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 11 Dec 2026 10:40, by the overseer
+Updated: 11 Dec 2026 10:50, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -24,7 +24,8 @@ Updated: 11 Dec 2026 10:40, by the overseer
 ## Needs Alistair
 - **Spans below 17 ks (#38, D184):** both spans pass the pre-registered rule, but at 10 ks Z3 octave 5 is +7.3 sigma
   off and the thresholds run low. Recommend: adopt 15-17 ks for Z1 and Z3; at 10-15 ks Z1 only if its own tests are
-  clean (#38 is splitting them); hold Z3 at 10-15 ks for a later correction. Post-tag stage either way.
+  clean (#38 is splitting them); hold Z3 at 10-15 ks for a later correction. Post-tag stage either way. #38 first
+  diagnoses whether the excess is a line or a trials effect (D185).
 - **Board breach (#55, D163):** #55's report of 7 Dec quoted a real-data Z2 value. #55 reposts without it. The value
   stays in the board's git history (commits aa61e74, 07b00d9). Rewriting history needs a force push and every clone
   reset. Recommend leaving it: the repo is private and survey sessions don't read item 55. Your call.

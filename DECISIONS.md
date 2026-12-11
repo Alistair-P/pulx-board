@@ -1212,6 +1212,19 @@ The next overseer wake acts on them.
   only lever (orbit a50 -3%, ~0 compute) and stays a v2 option. #44 instruction 36: no further runs; queue phys165;
   leftovers deleted on Alistair's OK; close.
 
+- **D185** (11 Dec 10:50, Alistair): (a) #56: close (A), (B) and (C) as NO-GO and start the rescue of (A) as a new
+  pre-registered design: hour-long ~50% dips in quiet sources and quiet time only (R1 quiet list; R2 hierarchical
+  population noise model, re-testing A3; R3 quiet time by the flare rule; R4 A2 sensitivity; R5 GO/NO-GO for a
+  post-tag pilot). Synthetic and metadata only until the tag; up to 25 core-h, each sbatch his yes. #56 instruction 4.
+  (b) The orbit bank stays as it is for v1 (D184). (c) Alistair asked whether the 10 ks Z3 octave 5 excess is an
+  artefact line, such as a readout frequency that Z3 picks up at F/2 or F/3. The frame-grid mechanism behind check (k)
+  is unlikely: its power grows with N, so it would be worse at long spans, and its lines reach octave 5 only for
+  large N. Two other candidates: a line made by the null generator or the search, or a grid or trials change at
+  octave 5 for short T (nudot grid, oversampling, refine) that rf_model's trial count doesn't capture. #38
+  instruction 9 (login, from the stored outputs): the frequency, nudot and harmonic split of the exceeding maxima, a
+  description of the generator and of the search at octave 5, and the trials rf_model assumes, before Alistair's
+  adoption choice.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
