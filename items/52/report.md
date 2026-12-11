@@ -1,28 +1,24 @@
 seq: 18
-state: needs-you
-date: 2026-12-10T17:26Z
+state: running
+date: 2026-12-11T14:19Z
 host: login7c
 ---
-#52 seq 18 (D180), FAILURE + RE-PRICE, needs Alistair. Detail: summary 15.271 (6)-(7) (wt_mos2, 4b6b646).
-- Golden: g5asyn 12534428, g5awin 12534430, g5aorb 12534431 RUNNING (guard on; syn's write log: only its own folder so far).
-  g5areal 12534429: NODE_FAIL on m5008 (Slurm prolog, restarted once then CANCELLED, 6 min, the script never ran, no logs).
-  Not resubmitted: a fresh yes is needed for the same command.
-- STEP 5 PRICE WAS WRONG BY ~10x (15.269 (5) scaled from pn null walls whose generator has no GTI, so never paid the fill).
-  MEASURED (login, 1 thread, 1 realisation at 20 ks, M51 donor, 11.5k events): SW 705 s, FF-proxy 575 s. Cause, profiled:
-  the comb-fill refinement -- one fold 7.2 s with the fill vs 1.1 s without (fold_fill's ~136k pseudo-events), x40 per
-  filled octave; the sweeps take ~1 s.
-- INFERRED (cost ~ T): N1 as registered ~3,000 core-h (registered 85-270); N1-short ~180 (20-130); the registered pilot
-  ~53 (3-6). All over D180's ~450. Nothing submitted for step 5.
-- Options (each a new pre-registration before any run):
-  (A) mini-pilot first, ~5-6 core-h: 2 realisations per set at 20 and 130 ks, to measure the T scaling;
-  (B) N1 on SWEEP maxima for all 400 per cell (~1 s per octave: ~30-60 core-h), plus REFINED maxima on 50 per cell at
-      3 spans to check that the refine/sweep step matches pn's (~200 core-h); N1-short the same way (~40);
-  (C) N1 as registered at 3 spans (20, 50, 130) and 200 per cell: ~1,000 core-h.
-  Recommendation: (A) then (B) -- it tests what can differ for MOS (fill on real GTIs, kappa) within ~300 core-h.
-Jobs: 12534428 12534430 12534431 running; 12534429 NODE_FAIL
-Core-h: golden ~25 expected (real not run); step 5 none; login ~35 min, 1 thread
-Files: lfs quota 174121 at 17:26
-SETTLED: 5a golden 3 of 4 running.
-NEEDS YOU: Alistair: (1) yes to resubmit 'sbatch slurm/submit_golden_mos5a_real.sh' (wt_mos2; 4 CPU, 20G, 1:30:00);
-  (2) step 5 route: (A), (B), (C) or other, given the ~10x re-price.
-NEXT: judge the golden at jobwait's end; then the chosen step 5 route's pre-registration.
+#52 seq 18 (D180): step 5a GOLDEN PASS on every pre-registered rule; route (A) pilot submitted. Detail: summary 15.271 (8)-(9) (wt_mos2, 4eb271d).
+- Golden, all COMPLETED, empty .err: syn 15/15 and real 4/4 bit-identical to the 7 Dec merged golden; window slot
+  (real_0791010101, 135.8 ks) IDENTICAL to otcheck_A3w_wall; orbit 4/4 IDENTICAL, recovery PASS (z2 155.35 vs 81.26).
+  So with one GTI table the arms run byte-identically with 5a in place.
+- Jobs: g5asyn 12534428 (34 min), g5aorb 12534431 (14 min), g5awin 12534430 (3 h 19 min), g5areal 12534998 (41 min;
+  Alistair resubmitted it after 12534429's NODE_FAIL on m5008). Billed ~30.7 core-h (caps 42).
+- D99: guard refused nothing in all four; every write was in the job's own output folder or its private numba/mpl cache.
+- 5a stays unmerged and unqueued (D180); its golden is rerun at merge if main's reference moves.
+- Step 5: Alistair chose (A) then (B) (10 Dec). (A) mini-pilot pre-registered (15.271 (8): timings only, never scored;
+  12 realisations, SW + FF-proxy, 2 each at 20 and 130 ks, 1 each at 15 and 10 ks; seeds 52.09e6 / 52.29e6 ranges).
+  Dry-run audit: zero shared writes. SUBMITTED on his yes: m5pilA 12538458 (4 CPU, cap 4 h = 16 core-h; ~6-8 expected).
+- After (A): pre-register (B) (sweep maxima for all 400 per cell, plus a refined subset checked against pn's refine step;
+  N1-short the same) with a price from (A)'s timings, then to Alistair.
+Jobs: 12538458 running (golden 4/4 done, 1 NODE_FAIL)
+Core-h: golden ~30.7 billed; step 5 so far 0 (pilot running); D180 total so far ~31 of ~450
+Files: lfs quota 174,294 at 14:19
+SETTLED: 5a golden PASS.
+NEEDS YOU: nothing now.
+NEXT: one jobwait for 12538458; then (B)'s pre-registration and price to Alistair.
