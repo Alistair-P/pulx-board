@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 11 Dec 2026 19:55, by the overseer
+Updated: 12 Dec 2026 20:30, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,24 +13,16 @@ Updated: 11 Dec 2026 19:55, by the overseer
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#44 (wt_lattice47, run from z_sq_weighting_wt_lattice47), seconds, 0 core-h:** delete the D165 leftovers (D184):
-  `rm stats/phys165/codetest30_oct2_1_0.json stats/phys165/codetest100_oct2_1_0.json stats/phys165/items5ab.json stats/phys165/items5ab.txt`
-  (two 0-byte files from killed tests, and the first items-5ab run with the wrong mask). Shown in its terminal (seq 36).
-- **merge (root tree z_sq_weighting), seconds:** main is final at f758bf9 (seq 27). The root's uncommitted quota_pack.py is
-  byte-identical to main's, so nothing is lost: `git restore quota_pack.py` then `git switch --detach main` (root moves
-  8f41b6e -> f758bf9; nothing else touched). Overseer to confirm before your yes.
-- **#52 (wt_mos2), resubmit:** `sbatch slurm/submit_golden_mos5a_real.sh` (4 CPU, 20G, 1:30:00; ~6 core-h). g5areal 12534429
-  NODE_FAIL on m5008 (never ran). The other 3 golden jobs are running. Step 5 is NOT to be submitted: re-priced ~10x (seq 18).
-- **#15 (wt_rmk):** the XSA download when the archive answers.
-- **#55:** read its write-up (in its study folder) and say whether anything else is wanted.
+- **#15:** yes to `sbatch slurm/submit_rmkval2.sh` from wt_rmk (harness-only rerun of the 28 NGC 5907 pairs; cap 6
+  core-h). Then its answer on 0971191301's negative-S region. XSA still in maintenance.
+- **#56:** close, or a pre-registered one-sided follow-up (~5-9 core-h).
+- **merge:** yes to `git restore quota_pack.py; git switch --detach main` in the root tree. Recommend yes.
+- **#44:** the rm of 4 leftovers; then `pulx close 44`.
 
 ## Needs Alistair
-- **Z3 threshold bug (#37/#38, D191-D192), v1-critical:** the fix is drafted (z3row ffafbd1, 11 tests, suite 988/0/5).
-  Each Z3 candidate's threshold comes from its own sweep's row. Open Z3 thresholds rise +2.0 to +6.7, never down.
-  Yes/no to the fix and its rule (scale = the larger c of the two rows; usable only if both rows are). Recommend yes
-  as drafted. It then joins the re-make's merge round (one golden, one re-stamp).
-- **#56 rescue:** NO-GO on the two-sided rule, but the failure is conservative. Close, or a pre-registered one-sided
-  follow-up (~5-9 core-h).
+- **Z1 below 15 ks (#38, D193):** you adopted Z1 at 10-17 ks for the post-tag stage. At 10 ks Z1 j5 (open) runs beyond
+  the margin (+1.32 vs 1.1). Recommend starting Z1 at 15 ks until the refine-width correction, or holding Z1 j5 below
+  15 ks. Post-tag, no rush.
 - **Thresholds at short spans (#38, D187, D190):** the refine's fdot width adds trials rf_model doesn't count. In v1 at
   19-20 ks, Z3 j3-j5 run 1.3-2.0x the model (j4 beyond the margin); the applied union is inside budget. Every affected
   key is below 0.2125 Hz in fundamental, so it is sealed in v1 (#37 confirmed). All open keys at 17-40 ks are inside
@@ -62,10 +54,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- Dealt with at 19:55 (11 Dec wake): #38 seq 11 (D192).
-- Queued for a docs merge round, batched: phys165 27b4c2e (#44), d35 b93f888 (#38), fullrun37 a6080fe (#37 label check).
-- Next: on Alistair's yes, z3row into the re-make's merge round. When #15's re-make merges, send #38 (red-noise
-  records), #37 (a50 rebuild, from the new main) and #13 (re-stamp). After the tag: one MOS merge round.
+- Dealt with at 20:30 (12 Dec): #15 (two reports), #38 seq 11 done, #52 (two reports) (D193). Sent: #15 67.
+- Queued for the re-make's merge round: z3row 15f5c49 (#38). Docs, batched: phys165 27b4c2e, d35 3a3a454, fullrun37 a6080fe.
+- Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
+  (re-stamp). After the tag: one MOS merge round.
 
 ## Items
 

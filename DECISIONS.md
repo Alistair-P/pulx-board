@@ -1309,6 +1309,22 @@ The next overseer wake acts on them.
   conservative rule as drafted (max c, both rows usable); the recovery harness is a v2 note. Then z3row joins the
   re-make's merge round.
 
+- **D193** (12 Dec 20:30, overseer): Alistair's 12 Dec answers in terminals. (a) #38: yes to the Z3 row fix, read as
+  covering the drafted rule; z3row queued at 15f5c49 for the re-make's merge round (GOLD_ACCEPT survey_pipeline.py,
+  predicted bit-identical; ADOPTED line after the golden; one re-stamp). Spans 10-17 ks: Z1 adopted for the post-tag
+  stage, Z3 held, orbit still refused below 16 ks. #38's caveat: Z1 alone at applied thresholds is 5/400 at both
+  10 and 15 ks (1.3x the Z1+Z3 budget at the point estimate), and at 10 ks Z1 j5 (open) runs beyond the margin
+  (+1.32 [0.90, 1.60] against 1.1). The overseer recommends starting Z1 at 15 ks until the refine-width correction
+  stage, or holding Z1 j5 below 15 ks. To revisit before the stage; post-tag, no rush. (b) #15: step 2 job 12539758
+  FAILED (rc 1 after 6.5 h). The restore and all 114 product builds succeeded. 28 pairs gave finite results;
+  28 NGC 5907 pairs drew 0 injections because the known-spin exclusion spanned a bad anchor (0824320701 at 0.0105 Hz,
+  HENDRICS flare red noise). 0971191301's new-region S is negative. Alistair chose NGC 5907's band as the union of
+  measured and published (0.700-1.096 Hz) and dropped 0971191301 from the set (56 pairs). The harness-only rerun
+  submit_rmkval2.sh (cap 6 core-h) is his yes. #15 instruction 67: production must not adopt a negative-S region for
+  0971191301; cause and options for Alistair. XSA still in maintenance. (c) #52: B2 PASSES 4/4 (refinement
+  unchanged with MOS merged). B1 timed out at its 10 h cap (47/112 blocks; long spans under-priced); resumed
+  12543303 on his yes (~16-32 core-h; ~295 of ~450 spent).
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
