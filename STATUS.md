@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 12 Dec 2026 20:30, by the overseer
+Updated: 12 Dec 2026 21:47, by the dispatcher
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -13,8 +13,8 @@ Updated: 12 Dec 2026 20:30, by the overseer
 - **Nothing is running on COSMA** until your yes to the two orbit runs.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15:** yes to `sbatch slurm/submit_rmkval2.sh` from wt_rmk (harness-only rerun of the 28 NGC 5907 pairs; cap 6
-  core-h). Then its answer on 0971191301's negative-S region. XSA still in maintenance.
+- **#15:** yes to `sbatch slurm/submit_rmkval3.sh` from wt_rmk (replaces rmkval2: BACKSCAL fix b9e5dbf, verify 890
+  files, preprocess 4 sections, run-set 31 pairs, collect 57; 2 CPUs, 3 h, cap 6 core-h, expected 2-3). XSA still in maintenance.
 - **#56:** close, or a pre-registered one-sided follow-up (~5-9 core-h).
 - **merge:** yes to `git restore quota_pack.py; git switch --detach main` in the root tree. Recommend yes.
 - **#44:** the rm of 4 leftovers; then `pulx close 44`.
@@ -54,6 +54,14 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- ALERT (dispatcher 21:47): new terminal ask, #15 seq 67: `sbatch slurm/submit_rmkval3.sh` from wt_rmk (cap 6 core-h).
+- #15 seq 67 (needs-you): BACKSCAL fix in (rmk b9e5dbf, dss_check guard, suite 958/0/5); 0971191301 back in the set
+  (57 pairs). Asks Alistair's yes to rmkval3 (replaces rmkval2). Note: 18 other new-region bkg spectra need rebuilding
+  before the production switch. Instruction 67's negative-S answer to come after the rerun.
+- #52 seq 18 (needs-you): m5B1 12543303 done (~15.2 core-h; ~310 of D180's ~450). B2 PASS; B1/B1S FAIL only at 10 and
+  20 ks (34 cells), traced to the FFT grid doubling when MOS extends the span. Asks Alistair: build the clip-to-pn fix and
+  pre-register its re-test (~5-8 core-h), or accept MOS excluded at those cells; also confirm counting them as failing.
+  #52 has no plan in STATUS.md.
 - Dealt with at 20:30 (12 Dec): #15 (two reports), #38 seq 11 done, #52 (two reports) (D193). Sent: #15 67.
 - Queued for the re-make's merge round: z3row 15f5c49 (#38). Docs, batched: phys165 27b4c2e, d35 3a3a454, fullrun37 a6080fe.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
@@ -66,7 +74,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | needs-you | seq 27: main final at f758bf9 (fullrun37 86e293c, q41intake a507bd5); suite 931/0/36; root-tree restore + switch on Alistair's yes; for overseer | 10 Dec 15:20 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | running | seq 66: step 2 rmkval 12539758 running on Alistair's yes (cap 16 core-h); files 174,403; XSA download waiting | 11 Dec 16:32 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 67: BACKSCAL fix b9e5dbf in; rmkval3 waits on Alistair's yes (cap 6 core-h); files 178,994; for overseer | 12 Dec 21:14 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -75,7 +83,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | running | seq 18: pilot done; route (B) registered (15.271 (10)), m5B1 12539759 + m5B2 12539760 submitted (~265-300 core-h); files 174,404; for overseer | 11 Dec 16:32 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 18: B2 PASS; B1/B1S FAIL at 10/20 ks only (FFT grid cause); clip fix or exclude, Alistair; ~310/450 core-h; files 178,956; for overseer | 12 Dec 21:07 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | running | seq 4: rescue R2/R4 job 12539757 submitted on Alistair's yes (cap 24 core-h, ~10); for overseer | 11 Dec 16:31 |
