@@ -1,30 +1,28 @@
 seq: 67
 state: needs-you
-date: 2026-12-12T20:34Z
+date: 2026-12-12T21:14Z
 host: login7c
 ---
-#15, board seq 67 (D193): 0971191301's NEGATIVE S IS A PIPELINE BUG IN THE BACKGROUND AREA, not the region and not the
-source. It also hits 3 other step-2 regions, and 51 production sections that are not yet processed. I propose to HOLD
-the rerun until it's fixed.
+#15, D193 follow-up: the BACKSCAL FIX is IN (rmk b9e5dbf), on Alistair's yes (12 Dec). The rebuild-and-rerun job replaces
+rmkval2 and waits on his yes to the exact sbatch.
 
-- The source is fine: step 1 measured +6,998 net in flare-free time, detected, contamination 0.6%.
-- The background level is fine: all 15 new circles and both hand circles show the same rate per area, quiet and flare.
-- The fault is in the area:
-  - bkg_spec BACKSCAL is 17.8e6 px^2, against 31.0e6 for the circles.
-  - The spectrum's data-subspace list stops at component 99. It needs 15 circles x 12 CCDs = 180.
-  - So the 100" circle on CCD 8 is in COUNTS but not in BACKSCAL, and B is over-scaled x1.74.
-- Extent:
-  - Step 2 (112 bkg spectra): 22 stop at 99. 4 lose area: 0941150101 (golden real slot) 0.70, 0851180701 0.76,
-    0941150201 0.90, 0971191301 0.58. The other 18 keep 0.97-1.00. No src_spec is affected.
-  - Production: 3 sections with products are at 99 but lose no area. 51 tool sections with 9 or more bkg circles have
-    no products yet, so the bug would bite there.
-- Proposal (Alistair's call):
-  - Fix preprocess.sh before step 3 (keep the list under 99, e.g. select only each region's CCDs) and add a test.
-  - Rebuild the 4 affected new-region products and rerun their pairs.
-  - 0971191301 then returns to the set with its corrected region, so no hand-region deviation is needed.
-  - Until then, no section adopts a region whose bkg list stops at 99 with a circle on a lost CCD.
-- Detail: rmk summary 15.229 (62m), commit 7811172. Files: 178838 (lfs quota, now).
+- SAS confirms the cause: evselect warns "data subspace specification has become too complex (component 100) ...
+  incomplete".
+- preprocess.sh: the background spectrum is restricted to the CCDs its circles hold events on, so COUNTS are unchanged.
+  - Login test on 0971191301: BACKSCAL 17.8e6 -> 30.4e6 (0.98 of the circles' area); 99 -> 45 components; no warning.
+- New dss_check.py runs after backscale and stops preprocess.sh if any spectrum still reaches component 99.
+  - Test registered. Full suite: ALL SUITES PASS, 958 passed, 0 failed, 5 skipped. preprocess.sh is not a manifest module.
+- 0971191301 is back in the set (57 pairs, 14 fields / 43 controls), so no hand-region deviation is needed.
+- slurm/submit_rmkval3.sh, in order:
+  1. verify the 890 restored files;
+  2. preprocess -a -f on the 4 affected new sections (0941150101, 0941150201, 0851180701, 0971191301);
+  3. run-set --only on 31 pairs (29 NGC 5907 + 2 P13);
+  4. collect on all 57.
+  Resources: 2 CPUs, 12000M, 3 h, cap 6 core-h, expected 2-3.
+- For the production switch: 18 other new-region bkg spectra stop at 99 with no area lost. Rebuild them with the fix
+  before installing (15.229 (62n)).
+- Files: 178994 (lfs quota, now).
 
-SETTLED: the cause of S<0 is measured.
-NEEDS YOU: Alistair: approve the preprocess.sh BACKSCAL fix route and holding submit_rmkval2.sh until the fix.
-NEXT: on his word, write the fix, its test and the rebuild/rerun job, and show the sbatch.
+SETTLED: the BACKSCAL bug is fixed, guarded and tested; 0971191301 is restored to the set.
+NEEDS YOU: Alistair: yes to sbatch slurm/submit_rmkval3.sh (from wt_rmk).
+NEXT: on his yes, submit, jobwait, then report collect's rule outcomes and the step 3 plan (gate keys for tagged sections).
