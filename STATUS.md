@@ -2,15 +2,12 @@
 
 Updated: 12 Dec 2026 21:55, by the overseer
 
-## Today (7 Dec)
-- **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
-  and the combined orbit thresholds adopted (old files archived). The orbit refreeze needs two 1 core-h runs first.
-  Main is still 864930c.
-- **#15:** gallery verdicts final (26 yes / 3 no); params103 queued (225 -> 351 sections); 1,154 old PNGs tarred into
-  archive/. File count 166,621.
-- **#24:** C2 passes (demote-only D2). Now pre-registering the D2 power-cost run.
-- **#52:** MOS step 1 in progress (wt_mos1). **#37:** v1_arrays and the seal in v1_collect, after main moves.
-- **Nothing is running on COSMA** until your yes to the two orbit runs.
+## Today (12 Dec)
+- **Main** is f758bf9 (seal, fullrun37, q41intake). Path to v1: re-make step 2 (rmkval3), stage A, the merge golden
+  (with z3row), refreeze and production switch, then #38/#37/#13, then the tag and #14's run.
+- **#15:** found and fixed the BACKSCAL bug (D194). 57 pairs. rmkval3 waits on your yes.
+- **#52:** MOS B2 PASS; B1/B1S fail only at 10 and 20 ks, from the FFT grid. Clip fix recommended (D194).
+- **#44** done (orbit study). **#56** rescue done; your close or follow-up.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#15:** yes to `sbatch slurm/submit_rmkval3.sh` from wt_rmk (replaces rmkval2: BACKSCAL fix b9e5dbf, verify 890
@@ -20,6 +17,9 @@ Updated: 12 Dec 2026 21:55, by the overseer
 - **#44:** the rm of 4 leftovers; then `pulx close 44`.
 
 ## Needs Alistair
+- **MOS clip fix (#52, D194):** MOS fails only at 10 and 20 ks, because MOS starting before pn pushes the span
+  past a power of 2 and doubles the FFT grid. Build the fix (clip MOS to pn's time span before merging) and a
+  pre-registered re-test at 10/15/17/20 ks (~5-8 core-h), or exclude MOS at those spans. Recommend the fix.
 - **Z1 below 15 ks (#38, D193):** you adopted Z1 at 10-17 ks for the post-tag stage. At 10 ks Z1 j5 (open) runs beyond
   the margin (+1.32 vs 1.1). Recommend starting Z1 at 15 ks until the refine-width correction, or holding Z1 j5 below
   15 ks. Post-tag, no rush.
