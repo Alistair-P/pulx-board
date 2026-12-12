@@ -1325,6 +1325,22 @@ The next overseer wake acts on them.
   unchanged with MOS merged). B1 timed out at its 10 h cap (47/112 blocks; long spans under-priced); resumed
   12543303 on his yes (~16-32 core-h; ~295 of ~450 spent).
 
+- **D194** (12 Dec 21:55, overseer wake): (a) #15 seq 67: 0971191301's negative S was a preprocess.sh BUG. evselect's
+  data-subspace list stops at component 99 (needing 15 circles x 12 CCDs = 180), so a background circle on a lost
+  CCD is in COUNTS but not BACKSCAL, and B is over-scaled (x1.74 there). Step 2: 22 of 112 bkg spectra stop at 99,
+  and 4 lose area (0941150101, a golden real slot, 0.70; 0851180701 0.76; 0941150201 0.90; 0971191301 0.58).
+  Production: 3 sections at 99 with no area lost; 51 tool sections with >= 9 circles have no products yet. Fixed on
+  Alistair's yes (rmk b9e5dbf): the bkg spectrum uses only the CCDs its circles hold events on (counts unchanged;
+  0971191301 BACKSCAL 17.8e6 -> 30.4e6, 0.98 of the circles); dss_check.py stops preprocess at component 99; suite
+  958/0/5. 0971191301 is back (57 pairs). rmkval3 (rebuild 4 sections, rerun 31 pairs, collect 57; cap 6 core-h) is
+  his yes. 18 more new-region bkg spectra are rebuilt before the production switch. #15 instruction 68: dss_check
+  over existing production and intake products. (b) #52: B1/B1S complete. Only 10 and 20 ks fail (B1 18/24 at
+  20 ks, B1S 16/20 at 10 ks; 0/196 at 17-130 ks). Cause: the sweep sizes its FFT from the data's span, rounded to a
+  power of 2; MOS starting earlier than pn crosses a power of 2 at those spans, so the merged grid is twice as fine
+  and maxima run ~0.5-1.6 higher. A real defect of the merged search. Recommended fix: clip each MOS camera to pn's
+  [first, last] before merging, then re-test 10/15/17/20 ks on fresh registered seeds (~5-8 core-h). Meanwhile those
+  cells count as failing, stricter than the rule. Alistair's call. ~310 of ~450 core-h spent.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

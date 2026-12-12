@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 12 Dec 2026 21:47, by the dispatcher
+Updated: 12 Dec 2026 21:55, by the overseer
 
 ## Today (7 Dec)
 - **merge:** the combined golden passed apart from two deviations, both accepted. ADOPTED lines written; template_d109
@@ -54,15 +54,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- ALERT (dispatcher 21:47): new terminal ask, #15 seq 67: `sbatch slurm/submit_rmkval3.sh` from wt_rmk (cap 6 core-h).
-- #15 seq 67 (needs-you): BACKSCAL fix in (rmk b9e5dbf, dss_check guard, suite 958/0/5); 0971191301 back in the set
-  (57 pairs). Asks Alistair's yes to rmkval3 (replaces rmkval2). Note: 18 other new-region bkg spectra need rebuilding
-  before the production switch. Instruction 67's negative-S answer to come after the rerun.
-- #52 seq 18 (needs-you): m5B1 12543303 done (~15.2 core-h; ~310 of D180's ~450). B2 PASS; B1/B1S FAIL only at 10 and
-  20 ks (34 cells), traced to the FFT grid doubling when MOS extends the span. Asks Alistair: build the clip-to-pn fix and
-  pre-register its re-test (~5-8 core-h), or accept MOS excluded at those cells; also confirm counting them as failing.
-  #52 has no plan in STATUS.md.
-- Dealt with at 20:30 (12 Dec): #15 (two reports), #38 seq 11 done, #52 (two reports) (D193). Sent: #15 67.
+- Dealt with at 21:55 (12 Dec wake): #15 seq 67 (two reports), #52 seq 18 (D194). Sent: #15 68 (dss_check on existing products).
 - Queued for the re-make's merge round: z3row 15f5c49 (#38). Docs, batched: phys165 27b4c2e, d35 3a3a454, fullrun37 a6080fe.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp). After the tag: one MOS merge round.
