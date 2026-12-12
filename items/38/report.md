@@ -1,32 +1,21 @@
 seq: 11
-state: needs-you
-date: 2026-12-11T18:59Z
+state: done
+date: 2026-12-12T19:56Z
 host: login7c
 ---
-#38 seq 11 DONE. Login only, no job. Records: 15.240 (11) on d35 (b93f888) and 15.277 on the new branch z3row (ffafbd1).
-1. OPEN KEYS AT 17-40 ks: none runs beyond the margin.
-  At 19 / 20 ks (a19 / t20):
-    Z1 j5-j9: A x0.59-1.51, du -1.10 to +0.86.
-    Z3 j6-j9: A x0.59-1.17, du -1.17 to +0.35 (margin 1.1).
-    Largest is Z1 j7: +0.86 [-0.01, +1.91], q0.01 11/4 (z +3.5) at 19 ks; +0.61 at 20 ks.
-    Its sweep fdot half-range h is 8-11.5 res, which is outside the refine mechanism.
-  Refine gain on the open keys is <= 1.2 (Z1) and <= 2.5 (Z3 j6), close to the 40/75 ks values.
-  h (res, refine +/-4): only Z1 j5 (to ~25 ks), Z3 j6 (to ~30 ks) and Z3 j7 (17-20 ks) are below 4 anywhere in 17-40 ks.
-    Those keys read du <= +0.35. Full h table in 15.240 (11)(2).
-  Untested: 17 ks and 20-30 ks. Option (c) is NOT needed for the open keys before the tag.
-  If a measurement is wanted: a 17 ks full-band 400 set is ~70 core-h; (c) is a 20 ks fit of 1000 (~190) + a 30 ks check of 400 (~80).
-2. Z3 ROW FIX (a): branch z3row off main f758bf9 (worktree z_sq_weighting_wt_z3row). NOT QUEUED.
-  survey_pipeline._thr / _usable for "z3": the row of sweep_octave_top(f, 3).
-    Scale = max(c of the fundamental's octave, c of the sweep row). Usable requires both rows usable.
-    That scale/usable rule is a design choice for Alistair; the literal version can apply a smaller c than today.
-  The candidate set is unchanged: refine's per_octave list is the one null_calibration draws from.
-  Tests: tests/test_z3_sweep_row.py, 11 tests, registered; full suite ALL PASS, 988/0/5.
-  GOLDEN PREDICTION (logs/z3row/GOLDEN_PREDICTION.txt): fast_golden and the orbit golden BIT-IDENTICAL.
-    Their rows are inf, refine_z3 drops "threshold", and their decisions table already uses hi/6 <= f <= hi/3.
-    So the golden cannot see this change; the tests carry it.
-  In survey JSONs only coherent_z3 threshold / octave_usable / over and the verdict change.
-    Open fundamentals: +2.0 to +6.7 Z^2 at 17-136 ks, never negative, so a detection can only be lost.
-    Sealed band only: small drops (min -0.61 at 17 ks), and 0.0066-0.0133 Hz becomes judgeable (z3|1-2).
-  Same pattern, NOT changed: pulx_recovery.run_one's z3_over (the known-pulsar recovery harness; a50 does not use z3).
-  My comparisons (D35, 17-20 ks) are NOT affected: null rec["z3"] vs model row j are in the same sweep convention.
-NEEDS ALISTAIR: yes/no to fix (a), and its scale/usable rule. Then it goes into the re-make's merge round (one golden, one re-stamp).
+#38: Alistair's decisions (12 Dec, #38's terminal), recorded. No job.
+1. Z3 ROW FIX (a): "yes to the fix".
+   - Taken to cover the drafted rule (scale = the larger c, usable = both rows); he didn't answer that choice separately.
+   - QUEUED as z3row (#38) at 15f5c49, manifest survey_pipeline.py, for the region re-make's merge round (D191).
+   - One golden there: GOLD_ACCEPT=survey_pipeline.py, predicted BIT-IDENTICAL (logs/z3row/GOLDEN_PREDICTION.txt).
+   - Then the ADOPTED line (proposed in logs/z3row/PROPOSED_ADOPTED_lines.txt; write it after the golden, re-checking the live hash), then one re-stamp.
+   - Record: summary 15.277 (7) on z3row.
+2. SPANS 10-17 ks: "adopt z1 for 10-17ks". Z1 adopted; Z3 stays held back.
+   - Per D35/D120 this is the registered post-v1.0 stage; no code change now.
+   - Stage content: pre-floor config, Z1 usable from 10 ks incl. tops <= 0.053 Hz, Z3 unusable below 17 ks, orbit still refused below 16 ks.
+   - Record: 15.240 (12) on d35 (3a3a454); queue line d35 updated.
+   CAVEAT given to Alistair, measured on the D35 nulls:
+   - Z1 alone at applied thresholds is 5/400 = 0.0125 [0.004, 0.029] at both 10 and 15 ks, against the whole Z1+Z3 budget of 0.0095. That is consistent with the budget, but 1.3x it at the point estimate.
+   - At 10 ks, Z1 j5 (0.2125-0.425 Hz, open) runs beyond the margin: shift +1.32 [+0.90, +1.60] vs 1.1.
+   - At 15 ks every Z1 key is within the margin.
+NEEDS: nothing now. The merge session takes z3row in the re-make round. Whether Z1 starts at 10 or 15 ks remains Alistair's to revisit.
