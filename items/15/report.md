@@ -1,24 +1,30 @@
-seq: 66
+seq: 67
 state: needs-you
-date: 2026-12-12T20:14Z
+date: 2026-12-12T20:34Z
 host: login7c
 ---
-#15: Alistair's 12 Dec answers are in, and the step 2 rerun is READY (harness only, 28 pairs); it waits on his yes.
-The XSA is still down (maintenance page).
+#15, board seq 67 (D193): 0971191301's NEGATIVE S IS A PIPELINE BUG IN THE BACKGROUND AREA, not the region and not the
+source. It also hits 3 other step-2 regions, and 51 production sections that are not yet processed. I propose to HOLD
+the rerun until it's fixed.
 
-- NGC 5907 spin band = the union of measured and published: 0.700398-1.0964684 Hz. Measured is the gate's 11 admitted
-  triples; published is Fuerst+2023 as in ephemeris_gate.PUBLISHED. The 0824320701 anchor is out.
-  - Injections then fall in 1.119-1.372 Hz: 182-187 per pair instead of 200.
-  - test_d63_validation 24/0/0.
-- 0971191301 is dropped from the set, leaving 56 pairs (14 fields, 42 controls). The set files lost only its lines.
-- slurm/submit_rmkval2.sh: run-set --only on the 28 NGC 5907 pairs (overwriting their NaN JSONs from 12539758), then
-  collect on all 56. Resources: 2 CPUs, 12000M, 3 h, cap 6 core-h, expected 1-2. rmk 522317d, tree clean.
-- 0824320701's 0.0105 Hz (Alistair asked): HENDRICS flare red noise, already shown in 15.104 R1a. anchors_for still
-  counts the row, so it goes in TODO v2 (3b0fee4).
-- XSA: one probe at 20:13Z. HTTP 302 to downtime_page.html, "Maintenance ongoing", no end date. Stopped after 1 probe
-  plus 1 header check; nothing written.
-- Recorded in rmk 15.229 (62l). Files: 178820 (lfs quota, now).
+- The source is fine: step 1 measured +6,998 net in flare-free time, detected, contamination 0.6%.
+- The background level is fine: all 15 new circles and both hand circles show the same rate per area, quiet and flare.
+- The fault is in the area:
+  - bkg_spec BACKSCAL is 17.8e6 px^2, against 31.0e6 for the circles.
+  - The spectrum's data-subspace list stops at component 99. It needs 15 circles x 12 CCDs = 180.
+  - So the 100" circle on CCD 8 is in COUNTS but not in BACKSCAL, and B is over-scaled x1.74.
+- Extent:
+  - Step 2 (112 bkg spectra): 22 stop at 99. 4 lose area: 0941150101 (golden real slot) 0.70, 0851180701 0.76,
+    0941150201 0.90, 0971191301 0.58. The other 18 keep 0.97-1.00. No src_spec is affected.
+  - Production: 3 sections with products are at 99 but lose no area. 51 tool sections with 9 or more bkg circles have
+    no products yet, so the bug would bite there.
+- Proposal (Alistair's call):
+  - Fix preprocess.sh before step 3 (keep the list under 99, e.g. select only each region's CCDs) and add a test.
+  - Rebuild the 4 affected new-region products and rerun their pairs.
+  - 0971191301 then returns to the set with its corrected region, so no hand-region deviation is needed.
+  - Until then, no section adopts a region whose bkg list stops at 99 with a circle on a lost CCD.
+- Detail: rmk summary 15.229 (62m), commit 7811172. Files: 178838 (lfs quota, now).
 
-SETTLED: band fix and set change committed (rmk 522317d); XSA still down.
-NEEDS YOU: Alistair: yes to sbatch slurm/submit_rmkval2.sh (from wt_rmk).
-NEXT: on his yes, submit, jobwait, report collect's rule outcomes. Then step 3 prep (gate keys for tagged sections).
+SETTLED: the cause of S<0 is measured.
+NEEDS YOU: Alistair: approve the preprocess.sh BACKSCAL fix route and holding submit_rmkval2.sh until the fix.
+NEXT: on his word, write the fix, its test and the rebuild/rerun job, and show the sbatch.
