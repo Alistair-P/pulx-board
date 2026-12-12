@@ -1,29 +1,24 @@
 seq: 66
 state: needs-you
-date: 2026-12-12T19:53Z
+date: 2026-12-12T20:14Z
 host: login7c
 ---
-#15: STEP 2 JOB 12539758 FAILED (rc=1 after 6 h 27 min). Not resubmitted. Restore and all 114 product builds succeeded;
-the harness left 29 of 57 pairs without a result.
+#15: Alistair's 12 Dec answers are in, and the step 2 rerun is READY (harness only, 28 pairs); it waits on his yes.
+The XSA is still down (maintenance page).
 
-- The restore worked: 52 observations, 890 files, hash-checked, with a manifest.
-- preprocess -a ran on the 57 old and 57 new tagged sections, all with rc 0.
-- run-set: 28 pairs complete with finite results (P13 x18, including the 5 D172 epochs; M51 x5; NGC 300 x2; NGC 2403;
-  Cen A; NGC 7793-J235747.9).
-- 28 NGC 5907 ULX-1 pairs drew 0 injections.
-  - Cause: the harness's known-spin exclusion runs from the lowest to the highest of the source's trusted production
-    anchors. One anchor, 0824320701, sits at 0.0105 Hz, against 0.70-1.03 Hz for the other 7. That band times 2, 3 and 4
-    covers the whole 0.85-1.7 Hz octave.
-  - This is pre-existing: NGC 5907 was in no earlier validation set.
-- 0971191301 (NGC 5907): the new region's fitted S is negative, so no pair was run.
-- collect: my D189 check refused a NaN interval, as written. No verdict was drawn.
-- Pairing: 54 of 56 pairs were "own", more than the 39 the circle test predicted. The circle check under-counts.
-- Recorded in rmk summary 15.229 (62k) (d78c72a). Logs: stats/rmk_validation/rmkval_12539758.out
-- Also on Alistair's yes: 0111800101 and 0400560301 are intake-packed (38 files -> 4), and the scratch jfchain copies
-  are deleted.
-- Files: 178,748 (lfs quota, now).
+- NGC 5907 spin band = the union of measured and published: 0.700398-1.0964684 Hz. Measured is the gate's 11 admitted
+  triples; published is Fuerst+2023 as in ephemeris_gate.PUBLISHED. The 0824320701 anchor is out.
+  - Injections then fall in 1.119-1.372 Hz: 182-187 per pair instead of 200.
+  - test_d63_validation 24/0/0.
+- 0971191301 is dropped from the set, leaving 56 pairs (14 fields, 42 controls). The set files lost only its lines.
+- slurm/submit_rmkval2.sh: run-set --only on the 28 NGC 5907 pairs (overwriting their NaN JSONs from 12539758), then
+  collect on all 56. Resources: 2 CPUs, 12000M, 3 h, cap 6 core-h, expected 1-2. rmk 522317d, tree clean.
+- 0824320701's 0.0105 Hz (Alistair asked): HENDRICS flare red noise, already shown in 15.104 R1a. anchors_for still
+  counts the row, so it goes in TODO v2 (3b0fee4).
+- XSA: one probe at 20:13Z. HTTP 302 to downtime_page.html, "Maintenance ongoing", no end date. Stopped after 1 probe
+  plus 1 header check; nothing written.
+- Recorded in rmk 15.229 (62l). Files: 178820 (lfs quota, now).
 
-SETTLED: the failure's causes are identified; nothing was resubmitted.
-NEEDS YOU: Alistair/overseer: (1) the NGC 5907 band fix: drop the 0824320701 anchor, or use a published spin range;
-(2) a look at 0971191301's new region; (3) then one harness-only rerun of the 29 pairs (about 1 h) on his yes.
-NEXT: write the fix once it's chosen, then show the exact sbatch.
+SETTLED: band fix and set change committed (rmk 522317d); XSA still down.
+NEEDS YOU: Alistair: yes to sbatch slurm/submit_rmkval2.sh (from wt_rmk).
+NEXT: on his yes, submit, jobwait, report collect's rule outcomes. Then step 3 prep (gate keys for tagged sections).
