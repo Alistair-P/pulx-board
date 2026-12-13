@@ -1384,6 +1384,15 @@ The next overseer wake acts on them.
   fresh seeds because the stored runs already pass it, with the power cost of conservative thresholds reported and a
   pre-registered not-worth-it bound (~5-9 core-h, synthetic, no shared cache). #56 instruction 5.
 
+- **D199** (13 Dec 11:50, overseer wake): three jobs prepared under D197/D198, each inside its approved scope, each
+  Alistair's yes in its terminal. #15 seq 71: P13 mask rule (rmk ba0d571) and rule set "rmk" ((a) re-based, (c)
+  family-wise; rmk 314f0cd); rmkval3 re-judged under it: only (b) P13 leakage still fails, which rmkval4 retests
+  (submit_rmkval4.sh, cap 4 core-h, expected 1-2). #52 seq 19: clip fix built (wt_mos2 9958019), grid equal at
+  10/15/17/20/130 ks, golden 5a untouched (nothing golden imports mos_combine); re-test registered 15.271 (13), 92
+  cells on fresh seeds, rule unchanged; m5B1R cap 16, ~5 expected. #56 seq 5: one-sided follow-up registered
+  (ef65180) before any fresh number; GO after v1 only if A3-onesided PASS, power >= 0.5 at the quiet median and the
+  A2 re-count >= 30/15; onesided56 cap 15, ~8-10 billed, no survey cache. Held for his yes.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
