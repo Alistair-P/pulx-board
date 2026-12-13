@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 13 Dec 2026 07:55, by the overseer
+Updated: 13 Dec 2026 09:50, by the dispatcher
 
 ## Today (13 Dec)
 - **Main** is f758bf9 (seal, fullrun37, q41intake). Path to v1: re-make step 2 (rules decision), stage A, the merge golden
@@ -57,6 +57,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- 15: seq 69 (needs-you) answers instruction 69: P13 0301/0401 leakage comes from the unmasked 22.8" neighbour (not radius); options (i) mask 0.023/0.035, (ii) cap needs 40"/25", (iii) old 0.037/0.047; (a) 14th field faint, -0.38% not pre-recorded; (c) p 0.0041 passes 0.01/57, KS p 0.26. NEEDS YOU (Alistair): (a), (b) per field incl. 0501/0601, (c). No plan step; held.
 - Dealt with at 07:55 (13 Dec wake): #15 seq 68 (D195). Sent: #15 69 (P13 leakage diagnosis; (a)/(c) checks).
 - Queued for the re-make's merge round: z3row 15f5c49 (#38). Docs, batched: phys165 27b4c2e, d35 3a3a454, fullrun37 a6080fe.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
@@ -69,7 +70,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | needs-you | seq 27: main final at f758bf9 (fullrun37 86e293c, q41intake a507bd5); suite 931/0/36; root-tree restore + switch on Alistair's yes; for overseer | 10 Dec 15:20 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | working | instruction 69 (D195): P13 leakage diagnosis, (a)/(c) checks; then Alistair decides the D103 rules | 13 Dec 07:55 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 69: P13 diagnosis done (neighbour unmasked; options i/ii/iii), (a)/(c) checks; Alistair decides (a), (b) per field, (c); step 3 prep code only; for overseer | 13 Dec 08:03 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
