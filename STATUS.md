@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 13 Dec 2026 09:55, by the overseer
+Updated: 13 Dec 2026 10:00, by the overseer
 
 ## Today (13 Dec)
 - **Main** is f758bf9 (seal, fullrun37, q41intake). Path to v1: re-make step 2 (rules decision), stage A, the merge golden
@@ -15,12 +15,9 @@ Updated: 13 Dec 2026 09:55, by the overseer
 - **#44:** the rm of 4 leftovers; then `pulx close 44`.
 
 ## Needs Alistair
-- **Re-make step 2 rules (#15, D195, D196):** rmkval3 passed controls and the +5% rule but fails three D103 rules.
-  #15's diagnosis is in. Recommend: (a) median a95 -0.32% vs a -1% bar that was D103's gain: re-base to "measured
-  follows the regions-only prediction" (14/14 agree), recorded as post hoc, since the prediction was written after
-  the run. (b) P13 leakage comes from the 22.8" variable neighbour, which the tool fits but doesn't mask: mask it
-  at 7.5" as a P13 rule in all 5 epochs (leakage 0.018-0.035, a95 within +-0.33%). (c) the family-wise bound 0.01/57
-  (0804091201 passes; the 57 p values are uniform, KS p 0.26). Answer here or in #15's window. Holds the re-make.
+- **Re-make step 2 rules (#15, D195-D197):** (b) answered: P13 mask rule (i). Still yours: (a) median a95 -0.32% vs
+  D103's -1% gain bar. Recommend re-base to "measured follows the regions-only prediction" (14/14 agree), recorded as
+  post hoc. (c) one null of 57 at p 0.0041. Recommend the family-wise bound 0.01/57 (passes; KS p 0.26 over the 57).
 - **MOS clip fix (#52, D194):** MOS fails only at 10 and 20 ks, because MOS starting before pn pushes the span
   past a power of 2 and doubles the FFT grid. Build the fix (clip MOS to pn's time span before merging) and a
   pre-registered re-test at 10/15/17/20 ks (~5-8 core-h), or exclude MOS at those spans. Recommend the fix.
@@ -58,8 +55,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- Dealt with at 09:55 (13 Dec wake): #15 seq 69 (D196), held for Alistair's (a)-(c).
-- On his answer: #15 implements (i) if chosen, prices the P13 rebuild and revalidation, then step 3.
+- 13 Dec 10:00: Alistair chose (i) (D197); #15 instruction 70 (P13 mask rule, rebuild, revalidate). (a) and (c) open.
 - Queued for the re-make's merge round: z3row 15f5c49 (#38). Docs, batched: phys165 27b4c2e, d35 3a3a454, fullrun37 a6080fe.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp). After the tag: one MOS merge round.
@@ -71,7 +67,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | needs-you | seq 27: main final at f758bf9 (fullrun37 86e293c, q41intake a507bd5); suite 931/0/36; root-tree restore + switch on Alistair's yes; for overseer | 10 Dec 15:20 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 69: P13 leakage from the unmasked 22.8" neighbour; options (i)-(iii); (a) prediction post hoc; (c) passes family-wise; step 3 prep done; Alistair decides (D196) | 13 Dec 08:03 |
+| 15 | survey intake | wt_d109 | medium | working | instruction 70 (D197): P13 mask rule, rebuild 5 sections, revalidate; (a)/(c) Alistair | 13 Dec 10:00 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |

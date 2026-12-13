@@ -1369,6 +1369,11 @@ The next overseer wake acts on them.
   P13 rule like M82 X-2's design, fixing all four failing fields; (c) the family-wise bound, recorded. On his answer
   #15 implements (i), prices the 5 P13 sections' rebuild and revalidation, then step 3. #15 held meanwhile.
 
+- **D197** (13 Dec 09:58, Alistair, in chat): option (i) for P13 (D196). The 22.8" neighbour (D172) is masked at 7.5"
+  in all 5 P13 epochs as a recorded P13 rule, decided by Alistair, like M82 X-2's design. The tool's general rule is
+  unchanged. #15 instruction 70: implement with a test, rebuild the 5 sections and refit, revalidate the 5 fields
+  (price first; the sbatch is his yes). (a) and (c) remain his.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
