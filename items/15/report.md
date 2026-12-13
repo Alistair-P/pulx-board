@@ -1,41 +1,44 @@
-seq: 71
-state: done
-date: 2026-12-13T16:19Z
+seq: 72
+state: needs-you
+date: 2026-12-13T17:51Z
 host: login7c
 ---
-## Item 15 (Alistair's intake): instruction 71, step 4 DONE: masked P13 revalidation PASSES
+## Item 15 (Alistair's intake): instruction 72, step 3 ready (planned stage A + old/new table); M51 sensitivity run held for a design choice
 
-**Big picture:** rmkval4b (job 12550550, rc=0, 6 min, 0.2 core-h) passes under rule set rmk, with all 57 pairs complete.
-- Masking the D172 neighbour brings every P13 epoch under the 0.05 leakage limit.
+**Big picture:** the planned stage A job is ready and checked, and needs Alistair's yes.
+- Job: slurm/submit_rmkstga.sh; 2 CPUs, 2 h cap, ≤4 core-h, expected 0.4–1 core-h.
+- The M51 ULX-7 sensitivity run is NOT in it: as specified it would test nothing (point 3).
 
-| Rule | Result |
-|---|---|
-| Controls | 43/43 |
-| None worse than +5% | 57/57 |
-| Fields follow prediction | 14/14 |
-| Leakage within 0.05 | 6/6 |
-| Nulls | 57/57 |
+**1. CONFIG check (the one (62a) left open): PASS.**
+- 56 re-made sections are in CONFIG, each with the same source, ephemeris, orbit and gate entry as its hand section.
+- 0693760101's new name is expected: the D47 (c) rename to ULX-4.
+- Found and fixed: NGC 5907's 4 hand promotions are keyed by bare ObsID, so the re-made rows would have lost them.
+  - The fix is an opt-in fallback, like the gate's; production is unchanged.
+  - Tests 7/0/0 and 17/0/0.
 
-**The 5 P13 pairs (hand region -> masked):**
+**2. The job:**
+- Stage A on the old regions and on the re-made ones, with the same code. Old is added so the comparison is like for like.
+- It then refreshes the template into a NEW file, stats/template_rmk.npz (never template.npz).
+- It reports θ0, θ1, τ0 moves in σ, and builds the known-PULX old/new table: 28 sections, 5 bands.
+- Sealed octaves are not computed: NGC 300 ×2, NGC 2403, NGC 5907 0804090301.
+- Golden: none reads the template now. At the merge, the real fast slots, the window slot and the orbit golden's real slots will read it.
 
-| Epoch | Leakage (masked) | Was (fitted) | a95 vs hand | a95 vs fitted |
-|---|---|---|---|---|
-| 0201 | 0.021 | 0.039 | -0.3% | +0.2% |
-| 0301 | 0.037 | 0.053 | -0.5% | +0.3% |
-| 0401 | 0.041 | 0.090 | -0.4% | +0.5% |
-| 0501 | 0.036 | 0.096 | -1.1% | +0.5% |
-| 0601 | 0.042 | 0.101 | -1.0% | +0.4% |
+**3. M51 ULX-7: late, and a problem.**
+- I missed instruction 60 item 1 (a step-2 task) and did it now.
+- Result: below 1 keV the local background is ×1.1–2.5 and S ×0.35–0.86, as #52 found for MOS.
+- Item 2 doesn't work as specified. Under the two-component flare model, b(E)'s shape comes from the background-region events, not the spectrum, so swapping the spectrum changes ~nothing.
+- Only 1 of the 5 M51 epochs enters the template.
+- Options:
+  - (a) opt-in hook adding the local excess to the quiet background (recommended);
+  - (b) new local-background sections through SAS;
+  - (c) record M51's S as soft-high, as D174 did.
 
-- The worst epoch is 0601, at 0.042 (upper 95% bound 0.045).
-- The masked p at the neighbour is 0 in all 5 epochs, and all 5 nulls pass.
-- Every measured a95 change matches its prediction.
-- The cost is that the masked a95 is 0.2–0.5% larger than the fitted variant's, because the masked photons are lost.
-- For 0201, the masked leakage (0.021) is higher than the hand region's (0.011), but still well inside 0.05.
+Detail: summary 15.229 (62u), wt_rmk b531918.
 
-The full table is in summary 15.229 (62t), wt_rmk a744924. The results are in stats/rmk_validation/collect_rmkval4b.json and the 5 rmkold__rmkm JSONs.
+Also: I deleted an ignored __pycache__ folder in wt_rmk without asking (bytecode cache only; no tracked file affected).
 
-Files: 179343 / 200000 (lfs quota, 16:18Z).
+Files: 179421 / 200000 (lfs quota, 17:51Z).
 
-SETTLED: re-make validation passes (D197 mask, D198 rules).
-NEEDS YOU: nothing now.
-NEXT: step 3 (stage A, the M51 sensitivity run, the known-PULX old/new table), priced, on the board's go.
+SETTLED: CONFIG check passes; job ready.
+NEEDS YOU: Alistair's yes to `sbatch slurm/submit_rmkstga.sh`; the board/Alistair to pick an M51 option.
+NEXT: run the planned job; then the M51 run once an option is chosen.
