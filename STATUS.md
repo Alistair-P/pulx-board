@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 13 Dec 2026 16:10, by the overseer
+Updated: 13 Dec 2026 17:47, by the dispatcher
 
 ## Today (13 Dec)
 - **Main** is f758bf9 (seal, fullrun37, q41intake). Path to v1: re-make step 2 (P13 rebuild), stage A, the merge golden
@@ -51,6 +51,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- 56: seq 5 done, NO-GO for the census after v1 (A3-onesided fails as written at 1 of 14 points, 89.2% vs 90%; marginal, not re-run). Job 12550407 done, 9.17 core-h (rescue 17.9/25, item 26.3). Queued item56 for merge; validation figure for 15.276 owed if wanted. No plan step covers it.
 - Dealt with at 16:10 (13 Dec): #15 seq 71 (15:54), #52 seq 19 (D200). Sent: #52 20 (N2 design and price). Running: #56 12550407.
 - Next: #15 after rmkval4b -> step 3 (stage A), priced, on the board's go. #52's N2 price -> overseer (10-50) or Alistair (>50).
 - Queued for the re-make's merge round: z3row 15f5c49 (#38). Docs, batched: phys165 27b4c2e, d35 3a3a454, fullrun37 a6080fe.
@@ -76,7 +77,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 52 | MOS add-on (v2) | wt_inst52 | medium | working | seq 19: clip re-test PASS 0/92; instruction 20: design, pre-register, price N2 (no job); ~315/450 core-h | 13 Dec 16:10 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
-| 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | running | seq 5: onesided56 submitted on Alistair's yes, job 12550407 (cap 15, ~8-10; D185 left 16.3); GO/NO-GO -> 15.276 (13) | 13 Dec 15:39 |
+| 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO (15.276 (13), 5a7b786): A3-onesided fails at 1 of 14 points (89.2% vs 90%); power 0.921 PASS; A2 PASS; job 12550407 9.17 core-h, item 26.3; queued item56 for merge; for overseer | 13 Dec 17:28 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 9: Z3 threshold-label bug confirmed (judged on wrong octave row, ~4.5x Z3 FA est.); fix (a)/(b) before v1; fullrun37 a6080fe; for overseer | 11 Dec 17:23 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |

@@ -24,3 +24,8 @@ The dispatcher adds one block per item it handles. The overseer clears this file
 - onesided56 submitted on Alistair's yes: job 12550407 PENDING at submit (6 CPUs, 2:30; ~8-10 core-h, cap 15; D185 left 16.3). Synthetic only. Files 179,153.
 - held: running (instruction says report with the result; terminal ask removed)
 - read in full: no
+
+### 56, report seq 5 (done), 17:47
+- NO-GO for building the census after v1: pre-registered A3-onesided fails at 1 of 14 points (89.2% vs 90%, marginal); power 0.921 PASS, A2 PASS. Job 12550407 9.17 core-h; item 26.3. Queued item56 for merge. Files 179,353.
+- for overseer: no plan step for #56; result, merge queue entry and owed figure need the overseer
+- read in full: yes
