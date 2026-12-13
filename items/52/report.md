@@ -1,26 +1,28 @@
-seq: 18
+seq: 19
 state: needs-you
-date: 2026-12-12T21:07Z
+date: 2026-12-13T10:08Z
 host: login7c
 ---
-#52 MOS step 5 route (B): B1/B1S scored -- FAIL at 10 and 20 ks only; cause found (summary 15.271 (12), wt_mos2 d23a16b)
-- m5B1 12543303 (resume, unchanged at 49acbc1): COMPLETED 57 min, exit 0, guard 0 REFUSED; all 112 B1 + 32 B1S blocks.
-- Scored as registered (KS merged vs pn-only control per set/span/octave/arm, fail at p < 0.01):
-  B1 220 cells, 18 fail (2.2 by chance); B1S 44 cells, 17 fail (0.4 by chance).
-- By span: 17, 30, 50, 75, 100, 130 ks: 0 fail of 196. 20 ks: 18 of 24. 10 ks: 16 of 20. 15 ks: 1 of 24 (merged LOWER, chance).
-- Cause (from code + donor, no job): the sweep sizes its FFT from the data's own span, rounded up to a power of 2.
-  MOS starts 1,544 s before pn in the donor, so the merged span is longer. At 10 and 20 ks (and only there, every octave)
-  that crosses a power of 2: merged grid twice as fine -> maxima ~0.5-1.6 higher. Matches the failing spans exactly.
-- Meaning: a real defect of the merged search, not of the test -- real MOS cameras often start/end outside pn.
-  Where the grid matches, merged = pn-only (B1 all other spans; B2 PASS 4/4).
-- Rule: a cell fails only if it fails twice. A same-code re-run can't remove a deterministic grid difference, so I count
-  the 10/20 ks cells as failing (MOS excluded there) pending a new pre-registration. Stricter than the rule; Alistair to confirm.
-- Candidate fix (not built): clip each MOS camera to pn's [first, last] time before merging -> identical grid by
-  construction; then re-test 10/15/17/20 ks cells with the registered fresh seeds (~5-8 core-h, INFERRED).
-- 5a unmerged, nothing queued. N1-short still judged only after #38's 15.240 verdict.
-Jobs: 12543303 COMPLETED (none running)
-Core-h: ~15.2 this job; ~310 of D180's ~450
-Files: 178,956 (lfs quota, 12 Dec)
-SETTLED: B2 PASS; B1 PASS at 17-130 ks except 20 ks; cause of the 10/20 ks failures.
-NEEDS YOU: Alistair -- build the clip fix + pre-register its re-test (recommended), or accept MOS excluded at those cells.
-NEXT: on his answer, build/pre-register/dry-run the fix (sbatch on his yes); then price N2.
+#52 instruction 19 (D198): clip fix BUILT and TESTED; re-test PRE-REGISTERED and PRICED; sbatch awaits Alistair's yes
+(summary 15.271 (13), wt_mos2 9958019)
+- Fix: mos_combine.clip_to_pn -- each joined MOS camera's events and GTI cut to pn's [first, last] event time before
+  merging, so the merged span and the sweep's FFT grid are pn's by construction.
+- Tests (login): new K3 in test_mos_combine (10/15/17/20/130 ks, 4 octave tops): grid equal; unclipped grid differs at
+  20 ks (the test bites). Donor check logs/mos5/check_clip.py (both sets, 3 draws per span, every octave): grid equal
+  at 10, 15, 17, 20, 130 ks; without the clip it would differ at 10 and 20 ks only. PASS.
+  Suites: mos_combine 5/5, comb_parts 4/4, mos_frame 4/4, mos_weights 6/6, mos_reduce 6/6.
+  One test fixture changed (test pn spans [0, T] so K2's cameras stay whole); recorded in (13).
+- Golden 5a: bit-identical by construction -- only mos_combine.py changed in the library, and nothing golden,
+  survey or certified imports it; not re-run.
+- Re-test pre-registered (13): B1R 17+20 ks (seeds 52,100,000+[0,1600)), B1SR 15+10 ks (52,300,000+[0,1600)),
+  FF+SW, every octave and arm, 400 per cell, 92 cells; rule unchanged (KS merged vs pn-only, p < 0.01, fails only
+  if it fails twice; second-chance seeds 52,150,000+ / 52,350,000+). Output logs/mos5/routeB2/ (routeB untouched).
+- Dry run (guard, scratchpad): 2+2 realisations, ~2 s each, 0 REFUSED.
+- Price (INFERRED from 12543303): ~4.5 core-h work, ~20 min wall; cap 16 CPUs x 1 h = 16.
+- Until it passes, 10 and 20 ks cells count as failing (MOS excluded there).
+Jobs: none running; m5B1R prepared (slurm/submit_mos5_B1R.sh, from wt_mos2)
+Core-h: ~310 of D180's ~450 so far; +~5 expected
+Files: 179,135 (lfs quota, 13 Dec)
+SETTLED: fix built and checked; golden unaffected; re-test registered.
+NEEDS YOU: Alistair's yes in the terminal to: cd wt_mos2 && sbatch slurm/submit_mos5_B1R.sh
+NEXT: on his yes, submit, one jobwait, score, report the result.
