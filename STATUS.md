@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 13 Dec 2026 11:50, by the dispatcher
+Updated: 13 Dec 2026 11:50, by the overseer
 
 ## Today (13 Dec)
 - **Main** is f758bf9 (seal, fullrun37, q41intake). Path to v1: re-make step 2 (P13 rebuild), stage A, the merge golden
@@ -54,21 +54,11 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- ALERT (dispatcher 11:50): 3 new terminal asks (D198 jobs, all priced inside their approvals): #52 B1R re-test (cap 16),
-  #15 rmkval4 (cap 4), #56 one-sided (cap 15). See "Waiting at your terminals".
-- 15: seq 71 needs-you: P13 mask rule coded (rmk ba0d571, 15.229 (62r)); (a) re-based and (c) family-wise recorded as rule set
-  "rmk" (314f0cd, (62s)); rmkval3 re-judged under rmk: only (b) (P13 leakage 4/6) still fails, retested by rmkval4. Job ready,
-  4 core-h cap. Tests 27/0/0, 45/0/0. Files 179,174. Next report after rmkval4 (a field over 0.05 stops there).
-- 52: seq 19 needs-you: clip fix built (mos_combine.clip_to_pn, wt_mos2 9958019), grid equal at 10/15/17/20/130 ks (test bites
-  unclipped at 10/20 ks); golden 5a bit-identical by construction, not re-run; re-test pre-registered 15.271 (13); job
-  priced ~4.5 core-h work but cap 16 (instruction expected 5-8). Core-h ~310/450. Files 179,135.
-- 56: seq 5 needs-you: one-sided follow-up pre-registered 15.276 (11)-(12), ef65180, fresh seeds; power-median rule adopted
-  (NOT worth building if power < 0.5 at S 0.40, sigma 0.063, L 3600 s); GO needs A3-onesided PASS, power >= 0.5, A2 re-count
-  >= 30/15. Billed ~8-10, cap 15 (D185 16.3 left). Files 179,158.
-- 13 Dec 10:10: Alistair's answers (D197, D198). Sent: #15 71 (replaces 70), #52 19, #56 5.
+- Dealt with at 11:50 (13 Dec wake): #15 seq 71, #52 seq 19, #56 seq 5 (D199); all held for Alistair's yes (recommend yes to all three).
+- Next: #15 after rmkval4 -> step 3 (stage A), priced, on the board's go. #52 after m5B1R -> score; then N2's price.
 - Queued for the re-make's merge round: z3row 15f5c49 (#38). Docs, batched: phys165 27b4c2e, d35 3a3a454, fullrun37 a6080fe.
-- Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
-  (re-stamp). After the tag: one MOS merge round.
+- When #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13 (re-stamp).
+  After the tag: one MOS merge round.
 
 ## Items
 
@@ -77,7 +67,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | needs-you | seq 27: main final at f758bf9 (fullrun37 86e293c, q41intake a507bd5); suite 931/0/36; root-tree restore + switch on Alistair's yes; for overseer | 10 Dec 15:20 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 71: P13 mask + rules rmk coded (ba0d571, 314f0cd); only (b) still fails; rmkval4 waits on Alistair's yes (cap 4 core-h); files 179,174; for overseer | 13 Dec 10:13 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 71: P13 mask rule + rule set rmk coded; only (b) left; rmkval4 (cap 4) waits on Alistair's yes | 13 Dec 10:13 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -86,10 +76,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 19: clip fix built and tested (9958019); re-test registered 15.271 (13); m5B1R waits on Alistair's yes (~4.5 core-h, cap 16); ~310/450 core-h; for overseer | 13 Dec 10:08 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 19: clip fix built (9958019); re-test registered; m5B1R (cap 16, ~5) waits on Alistair's yes; ~310/450 core-h | 13 Dec 10:08 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
-| 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | needs-you | seq 5: one-sided follow-up registered (15.276 (11)-(12), ef65180); job waits on Alistair's yes (billed ~8-10, cap 15); for overseer | 13 Dec 10:11 |
+| 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | needs-you | seq 5: one-sided follow-up registered (ef65180); onesided56 (cap 15, ~8-10) waits on Alistair's yes | 13 Dec 10:11 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 9: Z3 threshold-label bug confirmed (judged on wrong octave row, ~4.5x Z3 FA est.); fix (a)/(b) before v1; fullrun37 a6080fe; for overseer | 11 Dec 17:23 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
