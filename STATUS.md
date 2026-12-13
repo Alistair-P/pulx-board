@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 13 Dec 2026 19:55, by the overseer
+Updated: 13 Dec 2026 21:50, by the dispatcher
 
 ## Today (13 Dec)
 - **Main** is f758bf9. Path to v1: re-make step 3 (stage A), the merge golden (with z3row), refreeze and production
@@ -11,9 +11,10 @@ Updated: 13 Dec 2026 19:55, by the overseer
 - **#44** done (orbit study).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15:** yes to `sbatch slurm/submit_rmkstga.sh` (exact folder in #15's window; stage A on old and new regions, template to a new file,
-  known-PULX old/new table; <= 4 core-h, expected 0.4-1). Recommend yes. On the path to v1.
-- **#52:** yes to `cd wt_mos2 && sbatch slurm/submit_mos5_N2p.sh` (N2-SW pilot; cap 4, ~1.5). Recommend yes.
+- **#15:** yes to `sbatch slurm/submit_rmkm51.sh` from wt_rmkm51 at 5ea4831 (M51 ULX-7 sensitivity rerun with the
+  option (a) hook; <= 0.5 core-h). Stage A already ran and PASSED; this replaces the failed 12551818/12551825.
+- **#52:** yes to `cd wt_mos2 && sbatch slurm/submit_mos5_N2.sh` (N2-SW J2 m5N2r, r 0-49 per target; 16 CPUs,
+  1 h limit; expected ~12-15 min, ~3-4 core-h; cap 16, within J2's approved 32). J1 pilot PASSED.
 - **merge:** yes to `git restore quota_pack.py; git switch --detach main` in the root tree. Recommend yes.
 - **#44:** the rm of 4 leftovers; then `pulx close 44`.
 - **#56:** `pulx close 56` (item complete).
@@ -65,6 +66,12 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- ALERT (dispatcher 21:50): #15's M51 sensitivity job failed twice (12551818: wrong selection, 9 s; 12551825: SyntaxError
+  from an unchecked fix, 1 s; nothing computed). Fixed at wt_rmkm51 5ea4831 (parse-checked); new terminal ask <= 0.5 core-h.
+- #15 seq 73 (21:34/21:35): stage A job 12551805 PASS (template moves <= 0.11 sigma; refreshed template in a new file;
+  known-PULX table: 0/28 sections change > 2 sigma). Stray files deleted with Alistair's yes. Not covered by a plan.
+- #52 seq 21 (21:44): J1 pilot 12551827 PASS (0.68 core-h; Slurm billed 5 CPUs for 24G). J2 priced (cap 16, ~3-4),
+  new terminal ask. Still Alistair's: SW line (i/ii/iii), bin rule, 8 Dec seal deviation. Not covered by a plan.
 - Dealt with at 19:55 (13 Dec wake): #15 seq 72, #52 seq 21 (D202). Sent: #15 73 (M51 option (a) as a test; deletion rule).
 - Next: #15's stage A result, then the M51 run -> the merge golden (re-make round, with z3row). #52 after J1 -> J2's price.
 - Merge queue: after the re-make round, a docs batch: phys165 27b4c2e, d35 3a3a454, fullrun37 a6080fe, item56.
@@ -78,7 +85,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | needs-you | seq 27: main final at f758bf9 (fullrun37 86e293c, q41intake a507bd5); suite 931/0/36; root-tree restore + switch on Alistair's yes; for overseer | 10 Dec 15:20 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 72: stage A job (<=4) waits on Alistair's yes; instruction 73: M51 option (a) as a test | 13 Dec 19:55 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 73: stage A PASS (12551805); M51 job failed twice (syntax), fixed 5ea4831, rerun (<=0.5) waits on Alistair's yes; for overseer | 13 Dec 21:35 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -87,7 +94,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 21: N2-SW built, dry run PASS; J1 (cap 4) waits on Alistair's yes; SW line, bin rule, 8 Dec record his | 13 Dec 18:01 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 21: J1 pilot PASS (0.68 core-h); J2 (cap 16, ~3-4) waits on Alistair's yes; SW line, bin rule, 8 Dec record his; for overseer | 13 Dec 21:44 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO by the pre-registered rule (89.2% vs 90% at 1/14 points); item56 queued (docs batch); 26.3 core-h; pulx close 56 | 13 Dec 17:28 |
