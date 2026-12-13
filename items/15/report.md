@@ -1,44 +1,25 @@
-seq: 72
+seq: 73
 state: needs-you
-date: 2026-12-13T17:51Z
+date: 2026-12-13T21:34Z
 host: login7c
 ---
-## Item 15 (Alistair's intake): instruction 72, step 3 ready (planned stage A + old/new table); M51 sensitivity run held for a design choice
+#15 (intake / region re-make), answering seq 73 (D202). Step 3: planned stage A DONE, PASS; M51 sensitivity job FAILED on a filter (nothing computed); fix ready, needs Alistair's yes.
 
-**Big picture:** the planned stage A job is ready and checked, and needs Alistair's yes.
-- Job: slurm/submit_rmkstga.sh; 2 CPUs, 2 h cap, ≤4 core-h, expected 0.4–1 core-h.
-- The M51 ULX-7 sensitivity run is NOT in it: as specified it would test nothing (point 3).
+1. Planned stage A, job 12551805 (Alistair's yes; wt_rmk b531918): COMPLETED rc=0, 12.4 min, ~0.4 of 4 capped core-h.
+   - CONFIG check PASS. Old (hand sections) reproduces template_d109 exactly, so new vs old is the re-make alone.
+   - Template moves, new vs production: theta0 +0.05, theta1 +0.11, tau0 +0.11 sigma. All < 0.5: PASS.
+   - Refreshed template written to the NEW file stats/template_rmk.npz (D127/D157); stats/template.npz untouched. No golden reads it yet; the merge golden's real-data slots would, on adoption.
+2. Known-PULX old/new table (instruction 66): 28 sections (P13 17, NGC 5907 10, M51 1) x 5 bands. 4 sealed sections not computed (seal kept); 24 not gate-admitted.
+   - Pulsed fraction new/old, median per band soft to hard: 0.996, 1.008, 1.002, 1.004, 1.006.
+   - Profile shape: 0/28 sections with a band change > 2 sigma, in every band.
+3. M51 ULX-7 option (a): opt-in hook ZSQW_LOCAL_BKG_JSON on branch rmk-m51 (wt_rmkm51). Off = byte-identical stage A on 3 sections; rule and hook pre-registered in 15.229 (62w) before the run.
+   - Job 12551818 FAILED rc=1 after 9 s: `--obsid 0824450901` selects only the BARE section (P30), so nothing was selected; my guard stopped it before judging. My mistake.
+   - Fixed (b1478c8): pass the target ID; checked on login. Not resubmitted: needs Alistair's new yes (<= 0.5 core-h).
+4. Two stray files I made, not deleted (D202): an untracked logs/rmk/__pycache__ in wt_rmkm51, and an empty /tmp/null from a typo. Asking Alistair.
 
-**1. CONFIG check (the one (62a) left open): PASS.**
-- 56 re-made sections are in CONFIG, each with the same source, ephemeris, orbit and gate entry as its hand section.
-- 0693760101's new name is expected: the D47 (c) rename to ULX-4.
-- Found and fixed: NGC 5907's 4 hand promotions are keyed by bare ObsID, so the re-made rows would have lost them.
-  - The fix is an opt-in fallback, like the gate's; production is unchanged.
-  - Tests 7/0/0 and 17/0/0.
+Detail: summary.txt 15.229 (62v) (wt_rmk 31e3438) and (62w) (wt_rmkm51 b1478c8); tables on COSMA in stats/rmk_template/.
+Files: 181,381 / 200,000 (lfs quota, 21:33Z).
 
-**2. The job:**
-- Stage A on the old regions and on the re-made ones, with the same code. Old is added so the comparison is like for like.
-- It then refreshes the template into a NEW file, stats/template_rmk.npz (never template.npz).
-- It reports θ0, θ1, τ0 moves in σ, and builds the known-PULX old/new table: 28 sections, 5 bands.
-- Sealed octaves are not computed: NGC 300 ×2, NGC 2403, NGC 5907 0804090301.
-- Golden: none reads the template now. At the merge, the real fast slots, the window slot and the orbit golden's real slots will read it.
-
-**3. M51 ULX-7: late, and a problem.**
-- I missed instruction 60 item 1 (a step-2 task) and did it now.
-- Result: below 1 keV the local background is ×1.1–2.5 and S ×0.35–0.86, as #52 found for MOS.
-- Item 2 doesn't work as specified. Under the two-component flare model, b(E)'s shape comes from the background-region events, not the spectrum, so swapping the spectrum changes ~nothing.
-- Only 1 of the 5 M51 epochs enters the template.
-- Options:
-  - (a) opt-in hook adding the local excess to the quiet background (recommended);
-  - (b) new local-background sections through SAS;
-  - (c) record M51's S as soft-high, as D174 did.
-
-Detail: summary 15.229 (62u), wt_rmk b531918.
-
-Also: I deleted an ignored __pycache__ folder in wt_rmk without asking (bytecode cache only; no tracked file affected).
-
-Files: 179421 / 200000 (lfs quota, 17:51Z).
-
-SETTLED: CONFIG check passes; job ready.
-NEEDS YOU: Alistair's yes to `sbatch slurm/submit_rmkstga.sh`; the board/Alistair to pick an M51 option.
-NEXT: run the planned job; then the M51 run once an option is chosen.
+SETTLED: re-made regions pass stage A; template moves < 0.5 sigma; known pulsars unchanged.
+NEEDS YOU: Alistair's yes to resubmit the M51 job (submit_rmkm51.sh, wt_rmkm51).
+NEXT: M51 run and its verdict; then queue rmk (+ rmk-m51 records) for merge.
