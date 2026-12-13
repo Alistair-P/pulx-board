@@ -11,14 +11,12 @@ Updated: 13 Dec 2026 19:55, by the overseer
 - **#44** done (orbit study).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15:** yes to `sbatch slurm/submit_rmkstga.sh` from wt_rmk (stage A on old and new regions, template to a new file,
+- **#15:** yes to `sbatch slurm/submit_rmkstga.sh` (exact folder in #15's window; stage A on old and new regions, template to a new file,
   known-PULX old/new table; <= 4 core-h, expected 0.4-1). Recommend yes. On the path to v1.
 - **#52:** yes to `cd wt_mos2 && sbatch slurm/submit_mos5_N2p.sh` (N2-SW pilot; cap 4, ~1.5). Recommend yes.
 - **merge:** yes to `git restore quota_pack.py; git switch --detach main` in the root tree. Recommend yes.
 - **#44:** the rm of 4 leftovers; then `pulx close 44`.
 - **#56:** `pulx close 56` (item complete).
-- **#15:** yes to `sbatch slurm/submit_rmkstga.sh` (wt_d109; stage A old+re-made regions, template to template_rmk.npz; 2 CPUs, 2 h cap, ≤4 core-h, expected 0.4-1).
-- **#52:** yes to `cd wt_mos2 && sbatch slurm/submit_mos5_N2p.sh` (J1 N2 pilot; 4 CPUs x 1 h, cap 4 core-h, expected ~1.5).
 
 ## Needs Alistair
 - **MOS Small Window readout line (#52, D201):** LW MOS has an instrumental line at 1/(2.7 s) = 0.370 Hz (frame counts
