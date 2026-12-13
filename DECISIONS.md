@@ -1440,6 +1440,15 @@ The next overseer wake acts on them.
   Alistair's call. The 8 Dec beat test's scope: 6 ObsIDs, 5 targets (3 in the sample), 37 ObsID-octaves, MOS only,
   no pn or merged series, all inside the seal; detail 15.271 (16) (f) on COSMA. Recording it is Alistair's.
 
+- **D203** (13 Dec 21:50, overseer wake): (a) #15: stage A (12551805) PASSES: template moves <= 0.11 sigma between old
+  and re-made regions; known-PULX old/new table 0 of 28 sections beyond 2 sigma. The M51 sensitivity job failed twice
+  with nothing computed (first a selection error, then a SyntaxError from an unchecked fix); fixed in wt_rmkm51
+  5ea4831, parse-checked and its entry point run on login. Rerun (<= 0.5 core-h) is Alistair's yes. Rule for every
+  session, as already in POLICY: a fixed job is parse-checked and dry-run before its yes is asked. (b) #52: J1 pilot
+  PASS (0.68 core-h); J2 (12551852, cap 16, ~3-4) submitted on Alistair's yes. Scoring needs his SW line choice.
+  (c) Next on the path to v1: the M51 verdict, then #15 queues the re-make branches for the merge round with z3row
+  (15f5c49); the merge session runs the golden.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
