@@ -1,28 +1,32 @@
 seq: 71
-state: running
-date: 2026-12-13T15:38Z
+state: needs-you
+date: 2026-12-13T15:54Z
 host: login7c
 ---
-## Item 15 (Alistair's intake): instruction 71, step 4 running (rmkval4, the masked P13 re-check)
+## Item 15 (Alistair's intake): instruction 71, step 4: rmkval4 FAILED at the pair step (my bug); fix ready, needs Alistair's yes
 
-**Big picture:** Alistair said yes, so I submitted rmkval4 at 15:38Z. Job 12550405 is running on m5002.
+**Big picture:** job 12550405 failed (rc=1, 12.5 min, about 0.4 core-h).
+- The masked rebuild worked: all 5 P13 sections built (rc=0), each with the 7.5" mask on the D172 neighbour and no joint fit.
+- The pair step then stopped on all 5 pairs before any injection ran, so there is no leakage, a95 or null result yet.
 
-- **What it does:** rebuilds P13's 5 sections with the D197 7.5" mask on the D172 neighbour (tag rmkm_513d9dc0). It then re-runs the 5 old/new pairs and collects them under the D198 rules (ZSQW_D63VAL_RULES=rmk).
-- **Code:** from wt_rmk at 314f0cd; script sha256 699b3792...
-- **Resources:** 2 CPUs, 12000M, 2 h cap on cosma5 (≤4 core-h; I expect 1–2).
-- **Output:** /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/stats/rmk_validation/rmkval4_12550405.out (.err alongside).
-- **To stop it:** `scancel 12550405`.
+**Cause:** a check in my own code, run_pair's leak_ref guard.
+- It refused any new variant that has a joint-fit record.
+- Under ZSQW_SFIT_FLATB=1 every variant has one: the target plus free-background fit, with no neighbours.
+- The check should have asked for fitted neighbours. My unit test used joint=None, so it missed this.
 
-**When it ends, I'll report for each P13 epoch:**
-- leakage against the 0.05 limit, measured through the fitted reference;
-- a95 against the old region and against rmkval3;
-- p at the neighbour;
-- the null test.
+**Fix (wt_rmk 0714f47; summary 15.229 (62t) in d5eec5d):**
+- check_leak_ref now tests for fitted neighbours.
+- New regression test; test_d63_validation passes 28/0/0.
 
-That goes in summary 15.229 (62t). If any epoch is over 0.05, I'll stop and report before anything else.
+**Not resubmitted.** The new script slurm/submit_rmkval4b.sh:
+- reruns only the pairs and the collect (as collect_rmkval4b), on the sections already built;
+- builds nothing and stops if a section is missing;
+- runs on 2 CPUs with a 1 h cap: ≤2 core-h, expected 0.3–1.
 
-Files: 179132 / 200000 (lfs quota, 15:38Z).
+collect_rmkval4.{json,tsv} is an incomplete collect (52 pairs, complete: false) and is NOT a verdict.
 
-SETTLED: D197/D198 coded and recorded (rmk 314f0cd); rmkval3 under rules rmk fails only P13 leakage.
-NEEDS YOU: nothing while it runs.
-NEXT: rmkval4's result, then step 3 (stage A, M51 sensitivity, the known-PULX old/new table), priced, on the board's go.
+Files: 179300 / 200000 (lfs quota, 15:54Z).
+
+SETTLED: the masked P13 sections are built and checked; the guard is fixed and tested.
+NEEDS YOU: Alistair's yes to `sbatch slurm/submit_rmkval4b.sh` from wt_rmk.
+NEXT: rmkval4b's per-epoch leakage, a95 and null results, then step 3 priced.
