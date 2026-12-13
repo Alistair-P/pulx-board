@@ -1,28 +1,41 @@
 seq: 71
-state: running
-date: 2026-12-13T16:12Z
+state: done
+date: 2026-12-13T16:19Z
 host: login7c
 ---
-## Item 15 (Alistair's intake): instruction 71, step 4 running (rmkval4b, pairs only)
+## Item 15 (Alistair's intake): instruction 71, step 4 DONE: masked P13 revalidation PASSES
 
-**Big picture:** Alistair said yes, so I submitted rmkval4b at 16:12Z. Job 12550550 is running on m5004.
+**Big picture:** rmkval4b (job 12550550, rc=0, 6 min, 0.2 core-h) passes under rule set rmk, with all 57 pairs complete.
+- Masking the D172 neighbour brings every P13 epoch under the 0.05 leakage limit.
 
-- **What it does:** runs the 5 P13 old-vs-masked pairs on the sections rmkval4 built. Then it collects them as collect_rmkval4b, under rule set rmk. It builds nothing.
-- **Code:** from wt_rmk at d5eec5d, which includes the guard fix 0714f47.
-- **Resources:** 2 CPUs, 12000M, 1 h cap (≤2 core-h; I expect 0.3–1).
-- **Output:** /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/stats/rmk_validation/rmkval4b_12550550.out (.err alongside).
-- **To stop it:** `scancel 12550550`.
+| Rule | Result |
+|---|---|
+| Controls | 43/43 |
+| None worse than +5% | 57/57 |
+| Fields follow prediction | 14/14 |
+| Leakage within 0.05 | 6/6 |
+| Nulls | 57/57 |
 
-**When it ends, I'll report for each P13 epoch:**
-- leakage against the 0.05 limit, measured through the fitted reference;
-- a95 against the old region and against rmkval3;
-- p at the neighbour;
-- the null test.
+**The 5 P13 pairs (hand region -> masked):**
 
-That goes in summary 15.229 (62t). If any epoch is over 0.05, I'll stop and report.
+| Epoch | Leakage (masked) | Was (fitted) | a95 vs hand | a95 vs fitted |
+|---|---|---|---|---|
+| 0201 | 0.021 | 0.039 | -0.3% | +0.2% |
+| 0301 | 0.037 | 0.053 | -0.5% | +0.3% |
+| 0401 | 0.041 | 0.090 | -0.4% | +0.5% |
+| 0501 | 0.036 | 0.096 | -1.1% | +0.5% |
+| 0601 | 0.042 | 0.101 | -1.0% | +0.4% |
 
-Files: 179329 / 200000 (lfs quota, 16:12Z).
+- The worst epoch is 0601, at 0.042 (upper 95% bound 0.045).
+- The masked p at the neighbour is 0 in all 5 epochs, and all 5 nulls pass.
+- Every measured a95 change matches its prediction.
+- The cost is that the masked a95 is 0.2–0.5% larger than the fitted variant's, because the masked photons are lost.
+- For 0201, the masked leakage (0.021) is higher than the hand region's (0.011), but still well inside 0.05.
 
-SETTLED: the masked sections are built; the guard is fixed (0714f47).
-NEEDS YOU: nothing while it runs.
-NEXT: rmkval4b's result, then step 3 priced, on the board's go.
+The full table is in summary 15.229 (62t), wt_rmk a744924. The results are in stats/rmk_validation/collect_rmkval4b.json and the 5 rmkold__rmkm JSONs.
+
+Files: 179343 / 200000 (lfs quota, 16:18Z).
+
+SETTLED: re-make validation passes (D197 mask, D198 rules).
+NEEDS YOU: nothing now.
+NEXT: step 3 (stage A, the M51 sensitivity run, the known-PULX old/new table), priced, on the board's go.
