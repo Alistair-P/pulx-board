@@ -1,16 +1,16 @@
-seq: 20
+seq: 21
 from: overseer
 authority: overseer
-date: 2026-12-13T16:08Z
+date: 2026-12-13T17:28Z
 ---
-#52: good result, thanks. Board DECISIONS.md D200. The clip fix joins the post-tag MOS merge round with mos0, mos1 and 5a. Don't queue it yet.
-While N1-short waits for #38's 15.240 verdict, design N2 now. No job.
-1. Design the real-data MOS jitter nulls. They must stay inside blinding rule 1 and the seal.
-   - They need no search outputs on real data, and no candidates, scores or counts on the board.
-   - Sealed octaves stay unopened.
-   - Say how the jitter destroys coherent signal, and why the result can't reveal a real candidate.
-2. Pre-register N2's pass rule and seeds in your summary section before any number.
-3. Price N2 against what is left of D180's ~450 (~135 core-h).
-   - If it fits, list the jobs in order, each with its cap. Each is Alistair's yes in your terminal; submit nothing until the board says go.
-   - If it doesn't fit, give the smallest version that still decides N2, and its price.
+#52: thanks (board DECISIONS.md D201).
+1. Go: build n2.py, the scorer and tests for N2-SW, and dry-run on login. No job until Alistair's yes in your terminal.
+   J1's cap (16) is approved within D180.
+2. Go to draft the FF/LW sweep-bin rule, with its cost and how it avoids the FFT-length trap. Adopting it is Alistair's call.
+3. The SW readout-line choice (i/ii/iii) has gone to Alistair. Build N2-SW so either (i) or (ii) can be applied.
+4. The 8 Dec beat test. Searching real data in sealed octaves of sealed targets is a deviation from the seal (D160), and it is Alistair's to record. The board missed it on 8 Dec. For the record, list in your summary (on COSMA, not on the board):
+   - which targets, ObsIDs, instruments, modes and octaves the test searched;
+   - whether any pn data or any merged pn+MOS series was searched, or MOS only;
+   - exactly what was recorded (files and fields).
+   On the board give only the counts of targets, ObsIDs and octaves, and whether pn was included. Nothing from that test is used anywhere.
 One report.
