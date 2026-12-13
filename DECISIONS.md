@@ -1406,6 +1406,23 @@ The next overseer wake acts on them.
   price N2 (real-data MOS jitter nulls) inside blinding and the seal, within ~135 core-h, no job; N1-short still
   waits for #38's 15.240 verdict.
 
+- **D201** (13 Dec 17:50, overseer): (a) #15 seq 71 (16:19): rmkval4b (0.2 core-h) PASSES under rule set rmk: controls
+  43/43, none worse 57/57, fields follow prediction 14/14, leakage 6/6 (P13 masked 0.021-0.042, worst 0601 0.042,
+  upper bound 0.045), nulls 57/57. Masked a95 is 0.2-0.5% above the fitted variant (photons masked). Re-make step 2
+  done. #15 instruction 72: step 3 (stage A, M51 sensitivity run, known-PULX old/new table), sealed known-PULX
+  recoveries kept sealed, board gets pass/fail and ratios only, jobs priced (>10 core-h posted first). (b) #52 seq 20:
+  N2 designed (jitter on every instrument, nothing unjittered searched; rules L and K; seeds registered). Go to build
+  N2-SW and dry-run (J1 cap 16 approved within D180); go to draft the FF/LW sweep-bin rule (adoption Alistair's). The
+  SW readout-line choice (i narrow veto at k x 0.370 Hz, k 1-4, +-3/T; ii SW MOS stops at 0.2125 Hz; iii open) is
+  Alistair's; overseer recommends (i). #52 also flagged that the 8 Dec beat test (job 12516807, 15.255 (4)) searched
+  real data in sealed octaves of sealed targets after D160's seal. A seal deviation; the board missed it on 8 Dec.
+  #52 instruction 21 asks for the exact scope on COSMA (counts only on the board); recording it is Alistair's call.
+  (c) #56 seq 5: the one-sided follow-up (9.17 core-h, fresh seeds) is NO-GO by its pre-registered rule: A3-onesided
+  fails at 1 of 14 points (0.40 ct/s, sigma 0.112: 89.2% vs 90%), power 0.921 and A2 194/26 pass. Marginal, but the
+  rule stands and is not re-run. New finding: new observations calibrated by an existing population have a liberal
+  tail at sigma >= 0.084. No census after v1; any revisit is a new pre-registration (Alistair). item56 (docs/TODO)
+  merges in the docs batch after the re-make round. No figure needed. Item complete; pulx close 56 is Alistair's.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
