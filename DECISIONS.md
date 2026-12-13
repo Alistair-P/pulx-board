@@ -1355,6 +1355,20 @@ The next overseer wake acts on them.
   / old region with leakage and a95; the 14th (a) field; (c) against the bound and the 57 p values' uniformity). Step 3
   prep not depending on P13 may proceed (code and tests only). Then Alistair decides (a)-(c).
 
+- **D196** (13 Dec 09:55, overseer wake): #15 seq 69, the D195 diagnosis (login only). (b) P13: the hand regions mask
+  the 22.8" variable neighbour (D172); the tool fits it instead (the only fitted neighbour in all 5 epochs, N/S
+  0.011-0.053), so its core photons carry target weight. Not the radius. Leakage old -> new: 0201 0.013 -> 0.043,
+  0301 0.037 -> 0.054, 0401 0.047 -> 0.095, 0501 0.136 -> 0.095, 0601 0.153 -> 0.101. Options: (i) mask it at 7.5"
+  as a P13 rule in all 5 epochs: leakage 0.018-0.035, a95 -0.25 to +0.33%; (ii) a radius cap needs 40"/25", below the
+  tool's 60" minimum (0401 +4.4%); (iii) old regions kept: 0301/0401 pass, but 0501/0601's old regions fail worse.
+  (a) the -0.38% prediction was first written after the job (62p), so a re-based bar is post hoc. It is the analytic
+  prediction from the regions alone, not from the injections, and all 14 fields agree with it (the 14th, 0164560901,
+  is faint; its interval [-2.0%, +3.6%] holds its prediction). (c) 0804091201 p 0.0041 passes 0.01/57; the 57 p values
+  are uniform (KS p 0.26). Overseer's recommendation to Alistair, whose call all three are: (a) re-base to "measured
+  follows the regions-only prediction", recorded as a post-hoc deviation with that reason; (b) option (i), a recorded
+  P13 rule like M82 X-2's design, fixing all four failing fields; (c) the family-wise bound, recorded. On his answer
+  #15 implements (i), prices the 5 P13 sections' rebuild and revalidation, then step 3. #15 held meanwhile.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
