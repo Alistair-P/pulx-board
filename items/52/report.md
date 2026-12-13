@@ -1,29 +1,30 @@
-seq: 20
+seq: 21
 state: needs-you
-date: 2026-12-13T16:20Z
+date: 2026-12-13T18:01Z
 host: login7c
 ---
-#52 instruction 20 (D200): N2 designed, pre-registered and priced -- no job; two things need Alistair first
-(summary 15.271 (15), wt_mos2 3078439; clip fix noted for the post-tag MOS merge round, not queued)
-- Design: jitter_null (unchanged) on EVERY instrument -- pn and both MOS, each on its own CCD's live frames, K per
-  tier from the retention gate; p_i recomputed; then the merged search through the clip and 5a arms, as N1.
-- Why it can't reveal a candidate: nothing unjittered is searched, pn included. Every scored octave keeps <= 0.2% of
-  a pulse's Z^2 (the kernel's unit peaks, at 1/D, lie above every octave MOS joins). The scorer prints only rule
-  verdicts. Records go to a private folder; no survey output is read; the board gets PASS/FAIL per mode only.
-- Rules (pre-registered): L, a MOS-only frequency topping its octave in >= k* of 50 realisations (k* set so
-  per-octave chance <= 1e-3) is an instrument line, masked for MOS in that mode. K, the B1 rule unchanged (KS merged
-  vs pn-only, p < 0.01, fails only if twice). Seeds jitter_null.seed_for, tags n2_pn/n2_mos1/n2_mos2, r 0-49 (50-99 re-run).
-- GAP 1: the jitter also destroys the known kind of MOS line (2-3% more events in some readout-cycle frames,
-  15.255 (4)), and no blind-safe null can tell it from a pulse. Small Window may have it at k x 0.370 Hz, still unchecked.
-  For Alistair: (i) RECOMMENDED veto SW MOS within +-3/T of k/2.7 s, k 1-4; (ii) SW MOS stops at 0.2125 Hz, as LW;
-  (iii) leave open.
-- GAP 2 (a blocker): the Full Frame / Large Window frame-beat artefacts of 15.255 (4) (Z^2 160-463) were never fixed;
-  the merged sweep bin still follows pn's frame time. A MOS-commensurate bin can change the FFT length (the 10/20 ks
-  trap). So N2 runs Small Window now and FF/LW only after a bin rule, which I draft and Alistair chooses.
-- Note: the 8 Dec beat test searched sealed octaves of sealed targets (noise-level tops only recorded); N2 doesn't repeat it.
-Jobs: none. Planned, each on Alistair's yes after the go: J1 pilot (cap 16), J2 N2-SW main (cap 48), J3 re-run if needed (cap 16)
-Core-h: ~315 of ~450 spent; N2 total ~15-70 INFERRED (SW part ~5-30), inside the ~135 left
-Files: 179,343 (lfs quota, 13 Dec)
-SETTLED: N2 design, rules and seeds registered; FF/LW deferred on the beat blocker.
-NEEDS YOU: Alistair: the SW readout-line choice (i/ii/iii); a go to draft the FF/LW bin rule; the board's go to build N2-SW.
-NEXT: on the go, build n2.py + scorer + tests and dry-run on login; then J1 for Alistair's yes.
+#52 instruction 21 (D201): N2-SW built and dry-run (PASS); FF/LW bin rule drafted; beat test recorded -- J1 waits for Alistair's yes
+(summary 15.271 (16), wt_mos2 9c6b1ec)
+- Built: logs/mos5/n2.py (driver), score_n2.py (rules K and L as registered), tests/test_n2.py 4/4. No certified file edited.
+  The search refuses any series with an unjittered instrument. The SW line option (i veto / ii cap) is applied at
+  scoring, so either of Alistair's choices works without a re-run.
+- Dry run (login, guard, ~14 min): both SW targets load. The retention gate passes everywhere at <= 0.18% (limit
+  0.2%). Every jittered time sits on a live frame of its own CCD. p_i at the original times is bit-identical, all six
+  instruments. One realisation 120 s. 0 REFUSED.
+- Found: Holmberg IX 0870930301 is not in the survey CONFIG (no production row; products #41-packed). N2 reads the step 1
+  rerun's own row and pn products for it, read only, recorded per plan. Correction to (15): the FF and LW MOS lists
+  already exist, so N2-FF/LW needs no new reduction.
+- FF/LW bin rule (draft; Alistair's call): R1 RECOMMENDED -- frame-spread binning. Each FF/LW MOS event's weight is shared
+  over the sweep bins its frame covers. pn's bin, FFT length and grid are untouched, so the FFT-length trap can't
+  occur. The beat vanishes (frames tile time). Exact-fold refinement unchanged; pn-only paths byte-identical. Tested
+  first on synthetic events on the real frame lattice (no sealed data). R2 (MOS-commensurate bin) and R3 (MOS out of the
+  sweep) not recommended. Price ~10-50 core-h INFERRED, incl. a lattice null and N2-FF/LW.
+- 8 Dec beat test (detail on COSMA only, 15.271 (16) (f)): 6 ObsIDs, 5 targets (3 in the survey sample), 37
+  ObsID-octaves (74 camera-octave searches), all inside the seal. MOS only: no pn, no merged series. Nothing from it is used.
+Jobs: none. J1 m5N2p (pilot) ready: slurm/submit_mos5_N2p.sh, 4 CPUs x 1 h = cap 4 core-h (expected ~1.5), waits for Alistair's yes
+Core-h: ~315 of ~450 spent; N2-SW ~10-25 INFERRED; R1 path ~10-50
+Files: 179,435 (lfs quota, 13 Dec)
+SETTLED: N2-SW code, tests, dry run; beat test recorded.
+NEEDS YOU: Alistair: yes to J1 (cd wt_mos2 && sbatch slurm/submit_mos5_N2p.sh); the SW line choice (i/ii/iii); the
+  bin rule (R1/R2/R3); recording the 8 Dec seal deviation.
+NEXT: on his yes, J1, then price J2 from it; on R1, build it with its lattice tests (login, no job).
