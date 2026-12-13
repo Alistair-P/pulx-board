@@ -1,11 +1,11 @@
 # PULX status
 
-Updated: 13 Dec 2026 07:50, by the dispatcher
+Updated: 13 Dec 2026 07:55, by the overseer
 
-## Today (12 Dec)
-- **Main** is f758bf9 (seal, fullrun37, q41intake). Path to v1: re-make step 2 (rmkval3), stage A, the merge golden
+## Today (13 Dec)
+- **Main** is f758bf9 (seal, fullrun37, q41intake). Path to v1: re-make step 2 (rules decision), stage A, the merge golden
   (with z3row), refreeze and production switch, then #38/#37/#13, then the tag and #14's run.
-- **#15:** found and fixed the BACKSCAL bug (D194). 57 pairs. rmkval3 waits on your yes.
+- **#15:** rmkval3 done (57/57, BACKSCAL fix works). Three D103 rules fail; your call after a short diagnosis (D195).
 - **#52:** MOS B2 PASS; B1/B1S fail only at 10 and 20 ks, from the FFT grid. Clip fix recommended (D194).
 - **#44** done (orbit study). **#56** rescue done; your close or follow-up.
 
@@ -15,6 +15,11 @@ Updated: 13 Dec 2026 07:50, by the dispatcher
 - **#44:** the rm of 4 leftovers; then `pulx close 44`.
 
 ## Needs Alistair
+- **Re-make step 2 rules (#15, D195):** rmkval3 passed controls and the +5% rule but fails three D103 rules.
+  (a) median a95 -0.32% vs a -1% bar; the bar was D103's (a gain), the re-make predicts -0.38% and matches. Recommend
+  re-base. (c) 1 of 57 nulls at p 0.004; with 57 nulls that happens by chance 44% of the time. Recommend the
+  family-wise bound 0.01/57. (b) leakage over 0.05 in 4 P13 epochs (two worse than old, two better). #15 is
+  diagnosing 0301/0401 with options; decide after its report. Holding the re-make delays v1.
 - **MOS clip fix (#52, D194):** MOS fails only at 10 and 20 ks, because MOS starting before pn pushes the span
   past a power of 2 and doubles the FFT grid. Build the fix (clip MOS to pn's time span before merging) and a
   pre-registered re-test at 10/15/17/20 ks (~5-8 core-h), or exclude MOS at those spans. Recommend the fix.
@@ -52,8 +57,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- 15: seq 68 needs-you: rmkval3 (12546881) COMPLETED rc 0, 57/57 collected, but D103 PASS = FALSE: (a) field median -0.32% vs -1% bar (model predicts -0.38%); (b) leakage > 0.05 in 4 of 6 judged fields (all P13; two worse, two better, two already over); (c) 1/57 null KS p 0.004 (control 0804091201). Asks: re-base (a), judge (b) as new <= max(old, 0.05), treat (c) as multiple-test, or hold the re-make. D194 sweep: no IN or intake target loses area. Files 179,010. Validation rules: likely Alistair.
-- Dealt with at 21:55 (12 Dec wake): #15 seq 67 (two reports), #52 seq 18 (D194). Sent: #15 68 (dss_check on existing products).
+- Dealt with at 07:55 (13 Dec wake): #15 seq 68 (D195). Sent: #15 69 (P13 leakage diagnosis; (a)/(c) checks).
 - Queued for the re-make's merge round: z3row 15f5c49 (#38). Docs, batched: phys165 27b4c2e, d35 3a3a454, fullrun37 a6080fe.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp). After the tag: one MOS merge round.
@@ -65,7 +69,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | needs-you | seq 27: main final at f758bf9 (fullrun37 86e293c, q41intake a507bd5); suite 931/0/36; root-tree restore + switch on Alistair's yes; for overseer | 10 Dec 15:20 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 68: rmkval3 done, 57/57; D103 FAIL on (a) -0.32% vs -1%, (b) leakage 4/6 P13 fields, (c) 1/57 null; D194 sweep: no area loss; files 179,010; for overseer | 13 Dec 00:38 |
+| 15 | survey intake | wt_d109 | medium | working | instruction 69 (D195): P13 leakage diagnosis, (a)/(c) checks; then Alistair decides the D103 rules | 13 Dec 07:55 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |

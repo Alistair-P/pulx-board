@@ -1341,6 +1341,20 @@ The next overseer wake acts on them.
   [first, last] before merging, then re-test 10/15/17/20 ks on fresh registered seeds (~5-8 core-h). Meanwhile those
   cells count as failing, stricter than the rule. Alistair's call. ~310 of ~450 core-h spent.
 
+- **D195** (13 Dec 07:55, overseer wake): #15 seq 68: rmkval3 (on Alistair's yes) completed, 57/57, BACKSCAL fix
+  working; controls (43/43 within 2%) and the +5% rule pass. D103 PASS = FALSE on three rules. Changing them is a
+  validation-rule change, so Alistair's (POLICY). Overseer's view: (a) field median a95 -0.32% vs the -1% bar:
+  re-base. The bar tested D103's purpose (a gain from the joint fit; predicted -0.9 to -2.6%). The re-make's purpose
+  is tool-made regions; its predicted change is -0.38% and measured tracks predicted (13/14 within 0.25%). Pass if
+  measured follows the prediction, recorded as a deviation. (c) 1 of 57 nulls at KS p 0.004 (control 0804091201,
+  both tail counts inside): a per-target p >= 0.01 rule fails by chance with probability 1 - 0.99^57 = 44% (D103's
+  9 nulls: 9%); a p this small among 57 has 20%. Use the family-wise bound 0.01/57 = 1.75e-4; it passes. (b) leakage
+  > 0.05 in 4 of 6 judged fields, all P13 (new/old 0301 0.054/0.037, 0401 0.095/0.047, 0501 0.095/0.136, 0601
+  0.101/0.153). #15's alternative new <= max(old, 0.05) still fails 0301 and 0401, so not settled. #15 instruction 69:
+  login-only diagnosis (cause in 0301/0401 incl. the D172 neighbour; leakage intervals; options masked / radius-capped
+  / old region with leakage and a95; the 14th (a) field; (c) against the bound and the 57 p values' uniformity). Step 3
+  prep not depending on P13 may proceed (code and tests only). Then Alistair decides (a)-(c).
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
