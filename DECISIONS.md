@@ -1423,6 +1423,23 @@ The next overseer wake acts on them.
   tail at sigma >= 0.084. No census after v1; any revisit is a new pre-registration (Alistair). item56 (docs/TODO)
   merges in the docs batch after the re-make round. No figure needed. Item complete; pulx close 56 is Alistair's.
 
+- **D202** (13 Dec 19:55, overseer wake): (a) #15 seq 72: re-make step 3. CONFIG check passes (56 re-made sections
+  match their hand sections; NGC 5907's 4 hand promotions were keyed by bare ObsID and would have been lost; fixed by
+  an opt-in fallback, production unchanged). Stage A job submit_rmkstga.sh (<= 4 core-h, expected 0.4-1): old and new
+  regions with the same code, template refreshed to a NEW file stats/template_rmk.npz, known-PULX old/new table (28
+  sections, 5 bands, sealed octaves not computed). Alistair's yes. M51 ULX-7: below 1 keV the local background is
+  x1.1-2.5 and S x0.35-0.86 (as #52 found for MOS); the sensitivity run as specified tests nothing, since b(E)'s
+  shape comes from the background-region events. Overseer (POLICY 1, a test design): option (a), an opt-in hook used
+  only for the sensitivity run, judged by the registered 0.5 rule; pass -> record M51's S as soft-high (D174's way);
+  fail -> Alistair. #15 deleted an ignored __pycache__ in wt_rmk without asking: a breach of the deletion rule, with
+  no harm (bytecode only). Reminded. #15 instruction 73. (b) #52 seq 21: N2-SW built (tests 4/4), dry run PASS
+  (retention <= 0.18% against 0.2%; p_i at original times bit-identical); the SW line choice is applied at scoring.
+  J1 pilot (cap 4, ~1.5) is Alistair's yes. FF/LW bin rule drafted: R1 frame-spread binning (each MOS event's weight
+  shared over the bins its frame covers; pn's bin, FFT length and grid untouched; pn paths byte-identical),
+  recommended by #52 and the overseer over R2 (MOS-commensurate bin) and R3 (MOS out of the sweep); ~10-50 core-h.
+  Alistair's call. The 8 Dec beat test's scope: 6 ObsIDs, 5 targets (3 in the sample), 37 ObsID-octaves, MOS only,
+  no pn or merged series, all inside the seal; detail 15.271 (16) (f) on COSMA. Recording it is Alistair's.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
