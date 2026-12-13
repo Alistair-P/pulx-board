@@ -1374,6 +1374,16 @@ The next overseer wake acts on them.
   unchanged. #15 instruction 70: implement with a test, rebuild the 5 sections and refit, revalidate the 5 fields
   (price first; the sbatch is his yes). (a) and (c) remain his.
 
+- **D198** (13 Dec 10:05, Alistair, in chat, on the overseer's recommendations): (a) re-make rule (a) re-based: pass if
+  measured follows the regions-only analytic prediction per field (95% interval), recorded as a post-hoc deviation
+  (D196's reason); 14/14 pass. (c) family-wise null rule, p < 0.01/N fails (0.01/57 here), recorded; 0804091201 takes
+  its new region. #15 instruction 71 replaces 70 (P13 rule (i), (a), (c), P13 rebuild and revalidation, then step 3).
+  (d) #52: build the MOS clip fix (clip MOS to pn's [first, last]) and pre-register its re-test at 10/15/17/20 ks on
+  fresh seeds under the unchanged B1/B1S rule (~5-8 core-h, inside D180); 10/20 ks count as failing until it passes.
+  #52 instruction 19. (e) #56: a pre-registered one-sided follow-up (true FAP <= 2e-3 for >= 90%), judged only on
+  fresh seeds because the stored runs already pass it, with the power cost of conservative thresholds reported and a
+  pre-registered not-worth-it bound (~5-9 core-h, synthetic, no shared cache). #56 instruction 5.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

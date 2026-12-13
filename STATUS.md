@@ -1,26 +1,21 @@
 # PULX status
 
-Updated: 13 Dec 2026 10:00, by the overseer
+Updated: 13 Dec 2026 10:10, by the overseer
 
 ## Today (13 Dec)
-- **Main** is f758bf9 (seal, fullrun37, q41intake). Path to v1: re-make step 2 (rules decision), stage A, the merge golden
+- **Main** is f758bf9 (seal, fullrun37, q41intake). Path to v1: re-make step 2 (P13 rebuild), stage A, the merge golden
   (with z3row), refreeze and production switch, then #38/#37/#13, then the tag and #14's run.
-- **#15:** rmkval3 done (57/57, BACKSCAL fix works). Three D103 rules fail; your call after a short diagnosis (D195).
-- **#52:** MOS B2 PASS; B1/B1S fail only at 10 and 20 ks, from the FFT grid. Clip fix recommended (D194).
-- **#44** done (orbit study). **#56** rescue done; your close or follow-up.
+- **#15:** rmkval3 done (57/57). You decided the three rules (D197, D198): P13 mask, (a) re-based, (c) family-wise. P13 rebuild next.
+- **#52:** building the MOS clip fix and its pre-registered re-test (D198).
+- **#44** done (orbit study). **#56:** pre-registering the one-sided follow-up (D198).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#56:** close, or a pre-registered one-sided follow-up (~5-9 core-h).
+- **Coming soon (D198):** #15's P13 rebuild and revalidation; #52's clip-fix re-test (~5-8 core-h); #56's one-sided
+  follow-up (~5-9 core-h). Each session prices its job, then asks you in its window.
 - **merge:** yes to `git restore quota_pack.py; git switch --detach main` in the root tree. Recommend yes.
 - **#44:** the rm of 4 leftovers; then `pulx close 44`.
 
 ## Needs Alistair
-- **Re-make step 2 rules (#15, D195-D197):** (b) answered: P13 mask rule (i). Still yours: (a) median a95 -0.32% vs
-  D103's -1% gain bar. Recommend re-base to "measured follows the regions-only prediction" (14/14 agree), recorded as
-  post hoc. (c) one null of 57 at p 0.0041. Recommend the family-wise bound 0.01/57 (passes; KS p 0.26 over the 57).
-- **MOS clip fix (#52, D194):** MOS fails only at 10 and 20 ks, because MOS starting before pn pushes the span
-  past a power of 2 and doubles the FFT grid. Build the fix (clip MOS to pn's time span before merging) and a
-  pre-registered re-test at 10/15/17/20 ks (~5-8 core-h), or exclude MOS at those spans. Recommend the fix.
 - **Z1 below 15 ks (#38, D193):** you adopted Z1 at 10-17 ks for the post-tag stage. At 10 ks Z1 j5 (open) runs beyond
   the margin (+1.32 vs 1.1). Recommend starting Z1 at 15 ks until the refine-width correction, or holding Z1 j5 below
   15 ks. Post-tag, no rush.
@@ -55,7 +50,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- 13 Dec 10:00: Alistair chose (i) (D197); #15 instruction 70 (P13 mask rule, rebuild, revalidate). (a) and (c) open.
+- 13 Dec 10:10: Alistair's answers (D197, D198). Sent: #15 71 (replaces 70), #52 19, #56 5.
 - Queued for the re-make's merge round: z3row 15f5c49 (#38). Docs, batched: phys165 27b4c2e, d35 3a3a454, fullrun37 a6080fe.
 - Next: when #15's re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13
   (re-stamp). After the tag: one MOS merge round.
@@ -67,7 +62,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | needs-you | seq 27: main final at f758bf9 (fullrun37 86e293c, q41intake a507bd5); suite 931/0/36; root-tree restore + switch on Alistair's yes; for overseer | 10 Dec 15:20 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | working | instruction 70 (D197): P13 mask rule, rebuild 5 sections, revalidate; (a)/(c) Alistair | 13 Dec 10:00 |
+| 15 | survey intake | wt_d109 | medium | working | instruction 71 (D197, D198): P13 mask rule, (a) re-based, (c) family-wise; rebuild + revalidate P13; then step 3 | 13 Dec 10:10 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -76,10 +71,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 18: B2 PASS; B1/B1S FAIL at 10/20 ks only (FFT grid cause); clip fix or exclude, Alistair; ~310/450 core-h; files 178,956; for overseer | 12 Dec 21:07 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | working | instruction 19 (D198): build the clip fix, pre-register the 10-20 ks re-test, price; ~310/450 core-h | 13 Dec 10:10 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
-| 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | running | seq 4: rescue R2/R4 job 12539757 submitted on Alistair's yes (cap 24 core-h, ~10); for overseer | 11 Dec 16:31 |
+| 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | working | instruction 5 (D198): pre-register the one-sided follow-up on fresh seeds, with power cost; price; 17.1 core-h so far | 13 Dec 10:10 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 9: Z3 threshold-label bug confirmed (judged on wrong octave row, ~4.5x Z3 FA est.); fix (a)/(b) before v1; fullrun37 a6080fe; for overseer | 11 Dec 17:23 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
