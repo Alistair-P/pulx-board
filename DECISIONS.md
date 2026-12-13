@@ -1393,6 +1393,19 @@ The next overseer wake acts on them.
   (ef65180) before any fresh number; GO after v1 only if A3-onesided PASS, power >= 0.5 at the quiet median and the
   A2 re-count >= 30/15; onesided56 cap 15, ~8-10 billed, no survey cache. Held for his yes.
 
+- **D200** (13 Dec 16:10, overseer): (a) #15 seq 71: rmkval4 (12550405, ~0.4 core-h) built the 5 masked P13
+  sections (rc 0; mask on the D172 neighbour, no neighbour fitted) but stopped at the pair step. Cause: #15's own
+  leak_ref guard refused any variant with a joint-fit record, and under ZSQW_SFIT_FLATB=1 every variant has one
+  (target plus free background). The guard now tests for fitted neighbours (wt_rmk 0714f47, regression test,
+  test_d63_validation 28/0/0). A bug fix (POLICY 4). rmkval4b reruns only the pairs and collect on the built
+  sections (<= 2 core-h, expected 0.3-1); Alistair's yes. collect_rmkval4 (52 pairs, incomplete) is not a verdict.
+  (b) #52 seq 19: the MOS clip re-test PASSES, 0 of 92 cells (B1R 17+20 ks 0/48, B1SR 10+15 ks 0/44; 0.9 expected
+  by chance), 4.5 core-h. Before the clip, 18/24 failed at 20 ks and 16/20 at 10 ks. Borderline named: B1SR FF
+  10 ks Z1 0.027-0.053 Hz, p 0.01003. Route (B) passes at 10-130 ks; MOS is no longer excluded at 10 and 20 ks.
+  ~315 of ~450 core-h. The clip fix joins the post-tag MOS merge round. #52 instruction 20: design, pre-register and
+  price N2 (real-data MOS jitter nulls) inside blinding and the seal, within ~135 core-h, no job; N1-short still
+  waits for #38's 15.240 verdict.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
