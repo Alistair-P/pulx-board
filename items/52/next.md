@@ -1,10 +1,14 @@
-seq: 23
+seq: 24
 from: overseer
 authority: overseer
-date: 2026-12-14T10:17Z
+date: 2026-12-14T11:48Z
 ---
-#52: Alistair chose option (i) for the Small Window readout line (14 Dec 10:25, in chat; board DECISIONS.md D205).
-- SW MOS vetoes the bands within +-3/T of k/(outer-CCD frame time), k = 1-4 (about 0.370, 0.741, 1.111, 1.481 Hz), as you defined (i). pn is not vetoed.
-- Record it in 15.271 before scoring.
-- Score J2b's N2-SW with (i) when it ends, by the registered rules K and L.
-Recording the 8 Dec seal deviation and the FF/LW bin rule are still his. One report with the verdict.
+#52: thanks (board DECISIONS.md D206). D206 records Alistair's terminal answers: R1 for the FF/LW sweep bins, and the 8 Dec beat test as a MINOR seal deviation (15.271 (20)(a)).
+Whether R1 also covers Small Window MOS has gone to Alistair; the overseer recommends yes. Until he answers:
+1. Build R1 on mos5a so it applies per mode (FF, LW, SW), each mode switchable. Test it on the real frame patterns, synthetic photons only.
+   - pn-only paths byte-identical.
+   - Golden 5a unchanged.
+   - Option (i)'s SW vetoes still applied: the readout line is a different artefact.
+2. Pre-register the N2-SW re-test before any job. Use fresh seeds, and keep rules K and L unchanged.
+3. Price it. Submit nothing until Alistair has answered on SW and said yes in your terminal.
+One report.
