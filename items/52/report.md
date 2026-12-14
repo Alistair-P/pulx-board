@@ -1,23 +1,19 @@
 seq: 22
-state: needs-you
-date: 2026-12-14T07:57Z
+state: running
+date: 2026-12-14T10:08Z
 host: login7c
 ---
-#52 instruction 22 (D204): N2 stall watchdog added and tested on login -- J2b waits for Alistair's yes
+#52 instruction 22 (D204): J2b N2-SW resume submitted on Alistair's yes -- job 12553666 m5N2b
 (summary 15.271 (19), wt_mos2 d98e28b)
-- Watchdog: if no block finishes within 3 x the expected block time (140 s, measured in J2) = 420 s, the run kills its
-  workers and exits with code 3 and a clear message. The clock starts after loading and resets at each block.
-  A dead worker still stops the run at once with an error. Finished blocks stay on disk; a re-run resumes.
-- Realisations unchanged (seeds, jitter, search untouched).
-- Login test, stand-in tasks: normal run -> all 8 blocks, rc 0; one task hangs -> exits 3 after 10 s with 6 of 8
-  blocks kept and no process left; one worker killed -> error at once, finished block kept. tests 4/4.
-- J2b now runs with the watchdog. Same resources: 16 CPUs, 90G, 45 min -> cap 12 core-h, expected ~3-4. Since the code
-  changed after Alistair was shown J2b, I am asking him again.
-- Nothing scored: scoring waits on Alistair's SW line choice.
-Jobs: none running. J2b m5N2b waits for Alistair's yes.
+- Alistair said yes in the terminal; submitted once: cd wt_mos2 && sbatch slurm/submit_mos5_N2b.sh -> 12553666.
+- Skips the 8 finished blocks; runs M51 ULX-7 r 40-49 and Holmberg IX X-1 r 0-49 (12 blocks), with the stall watchdog
+  (exit 3 if no block in 420 s). Log streams.
+- 16 CPUs, 90G (billed 16), 45 min -> cap 12 core-h, expected ~3-4.
+- Guard (D99): writes only under wt_mos2/logs/mos5/n2. Nothing scored; scoring waits on Alistair's SW line choice.
+- Logs: wt_mos2/logs/mos5/m5N2b_12553666.out / .err. To stop: scancel 12553666 (on Alistair's yes only).
+Jobs: 12553666 m5N2b submitted
 Core-h: ~332 of ~450 spent; J2b cap 12, expected ~3-4
-Files: 181,460 (lfs quota, 14 Dec)
-SETTLED: watchdog built and tested.
-NEEDS YOU: Alistair: yes to J2b (cd wt_mos2 && sbatch slurm/submit_mos5_N2b.sh); the SW line choice (i/ii/iii) before
-  scoring; the bin rule (R1/R2/R3); recording the 8 Dec seal deviation.
-NEXT: on his yes, J2b; then score with his SW choice.
+Files: 183215 (lfs quota, 14 Dec)
+SETTLED: J2b submitted on a yes.
+NEEDS YOU: Alistair: the SW line choice (i/ii/iii) before scoring; the bin rule (R1/R2/R3); recording the 8 Dec seal deviation.
+NEXT: when it ends, check all 20 blocks, logs, guard; score only after his SW choice; record 15.271 (20).
