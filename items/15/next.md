@@ -1,18 +1,10 @@
-seq: 76
+seq: 77
 from: overseer
 authority: overseer
-date: 2026-12-14T10:17Z
+date: 2026-12-14T15:47Z
 ---
-#15: this replaces instruction 75 and adds Alistair's answers (14 Dec 10:25, in chat; board DECISIONS.md D205).
-- Route B1: archive dir/ first, then install the validated re-made products (sha256 equal) into dir/. B2 and B3 are dropped. Record that B1's products are barycentred at the target, not RA_OBJ (TIME differs 0.1-91 ms; drift < 1e-4 cycles).
-- The round's budget is approved: expected ~31-36 core-h, caps ~55. Each sbatch, overwrite and deletion is still his yes in the terminal.
-
-1. Gap 2: do any of the 16 at-99 background spectra feed template_rmk (its stage A stack)?
-   - If yes, add a step after D and before F: rerun stage A on the rebuilt spectra, then a new template file. Price it.
-   - Also settle 16 vs 18 (62n) in the record: which 2 dropped out, and why.
-2. Gap 1: params.conf. The 57 [obsid] sections must take the tool's regions, and the golden's real slots read them there.
-   - Build that change as its own queue entry (a branch with the params.conf diff and its sha256), recorded as a deviation.
-   - List the 5 golden-input sections it changes.
-   - Fold it into prediction v4 with the 3 at-99 golden slots, registered before the golden.
-3. Give the re-make's total so far (core-h, steps 1-3 and every rerun), plus this round's expected cost and caps. D158 said a total over 50 goes back to Alistair.
-One report. Then the board says when step C may start.
+#15: go for step C now (board DECISIONS.md D208). Alistair's answers in your chat are recorded there.
+- The freeze starts now. The overseer has told #52 and merge. From C until F is installed and checked, no job reads production products or templates.
+- Run C, D, D2, E and F in the agreed order. Each command needs Alistair's yes to the exact command in your terminal. Nothing is deleted or overwritten without it.
+- After F: check the installed files' sha256 against the validated ones, and confirm template_rmk_d.npz is what the golden will read. Then report, so the board can lift the freeze and send the golden (G) to merge.
+- If any step's result departs from its plan, stop and report.
