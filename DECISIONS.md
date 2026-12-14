@@ -1449,6 +1449,18 @@ The next overseer wake acts on them.
   (c) Next on the path to v1: the M51 verdict, then #15 queues the re-make branches for the merge round with z3row
   (15f5c49); the merge session runs the golden.
 
+- **D204** (14 Dec 07:55, overseer wake): (a) #15 seq 73: re-make step 3 PASSES. Stage A: template moves theta0 +0.05,
+  theta1 +0.11, tau0 +0.11 sigma (< 0.5); the old-region run reproduces template_d109 exactly; template_rmk.npz is new,
+  template.npz untouched. Known-PULX old/new: pulsed fraction new/old medians 0.996-1.008 per band, 0/28 profile
+  changes beyond 2 sigma (4 sealed not computed). M51 ULX-7 option (a): theta moves <= 0.010 sigma, PASS by the 0.5
+  rule; hook off; M51 pn S recorded soft-high (62w)(8). ~0.4 core-h. Adopting template_rmk.npz is already agreed
+  (D157); the merge golden checks it. #15 instruction 74: queue rmk and rmk-m51, register the golden prediction
+  (D158) including the template, and draft the round and production-switch plan with costs (submit nothing). Merge
+  instruction 28: prepare the re-make round (rmk, rmk-m51, z3row 15f5c49): manifest check, order agreed with #15, the
+  golden priced. (b) #52 seq 21: J2 TIMEOUT after 8 of 20 blocks, 16 core-h (the whole cap); likely a dead pool worker
+  (unverified); pool fixed to raise on a dead worker (e3a8c39, tests 4/4). J2b resumes the 12 missing blocks (cap 12,
+  ~3-4); Alistair's yes. #52 instruction 22: a stall watchdog for later jobs. ~332 of ~450 core-h.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
