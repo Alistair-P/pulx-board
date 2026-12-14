@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 14 Dec 2026 17:50, by the dispatcher
+Updated: 14 Dec 2026 17:50, by the overseer
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
