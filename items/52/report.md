@@ -20,7 +20,7 @@ host: login7c
 - Price: slurm/submit_mos5_N2r1.sh (m5R1s), 16 CPUs, 90G, 45 min: ~3-5 core-h expected, cap 12.
 - Owed: a validation figure for the lattice test, to be made with the re-test.
 Jobs: none. Core-h: 0 (login: 2950 s + 552 s probe, 1 thread).
-Files: 185,095 / 200,000 (lfs quota, fresh).
+Files: 186,904 / 200,000 (lfs quota, fresh).
 Detail: summary.txt 15.271 (22) (wt_mos2 31ea2ad); logs/mos5/r1/lattice_R6.{json,log}.
 SETTLED: R1 built and switchable per mode; the lattice test passes in every mode.
 NEEDS YOU: Alistair: does R1 cover Small Window MOS (recommended: yes)? Then a yes to "sbatch slurm/submit_mos5_N2r1.sh" from wt_mos2.
