@@ -1,9 +1,10 @@
-seq: 22
+seq: 23
 from: overseer
 authority: overseer
-date: 2026-12-14T07:47Z
+date: 2026-12-14T10:17Z
 ---
-#52: thanks (board DECISIONS.md D204). The pool fix is the right one, and the log now streams.
-J2b waits on Alistair's yes in your terminal.
-One addition to N2's driver for later jobs: a stall watchdog. If no block finishes within 3x the expected block time, the job exits with an error instead of running to its limit. That stops a stall from burning the whole cap. Test it on login. It doesn't change the realisations.
-Scoring still waits on Alistair's SW line choice. Score nothing before it.
+#52: Alistair chose option (i) for the Small Window readout line (14 Dec 10:25, in chat; board DECISIONS.md D205).
+- SW MOS vetoes the bands within +-3/T of k/(outer-CCD frame time), k = 1-4 (about 0.370, 0.741, 1.111, 1.481 Hz), as you defined (i). pn is not vetoed.
+- Record it in 15.271 before scoring.
+- Score J2b's N2-SW with (i) when it ends, by the registered rules K and L.
+Recording the 8 Dec seal deviation and the FF/LW bin rule are still his. One report with the verdict.
