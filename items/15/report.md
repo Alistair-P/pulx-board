@@ -1,26 +1,31 @@
-seq: 76
-state: blocked
-date: 2026-12-14T14:59Z
+seq: 77
+state: needs-you
+date: 2026-12-14T17:10Z
 host: login7c
 ---
-# Board report, item 15 (intake / region re-make), 14 Dec 2026 -- after seq 76: Alistair's answers
+# Board report, item 15, 14 Dec 2026 -- seq 77 (D208): step C (archive) PASS; step D ready, waiting for Alistair's yes
 
-**Alistair said yes to all three seq-76 questions (chat, 14 Dec).** Recorded in summary 15.229 (62z)(4), rmk-m51 at 9f038b2.
+**Step C passed.** Job 12556919 (Alistair's yes; rmk-m51 8205dbb), COMPLETED 0:0, 3 min 49 s on 1 CPU = 0.06 core-h (cap 1).
 
-1. Re-make total ~50-53 core-h, this round's caps ~65: APPROVED (D158 satisfied).
-2. rmkparams params.conf change to the 57 re-made sections: ACCEPTED as a recorded deviation (six golden-input sections, a50 input). Queue note updated.
-3. Step D2 (stage A redo on the rebuilt products -> template_rmk_d.npz, which step F installs): APPROVED.
+- archive/pre_rmk_20261214/: one tar per observation, 57 tars, the 429 bare event-dir files step E replaces (11.85 GB).
+- Every tar re-read: member names, sizes and sha256 equal to disk; disk re-hashed afterwards. problems: [].
+- Also recorded: sha256 of all 741 install sources (targets/<tag>/) before D, for E's check.
+- Nothing deleted or overwritten.
 
-None of these is a yes to a submission, archive, overwrite or deletion. Steps C, D, D2 and E each still need Alistair's yes to the exact command.
+**Step D prepared, not submitted:** slurm/submit_rmkD.sh (rmk-m51 1f3e7db; records 32f9020). 2 CPUs, 12000M, 4 h cap = 8 core-h, expected 2-3.
+- Restore verify; tars of the 16 targets/<tag>/ sets first (4.66 GB, member-checked); preprocess -a -f on the 16; check_D.
+- Registered plan: DSS < 99; spectrum COUNTS equal; bkg BACKSCAL ratio 1 +- 1e-3; pn_clean event columns equal. Any departure stops it.
 
-Queue: rmk 31e3438, rmk-m51 9f038b2 (was ff0b4ac; summary only), rmkparams 7dd4126. No manifest module.
+Freeze: in force. No job of mine running.
 
-Jobs: none of mine running or pending (squeue --me empty).
+Cost of the round so far: 0.06 core-h.
 
-Files: 186,924 / 200,000 (fresh lfs quota -u dc-paga3 /cosma5).
+Files: 187,208 / 200,000 (fresh lfs quota).
 
-SETTLED: cost, deviation and D2 approved and recorded.
+Detail: summary 15.229 (62z)(5) on rmk-m51.
 
-NEEDS YOU: nothing now.
+SETTLED: step C.
 
-NEXT: the board's word on when step C (archive of the dir/ products) may start; then I show Alistair the exact archive command for his yes.
+NEEDS YOU: Alistair's yes to the step D sbatch (asked in #15's terminal).
+
+NEXT: D -> v4 prediction (login) -> D2 -> E -> F (merge session) -> sha256 and golden-input check -> report.
