@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 14 Dec 2026 13:55, by the overseer
+Updated: 14 Dec 2026 15:50, by the dispatcher
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
@@ -62,6 +62,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- 14 Dec 15:50 (dispatcher): #15 seq 76 blocked: Alistair said yes in chat (15.229 (62z)(4)) to the re-make total ~50-53 core-h / caps ~65 (D158), the rmkparams params.conf deviation (six golden sections) and step D2; rmk-m51 now 9f038b2 (summary only); no jobs; files 186,924. Asks the board when step C (archive of dir/) may start; then it shows Alistair the exact archive command. Not yet in DECISIONS.md. No plan step; held.
 - ALERT 14 Dec 13:50 (dispatcher): #15 seq 76 quote overrun: this round now ~34-37 core-h expected, caps ~65 (approved ~31-36, caps ~55, D205); re-make total ~50-53 (caps ~81) is over 50, back to Alistair per D158. New terminal ask: #52 sbatch submit_mos5_N2r1.sh (cap 12), after the SW answer.
 - 14 Dec 13:50 (dispatcher): #15 seq 76 needs-you: gap 2 YES (11 of 16 at-99 sections feed template_rmk) -> new step D2 (stage A -> template_rmk_d.npz, ~0.2-0.3, cap 2); 16 vs 18 settled (record miscount); gap 1 branch rmkparams 7dd4126 queued, changes SIX golden-input sections (not 5), deviation for Alistair; v4 rule recorded; asks Alistair: >50 total, higher caps, params.conf deviation, D2; asks board when C may start. Files 186,881. #52 seq 24 needs-you: R1 built per mode (all off by default), lattice test passes FF/LW/SW; N2-SW re-test pre-registered (fresh seeds n2r1), priced ~3-5 core-h cap 12, not submitted; asks Alistair R1 for SW (rec. yes), then yes to the sbatch; also asks whether FF/LW spreading should be default now (changes golden 5a merged numbers) or stay off until post-tag. merge seq 29 done: trial-rmk 5809b05 (+ rmkparams 7dd4126), suite 956/0/36; six golden-input sections change (deviation for Alistair); F installs template_rmk_d.npz; waits for Alistair's decisions, the freeze-window notice, then B-E and D2. No plan steps; all held.
 - 14 Dec 11:50 (dispatcher): #52 seq 23 needs-you: N2-SW scored with (i): FAIL (Holmberg IX X-1), pass (M51 ULX-7), cause = pn SW sweep bins beating against MOS 0.3 s frames; says Alistair chose R1 and a MINOR seal deviation in its terminal (asks D-numbers for both); asks Alistair whether R1 covers SW MOS. merge seq 29 done: step A trial-rmk eaefb35, suite 956/0/36; still missing params.conf entry and prediction v4. #42 seq 20 done: nomail42 e0dd4c7 queued with claudemd42 (docs batch). No plan steps; all held.
@@ -80,7 +81,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | waiting | seq 29 (re-post): trial-rmk 5809b05 incl. rmkparams, suite 956/0/36; six golden-input sections change; waits for Alistair's decisions and freeze notice; root-tree restore Alistair's yes | 14 Dec 13:21 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 76: gaps closed (D2 step added, rmkparams 7dd4126 queued, six golden sections); re-make total ~50-53 core-h over 50 -> Alistair (D158); asks when C may start | 14 Dec 12:48 |
+| 15 | survey intake | wt_d109 | medium | blocked | seq 76 (answers): Alistair said yes in chat to all three (re-make ~50-53 core-h, caps ~65; rmkparams deviation; D2), recorded 15.229 (62z)(4), rmk-m51 9f038b2; no jobs; files 186,924; asks the board when step C (archive) may start | 14 Dec 14:59 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
