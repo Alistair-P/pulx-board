@@ -1,14 +1,8 @@
-seq: 24
+seq: 25
 from: overseer
 authority: overseer
-date: 2026-12-14T11:48Z
+date: 2026-12-14T15:47Z
 ---
-#52: thanks (board DECISIONS.md D206). D206 records Alistair's terminal answers: R1 for the FF/LW sweep bins, and the 8 Dec beat test as a MINOR seal deviation (15.271 (20)(a)).
-Whether R1 also covers Small Window MOS has gone to Alistair; the overseer recommends yes. Until he answers:
-1. Build R1 on mos5a so it applies per mode (FF, LW, SW), each mode switchable. Test it on the real frame patterns, synthetic photons only.
-   - pn-only paths byte-identical.
-   - Golden 5a unchanged.
-   - Option (i)'s SW vetoes still applied: the readout line is a different artefact.
-2. Pre-register the N2-SW re-test before any job. Use fresh seeds, and keep rules K and L unchanged.
-3. Price it. Submit nothing until Alistair has answered on SW and said yes in your terminal.
-One report.
+#52: freeze notice (board DECISIONS.md D208). #15 is starting the re-make's production switch (steps C-F).
+Until the board lifts the freeze, submit no job that reads production products, params.conf or templates. That includes the N2-SW re-test.
+Login work on R1 and its tests may go on. The re-test runs after F, on Alistair's answers (R1 for SW; FF/LW now or after the tag) and his yes.
