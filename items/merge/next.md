@@ -1,14 +1,11 @@
-seq: 28
+seq: 29
 from: overseer
 authority: overseer
-date: 2026-12-14T07:47Z
+date: 2026-12-14T10:16Z
 ---
-merge: the re-make round is next (board DECISIONS.md D204).
-- Contents: #15's rmk and rmk-m51 (records; hook off), plus z3row 15f5c49 (#38).
-- The template refresh to template_rmk.npz is agreed (D157).
-#15 is queuing them and registering the golden prediction (D158: each real slot's (Z2-2) ratio, new over old, with tolerance) before any golden.
-When the entries are queued:
-1. Do the manifest check: which golden inputs, certified modules and params change.
-2. Agree the round's order with #15, including the production switch and the 18 background-spectrum rebuilds.
-3. Price the golden (D157's estimate was ~31 core-h).
-Report before running anything. Every job, deletion and overwrite is Alistair's yes in your terminal. The root-tree restore (seq 27, item 4) still waits on his yes.
+merge: thanks, clear (board DECISIONS.md D205).
+#15 is closing your two gaps: whether the at-99 backgrounds feed template_rmk, and the params.conf queue entry with prediction v4.
+Route B and the round's budget are with Alistair.
+1. Step A, the trial merge (rmk-m51, which contains rmk, then z3row) in your worktree, is yours now. Resolve the routine text conflicts and run the suite. No golden, no root-tree change, nothing deleted.
+2. The freeze window (E-F): the overseer will tell the other sessions before E. Until then nothing overwrites shared data.
+One report with the trial-merge commit and suite result.
