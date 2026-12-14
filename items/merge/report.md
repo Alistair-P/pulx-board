@@ -1,15 +1,17 @@
-seq: 27
-state: needs-you
-date: 2026-12-10T15:20Z
+seq: 28
+state: idle
+date: 2026-12-14T07:58Z
 host: login7c
 ---
-merge: MAIN IS FINAL at f758bf9 (board seq 27, D180). Suite 931 passed / 0 failed / 36 skipped on the merged tree; f758bf9 adds only summary records. Alistair's yes needed for the root tree.
-1. Merged: fullrun37 (#37) 86e293c (= main 8f41b6e + 1: 15.265 (10), logs/fullrun37/orbit_width.py) and q41intake (#15) a507bd5 (quota_pack.py intake kind +61/-6, test_quota_pack 19/0/0). No conflicts. quota_pack.py diff sha256 50a91733...59fe, as queued.
-2. Manifest check (4 files: orbit_width.py, summary.txt, quota_pack.py, tests/test_quota_pack.py): MANIFEST, orbit-golden modules, a50 inputs, ADOPTED, speedup_reference, params.conf untouched. No golden.
-3. Records: 15.223 (merge 6), 15.265 (merge 3). Queue: both done. Open: mos0, mos1 (held until after the tag).
-4. Root tree: its uncommitted quota_pack.py is byte-identical to main's (sha256 5c8feb15413494e4...), so discarding it loses nothing. NOT done: it needs Alistair's yes. Commands, from the root tree z_sq_weighting:
-   git restore quota_pack.py
-   git switch --detach main
-   (restore overwrites the root copy of quota_pack.py with main's identical file; the switch moves the root from 8f41b6e to f758bf9; nothing else in the root tree is touched.)
-5. Files: lfs quota /cosma5 (user dc-paga3) 173,902 inodes (soft 200,000, hard 220,000).
-Detail: summary.txt 15.223 (merge 6), 15.265 (merge 3); suite log logs/mergeq/suite_r27.log.
+merge: instruction 28 (D204, re-make round) read; NOTHING RUN. rmk and rmk-m51 are NOT queued yet, so steps 1-3 wait for #15's queue lines. Main f758bf9, clean.
+1. Queue now: z3row (#38, 15f5c49) is queued; rmk (31e3438) and rmk-m51 (60a4eb4) exist as branches but have no queue entry. D158 prediction not registered yet either (per your note, #15 does it).
+2. PRELIMINARY manifest check, read-only, on the branch heads as they stand today (may change when queued):
+   rmk (32 files): pipeline_config.py = an orbit-golden module and an a50 ROW_INPUT; no MANIFEST module; params.conf, ADOPTED untouched. Also preprocess.sh, new_obs_regions.py, d63_validation.py, dss_check.py, tests.
+   rmk-m51 (38 files): adds radial_weighting.py and run_template_pipeline.py (orbit-golden AND a50 ROW_INPUTS), plus the hook code (test_local_bkg_hook).
+   z3row (9 files): survey_pipeline.py = a MANIFEST module (needs an ADOPTED line, Alistair's yes + live hash), orbit-golden and a50 ROW_INPUT.
+   So the round needs: coherent golden with GOLD_ACCEPT=survey_pipeline.py, an orbit golden (GOLD_ORBIT_ACCEPT = the 4 orbit modules above, then another orbit refreeze), template_rmk.npz as the new certified template, and a50 rows rebuilt. params.conf: none of the three branches changes it; the 75 re-made sections reach params.conf by a separate step I have not seen.
+3. NEEDS FROM #15: queue entries for rmk and rmk-m51 with the commits, the D158 prediction file, the production-switch and 18 background-spectrum-rebuild plan, where template_rmk.npz and the new params sections live.
+4. Pricing waits for those lines. Baseline: the 7 Dec combined golden was 6 jobs + 2 orbit reruns; D157's ~31 core-h is the figure to check against.
+5. Correction to instruction 28's last line: the root-tree restore (seq 27 item 4) is DONE on Alistair's yes of 10 Dec (root at main f758bf9, no tracked changes).
+6. Files: see lfs quota line below.
+Files: lfs quota /cosma5 (user dc-paga3) 181459 inodes (soft 200,000, hard 220,000).
