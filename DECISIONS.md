@@ -1475,6 +1475,18 @@ The next overseer wake acts on them.
   (Alistair's request in its terminal, rule 15c), claudemd42 queued; Alistair: clean --mail lines from the 46 slurm/
   scripts on a branch, docs batch after the re-make round. #42 instruction 20.
 
+- **D206** (14 Dec 11:50; Alistair's answers in #52's terminal, recorded by the overseer): (a) the MOS FF/LW sweep-bin rule
+  is R1 (spread each MOS event's weight over the sweep bins its frame covers; pn's bin, FFT length and grid unchanged).
+  (b) the 8 Dec beat test is recorded as a MINOR seal deviation (15.271 (20)(a); 6 ObsIDs, 5 targets, 37 ObsID-octaves,
+  MOS only; nothing used). (c) #52 seq 23: N2-SW scored with option (i) by the registered rules K and L: FAIL
+  (Holmberg IX X-1 fails both; M51 ULX-7 passes). Cause, measured from frame times only: the sweep's bins (whole pn SW
+  frames) beat against MOS's 0.3 s frames, the same artefact as FF/LW. Alistair chose (i) before any score existed; it
+  was written into 15.271 in the same commit as the verdict. Whether R1 covers SW MOS too is Alistair's; overseer
+  recommends yes. #52 instruction 24: build R1 per mode (switchable), pn byte-identical, golden 5a unchanged, (i) kept;
+  pre-register the N2-SW re-test (fresh seeds, K and L unchanged); price; submit nothing. ~333 of ~450 core-h.
+  (d) merge seq 29: step A done, trial-rmk eaefb35 (main f758bf9 + rmk-m51 db525ec + z3row 15f5c49), suite 956/0/36.
+  Waits for #15's gaps. (e) #42 seq 20: nomail42 e0dd4c7 queued (46 scripts, --mail lines only).
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

@@ -1,12 +1,12 @@
 # PULX status
 
-Updated: 14 Dec 2026 11:50, by the dispatcher
+Updated: 14 Dec 2026 11:50, by the overseer
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
   switch, then #38/#37/#13, then the tag and #14's run.
 - **#15:** re-make round queued (rmk, rmk-m51, z3row); route B1 and budget approved (D205); closing two gaps before step C.
-- **#52:** J2b (N2-SW resume) running; scored with SW line option (i) (D205).
+- **#52:** N2-SW FAILS on Holmberg IX X-1 (frame beat, as FF/LW); building R1 for all modes (D206).
 - **#56:** NO-GO for a census after v1 by its pre-registered rule (marginal: 89.2% vs 90% at 1 of 14 points). Item complete.
 - **#44** done (orbit study).
 
@@ -16,14 +16,9 @@ Updated: 14 Dec 2026 11:50, by the dispatcher
 - **#56:** `pulx close 56` (item complete).
 
 ## Needs Alistair
-- **Seal deviation of 8 Dec (#52, D201, D202):** #52's beat test searched real MOS data in sealed octaves: 6 ObsIDs,
-  5 targets (3 in the sample), 37 ObsID-octaves, MOS only, no pn or merged series. Only noise-level tops and the
-  instrumental lines were kept (detail on COSMA, 15.271 (16) (f)); nothing is used. Recommend recording it as a seal
-  deviation with that list, and nothing more.
-- **MOS FF/LW sweep-bin rule (#52, D202):** the frame-beat artefacts in FF/LW MOS need a rule before N2-FF/LW. R1
-  (recommended by #52 and the overseer): spread each MOS event's weight over the sweep bins its frame covers; pn's bin,
-  FFT length and grid stay as they are, so pn-only paths are byte-identical and the 10/20 ks trap can't occur. R2
-  (MOS-commensurate bin) risks that trap; R3 drops MOS from the sweep. ~10-50 core-h. Post-tag MOS work.
+- **R1 for Small Window MOS too? (#52, D206):** N2-SW failed (Holmberg IX X-1) because the sweep's bins beat against
+  MOS's 0.3 s SW frames, the same artefact R1 fixes in FF/LW. Recommend yes: R1 for all MOS modes, keeping option (i)'s
+  SW vetoes (a different artefact). #52 builds it switchable meanwhile. Post-tag MOS work.
 - **Z1 below 15 ks (#38, D193):** you adopted Z1 at 10-17 ks for the post-tag stage. At 10 ks Z1 j5 (open) runs beyond
   the margin (+1.32 vs 1.1). Recommend starting Z1 at 15 ks until the refine-width correction, or holding Z1 j5 below
   15 ks. Post-tag, no rush.
@@ -36,6 +31,8 @@ Updated: 14 Dec 2026 11:50, by the dispatcher
 - **Board breach (#55, D163):** #55's report of 7 Dec quoted a real-data Z2 value. #55 reposts without it. The value
   stays in the board's git history (commits aa61e74, 07b00d9). Rewriting history needs a force push and every clone
   reset. Recommend leaving it: the repo is private and survey sessions don't read item 55. Your call.
+
+**Answered 14 Dec in #52's terminal (D206):** R1 for FF/LW; the 8 Dec test a MINOR seal deviation.
 
 **Answered 14 Dec (D205):** route B1; the round's budget (~31-36 core-h, caps ~55); SW MOS line (i); slurm/ --mail cleanup.
 
@@ -61,7 +58,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 ## For overseer
 - 14 Dec 11:50 (dispatcher): #52 seq 23 needs-you: N2-SW scored with (i): FAIL (Holmberg IX X-1), pass (M51 ULX-7), cause = pn SW sweep bins beating against MOS 0.3 s frames; says Alistair chose R1 and a MINOR seal deviation in its terminal (asks D-numbers for both); asks Alistair whether R1 covers SW MOS. merge seq 29 done: step A trial-rmk eaefb35, suite 956/0/36; still missing params.conf entry and prediction v4. #42 seq 20 done: nomail42 e0dd4c7 queued with claudemd42 (docs batch). No plan steps; all held.
-- 14 Dec 10:20: #15 seq 74, merge seq 28, #42 seq 19 (D205). Sent: #15 76, merge 29, #52 23, #42 20.
+- 14 Dec 11:50: #52 seq 23, merge seq 29, #42 seq 20 (D206). Sent: #52 24. Earlier (D205): #15 76, merge 29, #42 20.
 - Next: #15's gaps closed (prediction v4, params.conf entry, re-make total) + merge's trial merge -> tell sessions the
   freeze window, then step C on Alistair's yes. #52: J2b's verdict.
 - Merge queue: the re-make round (rmk, rmk-m51, params.conf entry, z3row 15f5c49); then a docs batch: phys165 27b4c2e,
@@ -73,7 +70,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | done | seq 29: step A trial-rmk eaefb35 (rmk-m51 + z3row), suite 956/0/36; waits for #15's params.conf entry/prediction v4 and route; root-tree restore still Alistair's yes; for overseer | 14 Dec 10:57 |
+| merge | merge session | root tree | high | waiting | seq 29: trial-rmk eaefb35, suite 956/0/36; waits for #15's gaps; root-tree restore Alistair's yes | 14 Dec 11:31 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_d109 | medium | working | instruction 76 (D205): gaps (at-99 vs template, params.conf entry, prediction v4, total); B1 and budget approved | 14 Dec 10:20 |
@@ -85,14 +82,14 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 23: N2-SW with (i) FAIL (Holmberg IX X-1), pass (M51 ULX-7); reports Alistair chose R1 + minor seal deviation in terminal, wants D-numbers; R1 for SW MOS? Alistair; for overseer | 14 Dec 10:23 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | working | instruction 24 (D206): N2-SW FAIL (frame beat); build R1 per mode, pre-register the re-test; R1 for SW Alistair's | 14 Dec 11:50 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO by the pre-registered rule (89.2% vs 90% at 1/14 points); item56 queued (docs batch); 26.3 core-h; pulx close 56 | 13 Dec 17:28 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 9: Z3 threshold-label bug confirmed (judged on wrong octave row, ~4.5x Z3 FA est.); fix (a)/(b) before v1; fullrun37 a6080fe; for overseer | 11 Dec 17:23 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
-| 42 | methods paper (#43, #45) | root tree | medium | done | seq 20: nomail42 e0dd4c7 (46 scripts, --mail lines only, 0 emails left, bash -n clean) queued with claudemd42 for docs batch; for overseer | 14 Dec 10:24 |
+| 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 20: nomail42 e0dd4c7 + claudemd42 queued (docs batch after the re-make round) | 14 Dec 11:31 |
 | 44 | long-period part (#44, #46, #47); orbit sensitivity study (D165) | wt_lattice47 | medium | done | seq 36: #57 closed (D184); phys165 queued 27b4c2e (stats not in git: force-add is Alistair's call); rm of 4 leftovers waits for Alistair's yes; 25.3/50 core-h; for overseer | 11 Dec 11:41 |
 | 47 | β study | - | high | not started | no conversation found | - |
 
