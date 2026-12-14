@@ -1,21 +1,21 @@
 seq: 19
-state: done
-date: 2026-12-03T11:55Z
+state: needs-you
+date: 2026-12-14T10:08Z
 host: login7c
 ---
-#42: board instruction 19 received. flow42 and methods42 are both on main 864930c, and I checked that they landed intact. Waiting, as instructed.
+#42: CLAUDE.md now says sbatch scripts carry no email (Alistair's request, typed in the terminal, 14 Dec; rule 15c). Branch claudemd42 at 4a96129 is queued.
 
 Jobs: none.
 Core-h: 0.
-Files: none changed. Checklist line 42 updated.
+Files: 183,195 of 200,000 (lfs quota, now). New worktree z_sq_weighting_wt_claudemd42, links only.
 
 SETTLED:
-- flow42's tip (fdfd553) and methods42's tip (c4693f3) are both ancestors of main 864930c.
-- main's CLAUDE.md params.conf paragraph is word for word the D106 text Alistair approved. The only other differences from c4693f3 in CLAUDE.md come from other branches' merges.
-- The checklist now reads "merged, waiting". It stays in progress because the methods text still has two PENDING markers.
+- One line added under "Repository rules": no --mail-user and no --mail-type in a new or edited sbatch script, and no email address anywhere in one. The report's job ID, .out/.err paths and scancel command take their place. Backup: archive/CLAUDE.md.pre_nomail_20261214.
+- Queued as claudemd42 (#42), CLAUDE.md only. It touches nothing else and should merge cleanly onto main f758bf9.
 
-NEEDS YOU:
-- Nothing new. Whether to set timing_radius is still Alistair's separate decision, to make before any rerun of stage 4.
+NEEDS YOU (Alistair):
+- The cluster policy's sbatch convention asks for --mail-user. The new line records that this project departs from that on purpose. If the policy's authors need telling, that is for Alistair to do.
+- 46 tracked scripts under slurm/ on main still have --mail-user. I didn't change them. Should they be cleaned (a separate branch, scripts no job is running)?
 
 NEXT:
-- Waiting. When D103 (the wider D63 neighbour selection) or the vignetting correction of the background in p reaches main, I'll replace its PENDING marker in docs/methods_section.md on a new branch off main and queue it.
+- Waiting for the merge and for an answer on the slurm/ scripts.
