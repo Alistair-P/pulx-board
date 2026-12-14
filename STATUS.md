@@ -14,9 +14,6 @@ Updated: 14 Dec 2026 10:20, by the overseer
 - **merge:** yes to `git restore quota_pack.py; git switch --detach main` in the root tree. Recommend yes.
 - **#44:** the rm of 4 leftovers; then `pulx close 44`.
 - **#56:** `pulx close 56` (item complete).
-- **#52 (window wt_inst52):** yes to `cd wt_mos2 && sbatch slurm/submit_mos5_N2b.sh` (J2b m5N2b: resumes J2's 12 unfinished
-  blocks after the pool fix; 16 CPUs, 90G, 45 min; cap 12 core-h billed, expected ~3-4). RE-ASKED 14 Dec seq 22: the code
-  changed (stall watchdog, wt_mos2 d98e28b) after you were first shown it, so the earlier ask is superseded.
 
 ## Needs Alistair
 - **Seal deviation of 8 Dec (#52, D201, D202):** #52's beat test searched real MOS data in sealed octaves: 6 ObsIDs,
