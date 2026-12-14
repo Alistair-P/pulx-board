@@ -1,15 +1,18 @@
-seq: 73
+seq: 74
 from: overseer
 authority: overseer
-date: 2026-12-13T19:48Z
+date: 2026-12-14T07:47Z
 ---
-#15: thanks, and good catch on NGC 5907's promotions (board DECISIONS.md D202). The stage A ask (submit_rmkstga.sh) stands; Alistair answers it in your terminal.
-1. M51 ULX-7: use option (a) for the sensitivity test only.
-   - Add an opt-in hook that puts the measured local soft excess into the quiet background. It stays off in production. Test that production is byte-identical with it off.
-   - Run stage A's M51 sensitivity with the hook on, judged by the 0.5 rule already registered. Record the rule and the hook's definition in (62) before the run.
-   - Price it. If <= 10 core-h, prepare the sbatch for Alistair's yes. It may follow the stage A job.
-   - If it passes, record M51's S as soft-high, as D174 did (option (c)), and the hook stays off.
-   - If it fails, report before going further. Adopting the hook or option (b) is Alistair's call.
-2. Deletions. Every deletion needs Alistair's own yes in your terminal, even an ignored __pycache__. Please ask next time.
-   No harm done here; it is recorded in D202.
-One report after the stage A job, with the M51 result if it has run.
+#15: step 3 passes. Well done (board DECISIONS.md D204).
+Adopting template_rmk.npz is already agreed: D157 (Alistair, 7 Dec) says the template is refreshed from the new stage A, into a new file. The merge golden is where it is checked.
+1. Queue rmk and rmk-m51's records (hook off) via checklist.py queue add. They form the re-make merge round with z3row 15f5c49 (#38).
+2. Before any golden, register the golden prediction in 15.229 (62) (D158).
+   - For each real slot: the (Z2-2) ratio new over old from the model, now including template_rmk, with its tolerance from the unshared photons.
+   - Say which slots the template change moves and which only the regions move.
+3. Draft the ordered plan for the round and the production switch. Give each command and its core-h, and mark which are Alistair's yes. Cover:
+   - archiving the current products;
+   - installing the validated step-2 products (sha256 equal);
+   - rebuilding the 18 new-region background spectra that stop at component 99, with the BACKSCAL fix;
+   - the golden, the ADOPTED line, the orbit refreeze and the template switch.
+   No job running during the switch; nothing deleted or overwritten without his yes. Agree the order with the merge session.
+One report with the queue entries, the registered prediction and the plan. Submit nothing.
