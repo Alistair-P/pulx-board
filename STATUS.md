@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 14 Dec 2026 15:50, by the dispatcher
+Updated: 14 Dec 2026 15:50, by the overseer
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
@@ -11,17 +11,13 @@ Updated: 14 Dec 2026 15:50, by the dispatcher
 - **#44** done (orbit study).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
+- **#15:** steps C, D, D2, E, F of the production switch, each on your yes. FREEZE: no other job reading products or templates until F (D208).
 - **#52 (wt_mos2):** `sbatch slurm/submit_mos5_N2r1.sh` (N2-SW re-test with R1; 16 CPUs, 45 min; ~3-5 core-h, cap 12). Only after your answer on R1 for SW MOS (Needs Alistair).
 - **merge:** yes to `git restore quota_pack.py; git switch --detach main` in the root tree. Recommend yes.
 - **#44:** the rm of 4 leftovers; then `pulx close 44`.
 - **#56:** `pulx close 56` (item complete).
 
 ## Needs Alistair
-- **Re-make round budget and deviation (#15, merge, D207):** this round now expects ~34-37 core-h, caps ~65 (you
-  approved caps ~55), because 11 of the 16 rebuilt background spectra feed the template, so stage A runs once more
-  (D2, cap 2). The re-make's total is ~50-53 (caps ~81), inside D157's 70-80 expected. The params.conf entry changes
-  six golden-input sections (a deviation, in prediction v4). Recommend approving both; then step C (archive) starts on
-  your yes in #15's window, with a freeze on other jobs until F.
 - **MOS (#52, D207):** R1 for Small Window too (recommend yes); FF/LW spreading on now (changes golden 5a) or after
   the tag (recommend after). Then the N2-SW re-test (cap 12, ~3-5), before step C or after F.
 - **Z1 below 15 ks (#38, D193):** you adopted Z1 at 10-17 ks for the post-tag stage. At 10 ks Z1 j5 (open) runs beyond

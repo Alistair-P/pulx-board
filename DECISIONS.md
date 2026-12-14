@@ -1497,6 +1497,12 @@ The next overseer wake acts on them.
   deviation, R1 for SW, and whether FF/LW spreading is on now (changes golden 5a) or after the tag (overseer: after).
   Freeze: from step C to F no job reads production products or templates; #52's re-test runs before C or after F.
 
+- **D208** (14 Dec 15:50): Alistair said yes in #15's chat to D207's asks: the re-make total ~50-53 core-h (caps ~65 for
+  this round), the rmkparams deviation (six golden sections), and step D2 (15.229 (62z)(4), rmk-m51 9f038b2). Overseer:
+  go for steps C-F in the agreed order, each command on his yes. The freeze starts now: no job reads production
+  products, params.conf or templates until F is installed and checked (#52 and merge told). Then the golden (G),
+  against prediction v4. #15 77, #52 25, merge 30. Still Alistair's: R1 for SW MOS, FF/LW spreading now or after the tag.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
