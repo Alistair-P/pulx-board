@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 14 Dec 2026 13:50, by the dispatcher
+Updated: 14 Dec 2026 13:55, by the overseer
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
@@ -17,9 +17,13 @@ Updated: 14 Dec 2026 13:50, by the dispatcher
 - **#56:** `pulx close 56` (item complete).
 
 ## Needs Alistair
-- **R1 for Small Window MOS too? (#52, D206):** N2-SW failed (Holmberg IX X-1) because the sweep's bins beat against
-  MOS's 0.3 s SW frames, the same artefact R1 fixes in FF/LW. Recommend yes: R1 for all MOS modes, keeping option (i)'s
-  SW vetoes (a different artefact). #52 builds it switchable meanwhile. Post-tag MOS work.
+- **Re-make round budget and deviation (#15, merge, D207):** this round now expects ~34-37 core-h, caps ~65 (you
+  approved caps ~55), because 11 of the 16 rebuilt background spectra feed the template, so stage A runs once more
+  (D2, cap 2). The re-make's total is ~50-53 (caps ~81), inside D157's 70-80 expected. The params.conf entry changes
+  six golden-input sections (a deviation, in prediction v4). Recommend approving both; then step C (archive) starts on
+  your yes in #15's window, with a freeze on other jobs until F.
+- **MOS (#52, D207):** R1 for Small Window too (recommend yes); FF/LW spreading on now (changes golden 5a) or after
+  the tag (recommend after). Then the N2-SW re-test (cap 12, ~3-5), before step C or after F.
 - **Z1 below 15 ks (#38, D193):** you adopted Z1 at 10-17 ks for the post-tag stage. At 10 ks Z1 j5 (open) runs beyond
   the margin (+1.32 vs 1.1). Recommend starting Z1 at 15 ks until the refine-width correction, or holding Z1 j5 below
   15 ks. Post-tag, no rush.

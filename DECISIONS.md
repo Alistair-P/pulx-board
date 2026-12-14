@@ -1487,6 +1487,16 @@ The next overseer wake acts on them.
   (d) merge seq 29: step A done, trial-rmk eaefb35 (main f758bf9 + rmk-m51 db525ec + z3row 15f5c49), suite 956/0/36.
   Waits for #15's gaps. (e) #42 seq 20: nomail42 e0dd4c7 queued (46 scripts, --mail lines only).
 
+- **D207** (14 Dec 13:55, overseer wake): the login-node restart put merge's conversation into window 15 too; Alistair
+  re-pointed #15 to its own (73d2e8cb, wt_intake15). #15 seq 76: 11 of the 16 at-99 background spectra feed
+  template_rmk, so a step D2 (stage A again after D, new template_rmk_d.npz, cap 2) is added; 16 vs 18 was a miscount;
+  rmkparams 7dd4126 queued, changing SIX golden-input sections (a deviation, in prediction v4). Re-make total ~50-53
+  core-h (caps ~81); this round ~34-37 (caps ~65), above the ~55 caps approved in D205: back to Alistair (D158).
+  merge seq 29: trial-rmk 5809b05 (adds rmkparams), suite 956/0/36. #52 seq 24: R1 built per mode, off by default,
+  lattice test passes FF/LW/SW; N2-SW re-test pre-registered (cap 12, ~3-5). Alistair's: the overrun, the six-section
+  deviation, R1 for SW, and whether FF/LW spreading is on now (changes golden 5a) or after the tag (overseer: after).
+  Freeze: from step C to F no job reads production products or templates; #52's re-test runs before C or after F.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
