@@ -1,12 +1,12 @@
 # PULX status
 
-Updated: 14 Dec 2026 09:50, by the dispatcher
+Updated: 14 Dec 2026 10:20, by the overseer
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
   switch, then #38/#37/#13, then the tag and #14's run.
-- **#15:** re-make step 3 PASSES (stage A and M51; D204). Queuing the merge round and drafting the production switch.
-- **#52:** N2-SW main run J2 timed out after 8/20 blocks (16 core-h); pool fixed; J2b resume waits on your yes.
+- **#15:** re-make round queued (rmk, rmk-m51, z3row); route B1 and budget approved (D205); closing two gaps before step C.
+- **#52:** J2b (N2-SW resume) running; scored with SW line option (i) (D205).
 - **#56:** NO-GO for a census after v1 by its pre-registered rule (marginal: 89.2% vs 90% at 1 of 14 points). Item complete.
 - **#44** done (orbit study).
 
@@ -19,10 +19,6 @@ Updated: 14 Dec 2026 09:50, by the dispatcher
   changed (stall watchdog, wt_mos2 d98e28b) after you were first shown it, so the earlier ask is superseded.
 
 ## Needs Alistair
-- **MOS Small Window readout line (#52, D201; now needed to score J2, which is running):** LW MOS has an instrumental line at 1/(2.7 s) = 0.370 Hz (frame counts
-  differ 2-3% by readout phase). SW MOS may have it at k x 0.370 Hz; no blind-safe null can tell it from a pulse.
-  (i) veto SW MOS within +-3/T of 0.370, 0.741, 1.111, 1.481 Hz (~0.05% of the band at 30 ks); (ii) SW MOS stops at
-  0.2125 Hz, as LW; (iii) leave open. Recommend (i). Post-tag; MOS work, not the tag.
 - **Seal deviation of 8 Dec (#52, D201, D202):** #52's beat test searched real MOS data in sealed octaves: 6 ObsIDs,
   5 targets (3 in the sample), 37 ObsID-octaves, MOS only, no pn or merged series. Only noise-level tops and the
   instrumental lines were kept (detail on COSMA, 15.271 (16) (f)); nothing is used. Recommend recording it as a seal
@@ -43,6 +39,8 @@ Updated: 14 Dec 2026 09:50, by the dispatcher
 - **Board breach (#55, D163):** #55's report of 7 Dec quoted a real-data Z2 value. #55 reposts without it. The value
   stays in the board's git history (commits aa61e74, 07b00d9). Rewriting history needs a force push and every clone
   reset. Recommend leaving it: the repo is private and survey sessions don't read item 55. Your call.
+
+**Answered 14 Dec (D205):** route B1; the round's budget (~31-36 core-h, caps ~55); SW MOS line (i); slurm/ --mail cleanup.
 
 **Answered 7 Dec:** the seal covers 53 targets in 32 observations (your yes in #52's window, D160). #52 then
 measured the MOS windows (24 of 43 measurable targets imaged; one scoping miss, 0800840201); you kept all 53 sealed.
@@ -65,20 +63,11 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- ALERT (dispatcher 09:50): overseer wake NOT fired: the fire_trigger call was refused by the permission check, so the
-  overseer was not woken for #15 seq 74, merge seq 28, #52 seq 22 (all needs-you, held below).
-- Dispatcher 09:50 (14 Dec), held for overseer: #15 seq 74 (queued rmk 31e3438 + rmk-m51 67a4dea; prediction v3
-  registered (rule (b): refined Z1^2 within 1% of fold ratio; model recorded not judged); 16 not 18 at-99 spectra, 3 golden
-  slots need prediction v4; P32 barycentring finding; plan A-J ~31-36 core-h; NEEDS route B1/B2/B3 (Alistair) and merge's
-  agreement). merge seq 28 (manifest check; order agreed as 62y; GAP 1 params.conf 57 [obsid] sections need own queue entry,
-  5 golden-input sections = deviation for Alistair; GAP 2 whether at-99 backgrounds feed template_rmk; price ~35 elapsed /
-  ~57 billed, over 50: Alistair; freeze window during E-F for other sessions). #52 seq 22 (watchdog built and tested;
-  J2b re-asked at terminal; SW line, bin rule, seal deviation still Alistair's).
-- Dealt with at 07:55 (14 Dec wake): #15 seq 73, #52 seq 21 (D204). Sent: #15 74, merge 28, #52 22.
-- Next: #15's queue entries, registered golden prediction and switch plan; merge's manifest check and golden price
-  (overseer approves 10-50; each job Alistair's yes). #52: J2b, then scoring after Alistair's SW choice.
-- Merge queue: the re-make round (rmk, rmk-m51, z3row 15f5c49); then a docs batch: phys165 27b4c2e, d35 3a3a454,
-  fullrun37 a6080fe, item56.
+- 14 Dec 10:20: #15 seq 74, merge seq 28, #42 seq 19 (D205). Sent: #15 76, merge 29, #52 23, #42 20.
+- Next: #15's gaps closed (prediction v4, params.conf entry, re-make total) + merge's trial merge -> tell sessions the
+  freeze window, then step C on Alistair's yes. #52: J2b's verdict.
+- Merge queue: the re-make round (rmk, rmk-m51, params.conf entry, z3row 15f5c49); then a docs batch: phys165 27b4c2e,
+  d35 3a3a454, fullrun37 a6080fe, item56, claudemd42, the slurm/ --mail cleanup.
 - When the re-make merges, send #38 (red-noise records), #37 (a50 rebuild, from the new main) and #13 (re-stamp).
   After the tag: one MOS merge round (mos0, mos1, 5a, clip fix).
 
@@ -86,10 +75,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | needs-you | seq 28: re-make round manifest check and trial merges done, order agreed (62y), 2 gaps for #15 (params.conf entry; at-99 vs template_rmk); golden ~35 elapsed / ~57 billed; root-tree restore on Alistair's yes; for overseer | 14 Dec 08:12 |
+| merge | merge session | root tree | high | working | instruction 29 (D205): re-make round step A trial merge + suite; root-tree restore still Alistair's yes | 14 Dec 10:20 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 74: rmk + rmk-m51 queued; golden prediction v3 registered; switch plan A-J drafted (~31-36 core-h); route B1/B2/B3 Alistair's; for overseer | 14 Dec 08:11 |
+| 15 | survey intake | wt_d109 | medium | working | instruction 76 (D205): gaps (at-99 vs template, params.conf entry, prediction v4, total); B1 and budget approved | 14 Dec 10:20 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -98,14 +87,14 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 22: stall watchdog built and tested (d98e28b); J2b (cap 12) re-asked at Alistair's terminal; SW line, bin rule, seal deviation his; ~332/450 core-h; for overseer | 14 Dec 07:57 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | running | J2b 12553666 (cap 12); score with SW option (i) (instruction 23); bin rule and 8 Dec record Alistair's | 14 Dec 10:20 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO by the pre-registered rule (89.2% vs 90% at 1/14 points); item56 queued (docs batch); 26.3 core-h; pulx close 56 | 13 Dec 17:28 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 9: Z3 threshold-label bug confirmed (judged on wrong octave row, ~4.5x Z3 FA est.); fix (a)/(b) before v1; fullrun37 a6080fe; for overseer | 11 Dec 17:23 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
-| 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 19: flow42 and methods42 confirmed on main 864930c; waits for D103/S fix to replace PENDING | 3 Dec 11:55 |
+| 42 | methods paper (#43, #45) | root tree | medium | working | instruction 20 (D205): slurm/ --mail cleanup branch; claudemd42 queued (docs batch) | 14 Dec 10:20 |
 | 44 | long-period part (#44, #46, #47); orbit sensitivity study (D165) | wt_lattice47 | medium | done | seq 36: #57 closed (D184); phys165 queued 27b4c2e (stats not in git: force-add is Alistair's call); rm of 4 leftovers waits for Alistair's yes; 25.3/50 core-h; for overseer | 11 Dec 11:41 |
 | 47 | β study | - | high | not started | no conversation found | - |
 

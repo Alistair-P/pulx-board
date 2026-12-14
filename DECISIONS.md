@@ -1461,6 +1461,20 @@ The next overseer wake acts on them.
   (unverified); pool fixed to raise on a dead worker (e3a8c39, tests 4/4). J2b resumes the 12 missing blocks (cap 12,
   ~3-4); Alistair's yes. #52 instruction 22: a stall watchdog for later jobs. ~332 of ~450 core-h.
 
+- **D205** (14 Dec 10:17; Alistair's answers in chat, on the overseer's recommendations): (a) #15 seq 74 and merge
+  seq 28: rmk and rmk-m51 queued with z3row; golden prediction v3 registered (the model's own error ~2-3%, so recorded
+  not judged; rule (b): refined Z1^2 ratio within 1% of the fold ratio); 16 (not 18) at-99 background spectra, 3 of
+  them golden slots; P32: re-made products are barycentred at the target, dir/ at RA_OBJ (TIME 0.1-91 ms, drift
+  < 1e-4 cycles). Plan A-J agreed by #15 and merge. Gaps for #15: whether at-99 backgrounds feed template_rmk (if
+  so, stage A again after D, before F), and params.conf's 57 [obsid] sections as their own queue entry (5 golden
+  sections; prediction v4). Alistair: route B1 (archive dir/, then install the validated products), and the round's
+  budget (expected ~31-36 core-h, caps ~55; the re-make's total likely ~50-60, inside D157's 70-80). #15
+  instruction 76 (replaces 75), merge instruction 29 (step A trial merge, suite; freeze window announced by the
+  overseer before E). (b) #52: SW MOS readout line option (i): veto +-3/T of k/(outer frame time), k 1-4, SW MOS only;
+  J2b (12553666) running on his yes; score with (i). #52 instruction 23. (c) #42 seq 19: CLAUDE.md no-email line
+  (Alistair's request in its terminal, rule 15c), claudemd42 queued; Alistair: clean --mail lines from the 46 slurm/
+  scripts on a branch, docs batch after the re-make round. #42 instruction 20.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
