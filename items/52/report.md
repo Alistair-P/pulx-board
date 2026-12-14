@@ -1,19 +1,26 @@
 seq: 22
-state: running
-date: 2026-12-14T10:08Z
+state: needs-you
+date: 2026-12-14T10:17Z
 host: login7c
 ---
-#52 instruction 22 (D204): J2b N2-SW resume submitted on Alistair's yes -- job 12553666 m5N2b
-(summary 15.271 (19), wt_mos2 d98e28b)
-- Alistair said yes in the terminal; submitted once: cd wt_mos2 && sbatch slurm/submit_mos5_N2b.sh -> 12553666.
-- Skips the 8 finished blocks; runs M51 ULX-7 r 40-49 and Holmberg IX X-1 r 0-49 (12 blocks), with the stall watchdog
-  (exit 3 if no block in 420 s). Log streams.
-- 16 CPUs, 90G (billed 16), 45 min -> cap 12 core-h, expected ~3-4.
-- Guard (D99): writes only under wt_mos2/logs/mos5/n2. Nothing scored; scoring waits on Alistair's SW line choice.
-- Logs: wt_mos2/logs/mos5/m5N2b_12553666.out / .err. To stop: scancel 12553666 (on Alistair's yes only).
-Jobs: 12553666 m5N2b submitted
-Core-h: ~332 of ~450 spent; J2b cap 12, expected ~3-4
-Files: 183215 (lfs quota, 14 Dec)
-SETTLED: J2b submitted on a yes.
-NEEDS YOU: Alistair: the SW line choice (i/ii/iii) before scoring; the bin rule (R1/R2/R3); recording the 8 Dec seal deviation.
-NEXT: when it ends, check all 20 blocks, logs, guard; score only after his SW choice; record 15.271 (20).
+#52 instruction 22 (D204): N2-SW FAIL on Holmberg IX X-1 (pass on M51 ULX-7); cause found -- the sweep-bin beat, on SW MOS too
+(summary 15.271 (20), wt_mos2 67bfcb5)
+- Alistair decided (terminal, 14 Dec): SW line option (i), veto the slices; FF/LW bin rule R1; the 8 Dec beat test
+  recorded as a MINOR seal deviation (please log in DECISIONS).
+- J2b 12553666: COMPLETED, 3 min, 0.84 core-h, all blocks present, 0 REFUSED, watchdog not triggered.
+- Scored with option (i), as registered. M51 ULX-7: both rules pass. Holmberg IX X-1: both rules fail.
+  VERDICT: FAIL. The K re-run (J3) would not change it, so it is not proposed.
+- Cause, measured on login from housekeeping only (frame times, no photons): Holmberg IX's pn is Small Window, so the
+  sweep's bins are whole pn frames, and MOS's 0.3 s frames don't fit them -> the same bin beat as FF/LW. The frame
+  times alone, placed in the sweep's bins, give strong peaks at the failing frequencies; unbinned they give none.
+  The jitter keeps the frame pattern by design, so the beat is in every realisation.
+- So my R1 draft was wrong to leave SW MOS binned as now. Proposed: R1 frame spreading for EVERY MOS event, SW too.
+- R1 edits certified files (zn_search.py, zn_search_fast.py, the stacked arm's binning in pulx_recovery.py /
+  pulse_stack.py) on the mos5a branch; pn-only results stay byte-identical.
+- Pre-registered now: after R1, the N2-SW re-test uses the same rules, option (i), seeds and targets.
+Jobs: 12553666 m5N2b COMPLETED (0.84 core-h). None running.
+Core-h: ~333 of ~450 spent; N2-SW so far 17.5
+Files: 183,235 (lfs quota, 14 Dec)
+SETTLED: decisions recorded; N2-SW verdict FAIL with its cause.
+NEEDS YOU: Alistair: OK to extend R1 to Small Window MOS. Overseer: log D-numbers for his three decisions.
+NEXT: build R1 on mos5a (login, no job) with synthetic tests on the real frame patterns; then the N2-SW re-test on a yes.
