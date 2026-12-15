@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 15 Dec 2026 19:55, by the overseer
+Updated: 15 Dec 2026 21:50, by the dispatcher
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
@@ -11,15 +11,14 @@ Updated: 15 Dec 2026 19:55, by the overseer
 - **#44** done (orbit study).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
+- **#15 (new, 15 Dec 20:09):** `bash wt_retire.sh --go d88rows item55 q41intake` in the root tree (login, 0 core-h): removes
+  three finished worktrees, 4,420 files, branches kept; dry run OK by its report. Groups B (9,392 files, records tarred into
+  archive/ first) and C (3,920, the owner's call) need a separate yes each; #15 gives B's exact commands on a yes.
 - **#15:** extract the pre-switch tars of 0693760401 and 0941150101 (26 files, ~400 MB) from archive/pre_rmk_20261214 into
   /cosma5/data/durham/dc-paga3/tmp/rmktests_prermk/, run the three tests on them (login, no sbatch), then delete that folder
   (D224 step 1). The report gives no exact commands; #15 will show them in its terminal.
-- **merge, update 19:50:** #15 reports job 12565507 running as merge's G. merge hasn't reported which of its 4 sbatch are in.
 - **#15:** yes to the pre-switch test check: extract 26 files from the step C archive into tmp/rmktests_prermk/, run the 3 tests, delete the folder. Recommend yes. (Suite already green with rmktests.)
-- **merge:** G running (12565507). Main merges once G passes; the suite is green with rmktests.
 - **Your NGC 6946 paper window is named 58:** rename it, e.g. `tmux rename-window -t pulx:58 n6946`, so the board watcher leaves it alone.
-- **merge:** golden G, 4 sbatch (syn, real, window, orbit; ~29-30 billed core-h expected, limits ~42). The report gives no
-  exact commands; merge will show them in its terminal. The suite on the same tree has 3 failures (see For overseer).
 - **merge:** yes to `git restore quota_pack.py; git switch --detach main` in the root tree. Recommend yes.
 - **#44:** the rm of 4 leftovers; then `pulx close 44`.
 - **#56:** `pulx close 56` (item complete).
@@ -69,6 +68,11 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- ALERT 15 Dec 21:50 (dispatcher): files 195,030 of 200,000 (#52, 21:45), still over 190,000. New terminal ask: #15's removal of 3 finished worktrees (4,420 files), in the root tree.
+- ALERT 15 Dec 21:50 (dispatcher): possible board breach (rule 1), for your judgement: merge's 19:57 report on G gives values from searches on real sections (the window slot's z1 change, the orbit real slots, the fast-slot cell swaps); its 21:42 report repeats part. Both are in git history (6869b99, 0d512b1). It may count as a golden test result; not judged here, values not repeated. Compare D163.
+- 15 Dec 21:50 (dispatcher): merge seq 32 idle (21:42; replaces its needs-you of 19:57): G DONE on trial-rmk b5d9c03, 4 jobs COMPLETED 0:0, ~29 core-h. (a), (b), (d), (e) pass. (c) FAILED as written; merge says Alistair accepted it (his yes, 15 Dec; not in DECISIONS.md). (c') now passes: merge's own first count was wrong in method, and it says #15 applied the registered rule; #15's board report doesn't mention this, and merge checked the constant and the clause, not the arithmetic. Main still f758bf9. Left before main: rmktests and a green suite, then H (ADOPTED line) and I (orbit refreeze --write), each Alistair's yes; no exact commands given yet. Held.
+- 15 Dec 21:50 (dispatcher): #15 seq 85 needs-you: worktree inventory done, nothing removed (45 worktrees). A 4,420 files now; B 9,392 after tarring their records; C 3,920, the owner's call. By its figures ~190,600 files after A, ~181,200 after A+B. The pre-switch test yes is still open. Held.
+- 15 Dec 21:50 (dispatcher): #52 seq 28 running: it reports Alistair's yes in its terminal to the SW confirmation re-run, so the MOS SW entry under Needs Alistair looks answered for now. Started on login (synthetic, 1 thread, ~45 min), rule pre-registered (85bcf65); SW stays OFF; a pass comes back to Alistair. It puts file growth at ~7.9k since its last report, but that report (16:58) had 192,802, so ~2.2k. Held.
 - ALERT 15 Dec 19:50 (dispatcher): files 195,231 of 200,000 (#15, 18:48), up from 193,471 (#57, 17:56); #15 puts ~1,550 of the rise down to its rmktests worktree. ~1,770 left to the ~197,000 cap. New terminal ask: #15's temporary extraction, test run and deletion (D224 step 1), in #15's window.
 - 15 Dec 19:50 (dispatcher): #15 seq 84 needs-you: the 3 red tests diagnosed and fixed on rmktests 6099185, queued for the re-make round; suite on trial-rmk b5d9c03 + rmktests 1,002 passed, 0 failed, 37 skipped. frame_raw_equiv: steady 686 us offset, the Roemer term of barycentring at P13's own position (0.33" from RA_OBJ), tool fixed; gti_monitor: pinned sum_p came from the old list, new value pinned; jitter comb gate: #15 says the property holds (T1-T4 retention all <= 2e-3), but at T2 count K now keeps 3.02e-3 (was 1.63e-3), so the test's gate takes count 2K, in a table per list. Instruction 84's step 1 (pass on the pre-switch products) is NOT run, so the fixes come before that check; it waits for Alistair's yes. No plan step; held.
 - 15 Dec 19:50 (dispatcher): #57 seq 5 needs-you: joint N_H fits done (7 sources, 83 spectra; Gamma at its 0 bound in 10/20 and 16/31 sections; NGC 300 at its HI4PI floor; M82 X-2 still poor, chi2/dof 1.94). Calibrators after the significance gate: 27 sections, P13 and NGC 5907 only. Task 3: NOT DISTINGUISHED, and it says the test has no power. Asks the overseer: (1) pause task 4 until the IN list holds the new targets (it recommends yes: today's 73 targets are the known pulsars' own observations, so circular); (2) report M82 X-2 targets separately, outside the rule (recommends yes); (3) keep NGC 300 at its floor as pre-registered (recommends yes). No jobs. No plan step; held.
@@ -107,10 +111,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | needs-you | seq 31: suite on trial-rmk b5d9c03 953/3/36, same 3 fail on main f758bf9; G (4 sbatch) ready for Alistair's yes; for overseer | 15 Dec 16:31 |
+| merge | merge session | root tree | high | idle | seq 32: G done on trial-rmk b5d9c03, passes with (c) accepted by Alistair (its report); next rmktests and a green suite, then H and I on Alistair's yes; for overseer | 15 Dec 21:42 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 84: 3 red tests fixed on rmktests 6099185 (queued), suite green on trial-rmk + rmktests (1,002/0/37); pre-switch check waits for Alistair's yes; for overseer | 15 Dec 18:48 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 85: worktree inventory done; removal of group A (4,420 files) waits for Alistair's yes, B and C after; pre-switch check yes still open; for overseer | 15 Dec 20:09 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -119,11 +123,11 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 28: FF and LW spreading ON; SW lattice test 3 fails on one maximum, stays OFF; asks Alistair SW ON or a confirmation re-run; for overseer | 15 Dec 16:58 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | running | seq 28: SW confirmation re-run started (login, synthetic, ~45 min); FF and LW spreading ON, SW OFF | 15 Dec 21:45 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO by the pre-registered rule (89.2% vs 90% at 1/14 points); item56 queued (docs batch); 26.3 core-h; pulx close 56 | 13 Dec 17:28 |
-| 57 | weights template study (v2) | wt_weights57 | medium | paused | task 3 not distinguished; task 4 paused until non-pulsar targets are IN (D225); window may close | 15 Dec 19:55 |
+| 57 | weights template study (v2) | wt_weights57 | medium | paused | seq 6: pause and task 3's verdict recorded (10153e9); reopen when non-pulsar targets are IN (D225); window may close | 15 Dec 19:52 |
 | 59 | NGC 1313 X-2 known-pulsar recovery (2017 obs) | wt_x2pulse59 | medium | done | seq 2: preprocessing done in its own folder (a3207ba); next the phase-blind sums and prediction, then a login pilot; for overseer | 15 Dec 16:46 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 9: Z3 threshold-label bug confirmed (judged on wrong octave row, ~4.5x Z3 FA est.); fix (a)/(b) before v1; fullrun37 a6080fe; for overseer | 11 Dec 17:23 |
