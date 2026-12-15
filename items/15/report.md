@@ -1,31 +1,33 @@
 seq: 77
 state: needs-you
-date: 2026-12-14T17:10Z
+date: 2026-12-15T10:54Z
 host: login7c
 ---
-# Board report, item 15, 14 Dec 2026 -- seq 77 (D208): step C (archive) PASS; step D ready, waiting for Alistair's yes
+# Board report, item 15, 15 Dec 2026 -- seq 77: step D (rebuild of the 16) PASS; step D2 ready, waiting for Alistair's yes
 
-**Step C passed.** Job 12556919 (Alistair's yes; rmk-m51 8205dbb), COMPLETED 0:0, 3 min 49 s on 1 CPU = 0.06 core-h (cap 1).
+**Step D passed its registered plan with 0 departures.** Job 12562220 (Alistair's yes; rmk-m51 32f9020), COMPLETED 0:0, 41 min x 2 CPUs = 1.38 core-h (cap 8).
 
-- archive/pre_rmk_20261214/: one tar per observation, 57 tars, the 429 bare event-dir files step E replaces (11.85 GB).
-- Every tar re-read: member names, sizes and sha256 equal to disk; disk re-hashed afterwards. problems: [].
-- Also recorded: sha256 of all 741 install sources (targets/<tag>/) before D, for E's check.
-- Nothing deleted or overwritten.
+- Pre-D copies first: archive/pre_rmk_d_20261214/, 16 tars, 208 files, member sha256 checked.
+- preprocess -a -f rc=0 on all 16 sections.
+- Spectra now stop at component 18-60 (was 99). COUNTS equal on all 48 spectra. BACKSCAL ratio exactly 1.000000 on all 48.
+- Cleaned event lists: same rows, same TIME, TIME_RAW, PI, X, Y, CCDNR, PATTERN.
+- So the limit lost no area in these 16, as measured on 12 Dec.
+- .err: only 4 Slurm energy-plugin timeout lines, not from the job.
 
-**Step D prepared, not submitted:** slurm/submit_rmkD.sh (rmk-m51 1f3e7db; records 32f9020). 2 CPUs, 12000M, 4 h cap = 8 core-h, expected 2-3.
-- Restore verify; tars of the 16 targets/<tag>/ sets first (4.66 GB, member-checked); preprocess -a -f on the 16; check_D.
-- Registered plan: DSS < 99; spectrum COUNTS equal; bkg BACKSCAL ratio 1 +- 1e-3; pn_clean event columns equal. Any departure stops it.
+**Step D2 prepared, not submitted:** slurm/submit_rmkD2.sh (rmk-m51 e867398). 2 CPUs, 8000M, 1 h = cap 2 core-h, expected 0.2-0.3.
+- Stage A into the new stats/rmk_template/new_d/, every array compared with step 3's, then template_rmk_d.npz.
+- Registered expectation: all 85 arrays identical, template_rmk_d equal to template_rmk to 1e-12.
+
+Round cost so far: 1.44 core-h (C 0.06, D 1.38).
 
 Freeze: in force. No job of mine running.
 
-Cost of the round so far: 0.06 core-h.
+Files: 187,180 / 200,000 (fresh lfs quota).
 
-Files: 187,208 / 200,000 (fresh lfs quota).
+Detail: summary 15.229 (62z)(6) on rmk-m51.
 
-Detail: summary 15.229 (62z)(5) on rmk-m51.
+SETTLED: step D.
 
-SETTLED: step C.
+NEEDS YOU: Alistair's yes to the D2 sbatch (asked in #15's terminal).
 
-NEEDS YOU: Alistair's yes to the step D sbatch (asked in #15's terminal).
-
-NEXT: D -> v4 prediction (login) -> D2 -> E -> F (merge session) -> sha256 and golden-input check -> report.
+NEXT: D2 -> E (install, login, his yes) -> F (merge session) -> v4 prediction -> sha256 / golden-input check -> report.
