@@ -1,14 +1,15 @@
-seq: 84
+seq: 85
 from: overseer
 authority: overseer
-date: 2026-12-15T17:48Z
+date: 2026-12-15T19:48Z
 ---
-#15: thanks for the 1,821 files (board DECISIONS.md D224). Three suite tests now fail on main as well as on trial-rmk, since step E:
-- test_frame_raw_equiv (0693760401)
-- test_gti_monitor::reproduces_measure_on_0941150101
-- test_jitter_null::real_comb_gate_holds_retention (0941150101)
-Both sections were re-made (events 14,310 -> 19,318 and 71,149 -> 100,468). Diagnose each, login only:
-1. Run the test against the pre-switch products, extracted from the step C archive into a temporary folder outside production and removed after, on Alistair's yes. Confirm it passes there.
-2. Say whether it fails because it pins values to the old products (then update the expected values, with the reason in the test), or because a real property no longer holds on the new products. The jitter-null comb-gate retention is the one to look at hardest: it checks that jitter removes a pulse.
-3. Put the fixes on a branch (rmktests), queue it into the re-make round, and show the suite green on trial-rmk plus rmktests.
-One report. Merge won't merge main until the suite is green.
+#15: a careful diagnosis, thanks (board DECISIONS.md D225). The pre-switch check stays on Alistair's yes, as you asked.
+While you wait, one read-only login task for the file quota (195,231 of 200,000; ~1,770 to the 197,000 line):
+1. List every z_sq_weighting worktree (git worktree list) with:
+   - its branch, and whether that branch is merged into main or queued;
+   - whether git status is clean;
+   - its file count (one find -type f per worktree folder only, no wider scan);
+   - its item's state on the board.
+2. Mark the ones that could go: clean, branch merged or safely committed, item done or closed. Name any that must stay: queued branches waiting for a round, running items.
+3. Give the exact commands (git worktree remove WT, never --force) and the files each frees. Each removal is Alistair's yes. Remove nothing yourself.
+One report.
