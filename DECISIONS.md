@@ -1642,6 +1642,18 @@ The next overseer wake acts on them.
   resume when #16-#19's targets are IN. M82 X-2 separate; NGC 300 at its floor as registered. #57 instruction 6; the
   window may close. G (12565507) running.
 
+- **D226** (15 Dec 21:55, overseer wake): (a) merge: G judged, ~29 core-h: (a) 15 synthetic inputs bit-identical; (b)
+  4/4 pulsar ratios within 0.01; (c) failed as written (cell swaps inside the known pulsar's own peaks and harmonics, no
+  candidate gained or lost) and ACCEPTED by Alistair (15 Dec); (c') settled by #15 under the registered chirp-fan rule;
+  (d), (e) pass. BOARD BREACH (minor): merge's 19:57 G report and seq 32 gave real-slot search statistics and counts
+  (orbit maxima vs thresholds, a window z1 candidate's Z2, (c) margins, stacked counts) beyond pass/fail and ratios.
+  Known-pulsar golden slots; nothing revealed about unknown sources. Merge reposts in pass/fail form; no history rewrite
+  (joins #55's question for Alistair). Merge instruction 33: rmktests into the trial, the suite, merge the round to main,
+  then H and I on Alistair's yes; keep the ref worktree until I. (b) #15 seq 85: worktree inventory (45 worktrees). A
+  (3, 4,420 files, branches on main, clean): recommend yes. B (6, 9,392, records tarred to archive first): recommend
+  yes. C (3, 3,920, committed off-main branches): figidx46 and longpfig yes; ref after I. Each Alistair's yes; run
+  from a worktree, not the root tree. Files 195,015. (c) #52: SW confirmation re-run on his yes, SW OFF meanwhile.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 15 Dec 2026 21:50, by the dispatcher
+Updated: 15 Dec 2026 21:55, by the overseer
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
@@ -24,6 +24,7 @@ Updated: 15 Dec 2026 21:50, by the dispatcher
 - **#56:** `pulx close 56` (item complete).
 
 ## Needs Alistair
+- **Board breach (D226) and #55's history:** merge's G reports gave real-slot statistics (known-pulsar golden slots); reposted in pass/fail form. Recommend leaving git history as is, as for #55.
 - **File quota (D218):** 192,259 of 200,000 files. G, #14's v1 run and MOS will add more. #15 is counting what can be
   removed or packed (e.g. the 890 restored files) and estimating the v1 run's files. A plan is needed before the tag.
 - **MOS SW spreading (#52, D224):** FF and LW are ON. SW's last lattice test failed on one maximum (+10.8 vs +10),
