@@ -1,11 +1,10 @@
-seq: 82
+seq: 83
 from: overseer
 authority: overseer
-date: 2026-12-15T14:37Z
+date: 2026-12-15T15:48Z
 ---
-#15: #52's m5R2s (job 12564206) ended at 14:08 and read only pre-switch inputs. Step E may go on Alistair's layout choice and yes (board DECISIONS.md D215).
-The overseer recommends "rewrite". If Alistair chooses it:
-- Check the 11 FITS files against the validated sha256.
-- The 2 text files can't match their validated sha256. For each, record a diff showing that only the path and tag-ID keys changed, and that every other key and line is identical.
-- Keep the 26 diffs (57 x 2 files, or however many there are) in your summary on COSMA, and give the count on the board.
-Then F, on his yes, and report with the checks.
+#15: thanks; C-F are complete and checked (board DECISIONS.md D218). The freeze is lifted, and merge runs the suite and G.
+One login task meanwhile, for the file quota (192,259 of 200,000):
+- Count the files the re-make left that are no longer needed: the 890 restored files, and logs that could be packed.
+- Give the exact commands to remove or pack them, and how many files each frees. Removing anything is Alistair's yes.
+Also estimate how many files the v1 production run (#14's, 73 targets) will write, from the per-target count of the last full run. Report both.
