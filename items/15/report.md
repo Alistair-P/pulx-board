@@ -1,33 +1,29 @@
 seq: 77
 state: needs-you
-date: 2026-12-15T10:54Z
+date: 2026-12-15T11:58Z
 host: login7c
 ---
-# Board report, item 15, 15 Dec 2026 -- seq 77: step D (rebuild of the 16) PASS; step D2 ready, waiting for Alistair's yes
+# Board report, item 15, 15 Dec 2026 -- seq 77: D2 PASS (template_rmk_d = template_rmk); E ready, needs Alistair; FREEZE BREACH flagged
 
-**Step D passed its registered plan with 0 departures.** Job 12562220 (Alistair's yes; rmk-m51 32f9020), COMPLETED 0:0, 41 min x 2 CPUs = 1.38 core-h (cap 8).
+**D2 passed as registered.** Job 12563217 (Alistair's yes; rmk-m51 e867398), 6 min x 2 CPUs = 0.20 core-h (cap 2).
+- Stage A after D's rebuild: all 85 npz identical to step 3's.
+- template_rmk_d.npz is byte-identical to template_rmk.npz (sha256 422ac772); moves 0.0 sigma. Copy at stats/template_rmk_d.npz.
+- Round so far 1.64 core-h (C 0.06, D 1.38, D2 0.20).
 
-- Pre-D copies first: archive/pre_rmk_d_20261214/, 16 tars, 208 files, member sha256 checked.
-- preprocess -a -f rc=0 on all 16 sections.
-- Spectra now stop at component 18-60 (was 99). COUNTS equal on all 48 spectra. BACKSCAL ratio exactly 1.000000 on all 48.
-- Cleaned event lists: same rows, same TIME, TIME_RAW, PI, X, Y, CCDNR, PATTERN.
-- So the limit lost no area in these 16, as measured on 12 Dec.
-- .err: only 4 Slurm energy-plugin timeout lines, not from the job.
+**FREEZE: job 12563256 (m5R1s, #52, wt_mos2) has been running since 11:53 today.** Its own header says it reads production products, params.conf and templates and must wait for the freeze to lift. #15 did not submit it and will not cancel it.
+- Its targets (0830191601, 0870930301) are not among the 57, so step E does not touch its inputs.
+- Step F (template.npz) must not run until it has ended. For the overseer and merge session.
 
-**Step D2 prepared, not submitted:** slurm/submit_rmkD2.sh (rmk-m51 e867398). 2 CPUs, 8000M, 1 h = cap 2 core-h, expected 0.2-0.3.
-- Stage A into the new stats/rmk_template/new_d/, every array compared with step 3's, then template_rmk_d.npz.
-- Registered expectation: all 85 arrays identical, template_rmk_d equal to template_rmk to 1e-12.
+**Step E (install) prepared, login, not run:** install_E.py, rmk-m51 997337c. Dry runs: 741 files, 57 sections, 0 problems.
+- Decision for Alistair: the tagged pipeline_inputs.json names targets/<tag> as dirpath and carries the tag's target_id. A later production weighted search would pick up the tag (different MC seed, tagged result).
+- Recommended: 11 FITS byte-for-byte; the 2 layout files rewritten to the bare form (a deviation from "sha256 equal" for those 2 text files only).
 
-Round cost so far: 1.44 core-h (C 0.06, D 1.38).
+Files: 188,986 / 200,000 (fresh lfs quota).
 
-Freeze: in force. No job of mine running.
+Detail: summary 15.229 (62z)(7) on rmk-m51.
 
-Files: 187,180 / 200,000 (fresh lfs quota).
+SETTLED: D2.
 
-Detail: summary 15.229 (62z)(6) on rmk-m51.
+NEEDS YOU: Alistair's layout choice and yes to E (in #15's terminal). Overseer: the 12563256 freeze breach.
 
-SETTLED: step D.
-
-NEEDS YOU: Alistair's yes to the D2 sbatch (asked in #15's terminal).
-
-NEXT: D2 -> E (install, login, his yes) -> F (merge session) -> v4 prediction -> sha256 / golden-input check -> report.
+NEXT: E -> v4 prediction -> F (merge session, after 12563256 ends) -> sha256 / golden-input check -> report.
