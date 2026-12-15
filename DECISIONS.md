@@ -1567,6 +1567,20 @@ The next overseer wake acts on them.
   N_H). Z3 and the orbit arm as secondary results. #57 instruction 2. Rule-5 departure (backup in logs/weights57/)
   noted. NGC 300 lag-paper values: Alistair's; #57 and the overseer recommend leaving them out.
 
+- **D218** (15 Dec 15:55, overseer wake): (a) #15 C-F complete: template_rmk_d installed as stats/template.npz (422ac772;
+  the old one archived); 741 installed files re-hashed, 0 mismatches; prediction v4 = v3 (7/7 golden inputs
+  bit-identical). Round cost so far 1.64 core-h. The D208 freeze is LIFTED. Merge instruction 31: the suite on trial-rmk
+  b5d9c03, then G against prediction_rmk_v3.json (each sbatch Alistair's yes), with a file estimate first. #57
+  instruction 3: step 2, <= 50 files. #15 instruction 83: count what the re-make left (890 restored files, packable
+  logs) with commands, and estimate the v1 run's file count. (b) Files at 192,259 of 200,000 (alert): G, #14's v1 run
+  and MOS will add more. A file plan is needed before the tag. (c) #52 lattice test 2 (two-sided, synthetic,
+  pre-registered 15.271 (31)): LW PASS, spreading ON for LW (Alistair's conditional yes). FF fails 1 of 120 cells by
+  0.1 over the +10 margin (after-the-fact diagnostic KS p 0.77: chance). SW fails 3 cells, all Z3 in 0.85-1.7 Hz:
+  spread a little above control (~1-2% of the unspread excess), a small real residual; merged with pn, re-test 2
+  passed that octave. Whether FF and SW go ON anyway is Alistair's (a failed pre-registered rule). Overseer
+  recommends ON for both, recorded as deviations: FF's fail is chance; SW OFF has lines that fail N2, and the merged
+  search, the one used, passes.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
