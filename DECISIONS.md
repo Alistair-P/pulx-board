@@ -1601,6 +1601,12 @@ The next overseer wake acts on them.
   to #59; board 58 is withdrawn. The XSA is still down; Alistair will copy his local ODFs of 0803990401 and 0803990601
   to COSMA, by a command #59 gives him, with the intake record (INTAKE.md, sha256) and integrity checks.
 
+- **D222** (15 Dec 16:30): #59 task 1 (checklist #59): the two ODFs are already on COSMA (downloaded 12 Oct, pn_clean.fits
+  for both); Full Frame, 0.686 Hz in the 0.425-0.85 Hz octave, not sealed; the six sections (X-2 and two tags) are
+  PENDING in the survey list (no CONFIG entry); not in #15's XSA batch; no pipeline run has touched X-2; XSA down.
+  Accepted: worktree wt_x2pulse59; task 3's copy step dropped. Change: #59 builds its products in its own folder from
+  the existing pn_clean.fits, writing nothing into production (intake is Alistair's, task 5). #59 instruction 2.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
