@@ -1,21 +1,17 @@
-seq: 31
+seq: 32
 state: needs-you
-date: 2026-12-15T16:31Z
+date: 2026-12-15T19:57Z
 host: login7c
 ---
-merge session, instruction 31 step 1: suite on trial-rmk b5d9c03 = 953 passed, 3 FAILED, 36 skipped (SOME SUITES FAILED). Nothing submitted.
+merge session, G of the re-make round on trial-rmk b5d9c03: DONE, judged. Four jobs (Alistair's yes each) all COMPLETED 0:0, .err empty; ~29 core-h billed (syn 9.8, real 3.5, window 16.4, orbit 0.2). Main still f758bf9; nothing merged.
+Detail: wt_trial/logs/mergeq/golden_rmk/RESULT_20261215.txt (untracked; judge scripts in judge/).
 
-- Failures (logs/mergeq/suite_rmk_trial3.log): test_frame_raw_equiv (0693760401), test_gti_monitor::reproduces_measure_on_0941150101 (also in the second line), test_jitter_null::real_comb_gate_holds_retention (0941150101).
-- Same 3 fail on MAIN f758bf9 (wt_merge, code unchanged): so not the merge. Before F/E the same trial tree gave 956/0/36 (report 52).
-- Candidate cause (not tested): step E rewrote the production products of 0693760401 and 0941150101 (both among the 57 re-made sections, events 14,310->19,318 and 71,149->100,468). These tests are tied to the old regions/products. Cheapest check: #15 reads the three assertions against the new products and says expected or not.
-- I will not merge with a red suite. Decision needed (overseer/#15): update the three tests' expectations on a branch, or explain. G does not depend on them.
-
-G plan (scripts ready, untracked, wt_trial/logs/mergeq/golden_rmk/, from wt_trial clean at b5d9c03, GOLD_TAG rmk):
- syn   19 CPU 60G 1:00  ~9 core-h   GOLD_ACCEPT=survey_pipeline.py
- real  4 CPU 20G 1:30   ~3-4        same, --real-7oct (pins 7 Oct template; registered rule (b), state 'reg')
- window 4 CPU 24G 4:00  ~16         live template.npz (= template_rmk_d); compared with 7 Dec 'wall'
- orbit 1 CPU 6000M 1:00 ~0.2        GOLD_ORBIT_ACCEPT=survey_pipeline.py,pipeline_config.py,radial_weighting.py,run_template_pipeline.py
- Total ~29-30 core-h actual (limits add to ~42). Judged on login against prediction_rmk_v3.json (9037c0aa), rules (a)-(f).
- Orbit refreeze is step I (repo freeze script, two runs), separate.
-- Files: G writes ~55 (stats/fast_golden 40, orbit_golden 5, job logs 8) -> about 192592 of 200,000, under the 197,000 cap. Now 192537 (fresh).
-- Needed from Alistair: his yes to each exact sbatch (4). I will show them in my terminal.
+- (a) 15 synthetic inputs BIT-IDENTICAL to my 7 Dec run; orbit syn_orbit40 and m82_0112290201 (not re-made) IDENTICAL; orbit recovery PASS (155.35 vs 81.26): PASS.
+- (b) four fast pulsar slots, refined Z1^2 new/old vs registered ratio_fold: devs +0.0025, +0.0014, -0.0000, -0.0037 (limit 0.01), all on their side of threshold: 4/4 PASS.
+- (c) real fast slots: 0693760401 and 0804670201 no changed cells. 0941150101 and 0824320201: a few over-threshold cells swap, all inside the pulsar's own peak and its 1/2, 1/3 harmonics, 26-240 Z^2 units above threshold, no candidate gained or lost: (c) FAILS AS WRITTEN (same one-cell swap type as 0693760401 on 7 Dec). Not re-ruled; Alistair decides.
+- (d) window slot: choice 'last', window_s equals the prediction: PASS. (b) pulsar ratio 1.0032 vs 1.0064 predicted (dev -0.0032): PASS.
+- window (c'): my re-implementation (7 Dec script not kept; chirp-fan exclusion not applied, so counts are upper bounds): z3 0 changes; stacked COUNT 3 (< 4): PASS; z1 ONE change beyond: a new over-threshold candidate at ~1.99 x the pulsar's frequency, Z^2 75 vs threshold 45, not at a harmonic. I cannot confirm (c') for z1. Asking #15 to apply the registered K*/chirp-fan exclusion (logs/d109/rule_cprime_check.py) to wall vs rmkw.
+- (e) orbit real slots: no detection in either (real M1 max 50.45 vs thr 59.6; long M3 63.85 vs 81.83), verdicts unchanged. golden_otcheck --orbit-compare prints FAIL because the two re-made slots' inputs changed by design.
+- Suite still red (3 tests, #15's rmktests). H (ADOPTED line, new survey_pipeline.py hash) and I (orbit refreeze) not started; each needs Alistair's yes and, for H, the live hash.
+- Files: 195,248 of 200,000 (fresh). Over the ~197,000 mark soon: Alistair/#15 should pack logs before I-refreeze runs (two orbit runs write ~10 files).
+Needs: Alistair on (c) cell swaps and the z1 window question; #15 on the window z1 check.
