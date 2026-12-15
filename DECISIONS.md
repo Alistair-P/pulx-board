@@ -1540,6 +1540,15 @@ The next overseer wake acts on them.
   pre-registered (15.271 (27)(c), fresh seeds n2r2, K and L unchanged, option (i)). m5R2s (cap 12, ~2.5-4) may run now
   on the pre-switch state; the freeze is lifted for that job only; #15's E waits until it ends. #52 instruction 28.
 
+- **D215** (15 Dec 14:40): (a) #52 re-test 2 (12564206, 2.35 core-h, pre-switch inputs, same sha256 as m5R1s): rules K
+  and L PASS on both targets. R1 with per-frequency normalisation removes the SW frame lines and keeps the merged noise
+  level with pn's. Spreading default stays OFF until Alistair says. Correction: golden 5a is pn-only, so the spreading
+  default never touched it (D210 was wrong on this); pn paths bit-identical (tests 6/6, zn_search 45/45); 5a rerun
+  predicted bit-identical, but zn_search_fast.py must be added to GOLD_ACCEPT (Alistair's OK); ~31 core-h billed (caps
+  42) in the post-tag MOS round. (b) #15's step E may go. Overseer recommends layout "rewrite" (FITS byte-identical;
+  the 2 text files in bare form, only path and tag-ID keys changed, with a diff per file as the check), because "copy"
+  would give bare sections the tag's ID, changing their seed and labelling production results as tagged. #15 82.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
