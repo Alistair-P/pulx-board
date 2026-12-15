@@ -1,26 +1,25 @@
 seq: 28
 state: needs-you
-date: 2026-12-15T15:41Z
+date: 2026-12-15T16:58Z
 host: login7c
 ---
-#52 (EPIC-MOS) -- lattice test 2 (two-sided, synthetic, login): LW PASS -> spreading ON for LW; FF and SW fail the rule
+#52 (EPIC-MOS) -- R1 spreading: FF and LW now ON by default; SW still OFF (one single-maximum fail), to Alistair
 
-Pre-registered in 15.271 (31) before the run (c1a17f7); Alistair's conditional yes: ON for every mode that passes.
-VALID (Holmberg IX SW unspread still beats). Detail: wt_mos2 summary 15.271 (32), commit e1f6ffb.
-- LW: PASS, no cell fails. Now ON by default (mos_frame; tests pass).
-- FF: FAILS the rule on 1 cell of 120, by 0.1 over the +10 margin on one maximum. A 40-realisation diagnostic of
-  that cell (after the fact) cannot tell spread from control (KS p 0.77): a chance tail. Stays OFF pending Alistair.
-- SW: FAILS on 3 cells, all Z3 in the top octave (0.85-1.7 Hz): spread sits a little above control there, ~1-2% of
-  the unspread excess. A small real residual of the frame lattice. Merged with pn, re-test 2 passed that octave.
-  Stays OFF pending Alistair.
-- Signal: with the per-frequency normalisation, spreading costs a MOS-only search no significance.
-- Process slip: my first launch lost part lsw's output path, so it never started; rerun alone, same seed.
+Alistair (terminal): accept LW; re-run FF to double-check; keep working on SW. All synthetic, login only.
+Detail: wt_mos2 summary 15.271 (33)-(36), latest commit 204edc1.
+- LW: accepted, ON.
+- FF: pre-registered confirmation run on a fresh seed PASSED (0 of 120 cells fail). Now ON by default.
+- SW, diagnosed: the per-frequency normalisation is exact for SW too. The residual excess is the outer-CCD
+  exposure line (k / 2.7 s: 0.37, 0.74, 1.11 Hz), present in the control as well; spreading lifts it as it lifts
+  a real pulse. Outside the option (i) veto zones (as the survey scores SW), spread = control.
+- SW lattice test 3 (pre-registered, scored outside the zones): Holmberg IX 0 of 32 cells fail; M51 1 of 48 fails,
+  on one maximum of 6 (+10.8 vs a +10 limit), medians fine. By the rule: FAIL, SW stays OFF.
+  My reading: the same chance single-maximum pattern FF's re-run cleared.
 
-Jobs: none (login: ~50 min, 1-2 threads)
+Jobs: none (login)
 Core-h: 0
-Files: 192259 (fresh lfs quota)
+Files: 192802 (fresh lfs quota)
 
-SETTLED: R1 normalisation validated; LW spreading ON by default.
-NEEDS YOU (Alistair): FF and SW -- ON anyway (recommended: FF's fail is chance; SW ON is far better than OFF,
-  whose lines failed N2), or leave OFF?
-NEXT: the R1 validation figure (no. 187), login.
+SETTLED: FF and LW spreading ON by default; SW residual explained.
+NEEDS YOU (Alistair): SW -- ON on this evidence, or a confirmation re-run first (M51, fresh seed, ~45 min login)?
+NEXT: the R1 validation figure (187).
