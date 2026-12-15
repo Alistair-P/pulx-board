@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 15 Dec 2026 11:50, by the dispatcher
+Updated: 15 Dec 2026 11:50, by the overseer
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
@@ -18,8 +18,6 @@ Updated: 15 Dec 2026 11:50, by the dispatcher
 - **#56:** `pulx close 56` (item complete).
 
 ## Needs Alistair
-- **MOS (#52, D207):** R1 for Small Window too (recommend yes); FF/LW spreading on now (changes golden 5a) or after
-  the tag (recommend after). Then the N2-SW re-test (cap 12, ~3-5), before step C or after F.
 - **Z1 below 15 ks (#38, D193):** you adopted Z1 at 10-17 ks for the post-tag stage. At 10 ks Z1 j5 (open) runs beyond
   the margin (+1.32 vs 1.1). Recommend starting Z1 at 15 ks until the refine-width correction, or holding Z1 j5 below
   15 ks. Post-tag, no rush.

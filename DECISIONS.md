@@ -1507,6 +1507,13 @@ The next overseer wake acts on them.
   re-read and hash-checked; nothing deleted; sha256 of 741 install sources recorded. Step D (submit_rmkD.sh, cap 8,
   expected 2-3) waits on Alistair's yes. #52 and merge acknowledged the freeze; nothing submitted.
 
+- **D210** (15 Dec 11:50): (a) #15 step D PASS, 0 departures (job 12562220, 1.38 core-h): 16 background spectra rebuilt
+  with the BACKSCAL fix. Step D2 (stage A again, cap 2, expected 0.2-0.3) waits on Alistair's yes. (b) Alistair, in
+  #52's terminal (15 Dec): R1 covers SW MOS too; spreading on by default for FF/LW/SW now (194c27f; the overseer had
+  suggested after the tag); yes to the N2-SW re-test, held for the D208 freeze. Consequence: golden 5a's MOS path
+  changes; pn-only paths stay byte-identical. #52 instruction 26: check pn byte-identical, register a 5a prediction
+  under R1 and price it, for the post-tag MOS round.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
