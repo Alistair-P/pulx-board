@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 14 Dec 2026 17:50, by the overseer
+Updated: 15 Dec 2026 11:50, by the dispatcher
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
@@ -11,8 +11,8 @@ Updated: 14 Dec 2026 17:50, by the overseer
 - **#44** done (orbit study).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15 (wt_d109):** `sbatch slurm/submit_rmkD.sh` (step D: restore verify, tars of the 16 targets/<tag>/ sets, preprocess -a -f on the 16, check_D; 2 CPUs, 4 h cap = 8 core-h, expected 2-3). Step C done (job 12556919, 0.06 core-h). Then D2, E, F, each on your yes. FREEZE: no other job reading products or templates until F (D208).
-- **#52 (wt_mos2):** `sbatch slurm/submit_mos5_N2r1.sh` (N2-SW re-test with R1; 16 CPUs, 45 min; ~3-5 core-h, cap 12). Only after your answer on R1 for SW MOS (Needs Alistair).
+- **#15 (wt_d109):** `sbatch slurm/submit_rmkD2.sh` (step D2: stage A again into stats/rmk_template/new_d/, then template_rmk_d.npz; 2 CPUs, 1 h cap = 2 core-h, expected 0.2-0.3). Step D done (job 12562220, 1.38 core-h). Then E, F, each on your yes. FREEZE: no other job reading products or templates until F (D208).
+- **#52 (wt_mos2):** nothing to do now: you said yes on 15 Dec to `sbatch slurm/submit_mos5_N2r1.sh` (16 CPUs, 45 min; ~3-5 core-h, cap 12). #52 submits it once the board lifts the D208 freeze.
 - **merge:** yes to `git restore quota_pack.py; git switch --detach main` in the root tree. Recommend yes.
 - **#44:** the rm of 4 leftovers; then `pulx close 44`.
 - **#56:** `pulx close 56` (item complete).
@@ -58,6 +58,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- ALERT 15 Dec 11:50 (dispatcher): new terminal ask: #15 step D2 `sbatch slurm/submit_rmkD2.sh` (cap 2 core-h, expected 0.2-0.3), waiting for Alistair's yes in #15's window.
+- 15 Dec 11:50 (dispatcher): #15 seq 77 needs-you: step D PASS, 0 departures (job 12562220, 1.38 core-h of cap 8; rmk-m51 32f9020): COUNTS equal and BACKSCAL ratio 1.000000 on all 48 spectra, cleaned event lists unchanged; pre-D copies verified. D2 prepared (e867398), not submitted. Round cost 1.44 core-h; files 187,180. #52 seq 25, two reports (10:14, 10:20), says Alistair answered in its terminal on 15 Dec: "Yes to both changes" (R1 for SW MOS; spreading the default now for FF/LW/SW, not post-tag), applied on mos5a 194c27f, pn-only paths byte-identical, tests pass; every merged pn+MOS number now differs from 15.271's, golden 5a's included (5a's golden to be frozen in the post-tag MOS round). He also said yes to the N2-SW re-test, held until the board lifts D208. Not yet in DECISIONS.md; the MOS entry under Needs Alistair looks answered. No plan steps; both held.
 - ALERT 14 Dec 17:50 (dispatcher): new terminal ask: #15 step D `sbatch slurm/submit_rmkD.sh` (8 core-h cap, expected 2-3), waiting for Alistair's yes in #15's window.
 - 14 Dec 17:50 (dispatcher): #15 seq 77 needs-you: step C PASS (job 12556919, 0.06 core-h of cap 1; 57 tars in archive/pre_rmk_20261214/, 429 files, 11.85 GB, all re-read and hash-checked, problems []; sha256 of 741 install sources recorded; nothing deleted). Step D prepared, not submitted (rmk-m51 1f3e7db; registered checks DSS<99, COUNTS equal, BACKSCAL ratio 1+-1e-3, pn_clean columns equal); waits for Alistair's yes. Files 187,208. #52 seq 25 needs-you: freeze acknowledged, nothing submitted, re-test script marked FROZEN; offers the R1 lattice validation figure on login (synthetic only); Needs Alistair unchanged (R1 for SW? FF/LW default now or after tag?). merge seq 30 idle: freeze acknowledged, nothing run; trial-rmk 5809b05, main f758bf9; waits for #15's F report and the board's go for G. No plan steps; all held.
 - 14 Dec 15:50 (dispatcher): #15 seq 76 blocked: Alistair said yes in chat (15.229 (62z)(4)) to the re-make total ~50-53 core-h / caps ~65 (D158), the rmkparams params.conf deviation (six golden sections) and step D2; rmk-m51 now 9f038b2 (summary only); no jobs; files 186,924. Asks the board when step C (archive of dir/) may start; then it shows Alistair the exact archive command. Not yet in DECISIONS.md. No plan step; held.
@@ -79,7 +81,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | waiting | seq 30: freeze acknowledged, idle; trial-rmk 5809b05, main f758bf9; waits for #15's F report, then the board's go for G (against prediction v4) | 14 Dec 15:50 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 77: step C PASS (job 12556919, 0.06 core-h; 57 tars verified, nothing deleted); step D sbatch (submit_rmkD.sh, cap 8, exp. 2-3) waits for Alistair's yes; freeze in force; files 187,208 | 14 Dec 17:10 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 77: step D PASS, 0 departures (job 12562220, 1.38 core-h); step D2 sbatch (submit_rmkD2.sh, cap 2, exp. 0.2-0.3) waits for Alistair's yes; freeze in force; files 187,180 | 15 Dec 10:54 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -88,7 +90,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 25: freeze acknowledged, nothing submitted (re-test script marked FROZEN); R1 lattice validation figure possible on login; still waits on Alistair (R1 for SW; FF/LW default?) | 14 Dec 15:51 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | blocked | seq 25: Alistair said yes to R1 for SW, to spreading on by default for FF/LW/SW (194c27f), and to the N2-SW re-test; re-test held until the board lifts D208 | 15 Dec 10:20 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO by the pre-registered rule (89.2% vs 90% at 1/14 points); item56 queued (docs batch); 26.3 core-h; pulx close 56 | 13 Dec 17:28 |
