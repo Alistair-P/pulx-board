@@ -1534,6 +1534,12 @@ The next overseer wake acts on them.
   wrote (sha256), and an idempotent rerun that finishes the install or restores from the step C archive, never a mix;
   parse check and dry run. #15 instruction 80.
 
+- **D214** (15 Dec 14:00): D213 was a misunderstanding: the job needing a rerun is #52's, not #15's; #15 instruction 81
+  withdraws 80. Alistair answered D212 in #52's terminal: spreading default OFF again; normalisation fixed per frequency
+  (wt_mos2 482b2db; synthetic mean Z1 per octave 1.99-2.01, the old one gave 1.46-1.97, matching the deficit); re-test 2
+  pre-registered (15.271 (27)(c), fresh seeds n2r2, K and L unchanged, option (i)). m5R2s (cap 12, ~2.5-4) may run now
+  on the pre-switch state; the freeze is lifted for that job only; #15's E waits until it ends. #52 instruction 28.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

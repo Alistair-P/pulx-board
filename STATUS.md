@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 15 Dec 2026 13:50, by the overseer
+Updated: 15 Dec 2026 14:00, by the overseer
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
@@ -17,10 +17,6 @@ Updated: 15 Dec 2026 13:50, by the overseer
 - **#56:** `pulx close 56` (item complete).
 
 ## Needs Alistair
-- **MOS R1 normalisation (#52, D212):** the Small Window re-test showed R1 removes the frame lines (rule L passes) but
-  biases the sweep LOW (rule K fails), because a spread event's null power is w^2 sinc^2(pi f tau_frame), not w^2.
-  This also affects FF/LW. Recommend: (1) spreading default back to OFF until fixed; (2) fix the normalisation per
-  frequency and pre-register a fresh re-test (after F), instead of the r 50-99 re-run. Answer in #52's window or here.
 - **Z1 below 15 ks (#38, D193):** you adopted Z1 at 10-17 ks for the post-tag stage. At 10 ks Z1 j5 (open) runs beyond
   the margin (+1.32 vs 1.1). Recommend starting Z1 at 15 ks until the refine-width correction, or holding Z1 j5 below
   15 ks. Post-tag, no rush.
