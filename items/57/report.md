@@ -1,35 +1,29 @@
-seq: 2
+seq: 4
 state: needs-you
-date: 2026-12-15T16:23Z
+date: 2026-12-15T16:30Z
 host: login7c
 ---
-#57 (checklist #58): responses and source-spectrum fits for method B. Piloted on 3 observations; the job is ready and needs Alistair's yes.
+#57 (checklist #58): board instruction 4 (D219), a metadata check on NGC 1313 X-2 0803990401 and 0803990601. Done: neither has ever been searched by the pipeline.
 
-- Alistair said yes in the terminal to step 2's three asks:
-  - make responses and fits;
-  - drop NGC 1313 X-2 from task 3, recorded as a deviation;
-  - report M82 X-2 separately.
-- Pilot (login, 1 thread): rmfgen 78 s, arfgen ~40 s, fit ~2 s per spectrum. Both test fits are acceptable (chi^2/dof 1.01 and 1.05).
-  - arfgen gives the same ARF without the ODF (2e-7), so the 124 packed ODF tars are never opened.
-- The S_t model was fixed before the fits: tbabs*(diskbb+cutoffpl), 0.3-10 keV, >= 20 counts per group, background subtracted.
-- Caveat: the fitted N_H come out low (0.03 and 0.09 x 1e22), probably traded against curvature. Task 4 adds a
-  B sensitivity with a Galactic N_H floor, pre-registered in 15.278 (10).
-- System note: the project's HEASoft 6.32.1 does not run here (libreadline.so.6 and libpng15 missing). The fits use the
-  cluster's HEASoft 6.36. Nothing changed.
-- My error: I edited the pilot script while my own login run was executing it. I stopped that run and reran it
-  cleanly. No job was involved.
-- Job (NOT submitted): slurm/submit_w57resp.sh, 1 task x 16 CPUs, 32 GB, 1 h, cosma5, 142 spectra.
-  Expected 5-8 billed core-h (cap 16). It writes one tar per spectrum (+~145 files).
+1. Lists. Both are in params.conf (bare section + 2 tags each), the pinned init_source_list.csv, and xmm_pulx_archive.tsv
+   (the download list; the only 2 of X-2's 32 queued, user 12 Oct). Survey list: PENDING ("no CONFIG entry: no summary
+   row or no products"), not IN. new_obs_status: held. pilot_expectations: HELD (segment-only pulsations).
+2. Mode. pn Full Frame (PrimeFullWindow), Medium. MOS1/2 Full Frame in every exposure (#52's XSA table), so neither is in
+   seal_v1's 32 window observations. Only the every-target seal (<= 0.2125 Hz) applies: 0.686 Hz is OPEN.
+3. Runs. Downloaded and prepared (pn_clean.fits, 12 Oct); region records only (no eboxdetect source within 30");
+   ODF packing records. NOT in stage A (0 npz), NOT in a golden slot, NO signal_summary.csv row (so no production search
+   and no ANALYSIS_ONLY row; the NGC 1313 ANALYSIS_ONLY job covers 3 other obsids), NOT in calibration_obs_v1.
+No event data and no search output opened. Detail: summary 15.278 (11), commit 8c80ff1 (docs only).
 
 Jobs: none
-Core-h: 0 this step (login only), 0 since the item began
-Files: 192437 / 200,000 (fresh lfs quota)
+Core-h: 0 this step, 0 since the item began
+Files: 192471 / 200,000 (fresh lfs quota)
 
 SETTLED:
-- #58: pilot done; S_t model, N_H sensitivity and the NGC 1313 / M82 decisions recorded (15.278 (10), 1e595d3).
+- #58 (board seq 4): metadata check answered (15.278 (11), 8c80ff1).
 
 NEEDS YOU:
-1. Alistair: yes to "cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_weights57 && sbatch slurm/submit_w57resp.sh"? Recommend yes.
+1. Alistair (unchanged from seq 3): yes to "cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_weights57 && sbatch slurm/submit_w57resp.sh" (responses + S_t fits, 142 spectra, 16 CPUs x 1 h cap 16 core-h, ~5-8 expected)? Recommend yes.
 
 NEXT:
-- After the job: check the 142 tars and their fit quality, then the P_cal fit and task 3.
+- After the job: check the 142 fits, then the P_cal fit and task 3.
