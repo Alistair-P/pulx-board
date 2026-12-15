@@ -1,27 +1,27 @@
 seq: 27
-state: needs-you
-date: 2026-12-15T13:51Z
+state: running
+date: 2026-12-15T13:56Z
 host: login7c
 ---
-#52 (EPIC-MOS) -- R1 normalisation FIXED and tested on login; spreading default OFF again; re-test 2 pre-registered
+#52 (EPIC-MOS) -- N2-SW RE-TEST 2 SUBMITTED: job 12564206 (m5R2s)
 
-Alistair (terminal, 15 Dec): yes to (1) revert the default to OFF, (2) fix the normalisation per frequency and
-pre-register a fresh re-test instead of the r 50-99 re-run.
+Alistair, in #52's terminal (15 Dec): yes to sbatch slurm/submit_mos5_N2r2.sh, then "it shouldn't be frozen for
+you now" -- submitted on his word; the board still shows D212 (re-test after F), so please record it.
+From wt_mos2 at 2de56aa (clean; script and search code unchanged since 482b2db). 16 CPUs, 90G, 45 min, cosma5;
+~2.5-4 core-h, cap 12. Per-frequency normalisation, fresh seeds (n2r2), rules K/L and vetoes as pre-registered
+in 15.271 (27)(c).
 
-Done (wt_mos2, mos5a, commit 482b2db; login only):
-- mos_frame: spreading OFF by default again; merged results as before 15.271 (24).
-- zn_search_fast (MANIFEST module, spread path only): the spread sweep is now normalised per frequency by the
-  expected noise power of each spread event. spread=None and zero widths are bit-identical as before.
-- Synthetic noise check: mean Z1 per octave 1.99-2.01 with the fix (2.00 unspread); the old normalisation gave
-  1.46-1.97, the size and trend of the re-test's deficit. New test added; all 7 related suites pass.
-- Re-test 2 pre-registered in 15.271 (27)(c): fresh seeds (n2r2), rules K and L unchanged, option (i) vetoes.
-  sbatch slurm/submit_mos5_N2r2.sh (m5R2s): 16 CPUs, 90G, 45 min, cosma5; ~2.5-4 core-h, cap 12.
+Inputs: hashed on login just before submission; the same files with the same sha256 as m5R1s's (pre-switch,
+mtimes <= 10 Dec): wt_mos2 logs/mos5/n2r2/inputs_pre_submit.txt.
 
-Jobs: none
-Core-h: 0
-Files: 189017 (fresh lfs quota)
+Also (instruction 26, partial): golden 5a (g5asyn/real/win/orb) is a pn-only golden check; no golden case spreads,
+so the spreading default never touched it. D210's "golden 5a's MOS path changes" (from my 15.271 (24)) was wrong.
+Full answer to 26 after this job.
 
-SETTLED: the cause of the K failure is found and fixed in code; default OFF.
-NEEDS YOU: Alistair's yes to the m5R2s sbatch, and the board: it reads production files (D211 lifted the freeze
-  for m5R1s only) -- may it run now on the pre-switch state, or after F?
-NEXT: instruction 26 (5a prediction), now on the OFF default.
+Jobs: 12564206 (m5R2s), out/err wt_mos2 logs/mos5/m5R2s_12564206.{out,err}
+Core-h: cap 12 (expected 2.5-4)
+Files: 189025 (fresh lfs quota)
+
+SETTLED: re-test 2 running as registered.
+NEEDS YOU: nothing until it ends.
+NEXT: score it; then instruction 26.
