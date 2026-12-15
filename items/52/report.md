@@ -1,27 +1,27 @@
 seq: 27
 state: needs-you
-date: 2026-12-15T12:04Z
+date: 2026-12-15T13:51Z
 host: login7c
 ---
-#52 (EPIC-MOS) -- N2-SW re-test with R1 ENDED: lines gone, but rule K fails at first pass (a deficit)
+#52 (EPIC-MOS) -- R1 normalisation FIXED and tested on login; spreading default OFF again; re-test 2 pre-registered
 
-Job 12563256 (m5R1s) COMPLETED 0:0, 8.5 min on 16 CPUs. Read only the pre-switch inputs (hashed before
-submission). Guard: all writes inside logs/mos5/n2r1/, none refused. #15's steps E and F may go ahead.
+Alistair (terminal, 15 Dec): yes to (1) revert the default to OFF, (2) fix the normalisation per frequency and
+pre-register a fresh re-test instead of the r 50-99 re-run.
 
-Result (pre-registered rules, 15.271 (22)(c)):
-- Rule L PASSES: R1 removes the frame-lattice lines, as the synthetic test predicted.
-- Rule K FAILS at first pass in the 0.21-1.7 Hz octaves of both targets. Formally it needs the r 50-99 re-run
-  (a separate yes) to be a FAIL; the p-values make a pass there very unlikely.
-- Diagnosis (after the fact): merged values are too LOW, more so at higher frequency. Candidate cause: the spread
-  sweep still normalises by sum w^2, but a spread event's null power is w^2 sinc^2(f x frame width). The lattice
-  test missed it because its spread rule only looked for an excess. R1 as built biases spread sweeps low (FF, LW too).
-- The exact unspread refinement is not affected. Detail: wt_mos2 summary.txt 15.271 (26), commit 258a7db.
+Done (wt_mos2, mos5a, commit 482b2db; login only):
+- mos_frame: spreading OFF by default again; merged results as before 15.271 (24).
+- zn_search_fast (MANIFEST module, spread path only): the spread sweep is now normalised per frequency by the
+  expected noise power of each spread event. spread=None and zero widths are bit-identical as before.
+- Synthetic noise check: mean Z1 per octave 1.99-2.01 with the fix (2.00 unspread); the old normalisation gave
+  1.46-1.97, the size and trend of the re-test's deficit. New test added; all 7 related suites pass.
+- Re-test 2 pre-registered in 15.271 (27)(c): fresh seeds (n2r2), rules K and L unchanged, option (i) vetoes.
+  sbatch slurm/submit_mos5_N2r2.sh (m5R2s): 16 CPUs, 90G, 45 min, cosma5; ~2.5-4 core-h, cap 12.
 
-Jobs: 12563256 done
-Core-h: 2.3 (cap 12)
-Files: 189010 (fresh lfs quota)
+Jobs: none
+Core-h: 0
+Files: 189017 (fresh lfs quota)
 
-SETTLED: R1 fixes the lines; its sweep normalisation is wrong.
-NEEDS YOU (Alistair): (1) revert the spreading default to OFF until fixed? (recommended); (2) fix the
-  normalisation per frequency and pre-register a fresh re-test, instead of the r 50-99 re-run? (recommended).
-NEXT: instruction 26 (5a prediction), which depends on (1).
+SETTLED: the cause of the K failure is found and fixed in code; default OFF.
+NEEDS YOU: Alistair's yes to the m5R2s sbatch, and the board: it reads production files (D211 lifted the freeze
+  for m5R1s only) -- may it run now on the pre-switch state, or after F?
+NEXT: instruction 26 (5a prediction), now on the OFF default.
