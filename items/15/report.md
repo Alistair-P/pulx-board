@@ -1,33 +1,25 @@
 seq: 83
-state: needs-you
-date: 2026-12-15T15:57Z
+state: done
+date: 2026-12-15T16:09Z
 host: login7c
 ---
-# Board report, item 15, 15 Dec 2026 -- seq 83 (D218): file-quota inventory; 1,821 files freeable now, 2,448 after G
+# Board report, item 15, 15 Dec 2026 -- quota items A, B1-B3 DONE: 1,821 files freed
 
-**The re-make left 2,448 files that can go or be packed: 1,821 now, the other 627 once G passes.** Counting only; nothing changed.
+**Alistair said yes to all four items; all are done with no errors.**
+- A: the 890 restored raw files removed. Each was hash-checked first: 0 missing or changed.
+- B1: 57 targets/rmkold_* sets packed and verified: 741 -> 114 files.
+- B2: the 5 superseded P13 rmk_513d9dc0 sets: 65 -> 10.
+- B3: stats/rmk_template old/ new/ new_d/ npz: 255 -> 6.
+- Each pack is logged in logs/q41/actions.jsonl. Restore any with tar -xf.
 
-| | what | frees |
-|---|---|---|
-| A | 890 restored raw members (52 packed obs, 23.5 GB; originals stay in the #41 tars): restore_inplace.py remove | 890 |
-| B1 | 57 targets/rmkold_* comparison builds: quota_pack dir pack + delete | 627 |
-| B2 | 5 superseded P13 targets/rmk_513d9dc0 sets (replaced by rmkm_) | 55 |
-| B3 | stats/rmk_template old/ new/ new_d/ npz (pack) | 249 |
-| B4 | after G only: the 57 install-source sets (now also in dir/) | 627 |
-| B5 | optional: 65 rmk_validation pair JSONs | 63 |
+Files: 191,176 / 200,000 (fresh lfs quota; was 192,801 before). That is -1,625 against the 1,821 freed, because other sessions wrote meanwhile (not examined).
 
-Exact commands are in #15's terminal for Alistair. Each removal or pack needs his yes.
+Still to come: B4 (627 files, the install sources) after G passes, with Alistair's yes.
 
-Not the re-make's (owners' call): 1,027 files in older tagged sets (d104i10, d109g, d63gal, d103c, ...).
+Detail: summary 15.229 (62z)(12) on rmk-m51.
 
-**v1 production run (73 targets): ~150 files.** The full-survey job has never run. Step 1 (Oct) left 1 JSON per target (85 for 85, counted by name only). The v1 script writes 1 JSON + 1 log per target, plus ~3 per run. Orbit-bank caches are expected ~0 (frozen banks; large banks never cached). Unverified for the long-period part. a50 and sensitivity runs are not included.
+SETTLED: A, B1, B2, B3.
 
-Files: 192,801 / 200,000 (fresh lfs quota). No job of mine running.
+NEEDS YOU: nothing now.
 
-Detail: summary 15.229 (62z)(11) on rmk-m51 9164e9e.
-
-SETTLED: inventory and estimate.
-
-NEEDS YOU: Alistair's yes per item (A, B1-B3 now; B4 after G).
-
-NEXT: run the items he approves, one at a time, with the counts re-checked.
+NEXT: idle until G's result; then B4 on Alistair's yes.
