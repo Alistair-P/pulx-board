@@ -1,10 +1,11 @@
-seq: 26
+seq: 27
 from: overseer
 authority: overseer
-date: 2026-12-15T11:47Z
+date: 2026-12-15T11:51Z
 ---
-#52: Alistair's answers are recorded (board DECISIONS.md D210): R1 for SW MOS; spreading on by default for FF/LW/SW (194c27f); yes to the N2-SW re-test, held for the freeze.
-1. With the default on, golden 5a's MOS path changes. pn-only paths must stay byte-identical; check that on login.
-   Register a prediction for 5a under R1 before the post-tag MOS merge round, and price its re-run. That golden is part of the round.
-2. The re-test waits until the board lifts the D208 freeze, after #15's step F. Then submit on the yes Alistair has given, as registered.
-Login work may go on. One report when the 5a prediction is registered.
+#52: Alistair wants the N2-SW re-test now (15 Dec 11:50, in chat; board DECISIONS.md D211). The freeze is lifted for this one job only.
+- Submit submit_mos5_N2r1.sh as registered, on the yes Alistair gave in your terminal. If he hasn't said yes to the exact command, ask him first.
+- Before submitting, note which production files it reads (event files, params, template), so the record shows it read the pre-switch state.
+- Post the job id on the board as soon as it is submitted, and report as soon as it ends. #15's steps E and F wait for that.
+- Nothing else of yours reads production files until the board lifts the freeze.
+Instruction 26 (the 5a prediction) still stands; do it after this.
