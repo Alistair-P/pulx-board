@@ -1581,6 +1581,15 @@ The next overseer wake acts on them.
   recommends ON for both, recorded as deviations: FF's fail is chance; SW OFF has lines that fail N2, and the merged
   search, the one used, passes.
 
+- **D219** (15 Dec 16:10): #57 seq 2: inputs packed (8 files, ~122 MB): 73 IN targets' spectra and p-moment sums; 69 open
+  stage-A calibrator sections (P13 21, NGC 5907 25, M82 X-2 15, M51 ULX-7 7, NGC 4631 X8 1); 16 sealed left out.
+  Gaps: no responses or N_H fits exist in the project (method B, truth T2 and task 3's correction need them); NGC 1313
+  X-2 has no stage-A section; M82 X-2's 15 sections weren't named in D216. Asks to Alistair, overseer's view: (1) the
+  responses and N_H fits for ~142 observations, pilot first: yes, but packed (the quota is tight); (2) drop NGC 1313
+  X-2 from task 3, unless the check below finds its pulsed 2017 observations in the open set; (3) M82 X-2 reported
+  separately (X-1 below 2 keV): agree. Alistair asked whether NGC 1313 X-2's pulsed observations (0803990401,
+  0803990601; Sathyaprakash et al. 2019) were ever searched; #57 instruction 4: metadata check only.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
