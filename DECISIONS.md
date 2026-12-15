@@ -1514,6 +1514,10 @@ The next overseer wake acts on them.
   changes; pn-only paths stay byte-identical. #52 instruction 26: check pn byte-identical, register a 5a prediction
   under R1 and price it, for the post-tag MOS round.
 
+- **D211** (15 Dec 11:55, Alistair in chat): run #52's N2-SW re-test now, not after the tag. The D208 freeze is lifted
+  for that one job. It reads production files in their pre-switch state, which is fine for a null test. #15's D2 may
+  proceed (new file, no overwrite); E and F wait until #52 reports the job ended. #52 27, #15 78.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
