@@ -1616,6 +1616,20 @@ The next overseer wake acts on them.
   the Galactic floor; if the verdict changes, B is unresolved on N_H. M82 X-2 and the three poor sections out of the
   calibrator fits, reported separately. Contaminated targets use the p model's source spectrum. #57 instruction 5.
 
+- **D224** (15 Dec 17:55, overseer wake): (a) merge seq 31: suite on trial-rmk b5d9c03 953/3/36; the same 3 fail on main
+  since step E (test_frame_raw_equiv 0693760401; test_gti_monitor 0941150101; test_jitter_null real comb gate
+  0941150101), all on re-made sections. #15 instruction 84: diagnose each against pre-switch products (temporary
+  extraction on Alistair's yes), pinned value vs real property (the jitter comb gate hardest), fixes on rmktests in
+  the round. Merge instruction 32: G may run now on Alistair's yes (4 sbatch, ~29-30 core-h, ~55 files); main merges
+  only after G passes and the suite is green. (b) #15 seq 83: 1,821 files freed on Alistair's yes; v1 run estimate
+  ~150 files; B4 (627) after G. (c) #52: FF confirmation run passed (0/120), FF and LW spreading ON; SW's residual is
+  the outer-CCD exposure line (k/2.7 s), also in the control; outside option (i)'s veto zones spread = control; SW
+  lattice test 3 fails on one maximum (M51, +10.8 vs +10). Alistair's: SW ON, or a confirmation re-run first (the
+  overseer recommends the re-run, as for FF; ~45 min login). (d) #59: preprocessing done in its own folder (NODE_FAIL,
+  resubmitted on his yes); production unchanged; no fold yet. (e) The watcher typed withdrawn #58's instruction into
+  Alistair's NGC 6946 paper session, whose tmux window is named 58. Nothing was done; its board report holds no paper
+  data. Fix: rename that window so it isn't a board ID (the watcher kicks, and may compact, windows named after one).
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

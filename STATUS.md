@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 15 Dec 2026 17:50, by the dispatcher
+Updated: 15 Dec 2026 17:55, by the overseer
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
@@ -11,6 +11,8 @@ Updated: 15 Dec 2026 17:50, by the dispatcher
 - **#44** done (orbit study).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
+- **merge:** golden G, 4 sbatch (~29-30 core-h, limits ~42). Recommend yes. Main merges only once the suite is green (#15 fixing 3 tests).
+- **Your NGC 6946 paper window is named 58:** rename it, e.g. `tmux rename-window -t pulx:58 n6946`, so the board watcher leaves it alone.
 - **merge:** golden G, 4 sbatch (syn, real, window, orbit; ~29-30 billed core-h expected, limits ~42). The report gives no
   exact commands; merge will show them in its terminal. The suite on the same tree has 3 failures (see For overseer).
 - **merge:** yes to `git restore quota_pack.py; git switch --detach main` in the root tree. Recommend yes.
@@ -20,9 +22,8 @@ Updated: 15 Dec 2026 17:50, by the dispatcher
 ## Needs Alistair
 - **File quota (D218):** 192,259 of 200,000 files. G, #14's v1 run and MOS will add more. #15 is counting what can be
   removed or packed (e.g. the 890 restored files) and estimating the v1 run's files. A plan is needed before the tag.
-- **MOS FF and SW spreading (#52, D218):** lattice test 2: LW passed (now ON). FF failed 1 of 120 cells by 0.1, a
-  chance tail by the diagnostic; SW failed 3 Z3 cells in 0.85-1.7 Hz, a small real residual, but the merged pn+MOS
-  re-test passed there, and SW without spreading has lines. Recommend ON for both, recorded as deviations.
+- **MOS SW spreading (#52, D224):** FF and LW are ON. SW's last lattice test failed on one maximum (+10.8 vs +10),
+  the pattern FF's re-run cleared. ON now, or a confirmation re-run first (~45 min login)? Recommend the re-run.
 - **#57 and NGC 300 ULX-1 (D216):** may the weights study use your lag paper's NGC 300 ULX-1 energy-resolved profiles? #57 and the overseer recommend no.
   Its survey sections are sealed, and it is the strongest soft, high-pulsed-fraction calibrator. Not urgent.
 - **Z1 below 15 ks (#38, D193):** you adopted Z1 at 10-17 ks for the post-tag stage. At 10 ks Z1 j5 (open) runs beyond
