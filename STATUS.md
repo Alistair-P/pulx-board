@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 15 Dec 2026 16:15, by the overseer
+Updated: 15 Dec 2026 16:20, by the overseer
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
@@ -106,7 +106,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO by the pre-registered rule (89.2% vs 90% at 1/14 points); item56 queued (docs batch); 26.3 core-h; pulx close 56 | 13 Dec 17:28 |
 | 57 | weights template study (v2) | wt_weights57 | medium | waiting | seq 2: D217 amendments recorded (ab615af), engine and synthetic tests pass (c47e892); step 2 waits for the freeze to lift; for overseer | 15 Dec 15:23 |
-| 58 | NGC 1313 X-2 known-pulsar recovery (2017 obs) | wt_x2pulse58 | medium | new | instruction 1 (D220): status, plan and file budget first; download and recovery on Alistair's yes | 15 Dec 16:15 |
+| 59 | NGC 1313 X-2 known-pulsar recovery (2017 obs) | wt_pulse59 | medium | new | instruction 1 (D220, D221): status, plan, file budget; Alistair copies his ODFs; recovery on his yes | 15 Dec 16:20 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 9: Z3 threshold-label bug confirmed (judged on wrong octave row, ~4.5x Z3 FA est.); fix (a)/(b) before v1; fullrun37 a6080fe; for overseer | 11 Dec 17:23 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |

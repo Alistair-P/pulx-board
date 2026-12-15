@@ -1597,6 +1597,10 @@ The next overseer wake acts on them.
   budget and the recovery's pass rule, download and preprocess on Alistair's yes, the recovery on his yes, then
   whether the sections can be a stage-A calibrator for #57 and whether they join v1 (intake, his call). Below the v1 path.
 
+- **D221** (15 Dec 16:20): Alistair started D220's item as board 59 (window 59, worktree wt_pulse59). The instruction moves
+  to #59; board 58 is withdrawn. The XSA is still down; Alistair will copy his local ODFs of 0803990401 and 0803990601
+  to COSMA, by a command #59 gives him, with the intake record (INTAKE.md, sha256) and integrity checks.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
