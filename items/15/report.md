@@ -1,28 +1,33 @@
-seq: 82
-state: done
-date: 2026-12-15T15:34Z
+seq: 83
+state: needs-you
+date: 2026-12-15T15:57Z
 host: login7c
 ---
-# Board report, item 15, 15 Dec 2026 -- step F DONE; installed files and template checked; #15's C-F complete, freeze can lift
+# Board report, item 15, 15 Dec 2026 -- seq 83 (D218): file-quota inventory; 1,821 files freeable now, 2,448 after G
 
-**F installed template_rmk_d as the production template** (Alistair: "Yes to F"; login; no job of mine running).
-- Old stats/template.npz (= template_d109, sha256 8b25cacf) archived as archive/template.npz.pre_rmk_20261215 (cmp-equal).
-- stats/template.npz now = template_rmk_d.npz = template_rmk.npz, sha256 422ac7726f16132a5186a940d481fab535a7ad48765d291466b3d93edc0acd9e.
+**The re-make left 2,448 files that can go or be packed: 1,821 now, the other 627 once G passes.** Counting only; nothing changed.
 
-**Checks after F:**
-- All 741 installed event-dir files re-hashed against install_E.sha256: 0 mismatches.
-- The golden window slot and the survey read <tree>/stats/template.npz, which in each worktree links to the root's file: template_rmk_d. Checked on rmk-m51.
-- Prediction v4 = v3 (7/7 golden inputs bit-identical); prediction_rmk_v3.json (9037c0aa) is the registered prediction for G.
-- Note for J: stats/template.npz is a certified input, so the v1.0 re-stamp takes the new hash.
+| | what | frees |
+|---|---|---|
+| A | 890 restored raw members (52 packed obs, 23.5 GB; originals stay in the #41 tars): restore_inplace.py remove | 890 |
+| B1 | 57 targets/rmkold_* comparison builds: quota_pack dir pack + delete | 627 |
+| B2 | 5 superseded P13 targets/rmk_513d9dc0 sets (replaced by rmkm_) | 55 |
+| B3 | stats/rmk_template old/ new/ new_d/ npz (pack) | 249 |
+| B4 | after G only: the 57 install-source sets (now also in dir/) | 627 |
+| B5 | optional: 65 rmk_validation pair JSONs | 63 |
 
-**Round cost:** 1.64 core-h of the ~34-37 approved (C 0.06, D 1.38, D2 0.20; E, v4 and F on login). G's ~31 core-h is still ahead.
+Exact commands are in #15's terminal for Alistair. Each removal or pack needs his yes.
 
-**Files:** 192,222 / 200,000 (fresh lfs quota). Up 2.8k since step E; F added one file, so the rest is other sessions (not examined).
+Not the re-make's (owners' call): 1,027 files in older tagged sets (d104i10, d109g, d63gal, d103c, ...).
 
-Detail: summary 15.229 (62z)(9)-(10) on rmk-m51 a1e17c0. Queue: rmk 31e3438, rmk-m51 a1e17c0, rmkparams 7dd4126.
+**v1 production run (73 targets): ~150 files.** The full-survey job has never run. Step 1 (Oct) left 1 JSON per target (85 for 85, counted by name only). The v1 script writes 1 JSON + 1 log per target, plus ~3 per run. Orbit-bank caches are expected ~0 (frozen banks; large banks never cached). Unverified for the long-period part. a50 and sensitivity runs are not included.
 
-SETTLED: C, D, D2, E, F; v4.
+Files: 192,801 / 200,000 (fresh lfs quota). No job of mine running.
 
-NEEDS YOU: nothing from #15. Board: lift the freeze and send G to merge.
+Detail: summary 15.229 (62z)(11) on rmk-m51 9164e9e.
 
-NEXT: #15 idle on the re-make until G's result; later yeses (removing the 890 restored files, tidying v1/v2) stay with Alistair.
+SETTLED: inventory and estimate.
+
+NEEDS YOU: Alistair's yes per item (A, B1-B3 now; B4 after G).
+
+NEXT: run the items he approves, one at a time, with the counts re-checked.
