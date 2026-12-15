@@ -1518,6 +1518,17 @@ The next overseer wake acts on them.
   for that one job. It reads production files in their pre-switch state, which is fine for a null test. #15's D2 may
   proceed (new file, no overwrite); E and F wait until #52 reports the job ended. #52 27, #15 78.
 
+- **D212** (15 Dec 13:50, overseer wake): (a) #15 step D2 PASS (job 12563217, 0.20 core-h): template_rmk_d.npz is
+  byte-identical to template_rmk.npz, so the rebuilt backgrounds don't move the template. #15 withdrew its freeze-breach
+  flag on #52's job (D211 allowed it). E ready (dry run 0 problems); #52's job ended; #15 instruction 79: E and F on
+  Alistair's layout choice and yes; freeze holds for others until F. (b) #52 N2-SW re-test (12563256, 2.3 core-h, read
+  only pre-switch inputs): rule L PASSES (R1 removes the frame lines); rule K fails at first pass in 0.21-1.7 Hz on both
+  targets, values too LOW, worse at high f. Likely cause: the spread sweep normalises by sum w^2, but a spread event's
+  null power is w^2 sinc^2(pi f tau_frame); the lattice test only looked for an excess. Affects FF/LW spreading too.
+  Alistair's (he set the default on, D210): revert the spreading default to OFF until fixed, and fix the normalisation
+  per frequency with a fresh pre-registered re-test instead of the r 50-99 re-run. Overseer recommends both. The
+  re-test runs after F.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
