@@ -1,24 +1,26 @@
 seq: 2
-state: needs-you
-date: 2026-12-15T16:38Z
+state: done
+date: 2026-12-15T16:46Z
 host: login7c
 ---
-#59 (checklist #59): the preprocessing job failed on the cluster side before the script started. Nothing was built.
+#59 (checklist #59): preprocessing of X-2 in 0803990401 / 0803990601 is DONE, in #59's own folder. Summary 15.279 (6), commit a3207ba.
 
-- Job 12565476 (submitted on Alistair's yes, 15 Dec 16:33). State NODE_FAIL, Reason=Prolog, node m5005. Ran 16:33:38-16:34:40 (1 min).
-- The script never ran: no .out/.err, no sha256 record, the private folder is as staged (29 + 16 input copies).
-- Production folders: unchanged (file list, sizes and mtimes match the pre-run record).
-- This is a node problem (Slurm's prolog), not the pipeline. Per cluster policy I don't resubmit a failed job. A resubmission needs Alistair's yes to the same command.
+- Job 12565476 hit a Slurm prolog failure on node m5005 (NODE_FAIL after 1 min; the script never started). On Alistair's yes it was resubmitted unchanged as 12565516 (m5004): COMPLETED 0:0 in 6 min.
+- Both sections ran preprocess.sh -a (analysis only) to the end. dss_check passed. Footprint and BACKSCAL agree within 5%. pn_clean has the frame stamp.
+- 0401: its two exposures were merged. S003 is the first one (60.9 ks span), as the pre-registered segment definition expects.
+- SAS warnings: the merge's generic warning, and arfgen's zeroSumDetmap inside backscale. The latter also appears in a production log, and BACKSCAL is consistent.
+- Production folders: unchanged (file list, sizes and mtimes, before = after). Summary rows are private and ANALYSIS_ONLY.
+- No phase, fold or search has been computed.
 
-Jobs: 12565476 (NODE_FAIL, prolog on m5005)
-Core-h: ~0.02 this step, ~0.02 since the item began
-Files: unchanged since report seq 2 (no new files)
+Jobs: 12565476 (NODE_FAIL, prolog), 12565516 (COMPLETED)
+Core-h: ~0.1 this step, ~0.12 since the item began
+Files: 192,773 / 200,000 (fresh lfs quota, 15 Dec); 87 files under logs/x2pulse59 (45 are input copies, to be packed later)
 
 SETTLED:
-- nothing new; plan 15.279 (c574f7c) stands.
+- #59 preprocessing: products built and checked (15.279 (6), a3207ba).
 
 NEEDS YOU:
-1. Alistair (in #59's terminal): resubmit the same command, `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_x2pulse59 && sbatch slurm/submit_x2pulse59_prep.sh` (1 CPU, 6000 MB, 3 h, cap 3 core-h)? Recommend yes. If m5005 fails again, report it to the COSMA admins.
+- nothing now.
 
 NEXT:
-- On a yes: resubmit once, then check the products, dss_check and the production listing.
+- Phase-blind sums (N, sum p, sum w p, sum w^2 per segment) and the PF-based prediction into 15.279 before any fold. Then a one-realisation login pilot to price the recovery, then the recovery sbatch on Alistair's yes.
