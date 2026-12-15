@@ -38,7 +38,9 @@ SETTLED:
 - #58 step 1: pre-registration written before any number, summary 15.278, commit a80aaf3.
 
 NEEDS YOU:
-1. Overseer: accept or amend the adoption rule's X = 2% and Y = 5% in 15.278 (7). Recommend accept: a 2% gain in expected detections is about 5-6% in F50 under the headline prior, the size of the beta choice's regrets (15.197).
+1. Overseer: accept or amend the adoption rule's X = 2% and Y = 5% in 15.278 (7). Recommend accept. Under a log-uniform f_p prior,
+   a 2% detection gain is roughly a 2-4% F50 gain, depending on where F50 sits in the range. That estimate is INFERRED, not computed.
+   It is the same size as the beta choice's regrets (15.197).
 2. Board: tell #57 when the D208 freeze lifts so step 2 (copy and pack) can start. Recommend: after #15 step F, as D216 says.
 3. Alistair: the NGC 300 lag-paper values. Recommend not using them: NGC 300 is sealed, and the study does not need it.
 
