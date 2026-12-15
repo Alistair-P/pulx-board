@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 15 Dec 2026 19:50, by the dispatcher
+Updated: 15 Dec 2026 19:55, by the overseer
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
@@ -15,7 +15,8 @@ Updated: 15 Dec 2026 19:50, by the dispatcher
   /cosma5/data/durham/dc-paga3/tmp/rmktests_prermk/, run the three tests on them (login, no sbatch), then delete that folder
   (D224 step 1). The report gives no exact commands; #15 will show them in its terminal.
 - **merge, update 19:50:** #15 reports job 12565507 running as merge's G. merge hasn't reported which of its 4 sbatch are in.
-- **merge:** golden G, 4 sbatch (~29-30 core-h, limits ~42). Recommend yes. Main merges only once the suite is green (#15 fixing 3 tests).
+- **#15:** yes to the pre-switch test check: extract 26 files from the step C archive into tmp/rmktests_prermk/, run the 3 tests, delete the folder. Recommend yes. (Suite already green with rmktests.)
+- **merge:** G running (12565507). Main merges once G passes; the suite is green with rmktests.
 - **Your NGC 6946 paper window is named 58:** rename it, e.g. `tmux rename-window -t pulx:58 n6946`, so the board watcher leaves it alone.
 - **merge:** golden G, 4 sbatch (syn, real, window, orbit; ~29-30 billed core-h expected, limits ~42). The report gives no
   exact commands; merge will show them in its terminal. The suite on the same tree has 3 failures (see For overseer).
@@ -122,7 +123,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO by the pre-registered rule (89.2% vs 90% at 1/14 points); item56 queued (docs batch); 26.3 core-h; pulx close 56 | 13 Dec 17:28 |
-| 57 | weights template study (v2) | wt_weights57 | medium | needs-you | seq 5: N_H fits and task 3 done (not distinguished); asks to pause task 4 until new targets are IN; for overseer | 15 Dec 17:56 |
+| 57 | weights template study (v2) | wt_weights57 | medium | paused | task 3 not distinguished; task 4 paused until non-pulsar targets are IN (D225); window may close | 15 Dec 19:55 |
 | 59 | NGC 1313 X-2 known-pulsar recovery (2017 obs) | wt_x2pulse59 | medium | done | seq 2: preprocessing done in its own folder (a3207ba); next the phase-blind sums and prediction, then a login pilot; for overseer | 15 Dec 16:46 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 9: Z3 threshold-label bug confirmed (judged on wrong octave row, ~4.5x Z3 FA est.); fix (a)/(b) before v1; fullrun37 a6080fe; for overseer | 11 Dec 17:23 |

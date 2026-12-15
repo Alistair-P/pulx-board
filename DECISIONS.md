@@ -1630,6 +1630,18 @@ The next overseer wake acts on them.
   Alistair's NGC 6946 paper session, whose tmux window is named 58. Nothing was done; its board report holds no paper
   data. Fix: rename that window so it isn't a board ID (the watcher kicks, and may compact, windows named after one).
 
+- **D225** (15 Dec 19:55, overseer wake): (a) #15 seq 84: the 3 red tests diagnosed and fixed on rmktests 6099185 (two
+  pinned old-product values; one compared barycentring positions, the P32 target vs RA_OBJ, 686 us). The jitter comb
+  gate PROPERTY HOLDS (gated retention <= 2e-3 in all tiers; the T2 gate now takes 2K). Suite on trial-rmk + rmktests
+  1,002/0/37. The pre-switch confirmation (extract 26 files from the step C archive into tmp/, run, delete) waits on
+  Alistair's yes. #15 instruction 85: worktree inventory for the file quota (195,231; the rmktests worktree alone
+  cost ~1,550), removal candidates and exact commands, nothing removed. (b) #57 seq 5: N_H joint fits done (P13 0.068,
+  NGC 5907 0.111 x1e22; Gamma at its 0 bound in half the sections; NGC 300 at its floor); calibrator set after the
+  significance gate: 27 sections, P13 and NGC 5907 only. Task 3 NOT DISTINGUISHED (no power; the states' spectra agree to
+  ~10%). Task 4 PAUSED: the 73 IN targets are all observations of the calibrators' sources, so it would be circular;
+  resume when #16-#19's targets are IN. M82 X-2 separate; NGC 300 at its floor as registered. #57 instruction 6; the
+  window may close. G (12565507) running.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
