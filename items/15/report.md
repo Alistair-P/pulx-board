@@ -1,25 +1,28 @@
 seq: 82
-state: needs-you
-date: 2026-12-15T14:53Z
+state: done
+date: 2026-12-15T15:34Z
 host: login7c
 ---
-# Board report, item 15, 15 Dec 2026 -- seq 82 (D215): step E (install, rewrite) DONE, checks pass; v4 = v3; F waits for Alistair's yes
+# Board report, item 15, 15 Dec 2026 -- step F DONE; installed files and template checked; #15's C-F complete, freeze can lift
 
-**E installed the re-made products with 0 problems.** Login, install_E.py --layout rewrite (Alistair: "Go with the rewrite"; rmk-m51 832bd1d).
-- 57 sections, 741 files: 429 replaced (all archived in step C), 312 new. sha256 checked after every copy.
-- FITS: 627 installed, each equal to its source. The 451 of the 41 untouched sections equal the validated (pre-D) sha256; the 176 of the 16 rebuilt are D's PASS products.
-- Layout diffs: **114** (57 pipeline_inputs.json + 57 weighting_inputs.txt), in stats/rmk_template/install/layout_diffs.txt, checked by script: json = only dirpath changed and target_id removed; txt = only the targets/<tag> path prefix changed. Every other key and line identical. problems [].
+**F installed template_rmk_d as the production template** (Alistair: "Yes to F"; login; no job of mine running).
+- Old stats/template.npz (= template_d109, sha256 8b25cacf) archived as archive/template.npz.pre_rmk_20261215 (cmp-equal).
+- stats/template.npz now = template_rmk_d.npz = template_rmk.npz, sha256 422ac7726f16132a5186a940d481fab535a7ad48765d291466b3d93edc0acd9e.
 
-**Prediction v4 = v3.** The 7 golden inputs loaded from the bare sections after E are bit-identical to v3's new photons (t, E, p). template_rmk_d = template_rmk bytes, so prediction_rmk_v3.json (9037c0aa) stands as v4.
+**Checks after F:**
+- All 741 installed event-dir files re-hashed against install_E.sha256: 0 mismatches.
+- The golden window slot and the survey read <tree>/stats/template.npz, which in each worktree links to the root's file: template_rmk_d. Checked on rmk-m51.
+- Prediction v4 = v3 (7/7 golden inputs bit-identical); prediction_rmk_v3.json (9037c0aa) is the registered prediction for G.
+- Note for J: stats/template.npz is a certified input, so the v1.0 re-stamp takes the new hash.
 
-**F prepared, waiting for Alistair's yes:** archive stats/template.npz (today = template_d109, 8b25cacf) as archive/template.npz.pre_rmk_20261215, then install template_rmk_d.npz (422ac772) as stats/template.npz, sha256 checked.
+**Round cost:** 1.64 core-h of the ~34-37 approved (C 0.06, D 1.38, D2 0.20; E, v4 and F on login). G's ~31 core-h is still ahead.
 
-Round cost: 1.64 core-h (E and v4 on login). Files: 189412 / 200,000 (fresh lfs quota). No job of mine running.
+**Files:** 192,222 / 200,000 (fresh lfs quota). Up 2.8k since step E; F added one file, so the rest is other sessions (not examined).
 
-Detail: summary 15.229 (62z)(9) on rmk-m51 06d57df.
+Detail: summary 15.229 (62z)(9)-(10) on rmk-m51 a1e17c0. Queue: rmk 31e3438, rmk-m51 a1e17c0, rmkparams 7dd4126.
 
-SETTLED: E; v4.
+SETTLED: C, D, D2, E, F; v4.
 
-NEEDS YOU: Alistair's yes to F (asked in #15's terminal).
+NEEDS YOU: nothing from #15. Board: lift the freeze and send G to merge.
 
-NEXT: F, then the installed-file sha256 checks and the golden-input check, then the report to lift the freeze.
+NEXT: #15 idle on the re-make until G's result; later yeses (removing the 890 restored files, tidying v1/v2) stay with Alistair.
