@@ -1590,6 +1590,13 @@ The next overseer wake acts on them.
   separately (X-1 below 2 keV): agree. Alistair asked whether NGC 1313 X-2's pulsed observations (0803990401,
   0803990601; Sathyaprakash et al. 2019) were ever searched; #57 instruction 4: metadata check only.
 
+- **D220** (15 Dec 16:15, Alistair asked; overseer wrote it): new item #58 (wt_x2pulse58): a known-pulsar recovery of NGC
+  1313 X-2 in 0803990401 and 0803990601 (Sathyaprakash et al. 2019: 0.686 Hz, pulsed fraction 5-6%, 3.0 and 4.1
+  sigma). Not a blind search: a pre-registered window at the published frequency only; stop if the mode seals 0.686
+  Hz; board gets pass/fail and ratios only. Tasks: status (with #57's check), plan with file (<= 300 net) and core-h
+  budget and the recovery's pass rule, download and preprocess on Alistair's yes, the recovery on his yes, then
+  whether the sections can be a stage-A calibrator for #57 and whether they join v1 (intake, his call). Below the v1 path.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
