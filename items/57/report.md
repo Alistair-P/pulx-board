@@ -1,33 +1,38 @@
-seq: 4
+seq: 5
 state: needs-you
-date: 2026-12-15T16:48Z
+date: 2026-12-15T17:56Z
 host: login7c
 ---
-#57 (checklist #58): the responses and source-spectrum fits job. Done; all 142 fits made, but N_H is not physical on part of the set.
+#57 (checklist #58): board instruction 5 (D223). N_H joint fits and task 3 are done. Task 4 needs a design call first.
 
-- Job 12565470 COMPLETED: 13 min x 16 CPUs = 3.48 billed core-h (cap 16). 142/142 OK, 0 FAIL, empty .err; 142 tars.
-- Fit quality (summary 15.278 (12), b7f8c6c). 59 obsids are in both sets.
-  - Targets (73): chi^2/dof median 1.07, 17 above 1.5; N_H median 0.08e22, 17 at 0.
-  - Calibrators (69): median 1.06, 18 above 1.5; N_H 17 at 0.
-- Problem (a), contaminated apertures (chi^2/dof 1.5-6.6): all 15 M82 X-2 sections, 2 M51 ULX-7 and 1 NGC 4631 X8.
-  The 60-70" aperture's net spectrum includes neighbours and diffuse emission, which one ULX continuum can't fit.
-- Problem (b), N_H traded for curvature: 17 P13/NGC 5907 spectra (+ NGC 4631 X8). N_H goes to 0 with Gamma < 0 and
-  E_cut ~2-4 keV, though chi^2 is fine. The folded S_t is usable for the weights, but N_H is not physical. Method B's
-  unfold/refold of P_cal needs a physical N_H, and the pre-registered Galactic floor does not fix it.
-- Nothing refitted after seeing this (rule 2). Method A, task 3 on a(E) and S_t do not depend on it.
+- N_H, pre-registered in 15.278 (13): joint per-source fits, Galactic floor from HI4PI (HEASoft nh, offline). 7 sources, 83 spectra,
+  all with 90% intervals (login, no job). P13 0.068 and NGC 5907 0.111 x1e22, well off zero. But Gamma sits at its 0 bound
+  in 10/20 and 16/31 sections: the N_H-curvature trade is bounded, not broken. NGC 300 sits AT its floor (the floor may
+  include NGC 300's own HI; unverified). M82 X-2 still fits poorly on p-weighted spectra (chi2/dof 1.94; p can't separate X-1).
+- CALIBRATOR SET after the significance gate (stage B's rule): 27 sections, P13 (17) + NGC 5907 (10) only.
+  M51 ULX-7 has no usable section (dropped like NGC 1313 X-2). Recorded before any a(E) number (15.278 (14)).
+- TASK 3: NOT DISTINGUISHED. States P13 A, P13 B and NGC 5907, 0.3-7.9 keV. a(E): chi2/dof 5.8/14 across, 2.2/7 within P13.
+  N_H-corrected P(E): 5.2/14 and 1.6/7. Intrinsic scatter 0 for both. 0.56-0.84 keV carries most of the chi2.
+  The test has no power because the three states' source spectra agree to ~10%, so a and P differ by a near-common
+  factor. Two recorded deviations: P = a x the intrinsic source shape, and both halves on 0.3-10 keV bins (15.278 (15)).
+- DESIGN PROBLEM for task 4: the 73 IN targets are all observations of 7 known-pulsar sources (new targets still PENDING,
+  #16-#19). "Expected detections over the population" is today over the calibrators' own sources, and a_cal/P_cal
+  come from two of them.
+- Mistakes of mine, no harm done: a pkill -f pattern also killed my own shell (only my processes). Fixed and recorded:
+  the pilot's NGC 300 fit was unconverged.
 
-Jobs: 12565470 (COMPLETED)
-Core-h: 3.48 this step, 3.48 since the item began
-Files: 192782 / 200,000 (fresh lfs quota)
+Jobs: none this step
+Core-h: 0 this step, 3.48 since the item began
+Files: 193471 / 200,000 (fresh lfs quota)
 
 SETTLED:
-- #58: 142 responses and S_t fits made; quality and both problems recorded (15.278 (12), b7f8c6c).
+- #58: N_H fits and task 3 done (15.278 (13)-(15), 2a46f96). Task 3 verdict: not distinguished.
 
 NEEDS YOU:
-1. Alistair: how should method B get N_H? Recommend refitting with the continuum constrained (cutoffpl Gamma >= 0, E_cut >= 3 keV),
-   so the low-energy turnover goes to N_H. It costs ~5 min on login (responses reused); pre-registered before running.
-   Alternatives: fix N_H at published values per source (needs references you choose), or report B as N_H-undetermined.
-2. Alistair: M82 X-2's contaminated apertures. Recommend leaving M82 X-2 out of P_cal and a_cal, reported separately only.
+1. Overseer: task 4 on today's 73 known-pulsar targets? Recommend PAUSE task 4 until the IN list holds the new targets (#19).
+   Today's result would be circular (calibrators = targets) and could not support a v2 adoption.
+2. Overseer: M82 X-2 targets in task 4 (S_t poor even p-weighted)? Recommend reporting them separately, outside the rule.
+3. Overseer: NGC 300 at its HI4PI floor? Recommend keeping it as pre-registered; sensitivity (iv) covers floor effects.
 
 NEXT:
-- Meanwhile, on no new input: task 3 on a(E) and the method-A beta grid.
+- If paused: nothing further now. Later, re-run 15.278 (4) on the new IN list with these inputs (the scripts are ready).
