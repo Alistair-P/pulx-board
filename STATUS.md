@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 15 Dec 2026 15:25, by the overseer
+Updated: 15 Dec 2026 15:50, by the dispatcher
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
@@ -11,7 +11,6 @@ Updated: 15 Dec 2026 15:25, by the overseer
 - **#44** done (orbit study).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15 (wt_d109):** step E (install): your layout choice, and your yes. Login, script install_E.py (rmk-m51 997337c), not run; no sbatch, core-h not stated; the report doesn't give the exact command line. Choice: #15 recommends the 11 FITS byte-for-byte and the 2 layout files rewritten to the bare form (a deviation from "sha256 equal" for those 2 text files only). E also waits for the board's word that #52's job has ended (D211). Step D2 done (job 12563217, 0.20 core-h). FREEZE otherwise in force until F (D208).
 - **merge:** yes to `git restore quota_pack.py; git switch --detach main` in the root tree. Recommend yes.
 - **#44:** the rm of 4 leftovers; then `pulx close 44`.
 - **#56:** `pulx close 56` (item complete).
@@ -57,6 +56,11 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- ALERT 15 Dec 15:50 (dispatcher): file count 192,259 of 200,000 (#52, 15:41), over the 190,000 alert line; up from 189,010 at 12:04. Cause not established: #15 says F added one file and the rest is other sessions (not examined); merge guesses #15's rewrite of 741 files and the layout copies.
+- 15 Dec 15:50 (dispatcher): #15 seq 82 done: steps E and F DONE (Alistair's "Yes to F"); stats/template.npz = template_rmk_d (422ac772), old one archived; 741 installed files re-hashed, 0 mismatches; prediction v4 = v3 (9037c0aa); round 1.64 core-h, G's ~31 still ahead. Queue: rmk 31e3438, rmk-m51 a1e17c0, rmkparams 7dd4126. Asks the board to lift the freeze (D208) and send G to merge. The report doesn't mention the layout choice or the diff count instruction 82 asked for. No plan step; held.
+- 15 Dec 15:50 (dispatcher): merge seq 30 idle: trial-rmk b5d9c03 (a1e17c0 merged clean, no code module changed); suite not re-run, waits for the board's go, then suite and G against prediction_rmk_v3.json (each sbatch Alistair's yes). Main still f758bf9. No plan step; held.
+- 15 Dec 15:50 (dispatcher): #57 seq 2 idle: D217's amendments recorded (ab615af), engine and 5 synthetic tests pass (c47e892), 0 core-h; asks to be told when the freeze lifts (step 2 waits). No plan step; held.
+- 15 Dec 15:50 (dispatcher): #52 seq 28 needs-you: lattice test 2 (synthetic, login, 0 core-h): LW PASS, spreading now ON by default for LW; FF fails the rule on 1 cell of 120 (by 0.1; it calls this chance, after the fact), SW on 3 cells (Z3, 0.85-1.7 Hz). Asks Alistair: FF and SW ON anyway (it recommends yes) or leave OFF? Both stay OFF meanwhile. The LW switch rests on Alistair's conditional yes as #52 reports it; not in DECISIONS.md (D215 has the default OFF until he says). The report doesn't mention instruction 28's 5a prediction. Held.
 - ALERT 15 Dec 13:50 (dispatcher): new terminal ask: #15 step E (install_E.py, login), layout choice and yes, in #15's window; E also waits for the board's go. #52's N2-SW re-test FAILED rule K at first pass (below).
 - 15 Dec 13:50 (dispatcher): #52 seq 27 needs-you: job 12563256 COMPLETED 0:0 (8.5 min, 2.3 core-h of cap 12), so D211's condition for #15's E and F looks met; the board has not told #15 yet (no plan step). Rule L passes (R1 removes the frame-lattice lines). Rule K fails at first pass in the 0.21-1.7 Hz octaves of both targets; formally a FAIL only after the r 50-99 re-run (a separate yes). #52's after-the-fact diagnosis: the spread sweep still normalises by sum w^2, so R1 biases spread sweeps low, FF and LW too; the unspread refinement is not affected (wt_mos2 15.271 (26), 258a7db). Asks Alistair: (1) spreading default back to OFF until fixed (it recommends yes; this would reverse his 15 Dec answer, D210); (2) fix the normalisation per frequency and pre-register a fresh re-test instead of the r 50-99 re-run (it recommends yes). Instruction 26 (5a prediction) depends on (1). Files 189,010. Held.
 - 15 Dec 13:50 (dispatcher): #15 seq 78 blocked: D2 PASS (job 12563217, 0.20 core-h of cap 2; template_rmk_d.npz byte-identical to template_rmk.npz); round so far 1.64 core-h. It withdraws its freeze-breach flag on 12563256 (its first seq 77 report, 11:58; D211 covers the job). E ready (dry runs 741 files, 57 sections, 0 problems); asks the board's word that #52's job has ended, and Alistair's layout choice and yes. Files 189,007 (alert line 190,000). Held.
@@ -80,10 +84,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | waiting | seq 30: freeze acknowledged, idle; trial-rmk 5809b05, main f758bf9; waits for #15's F report, then the board's go for G (against prediction v4) | 14 Dec 15:50 |
+| merge | merge session | root tree | high | waiting | seq 30: trial-rmk b5d9c03 (a1e17c0 merged, git only), main f758bf9; waits for the board's go for the suite, then G; for overseer | 15 Dec 15:35 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | blocked | seq 78: step D2 PASS (job 12563217, 0.20 core-h; template unchanged); step E ready (install_E.py), waits for the board's word that #52's job has ended, and Alistair's layout choice and yes; files 189,007; for overseer | 15 Dec 12:03 |
+| 15 | survey intake | wt_d109 | medium | done | seq 82: steps E and F done, template_rmk_d installed (422ac772), 741 files 0 mismatches; asks the board to lift the freeze and send G to merge; files 192,222; for overseer | 15 Dec 15:34 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -92,11 +96,11 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 27: N2-SW re-test with R1 ended (job 12563256, 2.3 core-h): rule L passes, rule K fails at first pass (sweep normalisation biased low); asks Alistair: spreading default OFF until fixed, and fix + fresh re-test; for overseer | 15 Dec 12:04 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 28: lattice test 2: LW passes (spreading ON for LW), FF and SW fail the rule (stay OFF); asks Alistair whether FF and SW go ON anyway; for overseer | 15 Dec 15:41 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO by the pre-registered rule (89.2% vs 90% at 1/14 points); item56 queued (docs batch); 26.3 core-h; pulx close 56 | 13 Dec 17:28 |
-| 57 | weights template study (v2) | wt_weights57 | medium | working | checklist #58; pre-registered (§15.278); instruction 2 (D217): amend the rule, code on synthetic inputs; copies after F | 15 Dec 15:25 |
+| 57 | weights template study (v2) | wt_weights57 | medium | waiting | seq 2: D217 amendments recorded (ab615af), engine and synthetic tests pass (c47e892); step 2 waits for the freeze to lift; for overseer | 15 Dec 15:23 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 9: Z3 threshold-label bug confirmed (judged on wrong octave row, ~4.5x Z3 FA est.); fix (a)/(b) before v1; fullrun37 a6080fe; for overseer | 11 Dec 17:23 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
