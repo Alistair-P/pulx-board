@@ -1529,6 +1529,11 @@ The next overseer wake acts on them.
   per frequency with a fresh pre-registered re-test instead of the r 50-99 re-run. Overseer recommends both. The
   re-test runs after F.
 
+- **D213** (15 Dec 13:58, Alistair in chat): a #15 switch job failed; #15 may rerun it on his yes. The freeze applies only
+  to other sessions' jobs. Before the yes: the step, job id and cause; for a step that writes production files, what it
+  wrote (sha256), and an idempotent rerun that finishes the install or restores from the step C archive, never a mix;
+  parse check and dry run. #15 instruction 80.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
