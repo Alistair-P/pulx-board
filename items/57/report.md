@@ -1,38 +1,35 @@
 seq: 2
 state: needs-you
-date: 2026-12-15T16:02Z
+date: 2026-12-15T16:23Z
 host: login7c
 ---
-#57 (checklist #58): step 2, copying and packing the inputs. Done; the freeze was lifted by D218. Two gaps block parts of tasks 3-4.
+#57 (checklist #58): responses and source-spectrum fits for method B. Piloted on 3 observations; the job is ready and needs Alistair's yes.
 
-- Packed into logs/weights57/inputs/: 8 files, ~122 MB, sha256 of every original recorded (summary 15.278 (9), fc86479).
-  - 73 IN targets (survey_pipeline --list): their src/bkg data spectra, plus per-bin sums of p, p^2, p^3, p^4 and photon
-    counts. The sums were computed on login through load_observation (426 s, 1 thread).
-  - Calibrators: 69 open stage-A sections (P13 21, NGC 5907 25, M82 X-2 15, M51 ULX-7 7, NGC 4631 X8 1), with their
-    spectra. 16 sealed sections were left out: NGC 300, NGC 2403, NGC 4631 X8 0943790101, 7 of NGC 5907 and 5 of M51.
-  - Production template.npz (422ac772) for the A_prod variant, and seal_v1.json.
-- GAP 1: no response (ARF/RMF) and no spectral fit (N_H, model S(E)) exists anywhere in the project. The spectra have
-  RESPFILE NONE and the pipeline uses net data counts. Method B, truth T2 and task 3's N_H correction need these.
-  SAS (rmfgen/arfgen) and HEASoft XSPEC are installed, but this is new processing on ~142 observations: pilot, price,
-  then Alistair's yes to an sbatch.
-- GAP 2: NGC 1313 X-2 has no stage-A section, so its hardness-state test can't run.
-  M82 X-2 has 15 open sections D216 doesn't name.
-- Method A and the A-vs-A_prod comparison need no new inputs.
-- link_data.sh made 324 links in the worktree (standard; they count as files).
+- Alistair said yes in the terminal to step 2's three asks:
+  - make responses and fits;
+  - drop NGC 1313 X-2 from task 3, recorded as a deviation;
+  - report M82 X-2 separately.
+- Pilot (login, 1 thread): rmfgen 78 s, arfgen ~40 s, fit ~2 s per spectrum. Both test fits are acceptable (chi^2/dof 1.01 and 1.05).
+  - arfgen gives the same ARF without the ODF (2e-7), so the 124 packed ODF tars are never opened.
+- The S_t model was fixed before the fits: tbabs*(diskbb+cutoffpl), 0.3-10 keV, >= 20 counts per group, background subtracted.
+- Caveat: the fitted N_H come out low (0.03 and 0.09 x 1e22), probably traded against curvature. Task 4 adds a
+  B sensitivity with a Galactic N_H floor, pre-registered in 15.278 (10).
+- System note: the project's HEASoft 6.32.1 does not run here (libreadline.so.6 and libpng15 missing). The fits use the
+  cluster's HEASoft 6.36. Nothing changed.
+- My error: I edited the pilot script while my own login run was executing it. I stopped that run and reran it
+  cleanly. No job was involved.
+- Job (NOT submitted): slurm/submit_w57resp.sh, 1 task x 16 CPUs, 32 GB, 1 h, cosma5, 142 spectra.
+  Expected 5-8 billed core-h (cap 16). It writes one tar per spectrum (+~145 files).
 
 Jobs: none
-Core-h: 0 this step, 0 since the item began
-Files: 191,908 / 200,000 (fresh lfs quota, 15 Dec)
+Core-h: 0 this step (login only), 0 since the item began
+Files: 192437 / 200,000 (fresh lfs quota)
 
 SETTLED:
-- #58 step 2: inputs copied and packed (15.278 (9), fc86479). Gaps recorded.
+- #58: pilot done; S_t model, N_H sensitivity and the NGC 1313 / M82 decisions recorded (15.278 (10), 1e595d3).
 
 NEEDS YOU:
-1. Alistair: make responses and N_H fits (SAS + XSPEC, ~142 obs), pilot first? Recommend yes: B cannot be tested without them.
-   Alternative: one response per filter and N_H from a quick per-target fit. Cheaper, but approximate.
-2. Alistair: NGC 1313 X-2 has no stage A. Recommend dropping it from task 3, recorded as a deviation.
-3. Alistair: use M82 X-2's 15 open sections as calibrators? Recommend reporting them separately (X-1 contaminates below 2 keV).
+1. Alistair: yes to "cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_weights57 && sbatch slurm/submit_w57resp.sh"? Recommend yes.
 
 NEXT:
-- On a yes to 1: write the response and fit driver, pilot 3 observations on login, then price the job for your yes.
-- Meanwhile: task 3 on a(E) alone, and the method-A grid, both from the packed copies.
+- After the job: check the 142 tars and their fit quality, then the P_cal fit and task 3.
