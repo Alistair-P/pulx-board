@@ -1558,6 +1558,15 @@ The next overseer wake acts on them.
   null tail vs weight kurtosis (synthetic, <= 5 core-h); v2 recommendation. No sealed-octave calibrators; NGC 300
   lag-paper values only on Alistair's yes. Board aggregates only. v2 only (rule 11); below the v1 path.
 
+- **D217** (15 Dec 15:25): #57 seq 1 (checklist #58): pre-registration in §15.278 (weights57 a80aaf3, docs only) before
+  any number: 15-point grid (β x blend L), two truths (a_t > 1 anywhere counts as impossible), 50/50 prior (25/75 and
+  75/25 checks), log-uniform 0.03-0.5 band-averaged pulsed fraction, expected detections (coherent Z1 headline), β = 1
+  symmetry test first, task 3 by debiased amplitudes and intrinsic scatter (informs, can't change prior or rule).
+  Adoption rule accepted with two amendments: the 95% interval of the gain (bootstrap over calibrator sections and fit
+  errors) must exclude 0 as well as the central gain >= 2%; groups for the 5% limit defined now (hardness, counts,
+  N_H). Z3 and the orbit arm as secondary results. #57 instruction 2. Rule-5 departure (backup in logs/weights57/)
+  noted. NGC 300 lag-paper values: Alistair's; #57 and the overseer recommend leaving them out.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
