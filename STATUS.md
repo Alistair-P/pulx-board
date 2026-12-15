@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 15 Dec 2026 14:40, by the overseer
+Updated: 15 Dec 2026 15:15, by the overseer
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
@@ -17,6 +17,8 @@ Updated: 15 Dec 2026 14:40, by the overseer
 - **#56:** `pulx close 56` (item complete).
 
 ## Needs Alistair
+- **#57 and NGC 300 ULX-1 (D216):** may the weights study use your lag paper's NGC 300 ULX-1 energy-resolved profiles?
+  Its survey sections are sealed, and it is the strongest soft, high-pulsed-fraction calibrator. Not urgent.
 - **Z1 below 15 ks (#38, D193):** you adopted Z1 at 10-17 ks for the post-tag stage. At 10 ks Z1 j5 (open) runs beyond
   the margin (+1.32 vs 1.1). Recommend starting Z1 at 15 ks until the refine-width correction, or holding Z1 j5 below
   15 ks. Post-tag, no rush.
@@ -94,6 +96,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO by the pre-registered rule (89.2% vs 90% at 1/14 points); item56 queued (docs batch); 26.3 core-h; pulx close 56 | 13 Dec 17:28 |
+| 57 | weights template study (v2) | wt_weights57 | medium | new | instruction 1 (D216): pre-register now; copy inputs after the freeze lifts | 15 Dec 15:15 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 9: Z3 threshold-label bug confirmed (judged on wrong octave row, ~4.5x Z3 FA est.); fix (a)/(b) before v1; fullrun37 a6080fe; for overseer | 11 Dec 17:23 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |

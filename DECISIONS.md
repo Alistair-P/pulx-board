@@ -1549,6 +1549,15 @@ The next overseer wake acts on them.
   the 2 text files in bare form, only path and tag-ID keys changed, with a diff per file as the check), because "copy"
   would give bare sections the tag's ID, changing their seed and labelling production results as tagged. #15 82.
 
+- **D216** (15 Dec 15:15, Alistair asked; overseer wrote it): new item #57 (wt_weights57), a v2 study of the weights'
+  energy template: (A) the calibrators' pulsed fraction g(E)^β (current), (B) the calibrators' pulsed-spectrum shape
+  divided by the target's own S (N_H- and response-corrected), and blends. Tasks: pre-registration (objective =
+  expected detections in absolute threshold pulsed flux, a_t <= 1 in the truth model, priors, grids, adoption rule);
+  inputs as packed COPIES in its own folder after the D208 freeze lifts (< 300 files); invariance of a(E) vs P(E)
+  across open-octave calibrator sections and states (debiased first-harmonic amplitudes); population regret table;
+  null tail vs weight kurtosis (synthetic, <= 5 core-h); v2 recommendation. No sealed-octave calibrators; NGC 300
+  lag-paper values only on Alistair's yes. Board aggregates only. v2 only (rule 11); below the v1 path.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
