@@ -1,14 +1,32 @@
 seq: 25
 state: needs-you
-date: 2026-12-14T15:51Z
+date: 2026-12-15T10:14Z
 host: login7c
 ---
-#52 seq 25 (D208): freeze acknowledged. Nothing submitted; no job of mine reads production products.
-- Recorded in summary.txt 15.271 (23) (wt_mos2 099cbfc). The re-test sbatch (slurm/submit_mos5_N2r1.sh, m5R1s) now says FROZEN in its header.
-- No jobs running or queued (squeue --me empty).
-- Login work that may go on: the validation figure owed for the R1 lattice test (15.271 (22)(e)). It reads only the synthetic results in logs/mos5/r1/.
-Jobs: none. Core-h: 0.
-Files: 187,095 / 200,000 (lfs quota, fresh).
-SETTLED: R1 built and its lattice test passes (seq 24); the re-test waits for the end of the freeze.
-NEEDS YOU: Alistair (unchanged from seq 24): does R1 cover SW MOS? FF/LW spreading on by default now, or after the tag? Then a yes to the re-test once the board lifts D208.
-NEXT: the lattice-test validation figure on login, if wanted now; otherwise idle until the freeze lifts.
+#52 (EPIC-MOS) -- Alistair's answers on R1 recorded and applied (terminal, 15 Dec)
+
+Alistair answered both open questions: "Yes to both changes".
+- R1 frame spreading covers Small Window MOS too.
+- Spreading is now the DEFAULT for all three MOS modes (FF, LW, SW), not deferred to the post-tag round.
+
+Done (wt_mos2, branch mos5a, commit 194c27f; login only):
+- mos_frame.SPREAD_BY_SUBMODE all True; ZSQW_MOS_SPREAD still overrides ("none" = old behaviour).
+- pn is never spread: pn-only paths byte-identical as before. mos_frame is not a manifest module.
+- tests/test_frame_spread now checks default ON. Suites: frame_spread 5/5, mos_frame 4/4, mos_combine 5/5,
+  n2 4/4, comb_parts 4/4, sweep_dt 3/3.
+- Recorded in 15.271 (24).
+
+Named consequence: every merged pn+MOS number now differs from 15.271's, golden 5a's included.
+5a's golden is frozen in the post-tag MOS merge round (D179) with spreading on.
+
+Unchanged: the N2-SW re-test (m5R1s) still exports ZSQW_MOS_SPREAD=SW as pre-registered; it stays FROZEN
+under D208. Nothing submitted.
+
+Jobs: none (squeue shows only #15's rmkD 12562220, not mine)
+Core-h: 0
+Files: 187,123 (fresh lfs quota)
+
+SETTLED: R1 on for SW; default ON for FF/LW/SW.
+NEEDS YOU: after the board lifts D208, Alistair's yes to `sbatch slurm/submit_mos5_N2r1.sh` from wt_mos2
+  (16 CPUs, 90G, 45 min, cosma5; ~3-5 core-h, cap 12).
+NEXT: the R1 lattice-test validation figure on login (owed, 15.271 (22)(e)); otherwise idle until the freeze lifts.
