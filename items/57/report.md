@@ -1,39 +1,38 @@
 seq: 2
-state: idle
-date: 2026-12-15T15:23Z
+state: needs-you
+date: 2026-12-15T16:02Z
 host: login7c
 ---
-#57 (checklist #58): recorded the overseer's amendments (D217) and wrote the analytic code, while the freeze holds.
+#57 (checklist #58): step 2, copying and packing the inputs. Done; the freeze was lifted by D218. Two gaps block parts of tasks 3-4.
 
-- Amendments in summary 15.278 (7.1)-(7.3), written before any number (commit ab615af, docs only):
-  (7.1) Gain uncertainty: 1,000 bootstrap replicas over the open calibrator sections, each with one cutoff-PL and N_H
-        fit-error draw. The replicas set the truths; the deployed weights stay at the full-sample estimates.
-        Adoption needs a central gain >= 2% AND a 95% interval that excludes 0.
-  (7.2) Groups for the 5% limit, each applied under both truths: deciles of v1's F50, of hardness ratio
-        (2-10 / 0.3-2 keV model counts) and of source counts; terciles of N_H.
-  (7.3) Z1 coherent is the headline and the rule's key. Z3, the orbit segment statistic and the stacked arm are
-        reported as secondary.
-  NGC 300 lag-paper values stay out unless Alistair says otherwise.
-- Engine logs/weights57/engine.py: lambda, eta, F50, expected detections under the capped f_p prior, groups. It has
-  5 synthetic tests, all passing (commit c47e892). Results:
-  - beta = 1 symmetry holds to 2e-16.
-  - The lambda formula matches a photon Monte Carlo: 23.26 +- 0.18 against 23.45.
-  - F50 hits P_det = 0.5 exactly.
-- Found while testing: B's weights P_cal/S_t blow up wherever the two spectra's absorption differs. P_cal must
-  be refolded with the target's own N_H, as 15.278 says. A mismatch sent a synthetic target's expected detections
-  to 0.
-- Step 2 waits for the D208 freeze to lift.
+- Packed into logs/weights57/inputs/: 8 files, ~122 MB, sha256 of every original recorded (summary 15.278 (9), fc86479).
+  - 73 IN targets (survey_pipeline --list): their src/bkg data spectra, plus per-bin sums of p, p^2, p^3, p^4 and photon
+    counts. The sums were computed on login through load_observation (426 s, 1 thread).
+  - Calibrators: 69 open stage-A sections (P13 21, NGC 5907 25, M82 X-2 15, M51 ULX-7 7, NGC 4631 X8 1), with their
+    spectra. 16 sealed sections were left out: NGC 300, NGC 2403, NGC 4631 X8 0943790101, 7 of NGC 5907 and 5 of M51.
+  - Production template.npz (422ac772) for the A_prod variant, and seal_v1.json.
+- GAP 1: no response (ARF/RMF) and no spectral fit (N_H, model S(E)) exists anywhere in the project. The spectra have
+  RESPFILE NONE and the pipeline uses net data counts. Method B, truth T2 and task 3's N_H correction need these.
+  SAS (rmfgen/arfgen) and HEASoft XSPEC are installed, but this is new processing on ~142 observations: pilot, price,
+  then Alistair's yes to an sbatch.
+- GAP 2: NGC 1313 X-2 has no stage-A section, so its hardness-state test can't run.
+  M82 X-2 has 15 open sections D216 doesn't name.
+- Method A and the A-vs-A_prod comparison need no new inputs.
+- link_data.sh made 324 links in the worktree (standard; they count as files).
 
 Jobs: none
 Core-h: 0 this step, 0 since the item began
+Files: 191,908 / 200,000 (fresh lfs quota, 15 Dec)
 
 SETTLED:
-- #58: the overseer's amendments are recorded before any number (15.278 (7.1)-(7.3), ab615af). The engine and its tests
-  are committed (c47e892).
+- #58 step 2: inputs copied and packed (15.278 (9), fc86479). Gaps recorded.
 
 NEEDS YOU:
-1. Board: tell #57 when the D208 freeze lifts. Recommend after #15's step F.
+1. Alistair: make responses and N_H fits (SAS + XSPEC, ~142 obs), pilot first? Recommend yes: B cannot be tested without them.
+   Alternative: one response per filter and N_H from a quick per-target fit. Cheaper, but approximate.
+2. Alistair: NGC 1313 X-2 has no stage A. Recommend dropping it from task 3, recorded as a deviation.
+3. Alistair: use M82 X-2's 15 open sections as calibrators? Recommend reporting them separately (X-1 contaminates below 2 keV).
 
 NEXT:
-- The invariance fit (task 3) and the bootstrap driver, tested on synthetic states.
-- Step 2 after the freeze lifts.
+- On a yes to 1: write the response and fit driver, pilot 3 observations on login, then price the job for your yes.
+- Meanwhile: task 3 on a(E) alone, and the method-A grid, both from the packed copies.
