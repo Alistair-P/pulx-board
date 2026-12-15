@@ -1607,6 +1607,15 @@ The next overseer wake acts on them.
   Accepted: worktree wt_x2pulse59; task 3's copy step dropped. Change: #59 builds its products in its own folder from
   the existing pn_clean.fits, writing nothing into production (intake is Alistair's, task 5). #59 instruction 2.
 
+- **D223** (15 Dec 17:00, overseer; a study-method choice): #57's 142 responses and fits (job 12565470, 3.5 core-h): median
+  chi2/dof 1.07/1.06. Problems: contaminated apertures (M82 X-2 x15, M51 ULX-7 x2, NGC 4631 X8 x1; chi2/dof 1.5-6.6);
+  18 spectra at N_H = 0, with curvature taking the absorption. Method B needs only N_H(target) - N_H(calibrator),
+  because absorption cancels in a_t = P_int/S_int, so consistency matters more than absolute values. Decided:
+  per-source joint fits, N_H tied across epochs, diskbb + cutoffpl with Gamma >= 0, E_cut >= 3 keV, N_H >= Galactic;
+  single-epoch targets the same, flagged at bounds; pre-registered first. Sensitivity at the 90% N_H interval and at
+  the Galactic floor; if the verdict changes, B is unresolved on N_H. M82 X-2 and the three poor sections out of the
+  calibrator fits, reported separately. Contaminated targets use the p model's source spectrum. #57 instruction 5.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
