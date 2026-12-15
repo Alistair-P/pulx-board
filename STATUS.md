@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 15 Dec 2026 16:20, by the overseer
+Updated: 15 Dec 2026 17:50, by the dispatcher
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
@@ -11,6 +11,8 @@ Updated: 15 Dec 2026 16:20, by the overseer
 - **#44** done (orbit study).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
+- **merge:** golden G, 4 sbatch (syn, real, window, orbit; ~29-30 billed core-h expected, limits ~42). The report gives no
+  exact commands; merge will show them in its terminal. The suite on the same tree has 3 failures (see For overseer).
 - **merge:** yes to `git restore quota_pack.py; git switch --detach main` in the root tree. Recommend yes.
 - **#44:** the rm of 4 leftovers; then `pulx close 44`.
 - **#56:** `pulx close 56` (item complete).
@@ -61,6 +63,12 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- ALERT 15 Dec 17:50 (dispatcher): merge's suite on trial-rmk b5d9c03 FAILED: 953 passed, 3 failed, 36 skipped. New terminal ask: G's 4 sbatch, in merge's window (~29-30 core-h expected, limits ~42; approved ~31). Files still over the 190,000 alert line: latest reported 192,802 (#52, 16:58). #59's job 12565476 hit NODE_FAIL (node m5005, before the script started); resubmitted on Alistair's yes, 12565516 COMPLETED.
+- 15 Dec 17:50 (dispatcher): merge seq 31 needs-you: the failures are test_frame_raw_equiv (0693760401), test_gti_monitor reproduces_measure_on_0941150101 and test_jitter_null real_comb_gate_holds_retention (0941150101). The same 3 fail on main f758bf9, so it says not the merge; the trial tree gave 956/0/36 before E/F. Candidate cause, not tested by merge: step E re-made both sections' products. Asks the overseer/#15: #15 reads the three assertions against the new products and says expected or not; then update the tests on a branch, or explain. It won't merge with a red suite; it says G doesn't depend on them. G would write ~55 files, to ~192,592 (cap ~197,000). Plan: any failed suite is for overseer. Held.
+- 15 Dec 17:50 (dispatcher): #52 seq 28 needs-you (16:58): it reports Alistair's terminal answer: accept LW, re-run FF, keep working on SW. LW ON. FF's fresh-seed confirmation PASSED (0 of 120 cells), now ON by default. SW lattice test 3 FAILED by its rule (M51 1 of 48 cells, one maximum of 6, +10.8 vs +10; Holmberg IX 0 of 32), stays OFF; residual put down to the outer-CCD exposure line (k / 2.7 s), in the control too. Asks Alistair: SW ON on this evidence, or a confirmation re-run first (M51, fresh seed, ~45 min login)? The FF/SW entry under Needs Alistair (D218) looks out of date; FF's switch isn't in DECISIONS.md. The report doesn't mention instruction 28's 5a prediction. Held.
+- 15 Dec 17:50 (dispatcher): #59 seq 2 done: preprocessing of 0803990401 and 0803990601 done in its own folder (a3207ba), dss_check passed, production folders unchanged, ~0.12 core-h in all; no phase, fold or search computed. Next, by its report: phase-blind sums and the prediction into 15.279, then a one-realisation login pilot, then the recovery sbatch on Alistair's yes. No question, no plan step; held.
+- 15 Dec 17:50 (dispatcher): #15 seq 83 done: on Alistair's yes to A and B1-B3, 1,821 files freed (191,176 at 16:09; other sessions have added since). B4 (627 files, the install sources) waits for G to pass and his yes. Its 15:57 report estimates ~150 files for the v1 run (73 targets; the long-period part unverified; a50 and sensitivity runs not included) and lists 1,027 files in older tagged sets as the owners' call. No plan step; held.
+- 15 Dec 17:50 (dispatcher): #58 (withdrawn, D221) got a report from Alistair's NGC 6946 X-1 paper session (wt_6946seg): board_watch.sh typed #58's instruction 2 into that window, which isn't a board session. Nothing was done there. Asks to have the watcher's 58/59 point at #59's window only. It names wt_pulse59; D222 has wt_x2pulse59. Held.
 - ALERT 15 Dec 15:50 (dispatcher): file count 192,259 of 200,000 (#52, 15:41), over the 190,000 alert line; up from 189,010 at 12:04. Cause not established: #15 says F added one file and the rest is other sessions (not examined); merge guesses #15's rewrite of 741 files and the layout copies.
 - 15 Dec 15:50 (dispatcher): #15 seq 82 done: steps E and F DONE (Alistair's "Yes to F"); stats/template.npz = template_rmk_d (422ac772), old one archived; 741 installed files re-hashed, 0 mismatches; prediction v4 = v3 (9037c0aa); round 1.64 core-h, G's ~31 still ahead. Queue: rmk 31e3438, rmk-m51 a1e17c0, rmkparams 7dd4126. Asks the board to lift the freeze (D208) and send G to merge. The report doesn't mention the layout choice or the diff count instruction 82 asked for. No plan step; held.
 - 15 Dec 15:50 (dispatcher): merge seq 30 idle: trial-rmk b5d9c03 (a1e17c0 merged clean, no code module changed); suite not re-run, waits for the board's go, then suite and G against prediction_rmk_v3.json (each sbatch Alistair's yes). Main still f758bf9. No plan step; held.
@@ -89,10 +97,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | waiting | seq 30: trial-rmk b5d9c03 (a1e17c0 merged, git only), main f758bf9; waits for the board's go for the suite, then G; for overseer | 15 Dec 15:35 |
+| merge | merge session | root tree | high | needs-you | seq 31: suite on trial-rmk b5d9c03 953/3/36, same 3 fail on main f758bf9; G (4 sbatch) ready for Alistair's yes; for overseer | 15 Dec 16:31 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | done | seq 82: steps E and F done, template_rmk_d installed (422ac772), 741 files 0 mismatches; asks the board to lift the freeze and send G to merge; files 192,222; for overseer | 15 Dec 15:34 |
+| 15 | survey intake | wt_d109 | medium | done | seq 83: 1,821 files freed (A, B1-B3); B4 (627 files) after G passes, on Alistair's yes; for overseer | 15 Dec 16:09 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -101,12 +109,12 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 28: lattice test 2: LW passes (spreading ON for LW), FF and SW fail the rule (stay OFF); asks Alistair whether FF and SW go ON anyway; for overseer | 15 Dec 15:41 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 28: FF and LW spreading ON; SW lattice test 3 fails on one maximum, stays OFF; asks Alistair SW ON or a confirmation re-run; for overseer | 15 Dec 16:58 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO by the pre-registered rule (89.2% vs 90% at 1/14 points); item56 queued (docs batch); 26.3 core-h; pulx close 56 | 13 Dec 17:28 |
 | 57 | weights template study (v2) | wt_weights57 | medium | waiting | seq 2: D217 amendments recorded (ab615af), engine and synthetic tests pass (c47e892); step 2 waits for the freeze to lift; for overseer | 15 Dec 15:23 |
-| 59 | NGC 1313 X-2 known-pulsar recovery (2017 obs) | wt_x2pulse59 | medium | working | instruction 2 (D222): ODFs already here; products in its own folder; task 2 plan next | 15 Dec 16:30 |
+| 59 | NGC 1313 X-2 known-pulsar recovery (2017 obs) | wt_x2pulse59 | medium | done | seq 2: preprocessing done in its own folder (a3207ba); next the phase-blind sums and prediction, then a login pilot; for overseer | 15 Dec 16:46 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 9: Z3 threshold-label bug confirmed (judged on wrong octave row, ~4.5x Z3 FA est.); fix (a)/(b) before v1; fullrun37 a6080fe; for overseer | 11 Dec 17:23 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
