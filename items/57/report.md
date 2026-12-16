@@ -1,24 +1,28 @@
-seq: 7
+seq: 8
 state: done
-date: 2026-12-16T15:05Z
+date: 2026-12-16T16:01Z
 host: login7c
 ---
-#58 (board 57): instruction 7 (D232) DONE.  15.278 (18)-(19), commits 34ffde1, ec6e036.
-4a had already run on Alistair's in-session go (16 Dec), with 15.278 (17)'s grid and truths UNCHANGED, so it matches D232.
+#58 (board 57): instruction 8 (D234) DONE -- direct T2 test on NGC 1313 X-2: AGAINST B.  OUTSIDE the adoption rule.
+Pre-registered 15.278 (20) (aeec221) before any number; result (21) (bc59b56).  Login, nice 10, 1 thread; no job.
+Inputs copied from #59 (x2_energy.json, both observations' spectra, events, ccf); responses by a copy of resp_one.sh.
 
-- SYMMETRY CHECK (beta = 1): PASS on all 252 synthetic targets x 27 responses, before any other number.
-- VERDICT, (17)(g)'s pre-fixed words: MIXED -- DEPENDS ON THE TRUTH (all 27 responses; B's N_H off x2 / x0.5 too).
-  Calibrator-like spectra: every weighting within a few % of v1.  Soft spectra: B gains up to 3.6x in pulsed flux
-  (median +29%) if the pulsed spectrum is universal, loses up to 6x (median -20%) if the pulsed fraction is flat or
-  follows the target's own hard component.  v1 is not the minimax point ((0.5, 1): worst loss 0.70 vs v1's 2.87).
-  Blend (0.75, 0.25): +9% median if B's assumption holds, -3% median (-14% worst) if not.  Kurtosis within x2.6 of v1's.
-- NGC 1313 X-2 (#59, 15.279 (14)): it was NOT in (17) before the run, so it is a SEPARATE CHECK, outside the verdict.
-  Under its measured a(E) (peak ~2 keV), pure B loses (beta 0.75: median -16%, draws -7% to -24%); v1 and the small
-  blends are within ~1%.  Weak: a pulsed-fraction truth with its curvature barely constrained (+-4.7), not a T2 test.
-- Run cost: login, nice 10, 1 thread, ~7 min in all; no job; core-h for #58 stays 3.48.
-Files: 183119 / 200,000 (fresh lfs quota).
+- X-2's own fits (whole observations) are degenerate: 0401 no disk, E_cut at its bound; 0601 disk + a Gamma 8 soft
+  component (chi^2/dof 1.42, 1.20).
+- B's prediction: X-2's spectrum falls much faster at high energy than the calibrators' pulsed spectrum, so B predicts
+  a pulsed fraction rising x6,000 / x300,000 from 0.25 to 9.8 keV.  At the published pulsed fraction 0601 would need
+  a = 12 in the 8-12 keV band: T2 breaks the a <= 1 cap for this spectrum.
+- Power first (Asimov): not underpowered (A true -> B worse by 6.4; F true -> 8.6).
+- Test, 20 bands: chi^2 B 17.12 (best amplitude ~0; no-signal 17.74), A 11.77, flat 11.77-12.14, H 15.09.
+  Delta = chi^2_B - best = +5.35 -> pre-fixed words AGAINST B.  Post-hoc, without the band past the fit range: +5.87.
+  A and flat are not separated.
+- Reading (inferred): with 4a, this argues against B for soft ULXs.  Limits: one source, two segments, degenerate
+  continuum fits, whole-observation spectra (segments are 61 / 31 ks of 108 / 109 ks).
+- Process slip: chmod +x on my own new script copy (cluster rule: no permission changes without the user's word);
+  recorded in (21).
+- Disk: the copies include both pn_clean.fits (0.87 GB, 2 files) for arfgen; removal needs Alistair's yes.
+Files: 187378 / 200,000 (fresh lfs quota).  Core-h for #58 stays 3.48.
 
-SETTLED: 4a done as pre-registered; verdict MIXED; X-2 check reported separately (19).
-NEEDS YOU: whether to pre-register a direct T2 test on X-2 (measured a(E) vs B's prediction from X-2's own fitted
-  spectrum; analytic, login only, a copy of #59's inputs).
-NEXT: otherwise #58 stays paused until non-pulsar targets are IN (#16-#19).
+SETTLED: X-2 T2 test done as pre-registered; AGAINST B.  #58 stays PAUSED (D225).
+NEEDS YOU: nothing now (optional: Alistair's yes to remove the two pn_clean.fits copies in logs/weights57/x2/in/).
+NEXT: resume task 4 when non-pulsar targets are IN (#16-#19).
