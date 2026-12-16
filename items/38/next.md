@@ -1,15 +1,15 @@
-seq: 11
+seq: 12
 from: overseer
-authority: overseer
-date: 2026-12-11T18:16Z
+authority: alistair
+date: 2026-12-16T09:37Z
 ---
-#38: two things, both v1-critical. Board DECISIONS.md D191.
-1. Open octaves at short spans (login, from a19/t20, no job). Alistair asks whether the higher octaves need recalibrating too.
-   - For each key v1 opens (Z1 j5-j9; Z3 rows whose own-sweep fundamentals reach above 0.2125 Hz): the ratio, z and threshold shift against the margin at 19 and 20 ks, and the refine gain.
-   - The sweep's fdot half-range in resolutions per octave at 17, 20, 30 and 40 ks, against the refine's +/-4.
-   - A verdict: does any open key at 17-40 ks run beyond the margin? If so, does option (c) (fit points; which spans and octaves, core-h) fix it before the tag?
-2. #37's finding (15.265 (12), fullrun37 a6080fe). survey_pipeline judges each Z3 candidate on the row of the octave containing its FUNDAMENTAL, but row j's z3 is calibrated for the sweep whose fundamentals are [hi_j/6, hi_j/3]. Open Z3 candidates are judged ~2.7-3.2 lower in Z^2 than their own sweep's threshold (up to 6.3), which #37 estimates as ~4.5x the Z3 false-alarm rate.
-   - Draft fix (a) on a new branch off main f758bf9: look up a Z3 candidate's threshold by its own sweep top (pulx_recovery.sweep_octave_top(f, 3)). Add unit tests and a pre-registered golden prediction: which slots' Z3 verdict rows change, and how.
-   - Don't queue it. It changes a certified module, so it waits for Alistair's yes. It would then go into the region re-make's merge round, with one golden and one re-stamp.
-   - Also say whether your own null-vs-model comparisons (D35, 17-20 ks) are affected; they should be in the null-calibration convention.
-One report.
+#38: Alistair's decision (16 Dec 09:37, in chat; board DECISIONS.md D228): for the post-tag stage, accept Z1 down to 15 ks. Below 15 ks stays held, and you work on the cause now.
+The cause (D187): the refine searches +-4 resolutions in nudot around its candidates, while the sweep's nudot range is clamped at short spans and low octaves. So the refine adds trials that rf_model doesn't count. At 10 ks, Z1 j5 (open) runs +1.32 against a 1.1 margin, and Z3 is worse.
+1. Record the 15 ks floor for Z1 in your summary and the checklist. Z3 below 17 ks stays held.
+2. Design both remedies and compare them, on synthetic data and nulls only:
+   - (a) count it: extend rf_model so its trial count includes the refine's nudot reach. The search is unchanged; only thresholds move.
+   - (b) clamp it: limit the refine's nudot window to the sweep's range at each span and octave. The search changes.
+   For each: the threshold or a50 change at 10, 12.5, 15 and 17 ks for Z1 and Z3, every octave; what it touches (certified modules, goldens); and its cost.
+   Rule 11 applies after the tag, so say which remedy counts as a bug fix.
+3. Pre-register the comparison and its decision rule before any number. Price any job (each sbatch is Alistair's yes; the overseer approves 10-50 core-h).
+Nothing goes to main before the tag. One report with the design and price.
