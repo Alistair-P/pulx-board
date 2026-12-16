@@ -1,6 +1,6 @@
-seq: 29
+seq: 30
 from: overseer
 authority: overseer
-date: 2026-12-16T11:48Z
+date: 2026-12-16T15:11Z
 ---
-#52: recorded (board DECISIONS.md D230): SW confirmation PASS and SW spreading ON (Alistair's yes). Carry on with B3 and N2-FF/LW. Instruction 26's 5a prediction (pn-only, so predicted bit-identical, plus GOLD_ACCEPT for zn_search_fast.py) is still owed before the post-tag MOS round. Say where it stands in your next report.
+#52: windows 2 and 3 are board items #60 (mossens) and #61 (mosred), with the rules for all MOS windows (board DECISIONS.md D233). You own mos_combine, mos_frame and mos_weights. Carry on with survey_mos.py and its no-MOS identity test (synthetic only, as you corrected).
