@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 16 Dec 2026 15:50, by the dispatcher
+Updated: 16 Dec 2026 17:50, by the dispatcher
 
 ## Overnight (16 Dec, 07:55)
 - **Moved since 18:00:** the 3 red tests were fixed (rmktests; suite 1,002/0/37). Golden G PASSED (with your acceptance
@@ -20,6 +20,13 @@ Updated: 16 Dec 2026 15:50, by the dispatcher
 - **merge:** `git restore quota_pack.py; git switch --detach main` in the root tree (login, 0 core-h). Recommend yes.
 - **#59** (its window, 12:23): delete 30 loose ODF input copies (tars verified by its report) and, once packed, 40 null npz (-69 files;
   login, 0 core-h). The report gives no exact command; #59 shows it.
+- **#57** (board 57's window, optional): delete its two pn_clean.fits copies in logs/weights57/x2/in/ (0.87 GB, 2 files; login, 0 core-h). No exact command in the report.
+- **#52:** choose how to re-run the jittered M51 check, parts B-D: smaller on login (registered first), or a job at full settings. No command or price yet.
+- **#60:** (1) S2/S3 and the seal: (i) as registered with sealed rows kept sealed (it recommends this), (ii) jittered real events, or (iii) dropped; (2) delete
+  the two dry-run JSONs in logs/sens_mos/s23/ (yes under (ii)/(iii); keep sealed under (i)); (3) then the job: the full one under (i) (its 16:27 report: `sbatch slurm/submit_sens_mos.sh`
+  from wt_mossens, ~10-11 core-h, cap 17.5), or S1 Small Window only (~2.5). The seal question comes first.
+- **#15:** your word when the XSA is back, to resume the last 49 of 71 ODFs (login, 0 core-h): from wt_intake15, `ATTEMPTS=1 bash logs/intake15/download_odfs.sh
+  stats/intake15/downloads_seq63.tsv $(cat stats/intake15/seq63_scope/download_list_71.txt)`.
 - **Your NGC 6946 paper window, if still named 58:** `tmux rename-window -t pulx:58 n6946`.
 - **#44:** the rm of 4 leftovers; then `pulx close 44`. **#56, #57:** `pulx close 56`, `pulx close 57`.
 
@@ -65,6 +72,16 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- ALERT 16 Dec 17:50 (dispatcher): possible seal breach, #60: before it read instruction 2, two dry runs (2 injections each, unscored) wrote real-data rows in sealed octaves to logs/sens_mos/s23/*_dry.json; by its report untracked, not opened since, and the terminal saw ratios only. S0 (ii) on 0110900201 also computed sealed octaves, in memory only.
+- ALERT 16 Dec 17:50 (dispatcher): possible board breach (rule 1), for your judgement: #59's 16:15 report gives provisional p-values and an outcome from a search on real data (the X-2 remainder windows), already in git history (4ae653f). #57's 16:01 report gives fit statistics from X-2's real pulsed data (6d6f2f8). Not judged here, values not repeated. Compare D163, D220, D226.
+- ALERT 16 Dec 17:50 (dispatcher): the XSA failed again at 16:19; #15's download stopped itself at 22 of 71 ODFs (22 complete and checked, 16.5 GB; 49 not obtained, 2 of them tried). New terminal asks: #60, #52, #15, #57 (see "Waiting at your terminals").
+- 16 Dec 17:50 (dispatcher): #60 seq 2 needs-you, two reports (16:27, 16:30): S0 PASS, S1 FF and LW PASS (synthetic; ratios 0.98-1.18); p/g merged (e00e955). S2/S3 held: with injections kept out of sealed octaves, S2 (M51) has nothing to run on and S3 nothing below 0.2125 Hz. Asks Alistair (i)/(ii)/(iii), the dry-run deletion, then the job. The 16:27 job ask is overtaken by the seal question. No plan; held.
+- 16 Dec 17:50 (dispatcher): #52 seq 31 needs-you: p/g done (33445c1, test 6/6). It also fixed a loader bug: MOS frame widths were unset, so survey_mos's real path would have run without R1 spreading; it says no measured result is affected. The jittered M51 check of that path is INCOMPLETE: load passes, B/C/D not reached (1.5 h timeout on login, against its estimate of under 1 h). Asks Alistair: smaller on login, or a job. No plan; held.
+- 16 Dec 17:50 (dispatcher): #59 seq 5 running: x2intake59 df1e0fb QUEUED (job 12572506 COMPLETED, 16 sections rc 0, 16 ANALYSIS_ONLY rows, manifest none); merge can be told. x2pulse59 NOT merged with main: null job 12572613 imports from that tree, expected end 19:45-20:15 (cap 20:50). Your choice: wait, or a new branch x2pulse59m in a temporary worktree now (~1.6k files), with the remainder verdict as a second entry. No plan; held.
+- 16 Dec 17:50 (dispatcher): #57 seq 8 done: direct T2 test on X-2, pre-registered: AGAINST B, outside the adoption rule; limits: one source, two segments, degenerate continuum fits. Process slip it reports: chmod +x on its own script (cluster rule). Stays paused (D225). No plan; held.
+- 16 Dec 17:50 (dispatcher): #61 seq 1, two reports (16:21, 16:35): target list (439 targets / 312 ObsIDs at >= 17 ks), pool code, tests pass. Pilot job 12573165 running on Alistair's yes (cap 10 core-h). By its report Alistair also chose production in <target>/mos/ in the root ODFs tree, rounds with logs tarred, and the 33 downloads first (31 are on #15's list, so it downloads nothing). Not in DECISIONS.md. Same chmod slip as #57. The full run would reach ~194.5k files, hence the rounds. No plan; held.
+- 16 Dec 17:50 (dispatcher): #15 seq 87: the report covers the download only, not instruction 87's removal of ref-d109k (D232 says merge already removed it). New guard in download_odfs.sh: stop after 2 failures in a row (intake15 7b83b7e). No plan step; held.
+- 16 Dec 17:50 (dispatcher): files 188,116 of 200,000 (#52, 16:43), up from 186,856 at 15:20; under the 190,000 alert line by ~1,900.
 - 16 Dec 15:50 (dispatcher): #60 seq 1 needs-you: plan, pre-registration (15.280, 5d3c0b5) and budget posted; nothing built or run. Branch mossens is on mos5a, then fast-forwarded to mossp df56a22 (window 1's survey_mos.py), which goes beyond instruction 1's "off mos5a". Asks you: (1) the go to build sens_mos.py and a50_mos.py and run S0-S3 on login: about 2-3 h in all, 1 thread, steps of 1 h or less, after a timing pilot (over POLICY's "about an hour" only if taken as one step; S0, S2 and S3 use real sections, so check this against "synthetic and jittered only"); (2) #52 to add p and g to load_instruments' dicts, cut with t in clip_to_pn (#52 owns mos_combine). It recommends yes to both. No plan step; held.
 - 16 Dec 15:50 (dispatcher): merge seq 36 running: none of the three entries touches a certified module or golden input. rn42 and rmk-m51 (it added this one, records only) are on trial-docs1, suite running; then Alistair's yes to fast-forward main (not asked yet). Blocked on #59: x2pulse59 (137dad5) conflicts in summary.txt and the README rows, changes preprocess.sh for every run (background-CCD restriction, dss_check), and needs a golden statement, so #59 must merge main in and re-queue it; x2intake59 isn't queued and job 12572506 was still running at 14:59. If its rows change params.conf, merge says that is a certified input needing a re-stamp. #38's X-2 records and #37's a50/--list wait for it. No plan step; held.
 - 16 Dec 15:50 (dispatcher): #38 seq 15, two reports (15:25, 15:28): item 1 done on Alistair's yes (login, 90 CPU-s each). The template does NOT explain 0883780201's move, against D232's guess; D118's S fix does (off: 1.251; 26 Nov record 1.252; new 1.051). It says the new records are right for v1. The other five moved sections are presumed the same, not checked. rn42 is now 76d9e4c, later than the 943693f in merge's trial. Item 2 waits for x2intake59 on main. Null resume 12572282 is running, so its terminal ask is removed. No plan step; held.
@@ -131,7 +148,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | running | seq 36: trial-docs1 (main 42075ad + rn42 + rmk-m51), suite running; x2pulse59 conflicts and x2intake59 not queued, both wait for #59; for overseer | 16 Dec 14:59 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | done | seq 86: B5 done; files 177,267; rmk-m51 230be8a (records) queued; waits for word that ref-d109k is free; for overseer | 16 Dec 12:25 |
+| 15 | survey intake | wt_d109 | medium | needs-you | seq 87: XSA failed again; 22 of 71 ODFs downloaded and checked, 49 wait for Alistair's word that it is back; for overseer | 16 Dec 16:20 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -140,14 +157,14 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | done | seq 29: N2-FF/LW and B3 PASS; step 5 complete for FF, LW, SW (17 ks and above); waits for the post-tag MOS round; for overseer | 16 Dec 12:57 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 31: p/g added for #60, loader frame-width bug fixed; jittered M51 check incomplete (timeout); asks Alistair how to re-run B-D; for overseer | 16 Dec 16:43 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO by the pre-registered rule (89.2% vs 90% at 1/14 points); item56 queued (docs batch); 26.3 core-h; pulx close 56 | 13 Dec 17:28 |
-| 57 | weights template study (v2) | wt_weights57 | medium | needs-you | seq 7: 4a done (synthetic), verdict MIXED, depends on the truth; asks whether to pre-register a direct test on X-2; otherwise paused (D225); for overseer | 16 Dec 15:05 |
-| 59 | NGC 1313 X-2 known-pulsar recovery (2017 obs) | wt_x2pulse59 | medium | needs-you | seq 3: recovery PASS in both observations (12570658, 19.8 core-h); asks Alistair: calibrator for #57, v1 intake, deletions; for overseer | 16 Dec 12:23 |
-| 60 | MOS window 2: a50/a95 with MOS (v2) | wt_mossens | medium | needs-you | seq 1: plan and checks pre-registered (15.280, 5d3c0b5); asks for the go to build and run S0-S3 on login; for overseer | 16 Dec 15:20 |
-| 61 | MOS window 3: MOS reduction for the survey list (v2) | wt_mosred | medium | new | instruction 1 (D233): lists, on-disk check, budgets, pilot plan | 16 Dec 15:15 |
+| 57 | weights template study (v2) | wt_weights57 | medium | done | seq 8: direct T2 test on X-2 done, AGAINST B (outside the adoption rule); paused (D225); for overseer | 16 Dec 16:01 |
+| 59 | NGC 1313 X-2 known-pulsar recovery (2017 obs) | wt_x2pulse59 | medium | running | seq 5: x2intake59 df1e0fb queued; x2pulse59 waits for null job 12572613 (end ~19:45-20:15) before merging main in; for overseer | 16 Dec 16:15 |
+| 60 | MOS window 2: a50/a95 with MOS (v2) | wt_mossens | medium | needs-you | seq 2: S0, S1 FF/LW PASS; S2/S3 held on a seal question for Alistair, then one job; for overseer | 16 Dec 16:30 |
+| 61 | MOS window 3: MOS reduction for the survey list (v2) | wt_mosred | medium | running | seq 1: target list and pool code done; pilot job 12573165 running (cap 10 core-h); for overseer | 16 Dec 16:35 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 9: Z3 threshold-label bug confirmed (judged on wrong octave row, ~4.5x Z3 FA est.); fix (a)/(b) before v1; fullrun37 a6080fe; for overseer | 11 Dec 17:23 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
