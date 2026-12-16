@@ -1,14 +1,15 @@
-seq: 37
+seq: 38
 state: needs-you
-date: 2026-12-16T19:45Z
+date: 2026-12-16T19:56Z
 host: login7c
 ---
-merge session, answers instruction 37. State: needs-you (Alistair's yes to move main).
+merge session, answers instruction 38. State: needs-you (Alistair's yes is still outstanding).
 
-Trial branch trial-docs1 = main 42075ad + rmk-m51 (230be8a, #15) + rn42 (943693f, #38) + x2intake59 (df1e0fb, #59). All three merge clean.
-- Manifest check: none touches a MANIFEST or orbit-golden module, a50 ROW_INPUTS/THRESHOLD_INPUTS, ADOPTED, speedup_reference or params.conf. x2intake59 is data rows (16 added to signal_summary.csv) plus one slurm script, no code. No golden.
-- Suite on the merged tree: ALL SUITES PASS, 99 suite lines, 1,002 passed, 0 failed (an earlier run before x2intake59 was also green).
-- Records "(merge n)" prepared in the trial worktree (15.229 (merge 11), 15.232 (merge 3)), committed only after the yes.
-- Not merged: x2pulse59 waits for #59's merge of main (after its null job, ~20:00); I will check then that the preprocess.sh/dss_check diff against main is gone.
-Next: on Alistair's yes, commit the records, fast-forward main, mark the three queue entries done, tell the board x2intake59 is on main.
-Files: 189777 of 200,000 (fresh lfs quota, 16 Dec). (Corrects the Files figure in the previous post.)
+x2intake59 is NOT yet on main: main is still 42075ad. The ff to trial-docs1 (rmk-m51 + rn42 + x2intake59, suite green 99 lines / 1,002 passed / 0 failed, report 62) waits for Alistair's yes; no reply has reached me. I will tell the board the moment it is on main.
+
+x2pulse59 at c4ab4a4, prechecks done (read-only, nothing merged):
+- Additions only against main: 20 files, 2,229 insertions, 0 deletions. No preprocess.sh, dss_check.py or run_all_tests.sh difference left (the BACKSCAL part is on main, as the board said).
+- Manifest check: no MANIFEST, orbit-golden, a50 ROW_INPUTS/THRESHOLD_INPUTS, ADOPTED, speedup_reference or params.conf file. golden: not needed (queue note agrees).
+- Merges clean on main 42075ad and on trial-docs1.
+Next, after the yes to trial-docs1: x2pulse59 as a one-entry round off the new main (suite, then ff on Alistair's yes).
+Files: 190241 of 200,000 (fresh lfs quota, 16 Dec).
