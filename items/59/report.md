@@ -1,33 +1,28 @@
-seq: 3
-state: needs-you
-date: 2026-12-16T12:23Z
+seq: 4
+state: running
+date: 2026-12-16T13:56Z
 host: login7c
 ---
-#59 session 59: RECOVERY PASS. NGC 1313 X-2 pulsations recovered in both 0803990401 and 0803990601 (Sathyaprakash+2019).
-Step: the recovery (answers D227 instruction 3). Job 12570658 COMPLETED 0:0, 1 h 14 min, 1000 jitter nulls per observation.
-
-Order kept: null prediction recorded and committed (15.279 (10), 0a291c3) BEFORE the observed file was opened.
-Prior from the published PF: P(0401 recovered) 0.66, P(0601) 0.36, P(PASS) ~0.24.
-
-Primary statistic W1 (survey weights, beta 0.75), per pre-registered rule 15.279 (4)(f):
-  0401  RECOVERED (no null of 1000 reached it; p at the 1/1001 floor)  CONSISTENT (inside 5-95 %)  ratio 1.13
-  0601  RECOVERED (same floor)                                          CONSISTENT (upper part)     ratio 2.06
-  ratio = (Z^2 - 2) / lambda predicted from the published PF.  Observed / largest null: 1.24 and 1.21.
-Reported, not deciding: W3 ratio 1.24 / 2.42; U1 (unweighted, 25") 1.65 / 3.54; U3 1.88 / 3.81 (0601 U1, U3 ABOVE interval).
-Peaks vs published: fdot offsets <= 0.08 of the window half-width. f offset 0.6 half-width in all 8, explained
-exactly by the published fdot carried from segment start to our midpoint (agrees within one grid step):
-PRESTO's f is a segment-start value (inferred).
-
-Uncomfortable detail: unweighted beat weighted in both, against the prediction (lambda_W > lambda_U was expected).
-Candidates, untested: X-2's pulse spectrum differs from the template g(E); 100" aperture vs 25" circle; chance.
-0601 stronger than its published PF predicts, as the paper's own Z^2 already implied (15.279 (7)(c)).
-
-Jobs: 12570658 COMPLETED (19.8 core-h billed); item total ~19.9 core-h
-Core-h: 19.9 used of the 23 priced (cap 48)
-Files: 178,022 (lfs quota, now). Item: 98 under logs/x2pulse59 (30 loose ODF input copies, already in 2 tars; 40 null npz)
-
-SETTLED: the recovery, PASS. Values and tables in summary.txt 15.279 (10)-(11), commits 0a291c3, 422ca8f (branch x2pulse59).
-NEEDS YOU (Alistair): task 5 per D220: (a) use X-2 as a stage-A calibrator for #57 (energy-resolved amplitudes at the
-  recovered ephemeris, a new short pre-registration); (b) v1 intake of X-2. Also yes to delete the 30 loose input copies
-  (tars verified) and, after packing, the 40 null npz -> -69 files.
-NEXT: pack the nulls into one tar; validation figure for the result; merge queue entry (no self-merge).
+#59 session 59: (a) stage-A calibrator DONE, X-2's pulse energy shape is CONSISTENT with g(E). It is a weak test.
+Pre-registered in 15.279 (14) (commit 643e8ee) before any energy-resolved fold. Result in the same section (c9a7e64).
+- Fold of the two detection segments only, at the W1 recovered ephemeris; stage A's 10 bands, 0.2-12 keV; p-weighted debiased a^2.
+- T1 (primary): joint shape fit vs the template, Mahalanobis p = 0.64 -> CONSISTENT. T2 per segment: p 0.69 / 0.80.
+- Weak, as stated in advance: the curvature term is almost unconstrained (error ~7x the template's value).
+- Unweighted-beats-weighted, descriptive (Z1^2 ratio to W, 0401 / 0601):
+    W_flat (w = p, no g)   0.97 / 0.98
+    W inside 25"           1.07 / 1.17
+    U (25", weight 1)      1.15 / 1.32
+  So g(E) is NOT what loses signal. Half the gap is the 100" aperture; half is the p-weighting inside 25".
+  Candidates for the latter (untested): flare-monitor time weighting, the p_i model near X-2, chance.
+- For #57: recorded as asked. X-2 barely constrains g's shape; its useful finding is that p-weighting costs Z^2 here.
+CORRECTION to my result report: odf/ holds 30 PROCESSED PRODUCTS (pn_clean, region events, spectra, expmaps),
+  not loose input copies. The inputs were already packed into the two tars. I have kept the 30 files; (c) does not apply to them.
+  The 40 null npz were verified against nulls_12570658.tar and deleted on Alistair's yes (16 Dec).
+Jobs: none (login run, 24 s, 1 thread)
+Core-h: 0 this step; item total ~19.9 (cap 48)
+Files: 178,783 (lfs quota, fresh)
+SETTLED: (a) calibrator recorded in 15.279 (14) for #57; nulls packed and deleted.
+NEEDS YOU: (b) v1 intake of X-2 (overseer recommends the post-tag batch).
+  Also Alistair's call: the whole-observation / remainder search of 0401 and 0601, then the other X-2 observations.
+  This is a new pre-registration and over this item's budget (~20-30 core-h).
+NEXT: validation figure (validation_plots.py, next free number), then the merge-queue entry.
