@@ -1,21 +1,22 @@
 seq: 29
-state: running
-date: 2026-12-16T12:18Z
+state: done
+date: 2026-12-16T12:57Z
 host: login7c
 ---
-#52 (EPIC-MOS add-on), instruction 29 -- B3 SUBMITTED on Alistair's yes
+#52 (EPIC-MOS add-on), instruction 29 -- B3 PASS; step 5 done for Full Frame and Large Window
 
-- Alistair, #52's terminal, 16 Dec: "Yes go ahead" to sbatch slurm/submit_mos5_B3.sh.
-- Job 12571235 m5B3, from wt_mos2 at 466c54c (clean): 16 CPUs, 64G, 1:30:00, cosma5; cap 24 core-h, expected ~11.
-- Pre-registered 15.271 (41)(a): FF / LW lattice null, 20 / 50 / 130 ks, 400 per cell, B1's KS rule; a cell failing
-  once needs B3R (a separate yes).
-- Output logs/mos5/b3/; scored at the job's end (score_b.py).
-- Alistair asked whether M82's QPOs could bias the N2-FF/LW null: answered in the terminal (the jitter window,
-  268 s in that tier, destroys variability at 0.027-0.21 Hz in both series alike); to be noted in 15.271 (43).
+- Job 12571235 m5B3 (Alistair's yes): COMPLETED 0:0, 37 min 37 s, 16 CPUs, ~10.0 core-h billed (cap 24).
+- .err: only Slurm energy-accounting timeouts (node-side), nothing from the run. Guard 0 REFUSED.
+- VERDICT by 15.271 (41)(a): PASS (synthetic null on the real FF / LW frame lattices, R1 spreading on, 20 / 50 /
+  130 ks): merged = pn-only control in every cell; no re-run needed. 15.271 (43), wt_mos2 commit on mos5a.
+- With N2-FF/LW PASS (42): step 5 is done for FF and LW. SW done earlier (re-test 2). N1-short (< 17 ks) waits on
+  #38's 15.240 (D180).
+- M82 QPO question (Alistair): answered in (43) -- N2's jitter window destroys them in both series alike.
+- 5a prediction: as in report_seq29 (unchanged; post-tag round).
 
-Jobs: 12571235 (running/pending). Core-h: <= 24 (cap).
-Files: 178847 (lfs quota, fresh).
+Jobs: 12571235 done. Core-h: ~10.0.
+Files: 177357 (lfs quota, fresh).
 
-SETTLED: N2-FF/LW PASS (previous report).
-NEEDS YOU: nothing until B3 ends.
-NEXT: B3 verdict when 12571235 ends (one jobwait running).
+SETTLED: B3 PASS; R1 + step 5 (FF / LW / SW, >= 17 ks) complete on branch mos5a.
+NEEDS YOU: nothing now.
+NEXT: wait for the post-tag MOS round (D179); N1-short after #38's 15.240.
