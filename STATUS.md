@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 16 Dec 2026 14:55, by the overseer
+Updated: 16 Dec 2026 15:15, by the overseer
 
 ## Overnight (16 Dec, 07:55)
 - **Moved since 18:00:** the 3 red tests were fixed (rmktests; suite 1,002/0/37). Golden G PASSED (with your acceptance
@@ -143,6 +143,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO by the pre-registered rule (89.2% vs 90% at 1/14 points); item56 queued (docs batch); 26.3 core-h; pulx close 56 | 13 Dec 17:28 |
 | 57 | weights template study (v2) | wt_weights57 | medium | paused | seq 6: pause and task 3's verdict recorded (10153e9); reopen when non-pulsar targets are IN (D225); window may close | 15 Dec 19:52 |
 | 59 | NGC 1313 X-2 known-pulsar recovery (2017 obs) | wt_x2pulse59 | medium | needs-you | seq 3: recovery PASS in both observations (12570658, 19.8 core-h); asks Alistair: calibrator for #57, v1 intake, deletions; for overseer | 16 Dec 12:23 |
+| 60 | MOS window 2: a50/a95 with MOS (v2) | wt_mossens | medium | new | instruction 1 (D233): plan, pre-registration, budgets | 16 Dec 15:15 |
+| 61 | MOS window 3: MOS reduction for the survey list (v2) | wt_mosred | medium | new | instruction 1 (D233): lists, on-disk check, budgets, pilot plan | 16 Dec 15:15 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 9: Z3 threshold-label bug confirmed (judged on wrong octave row, ~4.5x Z3 FA est.); fix (a)/(b) before v1; fullrun37 a6080fe; for overseer | 11 Dec 17:23 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |

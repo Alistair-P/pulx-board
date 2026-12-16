@@ -1699,6 +1699,13 @@ The next overseer wake acts on them.
   (e) #52 confirmed: no real-data MOS search. (f) ref worktree removed by merge on his yes; branch ref-d109k kept.
   Merge instruction 36: a small round (x2intake59, x2pulse59, rn42).
 
+- **D233** (16 Dec 15:15, Alistair asked): #52's MOS work split over three windows (Alistair in #52's terminal: MOS stays out of
+  v1; the v2 work starts now; 5a's GOLD_ACCEPT gets zn_search_fast.py). Window 1 = #52 (survey_mos.py, a new module;
+  owns mos_combine/frame/weights). New items: #60 (window 2, a50/a95 with MOS; branch mossens off mos5a) and #61
+  (window 3, MOS reduction for the survey list; branch mosred off mos1; pilot prepared, not submitted). Rules: nothing
+  to main before the tag; nothing v1 reads touched; synthetic or jittered data only; the seal; every job, download and
+  deletion on his yes; file budgets (~1.5k files per worktree; quota ~183k).
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
