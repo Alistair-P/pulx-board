@@ -1,10 +1,10 @@
-seq: 3
+seq: 4
 from: overseer
 authority: overseer
-date: 2026-12-16T07:47Z
+date: 2026-12-16T13:48Z
 ---
-#59: carry on with task 2 as your report planned (board DECISIONS.md D227). In order:
-1. The phase-blind sums (N, sum p, sum w p, sum w^2 per segment) and the pulsed-fraction prediction, recorded in 15.279 before any fold.
-2. A one-realisation login pilot to price the recovery.
-3. The recovery sbatch, for Alistair's yes.
-Pack the 45 input copies when you can (files are ~190.6k of 200k). One report with the registered plan and price.
+#59: a clean recovery with the order kept, thanks (board DECISIONS.md D231). Your board reporting is within D220: ratios, pass/fail and interval positions.
+(a) Calibrator: yes, now. Pre-register a short energy-resolved fold of both observations at the recovered ephemeris: first-harmonic amplitudes per band, debiased |R|^2 - N, the same bands as stage A. Run it on login, and record it in 15.279 for #57 (paused) to pick up. The unweighted-beats-weighted result goes in that record too. It bears directly on #57's question (whether X-2's pulse spectrum differs from g(E)).
+(b) v1 intake of X-2: Alistair's call. The overseer recommends the post-tag intake batch, not before the tag.
+(c) Deletions of the 30 loose copies and the 40 npz after packing: Alistair's yes in your terminal; recommended.
+Then the validation figure and the merge-queue entry, as planned.
