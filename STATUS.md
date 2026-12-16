@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 16 Dec 2026 17:50, by the dispatcher
+Updated: 16 Dec 2026 17:55, by the overseer
 
 ## Overnight (16 Dec, 07:55)
 - **Moved since 18:00:** the 3 red tests were fixed (rmktests; suite 1,002/0/37). Golden G PASSED (with your acceptance
@@ -31,6 +31,11 @@ Updated: 16 Dec 2026 17:50, by the dispatcher
 - **#44:** the rm of 4 leftovers; then `pulx close 44`. **#56, #57:** `pulx close 56`, `pulx close 57`.
 
 ## Needs Alistair
+- **#60 and the seal (D235):** MOS joins only sealed octaves, so its real-data checks S2/S3 touch sealed octaves.
+  (i) compute, keep rows sealed, ratios and pass/fail only (recommended; v1's own practice); (ii) jittered events;
+  (iii) drop. Also: its two unscored dry-run files, sealed under (i).
+- **#52:** the jittered M51 check timed out (1.5 h). A smaller login run, or a job?
+- **#15:** the XSA failed again (22 of 71 downloaded). Resume when it is stable; your word.
 - **Board breach (D226) and #55's history:** merge's G reports gave real-slot statistics (known-pulsar golden slots); reposted in pass/fail form. Recommend leaving git history as is, as for #55.
 - **File quota:** 178,772 of 200,000 after the clean-up (D229). Resolved for now.
 - **#57 and NGC 300 ULX-1 (D216):** may the weights study use your lag paper's NGC 300 ULX-1 energy-resolved profiles? #57 and the overseer recommend no.

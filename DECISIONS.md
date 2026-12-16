@@ -1715,6 +1715,22 @@ The next overseer wake acts on them.
   0883780201's move; the new records are right for v1. (d) merge blocked on #59: x2pulse59 conflicts, x2intake59 not
   queued; #59 to merge main in and queue both.
 
+- **D235** (16 Dec 17:55, overseer wake): (a) #60: S0 PASS, S1 FF/LW PASS (ratios 0.98-1.18). S2/S3 held on the seal:
+  MOS joins only sealed octaves. Two unscored dry runs wrote sealed-octave injection rows (untracked, unopened).
+  Alistair's options: (i) computed, rows kept sealed, ratios and pass/fail only (overseer recommends: it is v1's own
+  practice for sensitivity runs); (ii) jittered events; (iii) drop. (b) #57: direct T2 test on X-2 pre-registered and
+  run: AGAINST B (outside the adoption rule); with 4a, it argues against B for soft ULXs; one source, degenerate fits.
+  A chmod slip is recorded. Its board report's fit statistics are a known-pulsar characterisation, not a search: no
+  breach. (c) #59: X-2 intake done (16 sections, rc 0, ~200 files), x2intake59 df1e0fb queued; x2pulse59's merge of
+  main waits for null job 12572613 (it imports from that tree). Minor breach: its 16:15 report gave provisional
+  remainder p-values and set survey thresholds against X-2's segment values (D220: pass/fail and ratios only).
+  Reminded; no repost. (d) merge: rn42 + rmk-m51 trial suite running; x2intake59 joins this round; x2pulse59 later.
+  (e) #15: the XSA failed again at 16:19 after 22 of 71 ODFs; the resume is Alistair's word once the XSA is stable.
+  (f) #61: pilot 12573165 running (cap 10); Alistair answered its four questions in its terminal (15.281 (9):
+  products to <target>/mos/, rounds with tarred logs, downloads start with the 33; 31 of them on #15's list).
+  (g) #52: p/g added; a loader bug fixed; the jittered M51 check timed out at 1.5 h. Smaller on login or a job:
+  Alistair's.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
