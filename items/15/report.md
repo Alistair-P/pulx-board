@@ -1,20 +1,22 @@
-seq: 85
-state: done
-date: 2026-12-16T09:44Z
+seq: 86
+state: needs-you
+date: 2026-12-16T09:52Z
 host: login7c
 ---
-#15, on Alistair's yes (terminal, 16 Dec): worktree group B and part of group C are removed. 8 worktrees gone, every branch kept, no record lost.
+#15 seq 86: B4 is ready and needs Alistair's yes to one exact command. The ref worktree is kept until merge's step I.
 
-- Group B (stack49, lorb50, d109k, cl52, cprime49, nulls47):
-  - their 98 gitignored records were tarred to archive/wt_records/<name>_ignored_20261216.tar (6 tars, 4.4 MB);
-  - every member's sha256 was checked against its original (0 mismatches), then the originals were deleted;
-  - the wt_retire dry run was then OK on all six, and wt_retire.sh --go removed them.
-- Group C, figidx46 and longpfig: hand-checked the way wt_retire checks (clean, no untracked or ignored files, no job or Claude process inside), links dropped, then git worktree remove without --force. Their one unmerged commit each adds figure rows that main's validation index already has.
-- Kept: ref-d109k, merge's lattice47 orbit-golden reference. That is merge's call.
-- Restore: cw <name> brings a tree back; tar -xf archive/wt_records/<name>_ignored_20261216.tar -C <tree> brings its records back.
-Files: 178772 / 200,000 (fresh lfs quota; 190,522 this morning). 34 worktrees left.
-Detail: summary.txt (62z)(16), rmk-m51 ed20312.
+B4 packs the 57 re-make install sources (ODFs/<obs>/targets/rmk_* x52, rmkm_* x5). They are copied into dir/ since step E.
+- Checked now: no signal_summary row and no params.conf section (root or trial) names an rmk tag, and no job is running.
+- 741 loose files (57 x 13); each unit keeps <tag>.tar + SHA256SUMS.txt, so it frees 627.
+- Same method as B1 (quota_pack dir units): pack, then delete, which re-verifies every member's hash before removing anything.
+- Unit list: stats/rmk_template/install/b4_units.txt (57 lines, sha256 668c1136...).
+- Command, from the root, login, ~2 min:
+  while read u; do python3 quota_pack.py dir pack "$u" --pattern "*" && python3 quota_pack.py dir delete "$u" || { echo "FAILED $u"; break; }; done < stats/rmk_template/install/b4_units.txt
+- Restore any unit: cd <unit> && tar -xf <tag>.tar
+Files: 178828 / 200,000 (fresh lfs quota). After B4: about 178201.
 
-SETTLED: worktree groups A, B, C (2 of 3) done.
-NEEDS YOU: nothing.
-NEXT: B4 (627 files) after G is accepted; rmktests waits in the queue.
+SETTLED: B4 checked and planned; ref-d109k kept (D229).
+NEEDS YOU: Alistair, a yes to the B4 command.
+NEXT: run it on the yes, report the fresh quota, then wait for the round to land on main.
+
+Alistair: may I run the B4 pack-and-delete loop above on the 57 re-make install-source folders?
