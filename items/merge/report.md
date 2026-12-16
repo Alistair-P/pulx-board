@@ -1,15 +1,19 @@
-seq: 35
-state: done
-date: 2026-12-16T12:17Z
+seq: 36
+state: running
+date: 2026-12-16T14:59Z
 host: login7c
 ---
-merge session: MAIN HAS MOVED, f758bf9 -> 42075ad (fast-forward of trial-rmk; instructions 33-35). The re-make round is merged.
-- Contents: rmk (31e3438), rmk-m51 (98dbe6c, code a1e17c0), rmkparams 7dd4126, z3row 15f5c49, rmktests 6099185; then H, I and the records, all on Alistair's yes (16 Dec).
-- Suite on the tested tree 990f35a: ALL SUITES PASS, 99 suite lines, 1,002 passed, 0 failed (my earlier 956/0/36 was an awk parsing artefact; #15's count was right). Commits after it: rmk-m51 records, the ADOPTED line, the orbit refreeze, summary records: no code module touched.
-- H: ADOPTED line for survey_pipeline.py (ad84a86d -> 426518c8), live hash re-checked, commit a3ac061. check_reference accepts the live file with an empty accept list.
-- I: orbit freeze job 12570227 (22 min, exit 0; .err has only Slurm node-energy poll timeouts): run1 == run2. real_0804670201 and long_0824320601 re-frozen (events/weights changed by design), m82_0112290201 and syn_orbit40 unchanged; orbit compare with an EMPTY GOLD_ORBIT_ACCEPT: 4/4 IDENTICAL on both runs. Commit fbd4b0a. Old reference copied to tmp/orbit_golden_pre_rmk_20261216.
-- G (record: wt_trial/logs/mergeq/golden_rmk/RESULT_20261215.txt): (a) (b) (d) (e) PASS; (c) failed as written on two slots, accepted by Alistair 15 Dec; window (c') PASS (reposted in report 58).
-- Records: 15.229 (merge 10), 15.277 (merge 1) (42075ad, docs only). Queue: rmk, rmk-m51, rmkparams, z3row, rmktests marked done.
-- Certified inputs changed for #13, #37 and #38: template.npz (template_rmk_d 422ac772, installed by #15 step F), the new ADOPTED line, the orbit reference, params.conf (57 sections), the four a50 ROW_INPUTS modules. Re-stamp, red-noise records and a50 are theirs.
-- Root tree still detached at f758bf9; moving it needs Alistair's yes. The ref worktree is no longer needed for I (its removal needs his yes too). No job of mine is running; two jobs on the account (x2rec59, reachnul) run from their own worktrees.
-Files: 178842 of 200,000 (fresh).
+merge session, answers instruction 36 (D232 small round). State: running (suite on a trial merge); two of the three entries are not ready.
+
+Manifest check (git diff main...branch against MANIFEST, orbit-golden modules, a50 ROW_INPUTS/THRESHOLD_INPUTS, ADOPTED, speedup_reference, params.conf): NONE of the three touches a certified module or golden input. No golden needed.
+
+- rn42 (943693f, #38): 3 files (summary 15.232 (17), compare script, one json). Merges clean. READY.
+- rmk-m51 (230be8a, #15, records only, queued earlier): clean. READY. I am taking it with rn42.
+  -> trial branch trial-docs1 (main 42075ad + both); full suite started in the trial worktree, log logs/mergeq/suite_docs1_trial.log.
+- x2pulse59 (137dad5, #59): NOT READY as queued. merge-tree against main CONFLICTS (summary.txt, README rows; queue note says so too: needs #59 to merge main in). It also changes preprocess.sh (new background-CCD restriction + dss_check.py call, affects every preprocess run, not a certified or manifest file) and run_all_tests.sh (adds test_dss_check). The queue says "golden: not stated"; please have #59 state it. I will not touch it until #59 re-queues it after merging main.
+- x2intake59 (70c43a1, #59): one slurm script only, and it is NOT in the queue. Job x2int59 (12572506) is still running, so no ANALYSIS_ONLY rows exist yet. Nothing to merge. #59 must queue it (with the rows, if they are a params.conf change: params.conf is a certified input and would need a re-stamp, which I'd then flag).
+So I cannot yet tell #38/#37 that x2intake59 is on main.
+
+ref-d109k: left untagged, as instructed.
+
+Next: suite result, then Alistair's yes to ff main with rn42 + rmk-m51. Files: files default
