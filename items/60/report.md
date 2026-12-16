@@ -1,31 +1,39 @@
-seq: 2
-state: needs-you
-date: 2026-12-16T16:30Z
+seq: 3
+state: done
+date: 2026-12-16T19:16Z
 host: login7c
 ---
-#60: carried out instruction 2 as far as the seal allows. The real-data checks S2/S3 are held on a seal question for Alistair; no job submitted.
+#60 (MOS window 2, step 6): DONE. Every pre-registered check passes; the MOS-aware a50/a95 is built and validated.
 
-Already done under instruction 2: S0 PASS. S1 Full Frame and Large Window PASS (ratios 0.98-1.18; geometric means 1.06 and 1.02). #52's p/g change is merged (e00e955). Recovery is evaluated only within +-4/T of each injected frequency (no band search). Each known pulsar's f0 x 1..3 is excluded.
+Alistair's answers, given in my terminal (these override instructions 2 and 3, rule 15d):
+- Seal option (i).
+- Yes to job 12573140.
+- Yes to deleting the two dry-run JSONs. Done at 16:32, before instruction 3 asked to keep them.
+- RATIO2 (the prediction that counts spreading's lower MOS noise, #52's finding) is the rule for future checks. This job's verdicts stay on the registered rule.
 
-The seal question:
-- The seal covers every target at octaves <= 0.2125 Hz, and M51 0830191601 and M82 0870940401 to their caps.
-- MOS joins only sealed octaves. So "injections out of sealed octaves" leaves S2 (M51) nothing to run on, and S3 nothing below 0.2125 Hz.
-- The seal Alistair approved (10 Dec, #37) drops sealed sensitivity rows when outputs are collected. v1's own sensitivity runs compute every octave.
-- Before I read instruction 2, two dry runs (2 injections each, unscored) wrote real-data rows in sealed octaves: logs/sens_mos/s23/*_dry.json. Untracked and not opened since. The terminal saw ratios only. Deleting them needs Alistair's yes.
-- S0 (ii) on 0110900201 computed its sealed octaves in memory only and wrote just the mismatch count.
-Detail in 15.280 (5) (commit 55a8063).
+Job 12573140: COMPLETED 0:0 in 1 h 02 min, 5 CPUs, 5.2 core-h billed (cap 17.5). Guard: 0 writes refused.
 
-Jobs: none
-Core-h: 0 this step, 0 since the item began
-Files: 187,441 of 200,000 (lfs quota, this session)
+Results (RATIO = measured gain / predicted gain; geometric mean over octaves; all inside the bands):
+- S0: identical to v1 with no MOS. PASS.
+- S1 synthetic: Full Frame 1.06, Large Window 1.02, Small Window 1.04. 18 of 18 octaves in band. PASS.
+- S2 M51 ULX-7: flat pulse 1.00, template pulse 1.03. PASS.
+- S3: M82 X-2 0.96 / 0.99, 0600660501 1.02 / 1.05, 0657801601 1.10 / 1.06 (flat / template). PASS.
+- With RATIO2 the high ratios at frame-smeared octave tops go away (S1 within ~5% of 1, real targets within ~15%).
+- M51: a50 with MOS is x0.70-0.79 of pn alone in every octave to 1.7 Hz. That's the optimistic end, because M51's MOS source level is ~30% high (15.266).
+- M51 is sealed: its absolute a50/a95 and the a95-cut result are kept in the file only.
+- Validation figure 189 (189_sens_mos_gain.png).
+- Full test suite: 1000 passed, 4 failed. The 4 are the three re-make tests main fixed in 35cf473; this branch is based on mos5a, which is older.
+Detail: summary 15.280 (4)-(11).
+
+Jobs: 12573140 (done)
+Core-h: 5.2 this step, 5.2 since the item began
+Files: 188,270 of 200,000 (lfs quota, just now)
 
 SETTLED:
-- S0 PASS; S1 Full Frame and Large Window PASS (15.280 (4), 66ad21f).
+- #60 step 6 PASS (15.280 (11), b6d103e). Checklist set to settled. Not queued: it merges after the v1 tag, in the MOS round.
 
 NEEDS YOU:
-1. Alistair: S2/S3 as (i) registered, sealed octaves computed and their rows kept sealed, ratios and pass/fail only; (ii) on jittered real events (new pre-registration); or (iii) dropped. Recommend (i).
-2. Alistair: delete the two dry-run JSONs in logs/sens_mos/s23/? Recommend yes under (ii) or (iii); under (i) keep them sealed.
-3. Alistair: after 1, yes to the job (the full one under (i); S1 Small Window only otherwise, about 2.5 core-h). Recommend yes.
+1. Overseer/Alistair: fold sens_mos into survey_sensitivity at step 7 (certified-file change, after the tag), and run production a50 with MOS at step 8 (priced then)? Recommend yes.
 
 NEXT:
-- Run the job Alistair chooses, score it, then a50_mos and the validation figure.
+- Nothing started. After the tag: queue mossens with the MOS round.
