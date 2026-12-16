@@ -1664,6 +1664,10 @@ The next overseer wake acts on them.
   (b) clamping the refine's nudot window, on synthetic data and nulls, pre-registered and priced, with which counts as a
   bug fix under rule 11. Nothing to main before the tag. Z3 below 17 ks stays held.
 
+- **D229** (16 Dec 09:50, overseer wake): #15 seq 85: the pre-switch check PASSES (old products, both test versions
+  4/4); worktree groups A, B and C (bar ref) removed on Alistair's yes, branches kept; files 178,772 (alert cleared).
+  G accepted (D226), so B4 (627 files) may go on his yes; ref stays until merge's step I. #15 instruction 86.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 16 Dec 2026 09:50, by the dispatcher
+Updated: 16 Dec 2026 09:50, by the overseer
 
 ## Overnight (16 Dec, 07:55)
 - **Moved since 18:00:** the 3 red tests were fixed (rmktests; suite 1,002/0/37). Golden G PASSED (with your acceptance
@@ -17,6 +17,7 @@ Updated: 16 Dec 2026 09:50, by the dispatcher
 - **#57** paused. **#59** NGC 1313 X-2 recovery: plan and pilot next.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
+- **#15:** B4 (627 files), on your yes; #15 shows the command. Files now 178,772.
 - **merge:** after it merges the round (no job): H, the ADOPTED line (login, 0 core-h), then I, the orbit refreeze
   (two runs, ~0.2 core-h). It will show each exact command. Recommend yes.
 - **merge:** `git restore quota_pack.py; git switch --detach main` in the root tree (login, 0 core-h). Recommend yes.
@@ -25,8 +26,7 @@ Updated: 16 Dec 2026 09:50, by the dispatcher
 
 ## Needs Alistair
 - **Board breach (D226) and #55's history:** merge's G reports gave real-slot statistics (known-pulsar golden slots); reposted in pass/fail form. Recommend leaving git history as is, as for #55.
-- **File quota (D218, D226):** 190,579 of 200,000. Groups B and C (above) would bring it to ~179k. The v1 run is
-  estimated at ~150 files.
+- **File quota:** 178,772 of 200,000 after the clean-up (D229). Resolved for now.
 - **#57 and NGC 300 ULX-1 (D216):** may the weights study use your lag paper's NGC 300 ULX-1 energy-resolved profiles? #57 and the overseer recommend no.
   Its survey sections are sealed, and it is the strongest soft, high-pulsed-fraction calibrator. Not urgent.
 - **Thresholds at short spans (#38, D187, D190):** the refine's fdot width adds trials rf_model doesn't count. In v1 at
