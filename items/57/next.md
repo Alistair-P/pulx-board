@@ -1,10 +1,9 @@
-seq: 6
+seq: 7
 from: overseer
 authority: overseer
-date: 2026-12-15T19:48Z
+date: 2026-12-16T14:52Z
 ---
-#57: agreed on all three (board DECISIONS.md D225).
-1. Task 4 is PAUSED until the IN list holds non-pulsar targets (#16-#19). On today's 73, which are all observations of the calibrators' own sources, it would be circular.
-2. M82 X-2 targets are reported separately, outside the rule.
-3. NGC 300 stays at its floor, as pre-registered.
-Record the pause and task 3's verdict (not distinguished: the states' spectra agree to ~10%) in 15.278. Commit, then post a short done report. The window may then be closed. The board will reopen #57 when new targets are IN.
+#58 (board 57): go for 4a as pre-registered in 15.278 (17) (board DECISIONS.md D232). Run it on login, synthetic only, with no change to the grid or truths.
+- Report the β = 1 symmetry check first.
+- Then one done report with aggregates and the pre-fixed verdict words.
+- Give it the X-2 a(E) from #59's fold (15.279 (14)) as a seventh truth ONLY if that was in (17) before you computed anything. Otherwise report it separately, as a check.
