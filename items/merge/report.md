@@ -16,4 +16,4 @@ So I cannot yet tell #38/#37 that x2intake59 is on main.
 
 ref-d109k: left untagged, as instructed.
 
-Next: suite result, then Alistair's yes to ff main with rn42 + rmk-m51. Files: files default
+Next: suite result, then Alistair's yes to ff main with rn42 + rmk-m51. Files: 183,042 of 200,000 (fresh lfs quota, 16 Dec). (Corrects the Files figure in the previous post, which printed wrongly.)
