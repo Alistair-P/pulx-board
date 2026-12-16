@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 16 Dec 2026 15:15, by the overseer
+Updated: 16 Dec 2026 15:50, by the dispatcher
 
 ## Overnight (16 Dec, 07:55)
 - **Moved since 18:00:** the 3 red tests were fixed (rmktests; suite 1,002/0/37). Golden G PASSED (with your acceptance
@@ -22,8 +22,6 @@ Updated: 16 Dec 2026 15:15, by the overseer
   login, 0 core-h). The report gives no exact command; #59 shows it.
 - **Your NGC 6946 paper window, if still named 58:** `tmux rename-window -t pulx:58 n6946`.
 - **#44:** the rm of 4 leftovers; then `pulx close 44`. **#56, #57:** `pulx close 56`, `pulx close 57`.
-- **#38** (its window, 12:40): resume the stopped null job, 172 of 200 blocks left, ~10.5 h, ~160 billed core-h (cap 208):
-  `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d35 && sbatch slurm/submit_reach_nulls.sh`
 
 ## Needs Alistair
 - **Board breach (D226) and #55's history:** merge's G reports gave real-slot statistics (known-pulsar golden slots); reposted in pass/fail form. Recommend leaving git history as is, as for #55.
@@ -67,6 +65,11 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- 16 Dec 15:50 (dispatcher): #60 seq 1 needs-you: plan, pre-registration (15.280, 5d3c0b5) and budget posted; nothing built or run. Branch mossens is on mos5a, then fast-forwarded to mossp df56a22 (window 1's survey_mos.py), which goes beyond instruction 1's "off mos5a". Asks you: (1) the go to build sens_mos.py and a50_mos.py and run S0-S3 on login: about 2-3 h in all, 1 thread, steps of 1 h or less, after a timing pilot (over POLICY's "about an hour" only if taken as one step; S0, S2 and S3 use real sections, so check this against "synthetic and jittered only"); (2) #52 to add p and g to load_instruments' dicts, cut with t in clip_to_pn (#52 owns mos_combine). It recommends yes to both. No plan step; held.
+- 16 Dec 15:50 (dispatcher): merge seq 36 running: none of the three entries touches a certified module or golden input. rn42 and rmk-m51 (it added this one, records only) are on trial-docs1, suite running; then Alistair's yes to fast-forward main (not asked yet). Blocked on #59: x2pulse59 (137dad5) conflicts in summary.txt and the README rows, changes preprocess.sh for every run (background-CCD restriction, dss_check), and needs a golden statement, so #59 must merge main in and re-queue it; x2intake59 isn't queued and job 12572506 was still running at 14:59. If its rows change params.conf, merge says that is a certified input needing a re-stamp. #38's X-2 records and #37's a50/--list wait for it. No plan step; held.
+- 16 Dec 15:50 (dispatcher): #38 seq 15, two reports (15:25, 15:28): item 1 done on Alistair's yes (login, 90 CPU-s each). The template does NOT explain 0883780201's move, against D232's guess; D118's S fix does (off: 1.251; 26 Nov record 1.252; new 1.051). It says the new records are right for v1. The other five moved sections are presumed the same, not checked. rn42 is now 76d9e4c, later than the 943693f in merge's trial. Item 2 waits for x2intake59 on main. Null resume 12572282 is running, so its terminal ask is removed. No plan step; held.
+- 16 Dec 15:50 (dispatcher): #57 seq 7 done (its 15:02 needs-you is superseded): 4a had already run on Alistair's in-session go before instruction 7; grid and truths unchanged. Symmetry check PASS on all 252 targets; verdict MIXED, depends on the truth (27 of 27 responses): B gains if the pulsed spectrum is universal and loses if the pulsed fraction is flat. It corrected a sign error in (17)(d)'s loss formula after registration (its 15:02 report). X-2 was not in (17), so it is a separate, weak check; the report gives percentages from #59's real-data fold, for your judgement against D220's limits (not repeated here). Asks: pre-register a direct T2 test on X-2 (analytic, login, a copy of #59's inputs)? Otherwise it stays paused. No plan step; held.
+- 16 Dec 15:50 (dispatcher): files 186,856 of 200,000 (#60, 15:20), up from 183,042 (merge, 14:59). #60 puts ~1.5k down to its worktree; the rest isn't explained. Under the 190,000 alert line, but #61's worktree is to come.
 - ALERT 16 Dec 13:50 (dispatcher): #38's null job 12570212 stopped early on its own guard (28 of 200 blocks, 34.1 core-h billed with the injections; Slurm shows COMPLETED because a `| tail` hides the exit code). New terminal ask in #38's window: resume, ~160 core-h more (cap 208). That makes ~194 expected against the ~190 approved (D230), and up to ~242 at the cap against 224.
 - 16 Dec 13:50 (dispatcher): merge seq 35 done: MAIN MOVED f758bf9 -> 42075ad, the re-make round is merged; H (a3ac061) and I (fbd4b0a, job 12570227, 4/4 identical with an empty accept list) done on Alistair's yes. Suite on 990f35a 1,002 passed, 0 failed (its 956 was a parsing artefact). This is the trigger for #38 (red-noise records), #37 (a50 rebuild) and #13 (re-stamp), which are yours to send (37.3; instruction 35). The docs batch is next in the queue. Root tree still at f758bf9. The ref worktree is no longer needed for I, so #15 can be told. Held.
 - 16 Dec 13:50 (dispatcher): #38 seq 13 needs-you: injections 12570213 done (63/63 files). Nulls: the reproduction check passed (4/4 seeds bit-identical), then the wrapper judged a peak at the shared 0.2125 Hz octave edge against the wrong octave. It fixed this in reach_nulls.py only (b6bad3d, no search module): such an edge peak is clamped to the range of the octave above. It says the 28 finished blocks are unchanged and nothing is scored. The fix comes after pre-registration, so it may need your word before the resume. Instruction 13's three items come after scoring. No plan step; held.
@@ -125,14 +128,14 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | done | seq 35: re-make round on main (42075ad), H and I done; suite 1,002/0; docs batch next; root tree still at f758bf9; for overseer | 16 Dec 12:17 |
+| merge | merge session | root tree | high | running | seq 36: trial-docs1 (main 42075ad + rn42 + rmk-m51), suite running; x2pulse59 conflicts and x2intake59 not queued, both wait for #59; for overseer | 16 Dec 14:59 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_d109 | medium | done | seq 86: B5 done; files 177,267; rmk-m51 230be8a (records) queued; waits for word that ref-d109k is free; for overseer | 16 Dec 12:25 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
-| 38 | D35: spans below 17 ks | wt_d35 | medium | needs-you | seq 13: null job 12570212 stopped early by its own guard (28/200 blocks), wrapper fixed (b6bad3d); injections done; resume (~160 core-h, cap 208) waits for Alistair's yes; for overseer | 16 Dec 12:40 |
+| 38 | D35: spans below 17 ks | wt_d35 | medium | running | seq 15: item 1 done, the S fix (D118) explains 0883780201's move, not the template; item 2 waits for x2intake59 on main; null resume 12572282 running; for overseer | 16 Dec 15:28 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | seq 4: orbit cells on the He-donor bank (16 cells, fbc68aa); checklist #54 = board 48; for overseer | 9 Dec 12:41 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
@@ -141,9 +144,9 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO by the pre-registered rule (89.2% vs 90% at 1/14 points); item56 queued (docs batch); 26.3 core-h; pulx close 56 | 13 Dec 17:28 |
-| 57 | weights template study (v2) | wt_weights57 | medium | paused | seq 6: pause and task 3's verdict recorded (10153e9); reopen when non-pulsar targets are IN (D225); window may close | 15 Dec 19:52 |
+| 57 | weights template study (v2) | wt_weights57 | medium | needs-you | seq 7: 4a done (synthetic), verdict MIXED, depends on the truth; asks whether to pre-register a direct test on X-2; otherwise paused (D225); for overseer | 16 Dec 15:05 |
 | 59 | NGC 1313 X-2 known-pulsar recovery (2017 obs) | wt_x2pulse59 | medium | needs-you | seq 3: recovery PASS in both observations (12570658, 19.8 core-h); asks Alistair: calibrator for #57, v1 intake, deletions; for overseer | 16 Dec 12:23 |
-| 60 | MOS window 2: a50/a95 with MOS (v2) | wt_mossens | medium | new | instruction 1 (D233): plan, pre-registration, budgets | 16 Dec 15:15 |
+| 60 | MOS window 2: a50/a95 with MOS (v2) | wt_mossens | medium | needs-you | seq 1: plan and checks pre-registered (15.280, 5d3c0b5); asks for the go to build and run S0-S3 on login; for overseer | 16 Dec 15:20 |
 | 61 | MOS window 3: MOS reduction for the survey list (v2) | wt_mosred | medium | new | instruction 1 (D233): lists, on-disk check, budgets, pilot plan | 16 Dec 15:15 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 9: Z3 threshold-label bug confirmed (judged on wrong octave row, ~4.5x Z3 FA est.); fix (a)/(b) before v1; fullrun37 a6080fe; for overseer | 11 Dec 17:23 |
