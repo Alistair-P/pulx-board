@@ -1,27 +1,28 @@
 seq: 6
 state: needs-you
-date: 2026-12-16T14:49Z
+date: 2026-12-16T15:02Z
 host: login7c
 ---
-#58 (board 57): PROPOSAL, task 4a -- synthetic spectra, while task 4 stays paused (D225).
-Alistair asked (16 Dec, in session) for a way to test A vs B without waiting for #16-#19.  Pre-registered before any
-number in 15.278 (17), commit 228929f.  Nothing has been computed.
+#58 (board 57): task 4a DONE (Alistair's go, 16 Dec) -- verdict MIXED: DEPENDS ON THE TRUTH.  15.278 (18), commit 34ffde1.
+252 synthetic targets (12 spectra x 7 N_H x 3 background levels) per response, 27 open responses; 6 assumed truths.
+Beta = 1 symmetry check PASS.  Login, nice 10, 1 thread, ~6 min; no job; core-h for #58 stays 3.48.
 
-What 4a is: the method question on SYNTHETIC targets whose spectra differ from the calibrators' -- the case the known
-pulsars cannot test.  252 targets per response: 12 intrinsic spectra (cutoffpl Gamma 0.5-3; disk Tin 0.2-1.5 keV with
-20% cutoffpl; P13 and NGC 5907 anchors) x 7 N_H (0.02-2e22) x 3 background levels (B/C 0.1, 1, 10), folded through real
-open-calibrator responses.  Six truths for the pulsed fraction: a_cal; universal pulsed spectrum (B's own assumption);
-flat; rising as E; only the hard component pulses; M82 X-2's measured a(E).  Weights: the 15-point grid; B also with
-N_H misfit x2 / x0.5.  Metric: lambda efficiency -> pulsed-flux loss vs v1.  Beta = 1 symmetry check first.
-Words fixed in advance: "B-family favoured" / "A favoured" / "mixed".
+- Calibrator-like spectra: every weighting within a few % of v1 under every truth (the reason D225 gave, now measured).
+- Soft spectra (Gamma >= 2, disk Tin <= 1 keV): the choice is a bet.  If the pulsed SPECTRUM is universal (T2, B's own
+  assumption), B needs up to 3.6x less pulsed flux (median +29% at beta 0.75).  If the pulsed fraction is flat or follows
+  the target's own hard component (T3/T5), B needs up to 6x MORE (median -19% to -21%).
+- Same verdict on all 27 responses and with B's N_H off by x2 or x0.5.
+- v1 is not the minimax point: (beta 0.5, L 1) has the smallest worst-case loss (0.70 vs v1's 2.87), at a 7-9% median cost
+  under T3/T5.  The small blend (beta 0.75, L 0.25): +9% median under T2, -3% median (-14% worst) under T3/T5.
+- Weight kurtosis stays within x2.6 of v1's: the task-5 threshold term should be small.
+- Correction recorded: (17)(d)'s loss formula had its sign inverted; the computed quantity is its stated meaning.
 
-What it is NOT: the population result.  It does not enter the (7) adoption rule; task 4 on the real IN list stays as
-pre-registered.  Limits: one-purity-per-bin model of sum p^2, no cap, no threshold shift, truths are assumptions.
+Reading (inferred): A vs B is one physical question -- are a soft ULX's soft photons nearly unpulsed (T2), or does its
+pulsed fraction track its own spectrum (T3/T5)?  The calibrators cannot answer it (task 3).  Soft-state pulsar data could,
+e.g. NGC 1313 X-2 (#59); NGC 300 ULX-1 is sealed.  4a does not enter the adoption rule; task 4 stays paused (D225).
+Files: 183072 / 200,000 (fresh lfs quota).
 
-Cost: login node, nice 10, 1 thread, XSPEC 6.36 for folding; minutes.  No sbatch, no v1 change, no survey output read,
-no sealed section.  <20 files in logs/weights57/synth/.  Core-h for #58 stays 3.48.
-Files: 182828 / 200,000 (fresh lfs quota).
-
-SETTLED: 4a pre-registration written and committed (228929f) before any number.
-NEEDS YOU: go / no-go on running 4a, and any change to its grid or truths before it runs.
-NEXT: on go, build synth/ inputs, run the symmetry check, then the grid; one done report with aggregates.
+SETTLED: 4a run and recorded (34ffde1); verdict MIXED, by the words fixed in (17)(g).
+NEEDS YOU: whether to test T2 vs T3/T5 on a soft-state known pulsar (NGC 1313 X-2 via #59's stage A, as a copy) -- a
+  new pre-registration, analytic, login only.
+NEXT: otherwise #58 stays paused until non-pulsar targets are IN (#16-#19).
