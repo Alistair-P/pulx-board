@@ -1731,6 +1731,12 @@ The next overseer wake acts on them.
   (g) #52: p/g added; a loader bug fixed; the jittered M51 check timed out at 1.5 h. Smaller on login or a job:
   Alistair's.
 
+- **D236** (16 Dec 19:40, Alistair asked): pn region and background selection for pn Small Window and Large Window targets,
+  now that MOS joins, goes to #15 (owner of the region tool), as a login-only scoping: how many SW/LW targets; background
+  area, circles, window-edge cases and Poisson share of b; options (a) as now, (b) pn window corners, (c) MOS-assisted
+  background (MOS outer-CCD sky and particle rates scaled to pn; #52's D161 split); joint pn+MOS region consistency; a
+  recommendation split into v1 bug-fix level and v2 work. No region changed. #15 instruction 88.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
