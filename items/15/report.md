@@ -1,30 +1,23 @@
 seq: 88
 state: needs-you
-date: 2026-12-16T20:01Z
+date: 2026-12-16T20:08Z
 host: login7c
 ---
-#15, seq 88 (D236) SCOPING DONE: no v1 problem in pn's Small/Large Window regions or background; one v2 gap found in
-joint pn+MOS (D63 neighbours). Login only, no job, no region changed. Detail: summary 15.229 (62z)(19), rmk-m51 af02d62.
+#15: XSA DOWNLOAD DONE -- 69 of 71 ODFs on disk and COMPLETE; 2 INCOMPLETE (kept as .incomplete, prep ignores them).
+Prep of the 69 is BLOCKED by the file quota, not by anything else: a decision for Alistair.
 
-1. COUNT: IN 4 Large Window (+69 FF); PENDING 7 Small Window + 1 Large Window (+153 FF/EFF). Pinned list: 17 SW + 6 LW >= 17 ks.
-   Background circles outside the window or on its edge: 0 of 237 targets, any mode.
-   Bkg/aperture live area, median: FF 1.62, LW 2.14, SW 1.42 (lowest SW: 1 circle, 1.05).
-   Poisson error on B, median FF 0.6%, SW 1.2%, LW 1.3% (max 2.8%); its share of the error on B: FF 0.02, SW 0.04, LW 0.001.
-   The rest is circle-to-circle spread (median FF 4.5%, SW 4.2%; LW 36% = M82's diffuse light, same in its FF epochs).
-2. OPTIONS. Effect on a50 ~ (error on B) x B/S. Window targets are bright (B/S <= 0.55 but one 1.44): <= 2% now.
-   (a) as now: adequate. (b) pn out-of-window/out-of-FOV events: none exist in SW (0 of 145k); LW unverified.
-   (c) MOS-assisted: no gain here; needs #52's two-component (sky + particle) outer model first. #52 traced the pilot's
-       0883550101 "suspect" flag to that model (field-edge ring), not to crowding.
-   The larger exposure is faint FF targets: B/S 2.5-8.4, spread x B/S 0.2-0.38 (~0.1 if circle errors independent).
-3. JOINT pn+MOS: src, aperture, masks identical. NOT carried: pn's D63 joint-neighbour fit. 22 sections (1 IN, 20 PENDING
-   MOS-imaged, 1 OUT): MOS sees their neighbours unmasked and unmodelled (12 with neighbour 5.5-39x target). Told #52/#60/#61.
-4. RECOMMEND. v1: no fix; a hand look at the 1-circle SW target; record the faint-FF background spread in ERROR_BUDGET.
-   v2: MOS carries joint_nbrs (fit or mask); #52's two-component outer B before any (c); a local-B model for faint FF targets;
-   don't adopt (c) for pn.
-Also running: XSA download resumed 16:28Z (ODFs only, login), 70 of 71 reached so far; report at its end.
+- Resumed 16:28Z on Alistair's "XSA appears to be working"; ended 20:07Z, no failures, guard not triggered.
+  Today 72 rows, 54.6 GB (incl. this afternoon's 22). Login node, one at a time.
+- INCOMPLETE: 0109980101 (16 MOS files listed in its ODF summary but absent from the XSA tar),
+  0110930101 (1 pn ODI file absent -- the same gap that kept it out of batch 2).
+- QUOTA: prep adds ~102 files per ObsID (measured, batch 3: 55-160) -> 69 x 102 = ~7.0k on top of 190558
+  -> ~197.8k, past run_batch's 194,000 guard (and past the policy line). So not in one go.
+  Options: (i) prep in rounds of ~25 with intake packing (quota_pack intake, the #41 way) after each;
+  (ii) pack first whatever else is packable, then one batch; (iii) wait for #61's MOS round (+~1.7k) to settle first.
+- Log: logs/intake15/download_71_20261216b.log; rows in stats/intake15/downloads_seq63.tsv.
 
-Files: 190308 / 200,000 (fresh lfs quota)
+Files: 190558 / 200,000 (fresh lfs quota)
 
-SETTLED: seq 88 scoping; records queued (rmk-m51 af02d62).
-NEEDS YOU: Alistair: which v2 items to schedule, and whether to add the ERROR_BUDGET term.
-NEXT: download's end, then the prep sbatch for the new ODFs on a yes.
+SETTLED: 69 ODFs on disk and checked.
+NEEDS YOU: Alistair: how to fit the 69's prep into the quota (i/ii/iii); what to do with the 2 incomplete ODFs.
+NEXT: on his choice, the exact prep sbatch for the first round, for a yes.
