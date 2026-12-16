@@ -1,34 +1,37 @@
 # PULX status
 
-Updated: 16 Dec 2026 07:50, by the dispatcher
+Updated: 16 Dec 2026 07:55, by the overseer
 
-## Today (14 Dec)
-- **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
-  switch, then #38/#37/#13, then the tag and #14's run.
-- **#15:** re-make round queued (rmk, rmk-m51, z3row); route B1 and budget approved (D205); closing two gaps before step C.
-- **#52:** N2-SW FAILS on Holmberg IX X-1 (frame beat, as FF/LW); building R1 for all modes (D206).
-- **#56:** NO-GO for a census after v1 by its pre-registered rule (marginal: 89.2% vs 90% at 1 of 14 points). Item complete.
-- **#44** done (orbit study).
+## Overnight (16 Dec, 07:55)
+- **Moved since 18:00:** the 3 red tests were fixed (rmktests; suite 1,002/0/37). Golden G PASSED (with your acceptance
+  of (c)), ~29 core-h. Merge reposted G in pass/fail form after a minor board breach (D226). #15 inventoried the
+  worktrees; files fell from 195,015 to 190,579, so group A looks done. #57 paused (task 4 waits for non-pulsar
+  targets). #59 preprocessed NGC 1313 X-2 in its own folder.
+- **Running:** #52's SW confirmation re-run (login, synthetic).
+- **Next on the v1 path:** merge merges the round to main (instruction 34), then H and I on your yes. Then #38, #37, #13, the tag.
+
+## Today (16 Dec)
+- **Main** is f758bf9; the re-make round (rmk, rmk-m51, rmkparams, z3row, rmktests) is ready to merge after G passed.
+- **#15:** production switch done; tests fixed; worktree clean-up in groups (your yes each).
+- **#52:** MOS spreading ON for FF and LW; SW confirmation re-run.
+- **#57** paused. **#59** NGC 1313 X-2 recovery: plan and pilot next.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15 (new, 15 Dec 20:09):** `bash wt_retire.sh --go d88rows item55 q41intake` in the root tree (login, 0 core-h): removes
-  three finished worktrees, 4,420 files, branches kept; dry run OK by its report. Groups B (9,392 files, records tarred into
-  archive/ first) and C (3,920, the owner's call) need a separate yes each; #15 gives B's exact commands on a yes.
-- **#15:** extract the pre-switch tars of 0693760401 and 0941150101 (26 files, ~400 MB) from archive/pre_rmk_20261214 into
-  /cosma5/data/durham/dc-paga3/tmp/rmktests_prermk/, run the three tests on them (login, no sbatch), then delete that folder
-  (D224 step 1). The report gives no exact commands; #15 will show them in its terminal.
-- **#15:** yes to the pre-switch test check: extract 26 files from the step C archive into tmp/rmktests_prermk/, run the 3 tests, delete the folder. Recommend yes. (Suite already green with rmktests.)
-- **Your NGC 6946 paper window is named 58:** rename it, e.g. `tmux rename-window -t pulx:58 n6946`, so the board watcher leaves it alone.
-- **merge:** yes to `git restore quota_pack.py; git switch --detach main` in the root tree. Recommend yes.
-- **#44:** the rm of 4 leftovers; then `pulx close 44`.
-- **#56:** `pulx close 56` (item complete).
+- **merge:** after it merges the round (no job): H, the ADOPTED line (login, 0 core-h), then I, the orbit refreeze
+  (two runs, ~0.2 core-h). It will show each exact command. Recommend yes.
+- **merge:** `git restore quota_pack.py; git switch --detach main` in the root tree (login, 0 core-h). Recommend yes.
+- **#15:** worktree group B (6 worktrees, 9,392 files; records tarred into archive/ first) and C (figidx46, longpfig
+  now; ref after I). #15 shows the exact commands on your yes (login, 0 core-h). Recommend yes. If group A isn't done,
+  it was `bash wt_retire.sh --go d88rows item55 q41intake`.
+- **#15:** optional pre-switch test check: extract 26 files from archive/pre_rmk_20261214 into tmp/rmktests_prermk/,
+  run the 3 tests, delete the folder (login, 0 core-h). The suite is already green without it.
+- **Your NGC 6946 paper window, if still named 58:** `tmux rename-window -t pulx:58 n6946`.
+- **#44:** the rm of 4 leftovers; then `pulx close 44`. **#56, #57:** `pulx close 56`, `pulx close 57`.
 
 ## Needs Alistair
 - **Board breach (D226) and #55's history:** merge's G reports gave real-slot statistics (known-pulsar golden slots); reposted in pass/fail form. Recommend leaving git history as is, as for #55.
-- **File quota (D218):** 192,259 of 200,000 files. G, #14's v1 run and MOS will add more. #15 is counting what can be
-  removed or packed (e.g. the 890 restored files) and estimating the v1 run's files. A plan is needed before the tag.
-- **MOS SW spreading (#52, D224):** FF and LW are ON. SW's last lattice test failed on one maximum (+10.8 vs +10),
-  the pattern FF's re-run cleared. ON now, or a confirmation re-run first (~45 min login)? Recommend the re-run.
+- **File quota (D218, D226):** 190,579 of 200,000. Groups B and C (above) would bring it to ~179k. The v1 run is
+  estimated at ~150 files.
 - **#57 and NGC 300 ULX-1 (D216):** may the weights study use your lag paper's NGC 300 ULX-1 energy-resolved profiles? #57 and the overseer recommend no.
   Its survey sections are sealed, and it is the strongest soft, high-pulsed-fraction calibrator. Not urgent.
 - **Z1 below 15 ks (#38, D193):** you adopted Z1 at 10-17 ks for the post-tag stage. At 10 ks Z1 j5 (open) runs beyond

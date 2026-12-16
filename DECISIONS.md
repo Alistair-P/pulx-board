@@ -1654,6 +1654,11 @@ The next overseer wake acts on them.
   yes. C (3, 3,920, committed off-main branches): figidx46 and longpfig yes; ref after I. Each Alistair's yes; run
   from a worktree, not the root tree. Files 195,015. (c) #52: SW confirmation re-run on his yes, SW OFF meanwhile.
 
+- **D227** (16 Dec 07:50, morning wake): merge seq 33 reposted G in pass/fail form (D226 breach answered); it hadn't
+  started step 2; merge instruction 34: rmktests into the trial, suite, merge the round to main, prepare H and I. Files
+  190,579 (from 195,015): #15's group A appears done (no report yet). #59 instruction 3: carry on with task 2 (sums and
+  prediction before any fold, a pilot, the recovery sbatch for his yes). #52's SW confirmation re-run under way.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
