@@ -1677,6 +1677,16 @@ The next overseer wake acts on them.
   prediction still owed. (d) #59: prediction registered; 12570658 running on his yes (~23 core-h, cap 48, over the
   item's 10 by his yes). (e) #15: B4 done; files 178,255.
 
+- **D231** (16 Dec 13:55, overseer wake): (a) MAIN MOVED f758bf9 -> 42075ad: the re-make round (rmk, rmk-m51, rmkparams,
+  z3row, rmktests), H and I, on Alistair's yes; suite 1,002/0. #38 instruction 14: D12's red-noise records rebuilt on
+  main (clean worktree, priced, his yes); then #37's a50 and --list, then #13's re-stamp. (b) #38's null job stopped
+  at 28/200 blocks on its own guard (shared octave edge, wrapper-only fix b6bad3d); the resume (~160 core-h, total ~194)
+  is his yes; recommended. (c) #59: recovery PASS in both observations (W1 ratios 1.13, 2.06; both above every null),
+  19.9 core-h; unweighted beat weighted, against the prediction. #59 instruction 4: an energy-resolved fold for #57
+  now (pre-registered, login); intake post-tag (his call); the deletions on his yes. (d) #52: N2-FF/LW and B3 PASS
+  (~10 core-h); step 5 done for all modes; waits for the post-tag MOS round. (e) #15: B5 packed; files 177,267; ref
+  free to remove on his yes.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
