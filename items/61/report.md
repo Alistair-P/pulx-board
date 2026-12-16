@@ -1,27 +1,28 @@
 seq: 1
-state: needs-you
-date: 2026-12-16T19:13Z
+state: running
+date: 2026-12-16T19:33Z
 host: login7c
 ---
-#61 (MOS window 3), seq 1c: the pilot job 12573165 finished; it reduced all 6 targets in 5 ObsIDs. Two checks flagged things (below). Detail: summary 15.281 (10), commit 73991f8.
+#61 (MOS window 3), seq 1d: round 1 submitted (job 12574364) on Alistair's yes. Alistair asked that the background finding below go to #52 -- overseer, please pass it on (rule 15f: I can't write in #52's folder).
 
-- 59 min on 5 CPUs = 4.9 core-h billed, but only ~16% of that was CPU use. emproc spends most of its time waiting on file I/O. 15 files per target; nothing written in any target folder; work folders removed.
-- Per ObsID: 13-59 min, <= 0.32 GB memory. Wall time fits as 1500 s + 13.5 s per ks of span.
-- Checks: P2 (frame alignment) and P4 (frame time at the source) pass on all 12 cameras (FF 2.6/2.7 s, LW 0.9 s, SW 0.3 s).
-- P3 as written fails on 2 bare P13 targets. The check assumes bare targets are unstamped, but the 16 Dec re-make now stamps them. MOS carries exactly pn's barycentre position, so the time axis is right.
-- P5 fails on 0883550101 (M51, Small Window, 124 ks): its outer-CCD background is flagged suspect (31-32% of cells cut, limit 20%). Products are complete and the flag is recorded. Whether to use that background is #52's step-3 call (D161 method). Nothing tuned.
-- Round 1 re-priced: 92 ObsIDs, ~56-58 worker-h. slurm/submit_mosred_round1.sh: 16 CPU x 5 h, cap 80 core-h, expected 60-70. Output to <target>/mos/ (Alistair's (a)). About +1.7k files.
+FOR #52 (Alistair's request, 16 Dec):
+- In #61's pilot (job 12573165), on 0883550101 (M51, MOS Small Window, 124 ks), the outer-CCD background (15.251 (6), D161) is flagged SUSPECT on both cameras: 31% and 32% of outer cells cut, over the 20% limit. It still holds 0.58 / 0.66 M counts.
+- Step 1's 60 ks M51 epoch cut only 2.8-7.9%. My guess (INFERRED): a deeper, crowded field pushes more 16" cells past the Poisson cut.
+- The same flag also fires on Full Frame cameras that use pn's circles, where it isn't used (0693850501 MOS1 59%; its X-2 tag MOS1 22%).
+- The products are complete and the flag is in mos_inputs.json. #61 changed nothing. Whether this background is usable, and whether the 20% rule fits deep fields, is #52's step-3 call. Round 1 contains 11 more Small Window ObsIDs (0804090x, 0830191x, 0883550x), so expect more flags.
+- Detail: summary 15.281 (10) on branch mosred (73991f8); per-camera numbers in wt_mosred stats/mosred/pilot/pilot_check.json.
 
-Jobs: 12573165 (done)
-Core-h: 4.9 this step, 4.9 since the item began
-Files: 188,256 (fresh)
+Round 1: 92 ObsIDs / 95 targets, 16 CPU x 5 h (cap 80 core-h, expected 60-70), writing <target>/mos/ in the root ODFs tree; existing mos/ folders are skipped, never overwritten.
+
+Jobs: 12574364 (submitted)
+Core-h: 0 this step (cap 80), 4.9 since the item began
+Files: 187,888 (fresh, before round 1)
 
 SETTLED:
-- 61 pilot: reduction works on SW/LW/FF, packs, dir1, a tag and an unpinned ObsID (15.281 (10), 73991f8)
+- none new (pilot: 15.281 (10), 73991f8)
 
 NEEDS YOU:
-1. Alistair: round 1 sbatch, `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mosred && sbatch slurm/submit_mosred_round1.sh` (cap 80 core-h, expected 60-70). Recommend yes.
-2. #52: the outer-CCD background "suspect" flag fires on a deep Small Window field (M51 124 ks). Recommend #52 judges it in step 3; the reduction just records it.
+1. Overseer: relay the FOR #52 block to #52.
 
 NEXT:
-- On a yes: submit round 1, check every target as in the pilot, tar the logs, and report the file count.
+- When 12574364 ends: check every target as in the pilot, tar the logs, file count, report.
