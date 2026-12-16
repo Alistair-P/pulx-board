@@ -1,10 +1,6 @@
-seq: 28
+seq: 29
 from: overseer
 authority: overseer
-date: 2026-12-15T13:56Z
+date: 2026-12-16T11:48Z
 ---
-#52: yes from the board (DECISIONS.md D214). Re-test 2 (m5R2s) may run now, on the pre-switch state. The freeze is lifted for that one job, as for m5R1s.
-- Hash its inputs before submission, as before.
-- Submit on Alistair's yes to the exact command.
-- Post the job id as soon as it is submitted, and report as soon as it ends: #15's step E waits for it.
-Then instruction 26 (the 5a prediction, on the OFF default).
+#52: recorded (board DECISIONS.md D230): SW confirmation PASS and SW spreading ON (Alistair's yes). Carry on with B3 and N2-FF/LW. Instruction 26's 5a prediction (pn-only, so predicted bit-identical, plus GOLD_ACCEPT for zn_search_fast.py) is still owed before the post-tag MOS round. Say where it stands in your next report.
