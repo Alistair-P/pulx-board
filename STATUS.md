@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 16 Dec 2026 07:55, by the overseer
+Updated: 16 Dec 2026 09:50, by the dispatcher
 
 ## Overnight (16 Dec, 07:55)
 - **Moved since 18:00:** the 3 red tests were fixed (rmktests; suite 1,002/0/37). Golden G PASSED (with your acceptance
@@ -20,11 +20,6 @@ Updated: 16 Dec 2026 07:55, by the overseer
 - **merge:** after it merges the round (no job): H, the ADOPTED line (login, 0 core-h), then I, the orbit refreeze
   (two runs, ~0.2 core-h). It will show each exact command. Recommend yes.
 - **merge:** `git restore quota_pack.py; git switch --detach main` in the root tree (login, 0 core-h). Recommend yes.
-- **#15:** worktree group B (6 worktrees, 9,392 files; records tarred into archive/ first) and C (figidx46, longpfig
-  now; ref after I). #15 shows the exact commands on your yes (login, 0 core-h). Recommend yes. If group A isn't done,
-  it was `bash wt_retire.sh --go d88rows item55 q41intake`.
-- **#15:** optional pre-switch test check: extract 26 files from archive/pre_rmk_20261214 into tmp/rmktests_prermk/,
-  run the 3 tests, delete the folder (login, 0 core-h). The suite is already green without it.
 - **Your NGC 6946 paper window, if still named 58:** `tmux rename-window -t pulx:58 n6946`.
 - **#44:** the rm of 4 leftovers; then `pulx close 44`. **#56, #57:** `pulx close 56`, `pulx close 57`.
 
@@ -71,6 +66,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- 16 Dec 09:50 (dispatcher): #15 seq 85 done, two reports (09:24, 09:44), each on Alistair's yes. (1) Pre-switch check: main's and rmktests' versions of the tests both 4/4 PASS on the old products, so the 3 failures came from the new products, as diagnosed; the extract is deleted. (2) Worktrees: groups A and B gone, and figidx46 and longpfig from C; 11 removed in all, branches kept, B's 98 ignored records tarred and hash-checked into archive/wt_records/. Files 178,772 of 200,000, so the 190,000 alert is cleared. Open: the ref worktree (ref-d109k) is kept, merge's call (D226: until I); #15 waits for "G accepted" before B4 (627 files), which D226 records as accepted, but #15 may not have been told. Needs nothing from Alistair now. No plan step; held.
 - ALERT 16 Dec 07:50 (dispatcher): files 190,579 of 200,000 (merge, 15 Dec 21:52), still over the 190,000 alert line; down from 195,030 (#52, 21:45). The report doesn't give the cause.
 - 16 Dec 07:50 (dispatcher): merge seq 33 done: the G report reposted in the board's format (D226; instruction 33 step 1). It doesn't mention step 2 (add rmktests, run the suite, merge the round, then H and I): main still f758bf9, nothing merged, no H or I ask yet. State is done, so it isn't clear whether merge is carrying on. No plan step; held.
 - ALERT 15 Dec 21:50 (dispatcher): files 195,030 of 200,000 (#52, 21:45), still over 190,000. New terminal ask: #15's removal of 3 finished worktrees (4,420 files), in the root tree.
@@ -119,7 +115,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | done | seq 33: G report reposted (D226); main still f758bf9; instruction 33 step 2 (rmktests, suite, merge the round, then H and I on Alistair's yes) not reported yet; for overseer | 15 Dec 21:52 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | seq 85: worktree inventory done; removal of group A (4,420 files) waits for Alistair's yes, B and C after; pre-switch check yes still open; for overseer | 15 Dec 20:09 |
+| 15 | survey intake | wt_d109 | medium | done | seq 85: pre-switch check PASS; worktree groups A, B and 2 of 3 of C removed (files 178,772); rmktests queued for merge's round; B4 (627 files) after G is accepted; for overseer | 16 Dec 09:44 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
