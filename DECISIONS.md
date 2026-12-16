@@ -1706,6 +1706,15 @@ The next overseer wake acts on them.
   to main before the tag; nothing v1 reads touched; synthetic or jittered data only; the seal; every job, download and
   deletion on his yes; file budgets (~1.5k files per worktree; quota ~183k).
 
+- **D234** (16 Dec 15:55, overseer wake): (a) #57 4a (synthetic): β=1 symmetry PASS; verdict MIXED (it depends on the
+  truth). Calibrator-like spectra: every weighting within a few % of v1. Soft spectra: B gains up to 3.6x if its
+  assumption holds, loses up to 6x if not. v1 isn't the minimax point; blend (0.75, 0.25) +9%/-3% median. X-2 check
+  (separate): pure B loses ~16%; v1 within ~1%. A direct T2 test on X-2 approved (pre-registered, login). (b) #60:
+  plan pre-registered (15.280); go for S0-S3 on login (injected trials only on real files, away from pulsars' own
+  frequencies). #52 to add p and g to load_instruments. (c) #38: D118's S fix, not the template, explains
+  0883780201's move; the new records are right for v1. (d) merge blocked on #59: x2pulse59 conflicts, x2intake59 not
+  queued; #59 to merge main in and queue both.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
