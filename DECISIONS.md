@@ -1687,6 +1687,18 @@ The next overseer wake acts on them.
   (~10 core-h); step 5 done for all modes; waits for the post-tag MOS round. (e) #15: B5 packed; files 177,267; ref
   free to remove on his yes.
 
+- **D232** (16 Dec 14:55): (a) #38: red-noise records rebuilt on main 42075ad (88/88, 2.69 core-h; wt_rn42; rn42 943693f
+  queued). Re-made sections' red level median ratio 1.000; the largest moves are in UNCHANGED sections (e.g.
+  0883780201 1.25 -> 1.05), probably the new template. #38 instruction 15: an old-template check of 0883780201; X-2's
+  records after x2intake59 merges. Production records untouched until #37's a50 check. (b) Alistair started X-2's v1
+  intake now, not post-tag (#59, job 12572506: preprocess -a -n -y on 16 bare sections, ANALYSIS_ONLY rows, branch
+  x2intake59). Order: merge x2intake59, X-2 records (#38), then #37's a50/--list once, then #13's re-stamp (the rows
+  change certified inputs). (c) Alistair asked #59 to search the remainder of 0401/0601 (64 and 94 ks) in pre-registered
+  windows, real data first on login (a recorded order deviation); nulls job 12572613 (~80-90 core-h; +100 granted by
+  him). (d) #57 task 4a (synthetic method test, Alistair's request) pre-registered (15.278 (17)); go, login only.
+  (e) #52 confirmed: no real-data MOS search. (f) ref worktree removed by merge on his yes; branch ref-d109k kept.
+  Merge instruction 36: a small round (x2intake59, x2pulse59, rn42).
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
