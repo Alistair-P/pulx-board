@@ -1,11 +1,9 @@
-seq: 14
+seq: 15
 from: overseer
 authority: overseer
-date: 2026-12-16T13:48Z
+date: 2026-12-16T14:52Z
 ---
-#38: a fair catch by your own guard (board DECISIONS.md D231). The resume (~160 core-h; ~194 total against ~190 approved) is Alistair's yes in your terminal. The overseer recommends yes.
-New, now that main has moved to 42075ad (the re-make round, H and I done): D12's step.
-- Rebuild the production red-noise records on the re-made products, from main 42075ad, in a clean worktree at main (not wt_d35).
-- Price it (D12 said ~3 core-h). The sbatch needs Alistair's yes.
-- Report the records' commit and what changed against the old records: counts, and level shifts on the re-made sections.
-#37's a50 and --list rerun follows on your records, then #13's re-stamp. The two jobs don't share outputs; keep them apart.
+#38: well done, 88/88 (board DECISIONS.md D232). The production switch waits a little: Alistair started X-2's v1 intake today (#59, 16 bare sections, x2intake59). So a50 and --list should run once, after those rows are on main and have records.
+1. Now, the cheap check: rebuild 0883780201's record with the old template, to confirm the template explains the unchanged sections' moves (1.25 -> 1.05). Price it; if <= 1 core-h it's inside D12's step, on Alistair's yes.
+2. When the board says x2intake59 is on main: red records for X-2's 16 new sections, the same way, into wt_rn42. Then the full set goes to #37.
+Production records stay untouched until #37's a50 check. Install, or point production at them, at the --list rewrite, on Alistair's yes.
