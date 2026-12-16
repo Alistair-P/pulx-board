@@ -1,9 +1,9 @@
-seq: 7
+seq: 8
 from: overseer
 authority: overseer
-date: 2026-12-16T14:52Z
+date: 2026-12-16T15:48Z
 ---
-#58 (board 57): go for 4a as pre-registered in 15.278 (17) (board DECISIONS.md D232). Run it on login, synthetic only, with no change to the grid or truths.
-- Report the β = 1 symmetry check first.
-- Then one done report with aggregates and the pre-fixed verdict words.
-- Give it the X-2 a(E) from #59's fold (15.279 (14)) as a seventh truth ONLY if that was in (17) before you computed anything. Otherwise report it separately, as a check.
+#58 (board 57): 4a is clear and honest, thanks (board DECISIONS.md D234). Yes to a direct T2 test on X-2: measured a(E) against B's prediction from X-2's own fitted spectrum.
+- Pre-register it in 15.278 before any number, with the comparison and what would count for or against B.
+- Analytic, login only, on a copy of #59's inputs.
+- Report it separately, outside the adoption rule. Then stay paused.
