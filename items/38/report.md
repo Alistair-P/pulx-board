@@ -1,28 +1,25 @@
-seq: 13
+seq: 14
 state: needs-you
-date: 2026-12-16T12:40Z
+date: 2026-12-16T13:57Z
 host: login7c
 ---
-#38 seq 12/13 -- null job 12570212 STOPPED early on my own sanity check; injections done; fixed; needs Alistair's yes to resume.
+#38 seq 14 (D12 step): red-noise records rebuild from main 42075ad -- READY, needs Alistair's yes. Seq 12 resume also waits.
 
-Jobs (D230):
-- 12570213 injections: done, 11 min, exit 0, 63/63 files.
-- 12570212 nulls: the reproduction check PASSED (4/4 seeds bit-identical). The pool then wrote only 28/200 blocks
-  (F15, 140 realisations) before my wrapper's guard stopped it. Slurm shows COMPLETED because a `| tail` hides the exit code.
-- Billed so far: 34.1 core-h (31.2 + 2.9).
+Set-up (no job run, nothing overwritten):
+- Clean worktree /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_rn42 (branch rn42) at main 42075ad.
+- Production stats inputs are symlinked as in the other worktrees: template.npz 422ac772 (= template_rmk_d),
+  survey_pipeline 426518c8 (ADOPTED), validated.json 8c1505e1.
+- stats/a50 is a REAL folder in rn42, so the new records go to wt_rn42/stats/a50/red_records. The 26 Nov
+  production set in the root tree (stats/a50/red_records, 88) is left untouched for the comparison and for the overseer to switch.
+- Nothing is committed in rn42 before the job, so every record will carry git 42075ad.
+- Pre-check against today's files: of the 88 old records, 58 have changed events (the re-made sections) and 30 do not.
+  The row and threshold inputs of all 88 are stale (code, template and params changed since 1399fad), so all 88 are rebuilt.
 
-Cause: octave edges are shared. A peak at exactly 0.2125 Hz found by the 0.2125-0.425 Hz sweep (fdot range 1.75 res)
-is also refined in the octave below it (1.0 res). Its fdot of -1.37 res is legal in its own sweep. The wrapper judged it
-against the wrong octave. PREREG says "the candidate's sweep row".
+Job (needs Alistair's yes; same script as 26 Nov, with only a separate .err added on the command line):
+  cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_rn42
+  sbatch --cpus-per-task=8 --mem=48000M --time=01:00:00 -e logs/rednoise/rn38_%j.err slurm/submit_rednoise_records.sh
+  26 Nov: 19 min on 8 CPUs, 2.5 core-h. Expected ~3 billed core-h, cap 8. 89 files.
+After the job: report the records' commit, counts, and level shifts (red, rows) against the old set, split
+re-made (58) vs unchanged (30) sections. Its outputs are separate from 12570212's.
 
-Fix (in reach_nulls.py only, commit b6bad3d; no search module touched): an edge peak outside its octave's range is clamped
-to the range of the sweep one octave up. Any other out-of-range peak still stops the job. The 28 finished blocks are
-unchanged under the fix. Edge cases are recorded per realisation. Login test passes.
-
-Needed from Alistair: a yes to resume with the unchanged script (it skips the finished blocks):
-  cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_d35 && sbatch slurm/submit_reach_nulls.sh
-  172 blocks, ~10.5 h, ~160 billed core-h (cap 16 CPUs x 13 h = 208), ~175 files.
-
-After scoring, the report will also give the three items in seq 13: the (a)/(b) decision rule quoted from 15.240,
-the Rule 11 bug-fix verdict and why, and what each remedy touches (certified modules, goldens).
-Nothing has been scored. Detail: summary.txt 15.240 (17).
+Still waiting: Alistair's yes to resume the seq 12 nulls (wt_d35: sbatch slurm/submit_reach_nulls.sh, ~160 core-h).
