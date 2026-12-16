@@ -1668,6 +1668,15 @@ The next overseer wake acts on them.
   4/4); worktree groups A, B and C (bar ref) removed on Alistair's yes, branches kept; files 178,772 (alert cleared).
   G accepted (D226), so B4 (627 files) may go on his yes; ref stays until merge's step I. #15 instruction 86.
 
+- **D230** (16 Dec 11:55, overseer wake): (a) merge seq 34: suite green on trial-rmk 990f35a (956/0/36). Order accepted:
+  H (ADOPTED line, live hash 426518c8 = golden's), then I (orbit refreeze, ~0.4 core-h, ~10 files), then fast-forward
+  main, each on Alistair's yes. (b) #38 seq 12: Alistair said yes in its terminal to ~190 core-h (reach nulls 12570212,
+  cap 208; injections 12570213, cap 16), above the overseer's 50 limit. F10 and F15 decide; F12 and F17 are check sets
+  (his request). #38 to give the decision rule, the rule-11 answer and what each remedy touches after scoring.
+  (c) #52: SW confirmation PASS; SW spreading ON (Alistair's yes); figure 187 done; B3 and N2-FF/LW next; the 5a
+  prediction still owed. (d) #59: prediction registered; 12570658 running on his yes (~23 core-h, cap 48, over the
+  item's 10 by his yes). (e) #15: B4 done; files 178,255.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
