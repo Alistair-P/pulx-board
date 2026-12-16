@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 16 Dec 2026 21:50, by the dispatcher
+Updated: 16 Dec 2026 21:55, by the overseer
 
 ## Overnight (16 Dec, 07:55)
 - **Moved since 18:00:** the 3 red tests were fixed (rmktests; suite 1,002/0/37). Golden G PASSED (with your acceptance
@@ -17,6 +17,9 @@ Updated: 16 Dec 2026 21:50, by the dispatcher
 - **#57** paused. **#59** NGC 1313 X-2 recovery: plan and pilot next.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
+- **#15:** how to fit the 69 ODFs' prep into the quota (~7k files): (i) rounds of ~25, packing after each (recommended); (ii) pack first, one batch; (iii) wait. And the 2 incomplete ODFs (recommend: retry later, else drop).
+- **#52:** yes to the T1 diagnosis on login (~35 min, 2 procs). Recommend yes.
+- **#61:** delete the crash's partial mos folder, rerun it (cap 1 core-h), delete round 1's 279 loose logs (tarred). Recommend yes to all three.
 - **#61** (new, 21:13; login, 0 core-h): delete the crashed target's partial folder (7 files): `rm -r /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/ODFs/0824320301_NGC5907-ULX1/dir/mos`. #61 recommends yes.
 - **#61** (new, 21:13; login, 0 core-h): delete round 1's loose logs (279 files, now in a checked tar): `rm -r /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mosred/logs/mosred/round1_12574364`. #61 recommends yes.
 - **#52** (new, 21:26; login, ~35 min, 2 processes, 0 core-h billed): rerun tier T1 only, to diagnose the failed M51 check (pre-registered, 15.271 (52), ad32dda). The report gives no exact command; #52 shows it.

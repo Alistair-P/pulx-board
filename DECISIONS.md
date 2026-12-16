@@ -1746,6 +1746,17 @@ The next overseer wake acts on them.
   12574364 (92 ObsIDs, cap 80) on his yes, ~1.7k files. The SW outer-CCD background flag relayed to #52. (e) #52:
   jittered M51 check job 12574370 (~30 core-h, cap 60) on his yes. Files ~189.9k, near the 190k alert; the round adds ~1.7k.
 
+- **D238** (16 Dec 21:55, overseer wake): (a) #15: XSA download done, 69 of 71 ODFs complete (2 incomplete:
+  0109980101 missing 16 MOS files, 0110930101 one pn ODI file). Prep adds ~102 files per ObsID (~7.0k), past the
+  194,000 guard from 190,558. Alistair's choice; overseer recommends (i): rounds of ~25 with intake packing after each.
+  SW/LW scoping (2c8120c): no v1 fix needed, v2 items listed. (b) #52: jittered M51 check FAILED criterion C in one
+  place (tier T1, refined Z1 list: order or a report-only field, inferred). The T1 diagnosis on login (~35 min) is
+  his yes (recommended). Deep-field MOS background: usable but biased (a one-part model misses edge particles); the
+  two-part model fix to be pre-registered (overseer yes; adoption post-tag). MOS doesn't join D63 targets until the
+  neighbour fit is read. (c) #61 round 1: 94 of 95 targets (16.7 core-h); one crash fixed; P5 fails on 5 deep M51 SW
+  cameras (the same background issue); three terminal asks (delete partial folder, rerun ~1 core-h, delete 279 logs).
+  (d) merge waits for his yes to ff main.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
