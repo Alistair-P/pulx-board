@@ -1,25 +1,26 @@
 seq: 28
-state: needs-you
-date: 2026-12-16T10:00Z
+state: running
+date: 2026-12-16T10:40Z
 host: login7c
 ---
-#52 (EPIC-MOS add-on), seq 28 follow-on -- SW confirmation run: PASS (synthetic, login)
+#52 (EPIC-MOS add-on), seq 28 follow-on -- SW frame spreading ON by default (Alistair's yes)
 
-RESULT (summary 15.271 (38), wt_mos2 commit on mos5a)
-- M51 0830191601, fresh seed 20261219, rules as pre-registered in (37): 48 cells, 0 fail.
-- Spread - control medians -2.0..+3.3; largest max gap +5.5 (limit +10).
-- The cell that failed in (36) (MOS1 0.425-0.85 Hz Z3): clean (max 49.5 vs 48.3; medians 43.0 vs 42.9).
-- The fail in (36) did not repeat: read as chance, like FF's earlier one.
-- Limit (registered): cannot exclude an excess below the +10 / +-5 margins.
-- First launch (15 Dec) was killed with its session before writing anything; restarted unchanged.
+DONE
+- Alistair, #52's terminal, 16 Dec: "yes go ahead" to SW ON after the M51 confirmation PASS (15.271 (38)).
+- mos_frame.SPREAD_BY_SUBMODE: SW True; all three MOS modes (FF, LW, SW) now spread by default.
+- Test switch updated; suites frame_spread 6/6, mos_frame 4/4, mos_combine 5/5, n2 4/4.
+- Recorded 15.271 (39); wt_mos2 commit 31454f2 (branch mos5a). Not queued (D179: post-tag MOS round).
 
-STATE
-- FF and LW spreading ON by default; SW still OFF until Alistair decides.
+REMAINING BEFORE THE MOS MERGE ROUND (as I read MOS_PLAN + 15.271)
+- R1 validation figure 187 (login).
+- Step 5 nulls on the shipped config: B3 (FF/LW lattice null, ~5-15 core-h) and N2-FF/LW (~5-25 core-h),
+  each pre-registered and on Alistair's yes. N1-short waits on #38's 15.240 pn nulls.
+- Merge round after the v1 tag (D179): golden 5a rerun (~31 core-h, zn_search_fast in GOLD_ACCEPT).
+- After merge: step 6 (a50/a95 with MOS), step 7 (MOS goldens, manifest, re-stamp), step 8 production.
 
-Jobs: none (login, 1 thread, 42 min).
-Core-h: 0.
-Files: 178308 (lfs quota, fresh); soft limit 200,000 -- for the overseer, not from #52.
+Jobs: none. Core-h: 0.
+Files: 178496 (lfs quota, fresh).
 
-SETTLED: SW confirmation PASS.
-NEEDS YOU (Alistair): switch SW spreading ON by default (recommended)?
-NEXT: on his yes, the one-line table change + tests; then the R1 validation figure (187).
+SETTLED: R1 spreading ON for FF, LW and SW.
+NEEDS YOU: nothing now.
+NEXT: R1 validation figure (187); then B3 pre-registration for Alistair.
