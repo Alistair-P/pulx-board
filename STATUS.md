@@ -34,9 +34,6 @@ Updated: 16 Dec 2026 07:55, by the overseer
   estimated at ~150 files.
 - **#57 and NGC 300 ULX-1 (D216):** may the weights study use your lag paper's NGC 300 ULX-1 energy-resolved profiles? #57 and the overseer recommend no.
   Its survey sections are sealed, and it is the strongest soft, high-pulsed-fraction calibrator. Not urgent.
-- **Z1 below 15 ks (#38, D193):** you adopted Z1 at 10-17 ks for the post-tag stage. At 10 ks Z1 j5 (open) runs beyond
-  the margin (+1.32 vs 1.1). Recommend starting Z1 at 15 ks until the refine-width correction, or holding Z1 j5 below
-  15 ks. Post-tag, no rush.
 - **Thresholds at short spans (#38, D187, D190):** the refine's fdot width adds trials rf_model doesn't count. In v1 at
   19-20 ks, Z3 j3-j5 run 1.3-2.0x the model (j4 beyond the margin); the applied union is inside budget. Every affected
   key is below 0.2125 Hz in fundamental, so it is sealed in v1 (#37 confirmed). All open keys at 17-40 ks are inside
@@ -46,6 +43,8 @@ Updated: 16 Dec 2026 07:55, by the overseer
 - **Board breach (#55, D163):** #55's report of 7 Dec quoted a real-data Z2 value. #55 reposts without it. The value
   stays in the board's git history (commits aa61e74, 07b00d9). Rewriting history needs a force push and every clone
   reset. Recommend leaving it: the repo is private and survey sessions don't read item 55. Your call.
+
+**Answered 16 Dec (D228):** Z1 down to 15 ks post-tag; below 15 ks held while #38 works on the refine nudot cause.
 
 **Answered 14 Dec in #52's terminal (D206):** R1 for FF/LW; the 8 Dec test a MINOR seal deviation.
 

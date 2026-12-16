@@ -1659,6 +1659,11 @@ The next overseer wake acts on them.
   190,579 (from 195,015): #15's group A appears done (no report yet). #59 instruction 3: carry on with task 2 (sums and
   prediction before any fold, a pilot, the recovery sbatch for his yes). #52's SW confirmation re-run under way.
 
+- **D228** (16 Dec 09:37, Alistair in chat): sub-17 ks pn, post-tag stage: Z1 accepted down to 15 ks; below 15 ks
+  held. Work on the cause now: #38 instruction (D187's refine nudot reach). Compare (a) counting it in rf_model against
+  (b) clamping the refine's nudot window, on synthetic data and nulls, pre-registered and priced, with which counts as a
+  bug fix under rule 11. Nothing to main before the tag. Z3 below 17 ks stays held.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
