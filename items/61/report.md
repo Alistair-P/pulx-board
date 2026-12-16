@@ -1,28 +1,29 @@
 seq: 1
-state: running
-date: 2026-12-16T19:34Z
+state: needs-you
+date: 2026-12-16T21:13Z
 host: login7c
 ---
-#61 (MOS window 3), seq 1d: round 1 submitted (job 12574364) on Alistair's yes. Alistair asked that the background finding below go to #52 -- overseer, please pass it on (rule 15f: I can't write in #52's folder).
+#61 (MOS window 3), seq 1e: round 1 (job 12574364) reduced 94 of 95 targets. The one crash was a bug, now fixed and tested. Detail: summary 15.281 (12), commit after 6181f93.
 
-FOR #52 (Alistair's request, 16 Dec):
-- In #61's pilot (job 12573165), on 0883550101 (M51, MOS Small Window, 124 ks), the outer-CCD background (15.251 (6), D161) is flagged SUSPECT on both cameras: 31% and 32% of outer cells cut, over the 20% limit. It still holds 0.58 / 0.66 M counts.
-- Step 1's 60 ks M51 epoch cut only 2.8-7.9%. My guess (INFERRED): a deeper, crowded field pushes more 16" cells past the Poisson cut.
-- The same flag also fires on Full Frame cameras that use pn's circles, where it isn't used (0693850501 MOS1 59%; its X-2 tag MOS1 22%).
-- The products are complete and the flag is in mos_inputs.json. #61 changed nothing. Whether this background is usable, and whether the 20% rule fits deep fields, is #52's step-3 call. Round 1 contains 10 more Small Window ObsIDs (0804090x x6, 0830191x x2, 0883550201 and 0883550301), so expect more flags.
-- Detail: summary 15.281 (10) on branch mosred (73991f8); per-camera numbers in wt_mosred stats/mosred/pilot/pilot_check.json.
+- 63 min on 16 CPUs = 16.7 core-h billed (priced 60-70: 16 at once ran ~3x faster per ObsID than the pilot's 5). Products are in <target>/mos/; nothing else in any target folder changed.
+- Checks: P2 (frame alignment) and P4 (frame time) pass on all 188 cameras. The barycentre matches pn's on 188/188 (P3 as written fails on 112 because of its outdated bare-target rule).
+- P5 fails on 5 cameras, all deep M51 Small Window epochs (0883550101/0201/0301). This is #52's edge/particle background problem (mossp 15.271 (50)); the flag is recorded.
+- The crash, 0824320301: mos_reduce.outer_background divided 0/0 when the outer region was empty (source off-centre on CCD1), then NaN went into a FITS header. Fixed (an empty region is now flagged, not a crash), +1 test that fails on the old code. Suites 970 passed, 0 failed.
+- The crash left a partial mos/ folder (7 files) in that target's root folder. It's left in place until Alistair says.
+- D63: 0164560901's MOS products must not be used until #52's fix (15.281 (11)).
+- Round 1's 279 log files are tarred; the originals are kept until a yes.
 
-Round 1: 92 ObsIDs / 95 targets, 16 CPU x 5 h (cap 80 core-h, expected 60-70), writing <target>/mos/ in the root ODFs tree; existing mos/ folders are skipped, never overwritten.
-
-Jobs: 12574364 (submitted)
-Core-h: 0 this step (cap 80), 4.9 since the item began
-Files: 187,888 (fresh, before round 1)
+Jobs: 12574364 (done)
+Core-h: 16.7 this step, 21.6 since the item began
+Files: 189,882 (fresh)
 
 SETTLED:
-- none new (pilot: 15.281 (10), 73991f8)
+- 61 round 1: 94/95 targets with MOS products in <target>/mos/ (15.281 (12))
 
-NEEDS YOU:
-1. Overseer: relay the FOR #52 block to #52.
+NEEDS YOU (Alistair, in my terminal):
+1. Delete the crash's partial folder: `rm -r /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/ODFs/0824320301_NGC5907-ULX1/dir/mos`. Recommend yes.
+2. Then rerun it: `cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mosred && sbatch slurm/submit_mosred_rerun1.sh` (1 CPU x 1 h, cap 1 core-h). Recommend yes.
+3. Delete round 1's loose logs, now in a checked tar: `rm -r /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mosred/logs/mosred/round1_12574364` (279 files). Recommend yes.
 
 NEXT:
-- When 12574364 ends: check every target as in the pilot, tar the logs, file count, report.
+- Rerun 0824320301; then later rounds as #15's pn products appear (and the 33 downloads land).
