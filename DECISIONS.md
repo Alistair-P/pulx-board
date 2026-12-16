@@ -1737,6 +1737,15 @@ The next overseer wake acts on them.
   background (MOS outer-CCD sky and particle rates scaled to pn; #52's D161 split); joint pn+MOS region consistency; a
   recommendation split into v1 bug-fix level and v2 work. No region changed. #15 instruction 88.
 
+- **D237** (16 Dec 19:55, overseer wake): (a) merge: trial-docs1 (rmk-m51, rn42, x2intake59) suite 1,002/0; ff main is
+  Alistair's yes; x2pulse59 (c4ab4a4) next, as a one-entry round. (b) #60 step 6 DONE: S0-S3 PASS (job 12573140, 5.2
+  core-h; Alistair in its terminal: seal option (i), dry-run JSONs deleted, RATIO2 for future checks). M51 a50 with MOS
+  x0.70-0.79 of pn alone (optimistic end). Steps 7-8 after the tag, Alistair's then. (c) #59: remainder verdict
+  SWITCHED DOWN in both (rule (e)); figure 190; 400 files deleted on his yes; item ~82.7 of 148 core-h. Its board
+  report gives qualitative verdicts on a known pulsar: no breach. (d) #61: pilot done (P3, P5 flagged); round 1 job
+  12574364 (92 ObsIDs, cap 80) on his yes, ~1.7k files. The SW outer-CCD background flag relayed to #52. (e) #52:
+  jittered M51 check job 12574370 (~30 core-h, cap 60) on his yes. Files ~189.9k, near the 190k alert; the round adds ~1.7k.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

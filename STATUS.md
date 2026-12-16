@@ -17,10 +17,11 @@ Updated: 16 Dec 2026 19:50, by the dispatcher
 - **#57** paused. **#59** NGC 1313 X-2 recovery: plan and pilot next.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
+- **merge:** fast-forward main with trial-docs1 (rmk-m51, rn42, X-2 intake; suite 1,002/0). Recommend yes. Opens #38's X-2 records, then #37.
 - **merge** (new, 19:45): fast-forward main from 42075ad to trial-docs1 (rmk-m51, rn42, x2intake59; suite 1,002 passed, 0 failed), with its
   "(merge n)" records committed first (login, 0 core-h). The report gives no exact command; merge shows it.
 - **merge:** `git restore quota_pack.py; git switch --detach main` in the root tree (login, 0 core-h). Recommend yes.
-- **#59** (its window, 12:23): delete 30 loose ODF input copies (tars verified by its report) and, once packed, 40 null npz (-69 files;
+- **#59** (done 19:35 on your yes): delete 30 loose ODF input copies (tars verified by its report) and, once packed, 40 null npz (-69 files;
   login, 0 core-h). The report gives no exact command; #59 shows it.
 - **#57** (board 57's window, optional): delete its two pn_clean.fits copies in logs/weights57/x2/in/ (0.87 GB, 2 files; login, 0 core-h). No exact command in the report.
 - **#15:** your word when the XSA is back, to resume the last 49 of 71 ODFs (login, 0 core-h): from wt_intake15, `ATTEMPTS=1 bash logs/intake15/download_odfs.sh
@@ -29,10 +30,6 @@ Updated: 16 Dec 2026 19:50, by the dispatcher
 - **#44:** the rm of 4 leftovers; then `pulx close 44`. **#56, #57:** `pulx close 56`, `pulx close 57`.
 
 ## Needs Alistair
-- **#60 and the seal (D235):** MOS joins only sealed octaves, so its real-data checks S2/S3 touch sealed octaves.
-  (i) compute, keep rows sealed, ratios and pass/fail only (recommended; v1's own practice); (ii) jittered events;
-  (iii) drop. Also: its two unscored dry-run files, sealed under (i).
-- **#52:** the jittered M51 check timed out (1.5 h). A smaller login run, or a job?
 - **#15:** the XSA failed again (22 of 71 downloaded). Resume when it is stable; your word.
 - **Board breach (D226) and #55's history:** merge's G reports gave real-slot statistics (known-pulsar golden slots); reposted in pass/fail form. Recommend leaving git history as is, as for #55.
 - **File quota:** 178,772 of 200,000 after the clean-up (D229). Resolved for now.
