@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 15 Dec 2026 21:55, by the overseer
+Updated: 16 Dec 2026 07:50, by the dispatcher
 
 ## Today (14 Dec)
 - **Main** is f758bf9. Path to v1: the re-make merge round (rmk, rmk-m51, z3row) and its golden, refreeze and production
@@ -69,6 +69,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- ALERT 16 Dec 07:50 (dispatcher): files 190,579 of 200,000 (merge, 15 Dec 21:52), still over the 190,000 alert line; down from 195,030 (#52, 21:45). The report doesn't give the cause.
+- 16 Dec 07:50 (dispatcher): merge seq 33 done: the G report reposted in the board's format (D226; instruction 33 step 1). It doesn't mention step 2 (add rmktests, run the suite, merge the round, then H and I): main still f758bf9, nothing merged, no H or I ask yet. State is done, so it isn't clear whether merge is carrying on. No plan step; held.
 - ALERT 15 Dec 21:50 (dispatcher): files 195,030 of 200,000 (#52, 21:45), still over 190,000. New terminal ask: #15's removal of 3 finished worktrees (4,420 files), in the root tree.
 - ALERT 15 Dec 21:50 (dispatcher): possible board breach (rule 1), for your judgement: merge's 19:57 report on G gives values from searches on real sections (the window slot's z1 change, the orbit real slots, the fast-slot cell swaps); its 21:42 report repeats part. Both are in git history (6869b99, 0d512b1). It may count as a golden test result; not judged here, values not repeated. Compare D163.
 - 15 Dec 21:50 (dispatcher): merge seq 32 idle (21:42; replaces its needs-you of 19:57): G DONE on trial-rmk b5d9c03, 4 jobs COMPLETED 0:0, ~29 core-h. (a), (b), (d), (e) pass. (c) FAILED as written; merge says Alistair accepted it (his yes, 15 Dec; not in DECISIONS.md). (c') now passes: merge's own first count was wrong in method, and it says #15 applied the registered rule; #15's board report doesn't mention this, and merge checked the constant and the clause, not the arithmetic. Main still f758bf9. Left before main: rmktests and a green suite, then H (ADOPTED line) and I (orbit refreeze --write), each Alistair's yes; no exact commands given yet. Held.
@@ -112,7 +114,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | idle | seq 32: G done on trial-rmk b5d9c03, passes with (c) accepted by Alistair (its report); next rmktests and a green suite, then H and I on Alistair's yes; for overseer | 15 Dec 21:42 |
+| merge | merge session | root tree | high | done | seq 33: G report reposted (D226); main still f758bf9; instruction 33 step 2 (rmktests, suite, merge the round, then H and I on Alistair's yes) not reported yet; for overseer | 15 Dec 21:52 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
 | 15 | survey intake | wt_d109 | medium | needs-you | seq 85: worktree inventory done; removal of group A (4,420 files) waits for Alistair's yes, B and C after; pre-switch check yes still open; for overseer | 15 Dec 20:09 |
