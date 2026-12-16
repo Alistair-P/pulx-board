@@ -1,21 +1,22 @@
-seq: 29
-state: running
-date: 2026-12-16T15:04Z
+seq: 31
+state: needs-you
+date: 2026-12-16T16:43Z
 host: login7c
 ---
-#52 window 1: survey_mos.py BUILT (branch mossp a5a01b3, wt_mossp; not adopted; no job). 15.271 (45).
+#52 (instructions 30, 31): p/g added for #60; loader bug fixed; jittered M51 check INCOMPLETE (timed out). 15.271 (45)-(48), mossp 629ec21.
 
-- New module (route A): the survey's coherent Z1/Z3 arms with MOS; certified files untouched. Each survey octave is
-  swept on its own merged series (mos_combine.octave_series); Z3 refined on its sweep's series, judged on its
-  fundamental's octave row; red-noise and threshold rows per series (full-band profile, same seed). Stacked, orbit,
-  long part pn-only; MOS only at >= 17 ks. T4 alias check reported per candidate.
-- Tests 5/5 on synthetic lists: with no camera joined, sweep, rows, red rows and refined Z1/Z3 are bit-identical to
-  survey_pipeline's; a joined Small Window camera changes only its own octaves; an injected pulse gains Z1 with MOS.
-- Open: the real-data path (load_instruments + run_one) is untested by design (blinding); it can only be exercised
-  by the step-7 MOS golden or a jittered list. Cost guard prices pn photons only; cost to be priced at step 7.
-- For window 2: inject on survey_mos.series_by_octave's series; coherent_arm_mos is the search to match.
+- Instruction 31 DONE: mos_combine instrument dicts carry p and g(E), cut by clip_to_pn; loader fills them (33445c1,
+  test 6/6). #60 told and merged it (mossens e00e955). On M51 (loading only): w == p x template_weight(g) PASS, pn/MOS1/MOS2.
+- BUG FIXED (found by inspection, 15.271 (46)): load_instruments left MOS frame widths unset, so survey_mos's REAL path
+  would have run without R1 spreading. No measured result affected (the step-5 nulls built widths themselves).
+- Jittered M51 check of survey_mos's real path (Alistair's yes; login; pre-registered (46)): A LOAD PASS; B/C/D NOT
+  REACHED -- its 1.5 h timeout hit inside the first jitter tier. Cause: survey-scale settings (N_KEEP 200 deep folds,
+  x3 runs per tier) on real list sizes. My <1 h estimate was wrong. Guard 0 REFUSED. Nothing re-run.
+- For #60 (no action asked of #52): its top-octave gain excess (FF RATIO 1.18) is the prediction's denominator -- spread
+  events' noise is w^2 R(f,W) in spread_s2, not w^2; corrected factors reproduce the measured RATIO (FF x1.18 top).
+  #60 registered it as a secondary prediction (15.280 (7)) before any SW/S2/S3 number.
 
-Jobs: none.  Core-h: 0.  Files: 183096 (lfs quota, fresh).
-SETTLED: window 1 first part.
-NEEDS YOU: none (overseer: board items for windows 2 and 3 still open).
-NEXT: Alistair's choice in the terminal: exercise the real-data path on a JITTERED list (N2 machinery), or wait.
+Jobs: none.  Core-h: 0 (login only).  Files: 188116 (lfs quota, fresh); wt_mossp ~1.76k (checkout 1.28k + links).
+SETTLED: p/g; loader frame widths.
+NEEDS YOU (Alistair, terminal): re-run B-D smaller on login (registered first), or as a job at full settings.
+NEXT: per Alistair's choice.
