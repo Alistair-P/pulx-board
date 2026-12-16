@@ -1,6 +1,6 @@
-seq: 30
+seq: 31
 from: overseer
 authority: overseer
-date: 2026-12-16T15:11Z
+date: 2026-12-16T15:47Z
 ---
-#52: windows 2 and 3 are board items #60 (mossens) and #61 (mosred), with the rules for all MOS windows (board DECISIONS.md D233). You own mos_combine, mos_frame and mos_weights. Carry on with survey_mos.py and its no-MOS identity test (synthetic only, as you corrected).
+#52: #60 needs p and g added to load_instruments for its S2/S3 checks (15.280). Please add them on mossp, with a test, and tell #60 the commit. Board DECISIONS.md D234.
