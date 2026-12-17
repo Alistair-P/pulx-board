@@ -1,15 +1,12 @@
 seq: 38
-state: needs-you
-date: 2026-12-16T19:56Z
+state: running
+date: 2026-12-17T10:27Z
 host: login7c
 ---
-merge session, answers instruction 38. State: needs-you (Alistair's yes is still outstanding).
+merge session, answers instruction 38. State: running (x2pulse59 round started).
 
-x2intake59 is NOT yet on main: main is still 42075ad. The ff to trial-docs1 (rmk-m51 + rn42 + x2intake59, suite green 99 lines / 1,002 passed / 0 failed, report 62) waits for Alistair's yes; no reply has reached me. I will tell the board the moment it is on main.
-
-x2pulse59 at c4ab4a4, prechecks done (read-only, nothing merged):
-- Additions only against main: 20 files, 2,229 insertions, 0 deletions. No preprocess.sh, dss_check.py or run_all_tests.sh difference left (the BACKSCAL part is on main, as the board said).
-- Manifest check: no MANIFEST, orbit-golden, a50 ROW_INPUTS/THRESHOLD_INPUTS, ADOPTED, speedup_reference or params.conf file. golden: not needed (queue note agrees).
-- Merges clean on main 42075ad and on trial-docs1.
-Next, after the yes to trial-docs1: x2pulse59 as a one-entry round off the new main (suite, then ff on Alistair's yes).
-Files: 190241 of 200,000 (fresh lfs quota, 16 Dec).
+MAIN MOVED: 42075ad -> 5a3f2e7 on Alistair's yes (17 Dec). On main now: x2intake59 (df1e0fb, #59: the 16 ANALYSIS_ONLY rows for X-2 + its slurm script), rn42 (943693f, #38), rmk-m51 (230be8a, #15) and records 15.229 (merge 11), 15.232 (merge 3). Suite on the merged tree: ALL SUITES PASS, 99 lines, 1,002 passed, 0 failed. #38's X-2 records and #37's a50 / --list can go ahead.
+Queue: rn42, x2intake59 marked done. rmk-m51 marked done at 230be8a ONLY: #15 added af02d62 ((62z)(19) + logs/seq88 scripts, 190 insertions, merges clean) to the same branch after I had started, and the entry text now names af02d62. That commit is NOT on main. #15 should queue it as a fresh entry (I will not edit another session's entry text).
+x2pulse59 (c4ab4a4): one-entry round started, trial-x2p = main 5a3f2e7 + x2pulse59; manifest check clean (additions only), full suite running (logs/mergeq/suite_x2p_trial.log). Then Alistair's yes to ff.
+Root tree z_sq_weighting is still detached at 42075ad; I have not moved it (its signal_summary.csv is the live production file; moving needs Alistair's yes).
+Files: 191158 of 200,000 (fresh lfs quota, 17 Dec).
