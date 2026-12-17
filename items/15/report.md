@@ -1,18 +1,16 @@
 seq: 88
-state: running
-date: 2026-12-17T11:24Z
+state: needs-you
+date: 2026-12-17T11:59Z
 host: login7c
 ---
-#15 intake: dl69 prep round 2 of 5 RUNNING (Alistair's yes, 17 Dec)
+#15 intake: dl69 prep round 2 DONE and packed; round 3 waits on Alistair's yes
 
-Job 12578441, array 1-15%4, batch 5 = ObsIDs 16-30 of the 69 complete new ODFs
-  dir:  wt_intake15 at 7b83b7e (clean)
-  cmd:  sbatch --array=1-15%4 slurm/submit_intake_prep.sh 5 stats/intake15/seq63_scope/dl69_batch5.txt stats/intake15/seq63_scope/plan_dl69.csv
-  res:  1 CPU, 6000M, 2 h, cosma5 per task; 4 at once; ~2 core-h expected
-  out:  logs/intake15/slurm/prep_12578441_<task>.out/.err; results stats/intake15/batch5_slurm/
-  stop: scancel 12578441
-After it ends: check 15 rows, intake pack + delete the 15 folders, report, round 3 on a new yes.
-Quota no longer limiting (9 obs packed + 10 merged worktrees retired, report 20261217b).
+Job 12578441 (batch 5, 15 ObsIDs): 15/15 COMPLETED exit 0, all .err empty.
+  Rows stats/intake15/batch5_slurm/*.csv: 15 "prep,ok"; min/max minutes: 1.3 21.5 
+Intake pack + delete (quota_pack.py intake, hash-verified): 15/15 ELIGIBLE -> packed,
+  474 raw pn files into 15 tars. Four folders had only 2 raw pn files (0820530401, 0560180901,
+  0143500101, 0143500301); 0903540101 had 108.
+Progress: 30 of 69 prepped and packed. Left: batches 6-8 (15, 15, 9) + 0109980101 pn-only.
 
-Files: 174098
-State: running.
+Files: 174826
+State: needs-you (round 3 sbatch, batch 6).
