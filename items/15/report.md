@@ -1,23 +1,27 @@
 seq: 88
-state: needs-you
-date: 2026-12-16T20:08Z
+state: running
+date: 2026-12-17T10:26Z
 host: login7c
 ---
-#15: XSA DOWNLOAD DONE -- 69 of 71 ODFs on disk and COMPLETE; 2 INCOMPLETE (kept as .incomplete, prep ignores them).
-Prep of the 69 is BLOCKED by the file quota, not by anything else: a decision for Alistair.
+#15 intake: seq 63 / dl69 prep round 1 of 5 RUNNING (Alistair's yes, 17 Dec)
 
-- Resumed 16:28Z on Alistair's "XSA appears to be working"; ended 20:07Z, no failures, guard not triggered.
-  Today 72 rows, 54.6 GB (incl. this afternoon's 22). Login node, one at a time.
-- INCOMPLETE: 0109980101 (16 MOS files listed in its ODF summary but absent from the XSA tar),
-  0110930101 (1 pn ODI file absent -- the same gap that kept it out of batch 2).
-- QUOTA: prep adds ~102 files per ObsID (measured, batch 3: 55-160) -> 69 x 102 = ~7.0k on top of 190558
-  -> ~197.8k, past run_batch's 194,000 guard (and past the policy line). So not in one go.
-  Options: (i) prep in rounds of ~25 with intake packing (quota_pack intake, the #41 way) after each;
-  (ii) pack first whatever else is packable, then one batch; (iii) wait for #61's MOS round (+~1.7k) to settle first.
-- Log: logs/intake15/download_71_20261216b.log; rows in stats/intake15/downloads_seq63.tsv.
+Job 12577968, array 1-15%4, batch 4 = first 15 of the 69 newly downloaded complete ODFs
+  dir:  wt_intake15 at 7b83b7e (clean)
+  cmd:  sbatch --array=1-15%4 slurm/submit_intake_prep.sh 4 stats/intake15/seq63_scope/dl69_batch4.txt stats/intake15/seq63_scope/plan_dl69.csv
+  res:  1 CPU, 6000M, 2 h, cosma5 per task; 4 at once; expect 2-5 core-h (cap 30)
+  out:  logs/intake15/slurm/prep_12577968_<task>.out/.err; results stats/intake15/batch4_slurm/
+  stop: scancel 12577968
+  Tasks 1-4 running on m5002, 5-15 pending (array limit).
 
-Files: 190558 / 200,000 (fresh lfs quota)
+Plan: stats/intake15/seq63_scope/plan_dl69.csv, rounds of 15 (batches 4-8: 15,15,15,15,9).
+  Rounds sized for quota: each unpacked folder peaks ~160 files; run_batch refuses a task
+  if count + 1000 > 194,000. After each round: quota_pack.py intake pack + delete
+  (~160 -> ~40 files per folder), then next round's sbatch on a new yes.
 
-SETTLED: 69 ODFs on disk and checked.
-NEEDS YOU: Alistair: how to fit the 69's prep into the quota (i/ii/iii); what to do with the 2 incomplete ODFs.
-NEXT: on his choice, the exact prep sbatch for the first round, for a yes.
+Download leftovers: re-download of the 2 incomplete ODFs gave byte-identical files
+  (the archive's own tarballs lack them). 0110930101 stays out (1 pn file missing).
+  0109980101 lacks only MOS1 files: renamed ODF_tarballs/0109980101.tar.incomplete ->
+  0109980101.tar on Alistair's yes, for a pn-only prep in a later round.
+
+Files: 190057
+State: running. Next report when 12577968 ends.
