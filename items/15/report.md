@@ -1,25 +1,22 @@
 seq: 88
 state: needs-you
-date: 2026-12-17T10:56Z
+date: 2026-12-17T11:21Z
 host: login7c
 ---
-#15 intake: dl69 prep round 1 DONE, packed; round 2 waits on Alistair (quota)
+#15 intake: file quota freed on Alistair's yes (17 Dec); round 2 prep waits on his yes
 
-Job 12577968 (batch 4, 15 ObsIDs): 15/15 COMPLETED exit 0, 3-17 min each, all .err empty.
-  Per-ObsID rows: stats/intake15/batch4_slurm/*.csv, all "prep,ok".
-Intake pack (quota_pack.py intake pack + delete, hash-verified): 15/15 packed,
-  506 loose raw pn files -> 30 (tar + SHA256SUMS each). 0840800401 had only 2 raw pn files.
-  Actions logged in logs/q41/actions.jsonl.
+1. Packed 9 processed obs folders (quota_pack.py obs pack + delete, hash-verified):
+   0106860101 0301860101 0722650101 0764770401 0794580601 0803990301 (NGC1313-X2),
+   0200670201 0870830201 0940870101 (NGC6946-X1). 774 members packed; count 191,069 -> 190,400.
+2. Retired 10 merged worktrees with wt_retire.sh --go (no --force; branches kept, cw <name> recreates):
+   rmkparams, rmk, x2intake59, z3row, rmktests, whiten24, d109 (d109study), refine53, policy27, xep51.
+   Their 382 leftover gitignored files (reports, logs, locks) were first tarred to
+   archive/wt_retire_20261217/<name>.tar + <name>.SHA256SUMS.txt; tar -d showed no differences.
+   Restore: cd z_sq_weighting_wt_<name> && tar -xf ../z_sq_weighting/archive/wt_retire_20261217/<name>.tar
+   galv2 NOT retired: 2 modified tracked files (data/params_new_obs_verdict.tsv, data/params_new_targets.conf).
+3. Count 190,400 -> 173960. 28 worktrees remain (incl. root).
+   Room now for all 54 remaining intake ObsIDs (~68 files each after packing, ~+3.7k).
 
-File count through the round: 190,005 before -> 193,065 peak -> 191,465 at end -> 191,031 after pack.
-  Net cost after packing: about 68 files per ObsID.
-
-Quota problem: 54 ObsIDs remain (batches 5-8 plus 0109980101 pn-only).
-  54 x ~68 = ~3,700 more files -> ~194.7k after packing, past run_batch's guard
-  (refuses a task once count + 1000 > 194,000, i.e. count > 193,000).
-  About 29 more fit before the guard; the transient peak (~+2k during a round of 15 at 4 at once)
-  means round 2 at 15 would likely see its last tasks refused (safe: refused, not failed).
-  Needs Alistair: free files elsewhere, or stop the intake at ~44 of 69, or smaller rounds.
-
-Files: 190994
-State: needs-you.
+Options list: logs/intake15/quota_options_20261217.md.
+Files: 173960
+State: needs-you (round 2 sbatch, batch 5).
