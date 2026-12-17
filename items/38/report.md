@@ -1,20 +1,19 @@
 seq: 15
 state: done
-date: 2026-12-17T10:29Z
+date: 2026-12-17T11:06Z
 host: login7c
 ---
-#38: Alistair ACCEPTED remedy (b) clamp for the refine's fdot reach (17 Dec, in chat: "Okay lets accept b then").
-Recorded: wt_d35 summary.txt 15.240 (19), commit ea302c1 (queued as d35; docs and logs only, no manifest module).
+#38: short-span model refit to the clamped refine (remedy (b)). Validation job SUBMITTED, 12578296 (Alistair's yes, 17 Dec).
+Detail: wt_d35 summary.txt 15.240 (20), commit caeb637 (pre-registered before the job).
 
-What this fixes, per the rule registered in (14) and the result in (18):
-- (b-low): the refine is clamped to the sweep's +-h, gated T < 17 ks
-  (survey_pipeline.refine + null_calibration._refined_max, both MANIFEST). It defines the post-tag short-span stage.
-  The floor is 10 ks for both arm-sets.
-- v1 (T >= 17 ks) is unchanged and no rf fit goes stale.
-- Accepted knowing (18)(d): under (b) the thresholds sit above what the clamped search needs
-  (up to 8.3 Z^2, Z3 j2 10 ks). That is a power cost. A refit is a separate step and is not scheduled.
-
-Not done: the code change, its golden check and the stage's runs. This is post-tag work for the board or Alistair to
-schedule; #38 will not start it unasked.
-#38 is idle otherwise. It is waiting on the board for x2intake59 on main (seq 15 item 2, X-2 red records into wt_rn42).
-No jobs running. No new core-h.
+Why: under (b), today's model over-protects at 10-17 ks. Estimated a50 gain from a refit is up to 8.8% (Z3 j2),
+about 5% for Z1 j1-j2, and 0-1.5% above j4. Alistair: the short-span stage has hundreds of observations -> the cheap route.
+Fit (login, 0 core-h): logs/reach/rf_clamp_short.json, fitted on the clamped maxima of F10 + F15 (800 on disk),
+  as a power law in T per key. F12 look (100 runs): du -2.0 to +1.1, union 0/100.
+Validation (fresh): V12 12.5 ks x 400, V16 16.5 ks x 400, pre-floor, the same wrapper; repro runs first.
+Rule (pre-registered): per span, union <= 7/400 AND no key's du 95% lower bound > +1.1. Adopt for 10-17 ks only if both
+  spans pass. Departure from (14)'s point rule is stated: a fitted model checked on 400 fresh runs fails that rule
+  ~30-40%/span when correct (CI rule ~1%).
+Job: 16 CPUs, 32G, 11 h, cosma5. ~130 billed core-h (cap 176), ~9 h. Output stats/reach_val (160 blocks).
+#52 (MOS): the clamp gates on an explicit span argument (SP.refine(..., T=None)). Recorded in (20); follows in (b-low).
+Next: score once at the job's end and report. (b-low) code is still post-tag work.
