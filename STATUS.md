@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 16 Dec 2026 21:55, by the overseer
+Updated: 17 Dec 2026 07:50, by the dispatcher
 
 ## Overnight (16 Dec, 07:55)
 - **Moved since 18:00:** the 3 red tests were fixed (rmktests; suite 1,002/0/37). Golden G PASSED (with your acceptance
@@ -19,6 +19,9 @@ Updated: 16 Dec 2026 21:55, by the overseer
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#15:** how to fit the 69 ODFs' prep into the quota (~7k files): (i) rounds of ~25, packing after each (recommended); (ii) pack first, one batch; (iii) wait. And the 2 incomplete ODFs (recommend: retry later, else drop).
 - **#52:** yes to the T1 diagnosis on login (~35 min, 2 procs). Recommend yes.
+- **#61** (new, 16 Dec 22:01; code only, no job, 0 core-h): port mos5a's mos_reduce.py (with #61's crash fix) and its 3 extra stage arguments
+  into mosred, with tests and the suite. #61 recommends yes. After the port it will ask, with exact commands, to delete and regenerate 13 targets'
+  mos/ folders (~13 ObsIDs, ~4-6 core-h). It now says the 0824320301 rerun below is better after the port.
 - **#61:** delete the crash's partial mos folder, rerun it (cap 1 core-h), delete round 1's 279 loose logs (tarred). Recommend yes to all three.
 - **#61** (new, 21:13; login, 0 core-h): delete the crashed target's partial folder (7 files): `rm -r /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/ODFs/0824320301_NGC5907-ULX1/dir/mos`. #61 recommends yes.
 - **#61** (new, 21:13; login, 0 core-h): delete round 1's loose logs (279 files, now in a checked tar): `rm -r /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mosred/logs/mosred/round1_12574364`. #61 recommends yes.
@@ -77,6 +80,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- ALERT 17 Dec 07:50 (dispatcher): #61 found mosred lacks #52's D171 particle/sky split (it was built on mos1), so 13 Small Window targets (22 cameras) from round 1 need regenerating; the other 166 cameras are unaffected. New ask in #61's window: yes to port the split (code only). Then delete and regenerate the 13 mos/ folders (~4-6 core-h). Its three 21:13 asks still wait; it says the 0824320301 rerun is better after the port. 21.6 core-h so far. No plan; held.
+- 17 Dec 07:50 (dispatcher): #38's null job 12572282 COMPLETED (158.7 core-h, item 192.8 by its report; 200/200 blocks). By the registered rule, remedy (b) CLAMP passes at 10 and 15 ks and (a) COUNT fails; both arm-sets open at 10 ks with (b). It says v1 is unchanged and (b-low) is post-tag work to schedule (Alistair or you). It also notes (b)'s thresholds sit above what the clamped search needs, a power cost the registered a50 loss doesn't count. Seq 15 item 2 still waits for x2intake59 on main. No plan; held.
+- 17 Dec 07:50 (dispatcher): #52 seq 33: two-part background pre-registered (15.271 (53), 48ccf0b) before any code or number; D63 refusal built (7ca4347, tests 5/5). It corrects 15.271 (50)(b): the B-at-source bias applies to all #61 products so far. It continues with mos_bkg2.py and the synthetic S1-S5 table on login. Still waits for Alistair's yes to the T1 diagnosis. `board.sh doc` refused it (item 52 has no docs folder), so its notes to #61 and #60 went by direct message. No plan; held.
+- 17 Dec 07:50 (dispatcher): files 189,931 (#61, 16 Dec 22:01), about 70 under the 190,000 alert line.
 - ALERT 16 Dec 21:50 (dispatcher): #52's jittered M51 check FAILED. Job 12574370 COMPLETED 0:0 (17.9 core-h of a 60 cap); A, B and D pass, C (pn-alone == pn survey) fails in one place, tier T1's refined Z1 list. #52 infers list order or a report-only field, not measured. New terminal ask: the T1 diagnosis on login.
 - ALERT 16 Dec 21:50 (dispatcher): #61's round 1 (12574364) reduced 94 of 95 targets; 0824320301 crashed (0/0 for an empty outer region). #61 says it is fixed with a test, suites 970 passed, 0 failed. 16.7 core-h (priced 60-70, cap 80). Three new terminal asks in #61's window.
 - ALERT 16 Dec 21:50 (dispatcher): files crossed the 190,000 alert line: 190,241 (merge, 19:56), 190,308 (#15, 20:01), 190,558 (#15, 20:08); since then 189,882 (#61, 21:13) and 189,909 (#52, 21:26). #15's prep of the 69 new ODFs would add ~7.0k (~197.8k), past the 194,000 guard.
@@ -173,19 +180,19 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
-| 38 | D35: spans below 17 ks | wt_d35 | medium | running | seq 15: item 1 done, the S fix (D118) explains 0883780201's move, not the template; item 2 waits for x2intake59 on main; null resume 12572282 running; for overseer | 16 Dec 15:28 |
+| 38 | D35: spans below 17 ks | wt_d35 | medium | done | seq 15: null job 12572282 done (158.7 core-h); clamp (b) passes at 10 and 15 ks, count (a) fails; v1 unchanged, (b-low) is post-tag; item 2 waits for x2intake59 on main; for overseer | 17 Dec 00:10 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | seq 4: orbit cells on the He-donor bank (16 cells, fbc68aa); checklist #54 = board 48; for overseer | 9 Dec 12:41 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
 | 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
-| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 32: jittered M51 check (12574370) FAILED criterion C; diagnosis waits for Alistair's yes; two-part background fix proposed; for overseer | 16 Dec 21:26 |
+| 52 | MOS add-on (v2) | wt_inst52 | medium | needs-you | seq 33: two-part background pre-registered (48ccf0b); D63 refusal built; building mos_bkg2.py and S1-S5 (synthetic, login); T1 diagnosis waits for Alistair's yes; for overseer | 16 Dec 22:01 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO by the pre-registered rule (89.2% vs 90% at 1/14 points); item56 queued (docs batch); 26.3 core-h; pulx close 56 | 13 Dec 17:28 |
 | 57 | weights template study (v2) | wt_weights57 | medium | done | seq 8: direct T2 test on X-2 done, AGAINST B (outside the adoption rule); paused (D225); for overseer | 16 Dec 16:01 |
 | 59 | NGC 1313 X-2 known-pulsar recovery (2017 obs) | wt_x2pulse59 | medium | idle | seq 6: remainder step closed; x2intake59 and x2pulse59 c4ab4a4 both queued; for overseer | 16 Dec 19:35 |
 | 60 | MOS window 2: a50/a95 with MOS (v2) | wt_mossens | medium | idle | seq 4: nothing more until after the tag (steps 7-8 then, each priced first); window closing; for overseer | 16 Dec 19:56 |
-| 61 | MOS window 3: MOS reduction for the survey list (v2) | wt_mosred | medium | needs-you | seq 1: round 1 done (12574364, 16.7 core-h), 94 of 95 targets; one crash, fixed; rerun and two deletions wait for Alistair; for overseer | 16 Dec 21:13 |
+| 61 | MOS window 3: MOS reduction for the survey list (v2) | wt_mosred | medium | needs-you | seq 1: mosred lacks #52's D171 split, 13 SW targets to regenerate; port, rerun and deletions wait for Alistair; for overseer | 16 Dec 22:01 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
 | 37 | v1 survey price and full run | wt_a95cut | medium | needs-you | seq 9: Z3 threshold-label bug confirmed (judged on wrong octave row, ~4.5x Z3 FA est.); fix (a)/(b) before v1; fullrun37 a6080fe; for overseer | 11 Dec 17:23 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
