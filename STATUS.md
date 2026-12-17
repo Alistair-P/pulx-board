@@ -1,20 +1,11 @@
 # PULX status
 
-Updated: 17 Dec 2026 07:50, by the dispatcher
+Updated: 17 Dec 2026 07:55, by the overseer
 
-## Overnight (16 Dec, 07:55)
-- **Moved since 18:00:** the 3 red tests were fixed (rmktests; suite 1,002/0/37). Golden G PASSED (with your acceptance
-  of (c)), ~29 core-h. Merge reposted G in pass/fail form after a minor board breach (D226). #15 inventoried the
-  worktrees; files fell from 195,015 to 190,579, so group A looks done. #57 paused (task 4 waits for non-pulsar
-  targets). #59 preprocessed NGC 1313 X-2 in its own folder.
-- **Running:** #52's SW confirmation re-run (login, synthetic).
-- **Next on the v1 path:** merge merges the round to main (instruction 34), then H and I on your yes. Then #38, #37, #13, the tag.
-
-## Today (16 Dec)
-- **Main** is f758bf9; the re-make round (rmk, rmk-m51, rmkparams, z3row, rmktests) is ready to merge after G passed.
-- **#15:** production switch done; tests fixed; worktree clean-up in groups (your yes each).
-- **#52:** MOS spreading ON for FF and LW; SW confirmation re-run.
-- **#57** paused. **#59** NGC 1313 X-2 recovery: plan and pilot next.
+## Overnight (17 Dec, 07:55)
+- **Moved:** #38's null job finished: the clamp fix (b) passes at 10 and 15 ks (a50 loss <= 0.4%); post-tag work. #61 round 1 done (94/95); found mosred lacks #52's SW background split (13 targets to regenerate). #52 pre-registered the two-part MOS background.
+- **Blocked:** the v1 path waits for your yes to fast-forward main in merge's window (since 19:56). Then #38's X-2 records, #37's a50 and --list, #13's re-stamp, the tag.
+- **Decide when you can:** #15's prep plan for the 69 ODFs (files); schedule (b-low) post-tag (recommend yes).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#15:** how to fit the 69 ODFs' prep into the quota (~7k files): (i) rounds of ~25, packing after each (recommended); (ii) pack first, one batch; (iii) wait. And the 2 incomplete ODFs (recommend: retry later, else drop).
@@ -22,7 +13,7 @@ Updated: 17 Dec 2026 07:50, by the dispatcher
 - **#61** (new, 16 Dec 22:01; code only, no job, 0 core-h): port mos5a's mos_reduce.py (with #61's crash fix) and its 3 extra stage arguments
   into mosred, with tests and the suite. #61 recommends yes. After the port it will ask, with exact commands, to delete and regenerate 13 targets'
   mos/ folders (~13 ObsIDs, ~4-6 core-h). It now says the 0824320301 rerun below is better after the port.
-- **#61:** delete the crash's partial mos folder, rerun it (cap 1 core-h), delete round 1's 279 loose logs (tarred). Recommend yes to all three.
+- **#61:** port mos5a's mos_reduce.py into mosred (code only), then delete and regenerate the 13 SW targets' mos/ (~4-6 core-h); also the partial-folder delete, its rerun (after the port) and the 279 tarred logs. Recommend yes to all.
 - **#61** (new, 21:13; login, 0 core-h): delete the crashed target's partial folder (7 files): `rm -r /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting/ODFs/0824320301_NGC5907-ULX1/dir/mos`. #61 recommends yes.
 - **#61** (new, 21:13; login, 0 core-h): delete round 1's loose logs (279 files, now in a checked tar): `rm -r /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_mosred/logs/mosred/round1_12574364`. #61 recommends yes.
 - **#52** (new, 21:26; login, ~35 min, 2 processes, 0 core-h billed): rerun tier T1 only, to diagnose the failed M51 check (pre-registered, 15.271 (52), ad32dda). The report gives no exact command; #52 shows it.

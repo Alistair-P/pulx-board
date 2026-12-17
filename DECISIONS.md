@@ -1757,6 +1757,16 @@ The next overseer wake acts on them.
   cameras (the same background issue); three terminal asks (delete partial folder, rerun ~1 core-h, delete 279 logs).
   (d) merge waits for his yes to ff main.
 
+- **D239** (17 Dec 07:55, morning wake): (a) #38: null job 12572282 (158.7 core-h; item 192.8): remedy (b) CLAMP passes
+  at 10 and 15 ks (worst du +0.21/+0.53, a50 loss +0.4/+0.3%); (a) COUNT fails. By the registered rule, both arm-sets
+  open at 10 ks with (b). Rule 11: (b) isn't a bug fix in v1's range, so (b-low), gated to T < 17 ks, is post-tag work
+  (MANIFEST modules; golden predicted bit-identical). Overseer recommends scheduling it with the post-tag stage. (b)
+  keeps today's model, so its thresholds sit above what the clamped search needs (power not counted); refitting is a
+  v2 step. (b) #61: mosred was built on mos1 and lacks #52's D171 outer-CCD split; 13 SW targets (22 cameras) need
+  regenerating after a code port (port and regeneration ~4-6 core-h, his yes). (c) #52: two-part background
+  pre-registered (mos_bkg2.py, post-tag); D63 refusal built; the T1 diagnosis waits on his yes. (d) Merge still waits
+  for his yes to ff main (since 19:56); the v1 path waits on it.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
