@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 17 Dec 2026 07:55, by the overseer
+Updated: 18 Dec 2026 09:50, by the overseer (dispatcher paused since 17 Dec 08:49)
 
 ## Overnight (17 Dec, 07:55)
 - **Moved:** #38's null job finished: the clamp fix (b) passes at 10 and 15 ks (a50 loss <= 0.4%); post-tag work. #61 round 1 done (94/95); found mosred lacks #52's SW background split (13 targets to regenerate). #52 pre-registered the two-part MOS background.
@@ -8,6 +8,9 @@ Updated: 17 Dec 2026 07:55, by the overseer
 - **Decide when you can:** #15's prep plan for the 69 ODFs (files); schedule (b-low) post-tag (recommend yes).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
+- **merge:** ff main with x2pulse59 (suite 1,002/0). Recommend yes.
+- **#38:** resubmit `sbatch slurm/submit_reach_val.sh` in wt_d35 (~130 core-h, cap 176); the first ran nothing (its bug, fixed). Your call on the cost.
+- **#15:** round 3 of the ODF prep (batch 6, 15 ObsIDs). Recommend yes. Also: #15 to queue rmk-m51 af02d62.
 - **#15:** how to fit the 69 ODFs' prep into the quota (~7k files): (i) rounds of ~25, packing after each (recommended); (ii) pack first, one batch; (iii) wait. And the 2 incomplete ODFs (recommend: retry later, else drop).
 - **#52:** yes to the T1 diagnosis on login (~35 min, 2 procs). Recommend yes.
 - **#61** (new, 16 Dec 22:01; code only, no job, 0 core-h): port mos5a's mos_reduce.py (with #61's crash fix) and its 3 extra stage arguments

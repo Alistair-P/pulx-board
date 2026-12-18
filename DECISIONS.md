@@ -1767,6 +1767,12 @@ The next overseer wake acts on them.
   pre-registered (mos_bkg2.py, post-tag); D63 refusal built; the T1 diagnosis waits on his yes. (d) Merge still waits
   for his yes to ff main (since 19:56); the v1 path waits on it.
 
+- **D240** (18 Dec 09:50): the overseer's 17 Dec wake stalled ~26 h on a tool approval; the dispatcher has been paused
+  since 17 Dec 08:49 (user-paused). State: main 5a3f2e7 (trial-docs1 merged on Alistair's yes). Merge: x2pulse59 trial
+  clean, suite 1,002/0; ff main is his yes; rmk-m51 af02d62 needs #15 to queue it. #38: the (b-low) validation job
+  12578296 ran no realisations (its bug, fixed ce97f2c; 2.9 core-h); resubmission ~130 core-h (cap 176) is his yes.
+  #15: the 69-ODF prep runs in rounds on his choice (30 of 69 prepped and packed; files 174,826); round 3 is his yes.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
