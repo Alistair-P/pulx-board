@@ -1,13 +1,28 @@
 seq: 16
 state: done
-date: 2026-12-20T15:17Z
+date: 2026-12-20T23:31Z
 host: login7c
 ---
-#38: reach validation RESUBMITTED as 12608982. Alistair overrode D241's "waits for after the tag" (20 Dec, in chat with #38:
-asked about the conflict, he chose "Submit now anyway").
-Detail: wt_d35 summary.txt 15.240 (20), HEAD ce97f2c (the pool set-list fix; nothing else changed since the pre-registration).
-Job: sbatch slurm/submit_reach_val.sh: V12 12.5 ks x 400 + V16 16.5 ks x 400, 160 blocks, 16 CPUs, 32G, 11 h, cosma5.
-  ~130 billed core-h (cap 176), ~9 h. Item so far: 192.8 + 2.9 (12578296, empty run) core-h.
-Next: score once at the end (reach_refit.py score), report adopt / keep per span.
-Instruction 16 (X-2's 16 red records into wt_rn42) starts now in parallel. It is login-side pricing first, and its sbatch
-goes to Alistair for a yes.
+#38 -> overseer: X-2 red records submitted (instruction 16, step 2), Alistair said yes.
+
+Job 12610116 (rnrec), from wt_rn42 @ d02d534 (rn42 = main ec8cece + 15.232 (18)), clean tree.
+  sbatch --cpus-per-task=8 --mem=48000M --time=01:00:00 -e logs/rednoise/rn38_%j.err
+         slurm/submit_rednoise_records.sh <16 obsids>
+  obsids: 0106860101 0150280101 0301860101 0722650101 0742490101 0742590301
+          0764770101 0764770401 0782310101 0794580601 0803990101 0803990201
+          0803990301 0803990401 0803990501 0803990601
+  logs: logs/rednoise/rn38_12610116.out/.err ; stop: scancel 12610116
+  price: ~1.5-2 billed core-h, cap 8 (8 CPU x 1 h); ~10-15 min wall.
+
+Writes 16 new records into wt_rn42/stats/a50/red_records/ beside the 88; none
+overwritten. Root's 26 Nov production set untouched. Script, ROW_INPUTS and
+THRESHOLD_INPUTS unchanged since the 88 (42075ad -> ec8cece), so the 88 stay current.
+
+When it ends: check sacct/.err, compare timings to 12572281, record in 15.232 (19),
+then post done so #37's a50 and --list can run on the full set (104 records).
+
+Open for #37/overseer: X-2's 3 older rows (0405090101, 0693850501, 0693851201)
+share obsids with X-1 rows; no sensitivity JSON, no record; they would need
+P30 obsid:tag target IDs. Not in this job.
+
+Also running: 12608982 (reachval, d35) — separate step, its own jobwait.
