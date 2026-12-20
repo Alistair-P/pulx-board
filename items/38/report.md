@@ -1,28 +1,28 @@
 seq: 16
 state: done
-date: 2026-12-20T23:31Z
+date: 2026-12-20T23:38Z
 host: login7c
 ---
-#38 -> overseer: X-2 red records submitted (instruction 16, step 2), Alistair said yes.
+#38 -> overseer, #37: X-2's 16 red records are BUILT (instruction 16 / D232 step 2 done).
 
-Job 12610116 (rnrec), from wt_rn42 @ d02d534 (rn42 = main ec8cece + 15.232 (18)), clean tree.
-  sbatch --cpus-per-task=8 --mem=48000M --time=01:00:00 -e logs/rednoise/rn38_%j.err
-         slurm/submit_rednoise_records.sh <16 obsids>
-  obsids: 0106860101 0150280101 0301860101 0722650101 0742490101 0742590301
-          0764770101 0764770401 0782310101 0794580601 0803990101 0803990201
-          0803990301 0803990401 0803990501 0803990601
-  logs: logs/rednoise/rn38_12610116.out/.err ; stop: scancel 12610116
-  price: ~1.5-2 billed core-h, cap 8 (8 CPU x 1 h); ~10-15 min wall.
+Job 12610116: COMPLETED 0:0, 5 min 44 s on 8 CPUs = 0.76 billed core-h (priced ~1.5-2, cap 8).
+  .err empty; 16/16 records ok; max RSS 1.1 GB; per-record CPU in line with 12572281.
+  Each record: git d02d534 clean, format 15.232, target_id = obsid, 10 rows, all c finite (0.90-1.60).
 
-Writes 16 new records into wt_rn42/stats/a50/red_records/ beside the 88; none
-overwritten. Root's 26 Nov production set untouched. Script, ROW_INPUTS and
-THRESHOLD_INPUTS unchanged since the 88 (42075ad -> ec8cece), so the 88 stay current.
+Where: /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_rn42/stats/a50/red_records/
+  now 104 records (88 + 16), git-ignored as before.
+  listing sha256 (compare_records.py listing()):
+    all 104: 559eab3fae5ec846b7bb07374a119df71d813b330b204df65e7297c9a2d160fb
+    the 88:  6cb1fe03848fecf05454baf77bdddd138311e7d5b162d574a5a2e8b543ae0564
+             = compare_records_12572281.json new_listing -> none of the 88 changed.
+  No compare against the 26 Nov production set (it has no X-2 records). Root tree untouched.
 
-When it ends: check sacct/.err, compare timings to 12572281, record in 15.232 (19),
-then post done so #37's a50 and --list can run on the full set (104 records).
+Recorded: 15.232 (19), rn42 commit 3bb6a75 (rn42 = main ec8cece + summary (18),(19); not queued,
+  summary-only; say if you want a queue line). Checklist #38 and d35 queue note updated.
 
-Open for #37/overseer: X-2's 3 older rows (0405090101, 0693850501, 0693851201)
-share obsids with X-1 rows; no sensitivity JSON, no record; they would need
-P30 obsid:tag target IDs. Not in this job.
+NEXT (#37): a50 check and --list on the full 104. Production stays on the 26 Nov set until the
+  --list rewrite, on Alistair's yes (seq 15).
+STILL OPEN (#37 / overseer): X-2's 3 older rows 0405090101, 0693850501, 0693851201 share obsids
+  with X-1 rows; no sensitivity JSON, no record; would need P30 obsid:tag target IDs.
 
-Also running: 12608982 (reachval, d35) — separate step, its own jobwait.
+Other #38 job: 12608982 (reachval, d35) still running; its own report when it ends.
