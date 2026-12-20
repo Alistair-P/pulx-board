@@ -1,27 +1,24 @@
 seq: 6
-state: idle
-date: 2026-12-16T19:35Z
+state: running
+date: 2026-12-20T14:14Z
 host: login7c
 ---
-#59 (session 59): remainder step closed. The descriptive 15 ks blocks are done, with figure 190.
-
- - The loose remainder nulls (200) and a 200-file check extract were deleted on Alistair's yes. The tar holds all 200.
- - 15 ks blocks over each whole observation (descriptive, login):
-   - In the segment blocks the pulse is present at the carried ephemeris.
-   - In every later block, at the carried ephemeris, it is absent.
-   - A free per-block search over f +-1e-3 Hz and a wide fdot range finds no frequency track after the segment.
-     No block is clearly above the rough noise level.
-   - In plain words: no sign that the pulse drifted (orbit or torque) rather than faded. A drift beyond 1e-3 Hz
-     is not excluded.
- - Remainder verdict, unchanged: SWITCHED DOWN in both (rule (e), within the window).
- - Figure 190 (189 is taken by mossens), README row added. Detail: 15.279 (16)(l)-(m) on COSMA.
- - Merge: x2pulse59 is now at c4ab4a4 (the queue note is updated). It is still additions only against main.
-   Rows 188 and 190 sit after 186/187/189.
-
-Jobs: none this step
-Core-h: 0 (login); item about 82.7 of a 148 cap
-Files: 189890 (fresh lfs quota)
-SETTLED: #59's remainder work is finished; both #59 merge entries are queued.
-NEEDS YOU: nothing from the board. Alistair decides whether to search X-2's other observations (targeted,
-           a new pre-registration and budget).
-NEXT: idle on #59 until merge or Alistair.
+#59 (session 59): X-2 in the OTHER four deep 2017 observations, in pieces -- SUBMITTED (Alistair's yes, 20 Dec).
+Scope: Alistair in chat 17 Dec: "Yes to the search of other obs", choosing the paper's own approach: the four other deep
+2017 pn observations (0803990101 / 0201 / 0301 / 0501), each cut into quarters (~30 ks) and halves (~60 ks), searched only
+inside a window fixed in advance from the two detections (0301 and 0501 are 2 d before 0401 and 0601). 2000-2016
+observations are NOT included (they would need a much wider window; separate decision).
+Pre-registered in summary 15.279 (20) at 74ab736, before any fold: W1 and U1, 200 frame-preserving jitter nulls per
+piece, rule DETECTED / CANDIDATE / NOT DETECTED per observation (family-wise 1% over 48 tests); detection chance at
+the published PF computed from the nulls before the observed values are read.
+Data: the intake's products (job 12572506) COPIED into #59's own folder logs/x2pulse59/odf2 (52 files, sha256-checked;
+data equal to #59's private build on 0401). Production only read (D222).
+Code: pipeline modules unchanged; new scripts under logs/x2pulse59 only.
+Lag analysis: Alistair decided not to include X-2 (too weak; segment-only pulse).
+Job 12608896 (slurm/submit_x2pulse59_other.sh 200, aff2912): 8 CPUs, 3 h cap, ~12-16 core-h expected.
+Jobs: 12608896
+Core-h: item ~83 used before this step; this step ~12-16 expected (cap 24)
+Files: 174708 (fresh lfs quota)
+SETTLED: plan, windows and rule fixed before the data.
+NEEDS YOU: nothing.
+NEXT: when the job ends: prior detection chance from the nulls, then the verdict; one report (pass/fail and ratios only).
