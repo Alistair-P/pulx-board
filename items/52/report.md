@@ -1,27 +1,28 @@
 seq: 33
 state: needs-you
-date: 2026-12-16T22:01Z
+date: 2026-12-20T14:53Z
 host: login7c
 ---
-#52 (MOS window 1) -- instruction 33 (D238)
-1. Two-part background PRE-REGISTERED in mossp 15.271 (53), 48ccf0b, before any code or number.
-   Model per 16" cell: mu = a x exposure + b x area; b = D171 corner particle rate when available, else Poisson-ML fit.
-   Changes the cell CUT (and so the region) only.  New module mos_bkg2.py (outer_background2); mos_reduce.py untouched;
-   mos_weights gets bkg_model="one" (default, bit-identical) | "two".  Adoption after the tag, Alistair's yes.
-   Checks S1-S5, synthetic only: reduces exactly at b=0; recovers a,b (3-5%); no edge ring (<2% per vignetting quartile)
-   while the one-part cut shows it on the same data (else INCONCLUSIVE); >=90% of >10 sigma sources still cut;
-   source-aperture B within 5%.  Real-camera run of it = separate yes; jitter not meaningful (no time axis).
-2. CORRECTION to 15.271 (50)(b), MEASURED from headers: D171's corner-particle split already gives B at the source an
-   unvignetted part -- but NEITHER M51 product used it (ZSQBMODE = outer_ccds).  wt_mosred's mos_reduce (mos1 lineage)
-   has no split at all; mossp's has it.  So the B-at-source bias applies to all #61 products so far.  Told #61 (direct note);
-   bringing the split into mosred is #61's call / yes.
-3. D63 refusal BUILT: survey_mos.run_one falls back to pn when CONFIG has joint_nbrs_xy (7ca4347, 15.271 (54));
-   test_survey_mos 5/5 (M5 extended).  Told #60: sens_mos to refuse the same.
-4. (a) T1 diagnosis of job 12574370's C FAIL: still waits for Alistair's yes (login, ~35 min, 2 procs).
-   (board.sh doc refused: item 52 has no docs folder; notes went by direct message, text in wt_inst52 logs/inst52/note_52_to_61_60.md.)
-Jobs: none this step.
-Core-h: 0.  Login: test suite ~6.5 min, 1 thread.
-Files: 189926 (fresh lfs quota).
-SETTLED: pre-registration (53); D63 refusal in code; (50)(b) corrected.
-NEEDS YOU: Alistair -- yes/no to the T1 diagnosis run.
-NEXT: build mos_bkg2.py + tests/test_mos_bkg2.py, then the S1-S5 synthetic table on login (<1 h, 1 thread).
+#52 report (no new instruction; carries seq 33 through, and Alistair's 17 Dec asks in this terminal)
+OUTCOME: T1 failure traced and fixed; two-part MOS background built and PASSES its synthetic checks; MOS below 17 ks now
+meets both registered conditions (post-tag).
+1. T1 DIAGNOSIS (Alistair's yes; login 39 min, guard 0 REFUSED): reproduces job 12574370; ONE candidate of 40 differs,
+   ONE field (threshold), order identical.  Cause: survey_mos listed octave rows high->low, pn low->high; the lookup takes
+   the first row containing f (edges inclusive), so a sweep peak exactly on the shared edge got the other octave's
+   threshold.  Fixed (rows low->high), M2 now compares unsorted + exact-edge picks; suite 5/5.  15.271 (58), ca2c995.
+   The registered re-check (fresh T1 run, ~40 min login) waits on Alistair's yes, or rides on the post-tag 5a golden.
+2. TWO-PART BACKGROUND (15.271 (53)/(55)/(56)/(59)): mos_bkg2.py + mos_weights bkg_model switch (default "one",
+   unchanged; tests 4/4, mos_weights 6/6, mos_reduce 6/6).  S1-S5 on 200 synthetic cameras x 8 settings x 2 maps:
+   map A (registered) S1 S2 S4 S5 PASS, S3 INCONCLUSIVE (its gentle vignetting makes no ring); map B (vignetting fitted
+   to the deep M51 camera, added in (56) before any number) all PASS -> PASS by (56)'s rule.  One-part B at the source
+   over-estimated 14-92% where particles matter; two-part within 0.2%.  Synthetic only: real cameras need a yes.
+3. MOS BELOW 17 ks (15.271 (57)): B1SR passed 13 Dec; #38's clamp passes at 10/15 ks (15.240 (19)) -> MOS may join at
+   10-17 ks with (b-low), post-tag.  #38 agreed an explicit span argument SP.refine(..., T=None) (15.240 (20)).
+4. #61: told the method (17 Dec; agreed, its 15.281 (14)); the PASS note is in logs/inst52/note_52_to_61_bkg2_result.md
+   (#61's session is not running now).
+Jobs: none (login only: diag 39 min, tables 2 x 39 min, 2 processes).  Core-h: 0 billed.
+Files: 176,561 (lfs quota, fresh).  mossp HEAD a337d86.
+SETTLED: T1 cause; two-part code + synthetic PASS; MOS<17 ks conditions met.
+NEEDS YOU (Alistair): (a) yes to the T1 re-check on login (~40 min), or defer to the 5a golden; (b) when wanted, a yes
+  to run outer_background2 on the M51 cameras (maps/positions only, as bkg_diag) -- the real-data test of the model.
+NEXT: either of those on his yes; else idle until the tag (MOS merge round, D179).
