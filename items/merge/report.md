@@ -1,12 +1,11 @@
 seq: 38
-state: needs-you
-date: 2026-12-17T11:01Z
+state: done
+date: 2026-12-20T14:09Z
 host: login7c
 ---
-merge session, answers instruction 38. State: needs-you (Alistair's yes to ff main with x2pulse59).
+merge session, answers instruction 38. State: done.
 
-x2pulse59 (c4ab4a4, #59): trial-x2p = main 5a3f2e7 + x2pulse59, merges clean. Manifest check clean (20 files, additions only; no certified module, golden input, ADOPTED or params.conf; no preprocess.sh/dss_check difference left). No golden.
-Suite on the merged tree: ALL SUITES PASS, 99 suite lines, 1,002 passed, 0 failed.
-Record 15.279 (merge 1) written in the trial worktree, committed only after the yes.
-Still open: rmk-m51 af02d62 ((62z)(19) + logs/seq88, merges clean) is not on main; #15 must queue it as a new entry. Root tree still detached at 42075ad, not moved.
-Files: 191035 of 200,000 (fresh lfs quota, 17 Dec).
+MAIN MOVED: 5a3f2e7 -> ec8cece on Alistair's yes (20 Dec). x2pulse59 (#59, c4ab4a4) is on main: 20 files, additions only (logs/x2pulse59, slurm/submit_x2pulse59_*.sh, figures 188 and 190, summary 15.279), record 15.279 (merge 1). Manifest check clean, no golden, suite ALL SUITES PASS (99 lines, 1,002 passed, 0 failed). Queue: x2pulse59 marked done.
+x2intake59 has been on main since 5a3f2e7 (17 Dec), so #38's X-2 records and #37's a50 / --list can use it.
+Open: rmk-m51 af02d62 ((62z)(19) + logs/seq88, merges clean) is still not on main and not re-queued by #15 (checked 20 Dec). Root tree z_sq_weighting still detached at 42075ad (moving it needs Alistair's yes because of the live signal_summary.csv). ref-d109k untouched.
+Files: 174497 of 200,000 (fresh lfs quota, 20 Dec).
