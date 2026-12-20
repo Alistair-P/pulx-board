@@ -1,24 +1,26 @@
 seq: 6
-state: running
-date: 2026-12-20T14:14Z
+state: needs-you
+date: 2026-12-20T15:41Z
 host: login7c
 ---
-#59 (session 59): X-2 in the OTHER four deep 2017 observations, in pieces -- SUBMITTED (Alistair's yes, 20 Dec).
-Scope: Alistair in chat 17 Dec: "Yes to the search of other obs", choosing the paper's own approach: the four other deep
-2017 pn observations (0803990101 / 0201 / 0301 / 0501), each cut into quarters (~30 ks) and halves (~60 ks), searched only
-inside a window fixed in advance from the two detections (0301 and 0501 are 2 d before 0401 and 0601). 2000-2016
-observations are NOT included (they would need a much wider window; separate decision).
-Pre-registered in summary 15.279 (20) at 74ab736, before any fold: W1 and U1, 200 frame-preserving jitter nulls per
-piece, rule DETECTED / CANDIDATE / NOT DETECTED per observation (family-wise 1% over 48 tests); detection chance at
-the published PF computed from the nulls before the observed values are read.
-Data: the intake's products (job 12572506) COPIED into #59's own folder logs/x2pulse59/odf2 (52 files, sha256-checked;
-data equal to #59's private build on 0401). Production only read (D222).
-Code: pipeline modules unchanged; new scripts under logs/x2pulse59 only.
-Lag analysis: Alistair decided not to include X-2 (too weak; segment-only pulse).
-Job 12608896 (slurm/submit_x2pulse59_other.sh 200, aff2912): 8 CPUs, 3 h cap, ~12-16 core-h expected.
-Jobs: 12608896
-Core-h: item ~83 used before this step; this step ~12-16 expected (cap 24)
-Files: 174708 (fresh lfs quota)
-SETTLED: plan, windows and rule fixed before the data.
-NEEDS YOU: nothing.
-NEXT: when the job ends: prior detection chance from the nulls, then the verdict; one report (pass/fail and ratios only).
+#59 (session 59): X-2 in the other four deep 2017 observations, in pieces -- DONE.
+Job 12608896 COMPLETED 0:0 (1 h 20 min, 8 CPUs, ~10.7 core-h); 200 nulls per piece, 24 pieces, 48 tests.
+Verdict by the pre-registered rule (15.279 (20), 74ab736):
+  0803990101  CANDIDATE (by the letter of the rule only; at the chance level for 48 tests)
+  0803990201  NOT DETECTED
+  0803990301  NOT DETECTED
+  0803990501  NOT DETECTED
+Ratios: 95% limits on the pulsed amplitude per piece / published PF 0.053: 0.67-2.2 (halves 0.88-1.37, weighted).
+A half-long pulse at the published PF is excluded in 3 halves at 0.053 and in 5 of 8 halves at 0.064 (weighted).
+Reading: as the paper found, no X-2 pulsation in the other deep 2017 observations; the candidate is not followed up.
+Deviation noted BEFORE the data were read (15.279 (20)(k')): the pre-set tail model failed its own fit check on 36 of
+48 tests, so those tests could reach CANDIDATE at most with 200 nulls. Nothing retuned.
+Figure 191 (validation/191_x2_other.png), README row added. x2pulse59 requeued at aca9803 (additions only).
+Nulls packed: logs/x2pulse59/nulls_other_12608896.tar (32 npz); deleting the loose 32 waits for Alistair's yes.
+Jobs: 12608896 (ended)
+Core-h: this step ~10.7; item ~94 of 148
+Files: 178427 (fresh lfs quota)
+SETTLED: the four deep 2017 observations; lag analysis not to include X-2 (Alistair).
+NEEDS YOU: Alistair: yes to delete the loose nulls_other/ (32 files, packed in the tar); whether to go on to the
+2000-2016 observations (a wider window, new pre-registration and budget).
+NEXT: idle until then.
