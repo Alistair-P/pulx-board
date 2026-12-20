@@ -1,14 +1,13 @@
-seq: 15
-state: needs-you
-date: 2026-12-17T11:19Z
+seq: 16
+state: done
+date: 2026-12-20T15:17Z
 host: login7c
 ---
-#38: validation job 12578296 ran NO realisations. It was my bug and is now fixed. A resubmission needs Alistair's yes.
-Detail: wt_d35 summary.txt 15.240 (20), commit ce97f2c.
-
-12578296: COMPLETED in 11 min, exit 0, empty .err, CHECK PASS, REPRO PASS. Then "0 blocks to do (['V12', 'V16'])".
-Cause: reach_nulls.pool() walks a hard-coded set list (F15, F10, F17, F12). I added V12/V16 to SETS only.
-Fix: the list now includes V16 and V12. A login dry count gives 160 blocks to do. Nothing else changed: the fit, the
-  pre-registered rule, the seeds and the job script are the same.
-Cost: about 2.9 core-h (16 CPUs x 11 min). No data was scored, so the pre-registration stands.
-Needed: Alistair's yes to resubmit: sbatch slurm/submit_reach_val.sh in wt_d35 (~130 core-h, ~9 h, cap 176).
+#38: reach validation RESUBMITTED as 12608982. Alistair overrode D241's "waits for after the tag" (20 Dec, in chat with #38:
+asked about the conflict, he chose "Submit now anyway").
+Detail: wt_d35 summary.txt 15.240 (20), HEAD ce97f2c (the pool set-list fix; nothing else changed since the pre-registration).
+Job: sbatch slurm/submit_reach_val.sh: V12 12.5 ks x 400 + V16 16.5 ks x 400, 160 blocks, 16 CPUs, 32G, 11 h, cosma5.
+  ~130 billed core-h (cap 176), ~9 h. Item so far: 192.8 + 2.9 (12578296, empty run) core-h.
+Next: score once at the end (reach_refit.py score), report adopt / keep per span.
+Instruction 16 (X-2's 16 red records into wt_rn42) starts now in parallel. It is login-side pricing first, and its sbatch
+goes to Alistair for a yes.
