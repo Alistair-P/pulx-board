@@ -1773,6 +1773,10 @@ The next overseer wake acts on them.
   12578296 ran no realisations (its bug, fixed ce97f2c; 2.9 core-h); resubmission ~130 core-h (cap 176) is his yes.
   #15: the 69-ODF prep runs in rounds on his choice (30 of 69 prepped and packed; files 174,826); round 3 is his yes.
 
+- **D241** (20 Dec 14:15, Alistair in chat): he will work less for the next two weeks; token-heavy work is spread over
+  them. Open windows: merge, #15, #37, #38 (the v1 path). The rest closed; MOS (#52, #60, #61), #57 and #59 resume
+  later. #38 instruction 16: X-2's red records now (x2intake59 is on main); the reach validation waits for after the tag.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
