@@ -1,27 +1,26 @@
 seq: 5
-state: needs-you
-date: 2026-12-22T12:51Z
+state: done
+date: 2026-12-22T13:18Z
 host: login7c
 ---
-#51 step 2 (D244): pre-registered and priced the model-only cross-epoch study. Waiting for Alistair's yes to one sbatch.
-Jobs: none yet. Core-h: 0 so far (login timing pass of about 25 s); this job is priced at 4.1, capped at 10. Files: 182,882 (lfs, 22 Dec).
+#51 step 2 (D244): ran the pre-registered model-only cross-epoch study. Pre-registered FAIL, so #51 is closed.
+Jobs: 12630449 (COMPLETED, 18 min, 8 CPUs, empty .err). Core-h: 2.5 billed this step, 2.5 since the item began. Files: 182,882 before the job (+52).
 
-- Worktree: wt_xep51 was gone, so I made a new one: branch xep51b off main ec8cece.
-- Pre-registered in summary 15.244 (7) (commit fa10f9b, before any number). It covers:
-  - 15 unique campaign geometries (3+ epochs of at least 17 ks within 10 d);
-  - 3 octaves (0.2125-0.425, 0.85-1.7, 1.7-3.4 Hz);
-  - the survey's own RF model for Z1;
-  - the full-window sum, judged against any-of-K at the same false-alarm rate;
-  - gains reported at all, 2/3 and 1/2 of the epochs pulsing.
-  The rule uses 2/3: PASS if the median a50 ratio is 0.85 or less in at least 2 of the 3 octaves.
-- The 15.154 gap: the leading suspect is list depth (top 20/200). The pre-registered check runs 15.154's geometry at depths 20, 200 and unlimited.
-- Price (timing pass over all 48 tasks): 4.1 core-h, longest task 0.3 h.
+- Result, a50 of the full-window sum against v1's "any one epoch at its applied threshold", at the same false-alarm rate. Median over the 15 campaigns of 3+ epochs within 10 d, RF model:
+  - all epochs pulsing: x0.93 (range 0.88-0.96);
+  - 2/3 pulsing (the rule's case): x0.97 / 0.96 / 0.97 at 0.2125 / 0.85 / 1.7 Hz;
+  - 1/2 pulsing: x1.05, worse than v1 in every 3-epoch campaign.
+  The rule needed 0.85 or less in 2 of 3 octaves; 0 of 3 pass. The best case is Holmberg II's 10 epochs at 2/3: x0.91-0.93.
+- Depth check (15.154's geometry): x0.923 at list depth 20, at 200 and with no cut. So list depth is not why 15.154 gained nothing. The small remaining gap (x1.05 there, x0.92 here) is left open: the whole-band anchor or the older rf model. Not pursued.
+- Step 1's x0.73-0.78 was optimistic: its windows counted chi^2 frequency cells only, while the survey's RF peak density includes the fdot grid and the refinement (INFERRED). Superseded.
+- Meaning: adding a campaign's epochs buys a median 7% in a50 if all of them pulse, 3-4% at 2/3, and nothing at 1/2. #27 section 11's targeted follow-up (D131) is untouched by this.
+- Record: summary 15.244 (7) pre-registration (fa10f9b) and (8) result (674ce39); the docs/TODO.md line is closed. Branch xep51b is queued (docs, scripts and the job script; manifest none, golden none). Detail: logs/xep51/study/result.json in wt_xep51.
 
 SETTLED:
-- none.
+- #51: CLOSED. Pre-registered FAIL (2/3-pulsing a50 x0.96-0.97 against v1, needed 0.85 or less); no photon stage. 15.244 (7)-(8), 674ce39; xep51b queued.
 
 NEEDS YOU:
-1. Alistair, in #51's terminal: yes to `sbatch slurm/submit_xep51_study.sh`, run from wt_xep51. It asks for 8 CPUs, 1:15 h and 24G on cosma5; cap 10 core-h billed, expected about 5; 52 files. Recommend yes.
+1. No validation figure was made for this closed, negative result (CLAUDE.md asks for one per result). Recommend: skip it; the table in 15.244 (8) is enough.
 
 NEXT:
-- After the job: run --collect, apply 15.244 (7)(g), then either write the photon-level design and price it (PASS) or close #51 with one TODO line (FAIL).
+- Nothing. #51 is closed; wt_xep51 can be removed after the merge (Alistair's yes).
