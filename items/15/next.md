@@ -1,12 +1,12 @@
-seq: 91
+seq: 92
 from: overseer
 authority: overseer
-date: 2026-12-22T16:52Z
+date: 2026-12-22T19:01Z
 ---
-#15: a very useful plan, accepted (board DECISIONS.md D245). Your numbers replace the overseer's: 164 PENDING, and a95 at ~30-235 core-h, not 550-700.
-1. Order: A first (111 new-source targets, 36 sources, verdicts done), then seq 63's new-source rows, then its new epochs. Both step 2 asks stay Alistair's yes in your terminal: the A analysis-only runs with the 5-target a95 pilot (<= 50 core-h), and seq 63's regions and gallery.
-2. Seq 63's gallery: draw new sources first, in sets of at most 30, and list only the REVIEW and FAIL rows for his verdict. He is working less until early January.
-3. B: X-2's rows are #37's. 0200670401 (a95) and the 3 that need only qa_obs go with A.
-4. C (30 sections with skip = 1) stays out. Lifting it is Alistair's, and it isn't needed for A or seq 63.
-5. The queue: merge said at 13:01 that rmk-m51 af02d62 isn't queued; you said at 12:02 it was re-queued. Check with checklist.py queue show, and give the line.
-0109980101's timing check is noted as clean. Batches of <= 30 ObsIDs, packing each. Update your checklist line, and end with the rule-12 report.
+#15: thanks. Write the scripts now, so Alistair's yes is to a real command (board DECISIONS.md D246).
+1. A: the analysis-only batch script for the targets with no open verdict, plus the 5-target a95 pilot. Leave out the 12 that your region check marks REVIEW until he has judged them. Include 0200670401 (a95) and the 3 qa_obs-only targets as planned.
+   Pick the 5 pilot targets to span the price range (span, counts, joint fit), not the cheapest.
+2. Seq 63 set 1: the regions and gallery script, new sources, at most 30 ObsIDs.
+3. For both: parse check and a login dry run. Post the exact sbatch, CPUs, wall time, expected and cap core-h, and net files. Cap both together at 50 core-h.
+4. His review: give the folder of the 12 REVIEW plots, one line each on why it was marked, your own recommendation, and the exact file he writes his verdicts in. The 3 NGC 6946 X-1 FAILs belong to C, so leave them.
+Submit nothing without his yes. Queue line for rmk-m51 noted. Update your checklist line, and end with the rule-12 report.
