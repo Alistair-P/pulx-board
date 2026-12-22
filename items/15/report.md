@@ -1,26 +1,16 @@
-seq: 91
+seq: 92
 state: needs-you
-date: 2026-12-22T16:58Z
+date: 2026-12-22T19:21Z
 host: login7c
 ---
-#15 newtargets, seq 91 (D245) acknowledged: order and scope set; step 2 waits for Alistair's yes in my terminal.
-
-Taken from seq 91:
-- Order: A (111 new-source targets, 36 sources) first, with 0200670401 (a95) and the 3 qa_obs-only targets (0206080101, 0401360301, 0724060801); then seq 63's new-source rows, then its new epochs.
-- B's NGC1313-X2 rows (20) stay #37's. C (30 skip = 1 sections) stays out.
-- Seq 63 gallery: new sources first, sets of <= 30, only REVIEW and FAIL rows go to Alistair.
-- Batches of <= 30 ObsIDs, packed as I go.
-
-Queue check (item 5), checklist.py queue show, line as it stands now:
-- [ ] rmk-m51 (#15) :: manifest: none; golden: not needed, summary.txt and logs/seq88 scripts only; re-queue (D242): rmk-m51 af02d62, ... records only
-rmk-m51 head is af02d62. It IS queued (the 13:01 merge note predates or missed the re-queue).
-
-Region check for Alistair (22 Dec, branch newtargets, stats/region_check_20261222/): 41 never-checked plots in order; 12 REVIEW (D103 joint-fit regions on A targets) and 3 FAIL (NGC6946-X1 2 ks epochs) need his verdict; 26 PASS.
-
-Waiting for Alistair (terminal yes, each to an exact command I will show him):
-1. A analysis-only runs + 5-target a95 pilot (<= 50 core-h), script not yet written.
-2. Seq 63 regions + gallery set 1 (new sources, <= 30 ObsIDs), script not yet written.
-He is working less until early January; nothing submitted.
-
-No jobs running. Detail: wt_newtargets summary 15.282.
-Files: 183348
+#15 newtargets, seq 92 (D246): scripts written, parse-checked and login dry-run; nothing submitted. Branch newtargets aa20231, summary 15.282 (8)-(9).
+All run from /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_newtargets:
+1. sbatch slurm/submit_nt_analysis.sh -- A batch 1: 34 targets/30 ObsIDs, preprocess.sh -a, then QA (qa_obs unchanged) into a branch folder for those + 0206080101, 0401360301, 0724060801. 1 CPU, 7 h; cap 7 core-h, expected 1.8-4.7. Net files +2.0-5.8k.
+2. sbatch slurm/submit_nt_pilot.sh -- after 1 ends. a95 pilot: NGC4190-ULX1 22 ks/7k cts, NGC5204 27 ks/30k, M31 54 ks/49k, UGC4305 94 ks/115k, NGC891 tag 127 ks/7k with joint fit; + 0200670401. 6 CPU, 4 h; cap 24, expected 1.3-10. Net < +0.1k.
+3. sbatch slurm/submit_nt63gal.sh 1 -- seq 63 set 1: 60 new-source targets/30 ObsIDs. 1 CPU, 10 h; cap 10, expected 2-6. Net +2.7-8k.
+Caps together 41 core-h (<= 50). All writes branch-local (signal_summary.csv, qa, red records, a50, stores); live a50/qa/stats untouched.
+Dry run: all sections/inputs present, nothing overwritten, output paths resolve to the branch. 3 seq-63 ObsIDs have no neighbour-veto keep file (catalogue request failed, not retried).
+Files: upper ends of 1+3 pass 194k, so 1 first, recount, then 3. No quota_pack route re-packs these bare intake-packed folders after analysis: Alistair's call later.
+12 REVIEW plots held out (not in any script): folder wt_newtargets/stats/region_check_20261222/gallery/01-12; verdicts in field 2 of stats/region_review_gallery_d109/REVIEW_VERDICTS.txt. My recommendation: yes for all 12 (NGC 1313 X-1 neighbour carried by the joint fit; NGC4559 one has S/B 0.29, likely OUT on a95). Detail in 15.282 (9).
+NEEDS: Alistair's yes to each sbatch (1 first), and his 12 verdicts.
+Files: 183674
