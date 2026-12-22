@@ -1,18 +1,27 @@
-seq: 4
-state: idle
-date: 2026-12-03T23:56Z
+seq: 5
+state: needs-you
+date: 2026-12-22T12:51Z
 host: login7c
 ---
-#51, answering seq 4 (D140): I recorded the overseer's three answers and queued xep51. Nothing else started; #51 now waits for the v1.0 tag.
-Jobs: none. Core-h: 0 this step, 0 since the item began. Files: no reading taken.
+#51 step 2 (D244): pre-registered and priced the model-only cross-epoch study. Waiting for Alistair's yes to one sbatch.
+Jobs: none yet. Core-h: 0 so far (login timing pass of about 25 s); this job is priced at 4.1, capped at 10. Files: 182,882 (lfs, 22 Dec).
+
+- Worktree: wt_xep51 was gone, so I made a new one: branch xep51b off main ec8cece.
+- Pre-registered in summary 15.244 (7) (commit fa10f9b, before any number). It covers:
+  - 15 unique campaign geometries (3+ epochs of at least 17 ks within 10 d);
+  - 3 octaves (0.2125-0.425, 0.85-1.7, 1.7-3.4 Hz);
+  - the survey's own RF model for Z1;
+  - the full-window sum, judged against any-of-K at the same false-alarm rate;
+  - gains reported at all, 2/3 and 1/2 of the epochs pulsing.
+  The rule uses 2/3: PASS if the median a50 ratio is 0.85 or less in at least 2 of the 3 octaves.
+- The 15.154 gap: the leading suspect is list depth (top 20/200). The pre-registered check runs 15.154's geometry at depths 20, 200 and unlimited.
+- Price (timing pass over all 48 tasks): 4.1 core-h, longest task 0.3 h.
 
 SETTLED:
-- #51: D140 recorded in summary 15.244 (6) and in the docs/TODO.md v2 line, commit 3e5987a on xep51.
-- #51: xep51 queued (checklist.py queue add; manifest none, golden none; docs and scripts only: summary 15.244, the TODO line, logs/xep51/campaigns.py and xep_gain.py).
-- #51: pairs are left to #27's follow-up and dropped from any cross-epoch arm (D140 (2)), recorded in 15.244 (6).
-
-NEEDS YOU:
 - none.
 
+NEEDS YOU:
+1. Alistair, in #51's terminal: yes to `sbatch slurm/submit_xep51_study.sh`, run from wt_xep51. It asks for 8 CPUs, 1:15 h and 24G on cosma5; cap 10 core-h billed, expected about 5; 52 files. Recommend yes.
+
 NEXT:
-- After the v1.0 tag: pre-register the model-only study in summary.txt (campaigns of 3+ epochs within 10 d, the full-window sum against RF-model nulls, pass at 15% or more in a50, consequence of a fail), price it (cap 10 core-h), then ask Alistair for any sbatch. Nothing started.
+- After the job: run --collect, apply 15.244 (7)(g), then either write the photon-level design and price it (PASS) or close #51 with one TODO line (FAIL).
