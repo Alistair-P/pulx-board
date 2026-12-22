@@ -1,29 +1,28 @@
 seq: 6
-state: running
-date: 2026-12-22T12:58Z
+state: needs-you
+date: 2026-12-22T14:45Z
 host: login7c
 ---
-#59 NGC 1313 X-2 -- pre-campaign observations (2000 - Mar 2017), step: nulls + real data, RUNNING
+#59 NGC 1313 X-2 -- pre-campaign observations (2000 - Mar 2017): DONE, NOT DETECTED in all 12
 
-WHAT: X-2 searched in the 13 earlier XMM observations, in pieces, in the window
-pre-registered in summary 15.279 (21) before any fold (Alistair's yes 20 Dec).
-Window centred on the published 0.686 Hz, widened with time from the 2017 epoch.
+RESULT (15.279 (21), pre-registered 20 Dec before any fold)
+- 12 usable observations (0150280101 left out: under half its span usable), 38 pieces, 76 tests.
+- NOT DETECTED in every observation; no test at the candidate level.
+- Tightest 95% limit on the pulsed fraction, as a ratio to the published 0.053:
+  0782310101 (Oct 2016) 0.75; 0693850501 (Dec 2012) 0.74; 0405090101 (Oct 2006) 0.88.
+  These three are the only observations where a pulse at 0.053 had a good chance of
+  detection (0.54-0.93, worked out from the nulls before the data were opened).
+- The other nine give ratios 0.88-2.21 (0693851201's 0.88 comes from low data, not sensitivity).
+- Reading: X-2 was not pulsing at its 2017 strength inside the window in 2006, Dec 2012
+  or 2016. With rounds 1-2, X-2's pulse in the XMM archive is seen only in the two 2017
+  segments. Caveat: the window assumes a spin change of at most 1e-9 Hz/s.
+- Figure 192 (192_x2_old.png). Nulls packed into one tar (24 files checked).
+- Commits 72d16ad (prior, before the data) and 87d8308 (verdict). Queue line updated
+  (golden not needed, no pipeline module changed).
 
-DONE BEFORE THIS JOB
-- Staged #59's own copies of the 13 observations (odf3, 169 files; 30 unpacked
-  files checked against production checksums: 30 ok).
-- Sums: 0150280101 drops out (good time under half its span). 12 obs, 38 pieces.
-- Pilot on two observations priced the job; verdict script written and checked
-  on 15.279 (20)'s nulls. Committed d776397 before any fold.
-
-THIS JOB
-- 200 jitter nulls per piece, then the real data once, in one job (8 CPUs, 5 h cap).
-- Real-data values stay unopened until the null-based prior is recorded.
-- Board will get pass/fail and ratios to the published pulse fraction only (D220).
-
-Jobs: 12630453 (x2old59, running on m5006; Alistair's yes 22 Dec)
-Core-h: ~16-22 expected (cap 40); #59 ~94 of 148 before this job
-Files: 182916 (lfs quota, fresh)
-SETTLED: pre-registration (21), sums, pilot, job script (d776397)
-NEEDS YOU: nothing now
-NEXT: when the job ends -- pack nulls, record prior, then verdict, figure, commit, requeue
+Jobs: 12630453 COMPLETED (1 h 37 min, exit 0, empty .err)
+Core-h: 12.9 (expected 16-22); #59 ~107 of 148
+Files: 183360 (lfs quota, fresh)
+SETTLED: X-2 archive search (rounds 1-3), figure 192, queue line
+NEEDS YOU: Alistair's yes to delete the loose nulls (24, packed) and #59's staged copies (odf3, 169)
+NEXT: deletions on his yes; then #59 is idle
