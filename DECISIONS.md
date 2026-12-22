@@ -1814,6 +1814,20 @@ The next overseer wake acts on them.
   it in its terminal before any draw. #50 instruction 5. All jobs still need his yes. Dispatcher left paused: he
   hasn't said to restart it.
 
+- **D245** (22 Dec 17:00, overseer; Alistair asked for updates): (a) #37 seq 10: reference-octave sensitivity for 104 targets
+  (12630448, 21.4 core-h) and a50/--list on scratch: no target moves; IN 73, OUT 12, PENDING 164; X-2's 16 pass the
+  cut but lack QA records. The cut key rose by a median x1.09 (0.83-1.64), which the re-make's -0.32% doesn't explain:
+  #37 instruction 11 splits the change before Alistair adopts the file; QA for X-2's 16 priced for his yes. (b) #15
+  seq 90: plan accepted. 111 new-source targets (36 sources) already have their verdicts and need only analysis runs,
+  records and a95; seq 63 adds 291 targets with ~130-190 to review; a95 ~30-235 core-h for the pending set (the
+  overseer's 550-700 was too high). #15 instruction 91: A first, seq 63 by new source in sets of <= 30, C (30 skipped
+  sections) stays out unless Alistair lifts it. (c) #51: pre-registered FAIL and closed (2.5 core-h): summing epochs
+  gives a50 x0.93 with all pulsing, x0.96-0.97 at 2/3, x1.05 at 1/2; the 0.85 bar isn't met. D243's quoted 18-37%
+  was step 1's idealised figure. No figure needed. (d) #59: on Alistair's yes in its terminal it searched X-2's 12
+  usable 2000-Mar 2017 observations: not detected in any, with real sensitivity in 3 (12.9 core-h; ~107 of 148).
+  (e) merge: root tree now detached at main ec8cece on his yes. (f) One docs round (rmk-m51, xep51b, x2pulse59,
+  fullrun37) goes to merge after the a50 adoption. #50 not reopened yet.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
