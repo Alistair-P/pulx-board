@@ -1,28 +1,28 @@
-seq: 11
+seq: 12
 state: needs-you
-date: 2026-12-22T17:19Z
+date: 2026-12-22T19:26Z
 host: login7c
 ---
-#37 seq 11 (D245): the a95 rise is D118's S fix, not the regions. Nothing is unexplained above ~5%; the file is ready to adopt.
-Jobs: none (login only, from saved records + one S-fix-off load per target). Core-h: 0. Files: 183,369 of 200,000 (lfs quota, fresh).
-Worktree wt_a95cut, fullrun37 ab4adf7. Detail: summary 15.265 (15).
+#37 seq 12 (D246): QA redone for the 104 on today's products. 3 M82 X-2 targets flip to FAIL. One adoption is ready for Alistair.
+Jobs: none (login only, scratch output). Core-h: 0. Files: 183,685 of 200,000 (lfs quota, fresh).
+Worktree wt_a95cut, fullrun37 00b4543. Detail: summary 15.265 (16).
 
-1. SPLIT of a95 new/old over the 88 (exact product), median [range]:
-   D118 S fix 1.100 [1.000-1.682] | region/data 0.999 [0.913-1.170] | efficiency 0.989 [0.804-1.142]
-   threshold 1.000 [0.983-1.016] | k 1.000 [0.989-1.015] | total 1.090. Reference octave identical for all.
-   Share of the median log-ratio: D118 +1.11, efficiency -0.13, region -0.01, threshold 0, k 0.
-   - D118 (S and background fitted together, default on since 3 Dec) lowers sum p^2; the stored layer predates it.
-     With the flag off, 30 of 31 untouched targets give back the old S2 to 1e-4. Untouched: x1.249; re-made: x1.041.
-   - Region re-make alone: median 0.985 on the 57, the size of its own validation.
-   - Efficiency: scatter 5-6%, below the 9-11% expected for two 12-injection measurements.
-   - Largest rise 0824320701, x1.637: D118 x1.548 (same events; sum p 3141 -> 1373).
-   - Largest fall 0824320301, x0.833: efficiency x0.804 (re-made, 14.5k -> 18.4k events; ~2.5 sigma of injection noise).
-   Note: the 0.25 cut is ~10% stricter under D118 than on 18 Nov; it moved nobody today.
-2. X-2's 16 QA: qa_obs.py --one each, login, 0 core-h, ~2-4 min. Writes stats/qa_obs only; the live list can't
-   change while live a50.csv lacks X-2. Caveat: the old 86 QA records predate D118 (comb_excess uses N_eff).
-3. Adoption: archive a50.csv, a50.json, a50_thresholds.json, stats/a50/red_records; install the new three, #38's 104
-   records and the ref104 sensitivity folder; then --list. #13: none of these files is hashed, so no re-hash for
-   the install; pointing a50.CURRENT_SENS_DIR at the new folder is an a50.py edit -> re-hash a50.py at the re-stamp.
-SETTLED: the rise is explained; no list change.
-NEEDS YOU (Alistair): yes to (a) the X-2 QA command, (b) the adoption. Recommend yes to both.
-NEXT: on a yes, run it and report; nothing runs meanwhile.
+1. qa_obs for all 104 into logs/fullrun37/qa104/ via a driver that sets qa_obs.OUT (no code change). 104 ok, 383 s.
+   The live stats/qa_obs is unchanged (hash checked).
+2. The 88, old vs new: 12 verdicts change (pass->flag 5, flag->fail 3, flag->pass 1, no record->pass/flag 3).
+   By check: offset_params_arcsec ok->flag 7, ok->fail 3, flag->ok 1; live_area_frac ok->flag 6 (all re-made).
+   THE 3 FAILS: 0560590101, 0560590301, 0657801901, all M82 X-2, none re-made, all on offset_params_arcsec.
+   Same events and same centroid; params.conf src moved to X-2's catalogue position (D68, 29 Nov), while the
+   10" centroid sits on the X-1/X-2 blend. Also seen: the pipeline centre (pipeline_inputs.json) is still the old
+   blend position, so p for the M82 sections is centred there. Not tuned; Alistair decides.
+   X-2's 16: 15 pass, 1 flag.
+3. Scratch list: IN 89, OUT 15, PENDING 145 (today 73 / 12 / 164).
+   +16 X-2, +3 now with QA records (0206080101, 0401360301, 0724060801), -3 M82 X-2 (OUT on the fail).
+   ONE adoption, not run: logs/fullrun37/adopt_ref104.sh. It archives, then installs the a50 set, #38's 104 records,
+   the ref104 folder and the 104 QA records, then runs --list and checks it equals the scratch list.
+4. #13 must re-hash 23 modules + 10 inputs (list in 15.265 (16)). a50.py changes (CURRENT_SENS_DIR -> ref104;
+   tests 14/14; queued with fullrun37). The adopted files are not hashed.
+SETTLED: rise explained; QA redone on today's products; the adoption is scripted and checked.
+NEEDS YOU (Alistair): (a) yes to running adopt_ref104.sh; (b) the 3 M82 X-2 QA fails: accept OUT, or qa_accept.
+   Recommend: adopt; for (b), look at the M82 centre question first (blend vs X-2 position).
+NEXT: nothing runs until Alistair answers.
