@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 22 Dec 2026 11:55, by the overseer (dispatcher paused since 17 Dec 08:49)
+Updated: 22 Dec 2026 12:15, by the overseer (dispatcher paused since 17 Dec 08:49)
 
 ## Today (22 Dec)
 - **Main** is ec8cece. Path to v1: #37's a50 and target list (instruction 10, sent), the list rewrite on your yes, #13's re-stamp, the tag, #14's run.
@@ -18,9 +18,9 @@ Updated: 22 Dec 2026 11:55, by the overseer (dispatcher paused since 17 Dec 08:4
 - **#44:** the rm of 4 leftovers, then `pulx close 44`.
 
 ## Needs Alistair
-- **Short spans (#38, D242; post-tag):** the refit passes its registered test at 12.5 and 16.5 ks, for Z1 and Z1+Z3. Open
-  the post-tag stage to 10-17 ks for both, once the (b-low) code is in? Until you say so, D228 holds: Z1 from 15 ks, Z3
-  from 17 ks. Recommend yes.
+- **Older work to restart (D243):** (1) the pending and newly prepped targets: regions, analysis-only runs, a95, on a
+  branch (#15 with #18); (2) #51's model-only cross-epoch study (<= 10 core-h); (3) #50's coherent 1-7 d orbit test
+  (40-75 core-h). Recommend all three, in that order.
 - **X-2's 3 older rows (#38, D242):** 0405090101, 0693850501, 0693851201 share ObsIDs with X-1 rows and have no
   sensitivity record. In v1 they need obsid:tag IDs, records and a50 (extra work before the tag). Recommend leaving
   them to the post-tag extension.
@@ -32,13 +32,12 @@ Updated: 22 Dec 2026 11:55, by the overseer (dispatcher paused since 17 Dec 08:4
   19-20 ks, Z3 j3-j5 run 1.3-2.0x the model (j4 beyond the margin); the applied union is inside budget. Every affected
   key is below 0.2125 Hz in fundamental, so it is sealed in v1 (#37 confirmed). All open keys at 17-40 ks are inside
   the margin (D192). Recommend: accept for v1, and fix
-  before v2 unseals (a full-band 20 ks fit point ~270 core-h, or the refine-width fix). Below 17 ks (post-tag): Z1 at
-  10-17 ks; Z3 held until that fix.
+  before v2 unseals (a full-band 20 ks fit point ~270 core-h, or the refine-width fix). Below 17 ks: D243.
 - **Board breach (#55, D163):** #55's report of 7 Dec quoted a real-data Z2 value. #55 reposts without it. The value
   stays in the board's git history (commits aa61e74, 07b00d9). Rewriting history needs a force push and every clone
   reset. Recommend leaving it: the repo is private and survey sessions don't read item 55. Your call.
 
-**Answered 16 Dec (D228):** Z1 down to 15 ks post-tag; below 15 ks held while #38 works on the refine nudot cause.
+**Answered 22 Dec (D243):** the post-tag stage opens 10-17 ks for Z1 and Z3 (replaces D228's holds).
 
 **Answered 14 Dec in #52's terminal (D206):** R1 for FF/LW; the 8 Dec test a MINOR seal deviation.
 

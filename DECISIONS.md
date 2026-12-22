@@ -1793,6 +1793,17 @@ The next overseer wake acts on them.
   followed up. X-2 stays out of the lag analysis (Alistair). Its 0.686 Hz windows have now been looked at in v1
   targets, so v1's X-2 results there are a known-pulsar check, not blind. (g) Dispatcher still paused by Alistair.
 
+- **D243** (22 Dec 12:01, Alistair in chat): the post-tag stage opens spans of 10-17 ks for both Z1 and Z3, with #38's
+  validated refit (rf_clamp_short.json) and the (b-low) code. This lifts D228's holds (Z1 below 15 ks, Z3 below 17 ks).
+  v1 is unchanged; nothing goes to main before the tag. He also asked which older tasks never completed, given the
+  spare compute (D120: tens of thousands of core-h). Overseer's audit: (1) NEW TARGETS: the 73 IN targets are all on 7
+  known-pulsar sources (#57, 15 Dec); 161 staged targets are PENDING (#15, 16 Dec) and 155 ObsIDs from the seq 63 list
+  are prepped with no regions yet. #18's tag runs were held for D63's scope (30 Nov); D63 merged in early December
+  and the overseer never restarted them. Analysis-only runs, regions and a95 don't need the tag, if kept on a branch
+  until then. (2) #50 (coherent 1-7 d orbits) was closed on cost with its 40-75 core-h test not run. (3) #51's
+  model-only study (<= 10 core-h) waits for the tag without needing it. (4) The beta study never started; #57's grid
+  covers most of it. Which to start is Alistair's.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
