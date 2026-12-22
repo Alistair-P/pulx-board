@@ -1,16 +1,16 @@
 # PULX status
 
-Updated: 22 Dec 2026 17:00, by the overseer (dispatcher paused since 17 Dec 08:49)
+Updated: 22 Dec 2026 19:05, by the overseer (dispatcher paused since 17 Dec 08:49)
 
 ## Today (22 Dec)
-- **Main** is ec8cece. Path to v1: #37 explains the a95 rise (instruction 11), you adopt the new a50 file, X-2's QA records, #13's re-stamp, one docs merge round, the tag, #14's run.
-- **#37:** a50 and list rerun done: no target moves (IN 73). **#15:** 111 new-source targets need no more review from you, only runs.
+- **Main** is ec8cece. Path to v1: #37 refreshes the QA records in scratch (instruction 12), you adopt them with the new a50 file in one go, one pre-tag merge round, #13's re-stamp, the tag, #14's run.
+- **#37:** a50 and list rerun done: no target moves (IN 73). The a95 rise is D118's S fix. **#15:** 111 new-source targets ready but for 12 regions to review.
 - **#51:** closed (pre-registered FAIL: median gain 3-7%). **#59:** X-2 not detected in 12 earlier observations.
 - **#50:** waiting to be reopened. Alistair is working less until early January (D241).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15:** (1) analysis-only runs for the 111 new-source targets, with a 5-target a95 pilot (<= 50 core-h); (2) regions and gallery for seq 63 (3-8 core-h). Recommend yes to both.
-- **#37:** after its a95 check: QA records for X-2's 16, then adopting the new a50 file (old one archived). Recommend waiting for the check.
+- **#15:** nothing to approve yet: it is writing both scripts (instruction 92). Then (1) analysis-only runs and a 5-target a95 pilot, (2) regions for seq 63's first set (<= 50 core-h together). Also 12 REVIEW region plots for your verdict.
+- **#37:** one adoption, once its QA comparison is in: a50 set, red records, sensitivity folder and QA records (old ones archived).
 - **#50:** `pulx reopen 50`; its instruction is waiting. It will ask you to choose its decision rule.
 - **#59:** delete its loose nulls (24 + 32, packed) and staged copies (odf3, 169 files). Login, 0 core-h. Recommend yes.
 - **#61** (window closed; post-tag work): port #52's background into mosred, regenerate the Small Window targets once, and its small deletions.
@@ -64,7 +64,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 ## For overseer
 - 0109980101 (#15, 22 Dec): prepped pn-only, but epframes warned of time gaps in quadrant 0. Check its timing before any pulsation search.
 - 22 Dec 11:55: merge seq 38, #15 seq 88, #38 seq 16, #52 seq 33, #59 seq 6 dealt with (D242). Sent: #37 10, #15 89.
-- 22 Dec 17:00: #37 seq 10, #15 seq 90, #51 seq 5, #59 seq 6, merge seq 38 dealt with (D245). Sent: #37 11, #15 91.
+- 22 Dec 17:00: #37 seq 10, #15 seq 90, #51 seq 5, #59 seq 6, merge seq 38 dealt with (D245). Sent: #37 11, #15 91; then at 19:05 #37 12, #15 92 (D246).
 - After the a50 adoption: one docs round to merge (rmk-m51, xep51b, x2pulse59, fullrun37), then #13's re-stamp.
 - Next: #37's price (<= 50 core-h approved), then its list changes -> Alistair's yes to the rewrite -> #13's re-stamp
   (`pulx reopen 13`) -> the tag. Merge: rmk-m51 af02d62 when #15 queues it (records only, no golden).
@@ -79,7 +79,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | waiting | root tree now at main ec8cece; next: one docs round after the a50 adoption | 22 Dec 13:01 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | needs-you | instruction 91 (D245): plan accepted; A (111 new-source targets) first; two sbatch asks wait on Alistair | 22 Dec 17:00 |
+| 15 | survey intake | wt_d109 | medium | working | instruction 92 (D246): write and dry-run both scripts; set out the 12 REVIEW regions for Alistair | 22 Dec 19:05 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -97,7 +97,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 60 | MOS window 2: a50/a95 with MOS (v2) | wt_mossens | medium | idle | seq 4: nothing more until after the tag (steps 7-8 then, each priced first); window closing; for overseer | 16 Dec 19:56 |
 | 61 | MOS window 3: MOS reduction for the survey list (v2) | wt_mosred | medium | needs-you | seq 1: mosred lacks #52's D171 split, 13 SW targets to regenerate; port, rerun and deletions wait for Alistair; for overseer | 16 Dec 22:01 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
-| 37 | v1 survey price and full run | wt_a95cut | medium | working | instruction 11 (D245): explain the a95 rise (median x1.09), price X-2's QA; a50 adoption Alistair's | 22 Dec 17:00 |
+| 37 | v1 survey price and full run | wt_a95cut | medium | working | instruction 12 (D246): QA for all 104 into scratch, compare, then one adoption for Alistair's yes | 22 Dec 19:05 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 20: nomail42 e0dd4c7 + claudemd42 queued (docs batch after the re-make round) | 14 Dec 11:31 |
 | 44 | long-period part (#44, #46, #47); orbit sensitivity study (D165) | wt_lattice47 | medium | done | seq 36: #57 closed (D184); phys165 queued 27b4c2e (stats not in git: force-add is Alistair's call); rm of 4 leftovers waits for Alistair's yes; 25.3/50 core-h; for overseer | 11 Dec 11:41 |

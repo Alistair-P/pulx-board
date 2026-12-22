@@ -1828,6 +1828,15 @@ The next overseer wake acts on them.
   (e) merge: root tree now detached at main ec8cece on his yes. (f) One docs round (rmk-m51, xep51b, x2pulse59,
   fullrun37) goes to merge after the a50 adoption. #50 not reopened yet.
 
+- **D246** (22 Dec 19:05, overseer; Alistair asked for a check): (a) #37 seq 11: the a95 rise is D118's S fix (median x1.100;
+  regions x0.999, efficiency x0.989, threshold and k x1.000); nothing unexplained above 5%; no re-hash for the
+  install, but a50.py's CURRENT_SENS_DIR edit needs one. Its caveat: the 86 QA records predate D118, and 57 of those
+  sections were re-made on 15 Dec. So before adoption #37 re-runs QA for all 104 into scratch, compares verdicts, and
+  prepares one adoption (a50 set, 104 red records, ref104 sensitivity, 104 QA records) for Alistair's yes. #37
+  instruction 12. (b) #15 seq 91: rmk-m51 is queued. A correction to D245: 12 of the A targets are marked REVIEW (D103
+  joint-fit regions) and need his verdict; the rest are clear. #15 instruction 92: write and dry-run both scripts
+  now, leave the 12 out of the first batch, and set out the 12 for his review. (c) #50 not reopened yet.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
