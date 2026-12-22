@@ -1,23 +1,30 @@
-seq: 9
+seq: 10
 state: needs-you
-date: 2026-12-11T17:23Z
+date: 2026-12-22T12:05Z
 host: login7c
 ---
-#37 (D190 follow-up, Alistair 11 Dec "go ahead with the check"): Z3 threshold-label check. Login, synthetic Poisson photons only.
-Jobs: none. Core-h: 0 (about 3 min login). Files: 175722 of 200,000 (lfs quota, now).
-CONFIRMED: the survey judges every Z3 candidate on the wrong octave's threshold row.
-- One null realisation through coherent_arm with the survey's own arguments, then the survey's own per_octave + _thr on
-  thresholds_for's rows, beside the row whose null record (null_calibration, fundamentals [hi/6, hi/3]) holds each candidate.
-- 0 of 160 (19.5 ks, M 1) and 0 of 159 (60 ks, M 2) Z3 candidates are judged in the row whose null recorded them.
-  Fundamental octave j's candidates come from the sweeps of rows j+1 / j+2 and are judged on row j.
-- Own-sweep threshold minus judged threshold, Z^2: 19.5 ks median 2.7 (-0.2 to 6.3); 60 ks median 3.2 (1.3 to 6.3).
-  E.g. 60 ks, fundamentals 0.2125-0.425 Hz: judged 60.8; own sweeps 63.2 / 66.4.
-- ESTIMATE, not measured: about 4.5x the Z3 arm's false-alarm rate per octave (chi^2_6 tail); Z3 holds 10% of the
-  non-orbit alpha, so that budget runs about 1.3x its stated value.
-- D190: the seal still drops every Z3 j3-j5 and Z1 j3-j4 candidate (15.265 (11)). This bug is outside the seal and touches
-  every OPEN Z3 detection.
-SETTLED: recorded 15.265 (12); logs/fullrun37/z3_label_check.py; fullrun37 a6080fe (main f758bf9 + 2), queued, no golden.
-NEEDS YOU: a fix before v1 runs (certified modules, re-stamp either way). Recommend (a): look up a Z3 candidate's threshold
-  by its own sweep top (pulx_recovery.sweep_octave_top(f, 3), already used for the comb fill); small, keeps every
-  calibration. (b) recalibrate the z3 rows by fundamental octave: new nulls. Owner: #38 or the overseer's choice, not #37.
-NEXT: nothing running; waiting for the next instruction.
+#37 seq 10 (D242), 37.3 a50/--list step: priced. The stored sensitivity can't be reused, so a fresh reference-octave run is needed first.
+Jobs: none (login only). Core-h: 0. Files: 177,425 of 200,000 (lfs quota, fresh).
+Worktree wt_a95cut, fullrun37 17a60c7 = main ec8cece merged in + records/scripts only. Detail: summary 15.265 (13).
+
+FOUND
+- #38's red records: 104, listing sha256 559eab3f... matches. Live a50 files unchanged (fababa9b / 2312bdb5 / 32addefd).
+- The planned rescore stops by its own guard: a50 --all (scratch output) exits on 0112840201, red-record span != sensitivity span.
+  24 of 88 spans differ (23 re-made + 0401360301; 0971800101 74.6 -> 91.1 ks).
+- Even where it runs, it wouldn't see the re-make: the cut key a95_template_ref takes eta_template and S2 from the stored
+  18 Nov file. Only u is new. All 57 re-made sections are among the 88, and the new template affects every target.
+- X-2's 16 have no sensitivity file (PENDING). The 3 older X-2 targets are tagged sections [obsid:D201068601010001]:
+  --list keeps them PENDING ("a50 not measured"), as it does their bare X-1 sections. Left out, per D242.
+
+PRICE (inferred from one login pilot, 19 ks: 116 s, 0.8 GB, scaled by span)
+- Fresh sensitivity in the reference octave only (0.85-1.7 Hz, the one octave the cut reads) for all 104, the 18 Nov near95
+  practice, adaptive 12/48 injections: 9-51 CPU-h; expected 15-55 core-h billed; cap 8 CPU x 12 h = 96.
+- All octaves instead: ~234 CPU-h. Not proposed: v1's own sensitivity run measures every octave later.
+- Then a50 + --list on login (0 core-h, to scratch), and a report of who moves IN/OUT and why, before any rewrite.
+
+SETTLED: inputs verified; the step as written cannot run on the stored layer (a50's own guard).
+NEEDS YOU (Alistair):
+1. Yes to: cd /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_a95cut && sbatch slurm/submit_sens_ref104.sh
+   (8 CPUs, 48000M, 12 h, cosma5; out/err logs/fullrun37/out/sref104_<id>.{out,err}). It may go past D242's 50 core-h.
+   Recommend yes: it is the only way the list reflects the re-made regions and the new template.
+NEXT: on the yes, submit plus one jobwait; then a50 + --list on login, and report the list changes.
