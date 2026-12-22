@@ -1,15 +1,18 @@
 # PULX status
 
-Updated: 22 Dec 2026 12:15, by the overseer (dispatcher paused since 17 Dec 08:49)
+Updated: 22 Dec 2026 12:50, by the overseer (dispatcher paused since 17 Dec 08:49)
 
 ## Today (22 Dec)
 - **Main** is ec8cece. Path to v1: #37's a50 and target list (instruction 10, sent), the list rewrite on your yes, #13's re-stamp, the tag, #14's run.
 - **#15:** all 69 new ODFs prepped and packed. **#38:** X-2's records built; short-span refit validated (post-tag).
 - **#52:** T1 fault fixed; two-part MOS background passes (post-tag). **#59:** the other 2017 X-2 observations done.
+- **Restarted (D244):** #15 on the 161 pending and newly prepped targets; #51's cross-epoch study; #50's 1-7 d orbit test.
 - Alistair is working less until early January (D241).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#37:** nothing yet. It will post a price, then ask for the a50 sbatch, then for the list rewrite.
+- **#50, #51:** `pulx reopen 51` and `pulx reopen 50`; their instructions are waiting. #50 will ask you to choose its decision rule.
+- **#15:** its plan first, then region, analysis-only and pilot jobs on your yes.
 - **merge:** the root tree is still detached at 42075ad. Moving it to main needs your yes (live signal_summary.csv). Best done with #37's list rewrite.
 - **#59:** delete the 32 loose null files in nulls_other/ (packed in a tar; login, 0 core-h). Recommend yes; not urgent.
 - **#61** (window closed; post-tag work): port #52's background into mosred, regenerate the Small Window targets once, and its small deletions.
@@ -17,9 +20,6 @@ Updated: 22 Dec 2026 12:15, by the overseer (dispatcher paused since 17 Dec 08:4
 - **#44:** the rm of 4 leftovers, then `pulx close 44`.
 
 ## Needs Alistair
-- **Older work to restart (D243):** (1) the pending and newly prepped targets: regions, analysis-only runs, a95, on a
-  branch (#15 with #18); (2) #51's model-only cross-epoch study (<= 10 core-h); (3) #50's coherent 1-7 d orbit test
-  (40-75 core-h). Recommend all three, in that order.
 - **X-2's 3 older rows (#38, D242):** 0405090101, 0693850501, 0693851201 share ObsIDs with X-1 rows and have no
   sensitivity record. In v1 they need obsid:tag IDs, records and a50 (extra work before the tag). Recommend leaving
   them to the post-tag extension.
@@ -65,6 +65,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 ## For overseer
 - 0109980101 (#15, 22 Dec): prepped pn-only, but epframes warned of time gaps in quadrant 0. Check its timing before any pulsation search.
 - 22 Dec 11:55: merge seq 38, #15 seq 88, #38 seq 16, #52 seq 33, #59 seq 6 dealt with (D242). Sent: #37 10, #15 89.
+- 22 Dec 12:50: sent #15 90, #51 5, #50 5 (D244). #15's plan and price: for overseer; its full a95 run (> 50 core-h) is Alistair's.
 - Next: #37's price (<= 50 core-h approved), then its list changes -> Alistair's yes to the rewrite -> #13's re-stamp
   (`pulx reopen 13`) -> the tag. Merge: rmk-m51 af02d62 when #15 queues it (records only, no golden).
 - Post-tag queue: the MOS round (mos0, mos1, 5a, clip fix, two-part background, mossens, mosred port); (b-low) with
@@ -78,15 +79,15 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | waiting | seq 38: main ec8cece (x2pulse59 in; suite 1,002/0); next rmk-m51 af02d62 once queued; root tree still at 42075ad | 20 Dec 14:09 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | working | instruction 89 (D242): queue rmk-m51 af02d62; 0109980101 on Alistair's yes. All 69 ODFs prepped and packed | 22 Dec 11:55 |
+| 15 | survey intake | wt_d109 | medium | working | instruction 90 (D244): plan and price to make the 161 PENDING and seq 63's targets ready, on branch newtargets; no search | 22 Dec 12:50 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | done | seq 16: X-2's 16 records built; short-span refit validated (12.5, 16.5 ks), installs post-tag with (b-low); 340.0 core-h | 21 Dec 00:20 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | seq 4: orbit cells on the He-donor bank (16 cells, fbc68aa); checklist #54 = board 48; for overseer | 9 Dec 12:41 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
-| 50 | coherent long-orbit study | wt_lorb50 | high | done | closed as a known v1 limitation; lorb50 queued (docs) | 4 Dec 14:44 |
-| 51 | cross-epoch scoping (v2) | wt_xep51 | medium | idle | xep51 queued; model-only study after the tag | 3 Dec 23:56 |
+| 50 | coherent long-orbit study | wt_lorb50 | high | reopened | instruction 5 (D244): re-check 15.243, register the 1-7 d orbit test with Alistair's rule, price (cap 75) | 22 Dec 12:50 |
+| 51 | cross-epoch scoping (v2) | wt_xep51 | medium | reopened | instruction 5 (D244): model-only cross-epoch study now (cap 10 core-h) | 22 Dec 12:50 |
 | 52 | MOS add-on (v2) | wt_inst52 | medium | idle | seq 33: T1 fixed and re-checked; two-part background PASS (synthetic + 4 real cameras); waits for the post-tag MOS round | 20 Dec 15:59 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |

@@ -1804,6 +1804,16 @@ The next overseer wake acts on them.
   model-only study (<= 10 core-h) waits for the tag without needing it. (4) The beta study never started; #57's grid
   covers most of it. Which to start is Alistair's.
 
+- **D244** (22 Dec 12:41, Alistair in chat: "Yes go ahead with all 3"; scopes and prices as put to him): (1) new targets: #15
+  takes the 161 PENDING targets, seq 63's ~155 ObsIDs and #18's held tag runs to "ready for the survey" on branch
+  newtargets: regions, analysis-only runs, records, a95; no search; nothing certified moves before the tag. Plan and
+  price first; new sources first; a pilot up to 50 core-h, then the full a95 on his yes. #15 instruction 90 (replaces
+  D242's wait). (2) #51: the model-only cross-epoch study now (cap 10 core-h), with the pass rule stated at a pulsing
+  fraction, since the sum loses if few epochs pulse. #51 instruction 5. (3) #50 reopened: its 15.243 (4) test (40-75
+  core-h, cap 75), synthetic; the decision rule moves from detections per core-h to sensitivity, and Alistair chooses
+  it in its terminal before any draw. #50 instruction 5. All jobs still need his yes. Dispatcher left paused: he
+  hasn't said to restart it.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
