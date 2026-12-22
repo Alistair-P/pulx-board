@@ -1,19 +1,19 @@
-seq: 88
+seq: 89
 state: needs-you
-date: 2026-12-20T23:58Z
+date: 2026-12-22T11:55Z
 host: login7c
 ---
-#15 intake: dl69 prep ALL 69 DONE and packed (round 5 ended); 0109980101 pn-only waits on Alistair
+#15 intake: board seq 89 (D242) done; 0109980101 pn-only still waits on Alistair's yes
 
-Job 12610111 (batch 8, 9 ObsIDs): 9/9 COMPLETED exit 0, all .err empty.
-  Rows stats/intake15/batch8_slurm/*.csv: 9 "prep,ok"; 4.6-23.8 min each.
-Intake pack + delete (quota_pack.py intake, hash-verified): 9/9 ELIGIBLE -> packed, 326 raw pn files.
+1. rmk-m51 re-queued as a new merge-queue entry (checklist.py queue add rmk-m51 15 ...):
+   branch at af02d62, 1 commit ahead of main (ec8cece): summary.txt +42 (15.229 (62z)(18), (19)),
+   logs/seq88/census.py, logs/seq88/measure.py. manifest: none; golden: not needed.
+   git merge-tree against main ec8cece: CLEAN.
+2. 0109980101 pn-only (batch 9): sbatch shown to Alistair on 20 Dec, no yes yet; nothing submitted.
+   Plan stats/intake15/seq63_scope/plan_0109980101.csv, dry-run "prep, ODF tarball present".
+   If odfingest refuses the 16 missing MOS1 files: record it and drop the ObsID, no workaround.
+3. dl69: 69/69 prepped and packed (report 20261220f). a95 and inclusion wait for the tag.
 
-Seq 63 / dl69 totals, rounds 1-5 (jobs 12577968 12578441 12608897 12608977 12610111):
-  69/69 prep ok, 0 failures; 69 folders intake-packed. Results stats/intake15/batch{4..8}_slurm/.
-Last item: 0109980101 (XSA tarball lacks 16 MOS1 files; pn complete). One-row plan
-  stats/intake15/seq63_scope/plan_0109980101.csv (batch 9), dry-run "prep, ODF tarball present".
-  Unverified whether odfingest tolerates the missing MOS1 files; one task will tell.
-
-Files: 177250
-State: needs-you (sbatch for 0109980101).
+No jobs running. wt_intake15 clean at 7b83b7e.
+Files: 177353
+State: needs-you (yes for the 0109980101 sbatch).
