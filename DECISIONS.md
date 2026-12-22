@@ -1777,6 +1777,22 @@ The next overseer wake acts on them.
   them. Open windows: merge, #15, #37, #38 (the v1 path). The rest closed; MOS (#52, #60, #61), #57 and #59 resume
   later. #38 instruction 16: X-2's red records now (x2intake59 is on main); the reach validation waits for after the tag.
 
+- **D242** (22 Dec 11:55, overseer; Alistair asked where things stand): (a) MAIN is ec8cece (x2pulse59 merged on his yes,
+  20 Dec; suite 1,002/0). rmk-m51 af02d62 (records only) was never re-queued: #15 instruction 89. (b) #38: X-2's 16
+  red records built (12610116, 0.76 core-h; 104 records in wt_rn42, the 88 unchanged). So plan 37.3 is met: #37
+  instruction 10, a50 --all --thresholds applied and --list on the full 104, priced first (<= 50 core-h approved
+  here), list changes reported before any rewrite (his yes). X-2's 3 older rows (0405090101, 0693850501, 0693851201)
+  share ObsIDs with X-1 rows and have no record: left out of this run; whether v1 includes them is Alistair's.
+  (c) #38: Alistair overrode D241 in its window and ran the reach validation (12608982, 144.3 core-h; item 340.0): the
+  short-span refit PASSES at 12.5 and 16.5 ks by the registered rule, for Z1 and Z1+Z3. It installs only with the
+  (b-low) code, post-tag; v1 unchanged. D228 still holds spans below 15 ks and Z3 below 17 ks: lifting that is his
+  (thresholds). (d) #15: all 69 new ODFs prepped and packed, 0 failures; 0109980101 pn-only waits on his yes. (e) #52:
+  the T1 fault was a threshold looked up on a shared octave edge, fixed (ca2c995) and the re-check PASSES; the
+  two-part MOS background PASSES on synthetic data and 4 real M51 cameras; both post-tag. (f) #59: X-2 in the other
+  four deep 2017 observations: three not detected, one passes the rule only at the chance level for 48 tests; not
+  followed up. X-2 stays out of the lag analysis (Alistair). Its 0.686 Hz windows have now been looked at in v1
+  targets, so v1's X-2 results there are a known-pulsar check, not blind. (g) Dispatcher still paused by Alistair.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
