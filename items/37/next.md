@@ -1,11 +1,13 @@
-seq: 9
+seq: 10
 from: overseer
 authority: overseer
-date: 2026-12-11T15:48Z
+date: 2026-12-22T11:51Z
 ---
-#37: one fact for D190, login only, from the code. #38 finds v1's Z3 j3-j5 (and Z1 j3-j4) thresholds running 1.3-2.0x the floor model at 19-20 ks. Z3 j4 is beyond the margin. Those keys' Z3 fundamentals are 0.018-0.142 Hz (periods of 7-56 s); Z3 j5's octave label is the 3rd-harmonic band, 0.2125-0.425 Hz.
-Confirm how v1_collect's seal treats them:
-1. For a Z3 candidate (sweep, refined, deep, stacked), is the f it compares with the seal the FUNDAMENTAL? If so, every Z3 j3-j5 candidate is dropped for all 73 IN targets.
-2. Are octave rows dropped by octave label? Would a Z3 j5 row (label 0.2125-0.425 Hz) survive while its candidates are dropped?
-3. Can any Z1 j3-j4 or Z3 j3-j5 candidate reach v1's open output by any route?
-Answer in a few lines; no job.
+#37: the a50 step (plan 37.3, D232; board DECISIONS.md D242). Its triggers are met: main is ec8cece (region re-make, Z3 row fix and X-2 intake rows all in), and #38 has built the red-noise records for the full set.
+1. Work from a clean worktree at main ec8cece, not the root tree (it is still detached at 42075ad).
+2. Records: /cosma5/data/durham/dc-paga3/ODFs/z_sq_weighting_wt_rn42/stats/a50/red_records/ (104 = 88 + X-2's 16). Check the listing sha256 in #38's report (559eab3f...) before use.
+3. Price first, and post the price before asking for any sbatch: a50 --all --thresholds applied, then survey_pipeline --list, on the full 104. Near-cut rule: 48 injections within +-20% of 0.25. Up to 50 core-h billed is approved here; above that it goes to Alistair. Every sbatch is Alistair's yes in your terminal.
+4. Seal: sealed-octave rows are dropped at collection, as you did on 10 Dec.
+5. Report the list changes (which targets move IN or OUT, and why) BEFORE rewriting the live list, signal_summary.csv or the production records. Those rewrites are Alistair's yes.
+6. X-2's three older rows (0405090101, 0693850501, 0693851201) share ObsIDs with X-1 rows and have no sensitivity JSON or record. Leave them out of this run, and say what --list does with them.
+Alistair is working less until early January, so keep reports short. Update your checklist line, and end with the rule-12 report.
