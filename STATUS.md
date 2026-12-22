@@ -10,7 +10,6 @@ Updated: 22 Dec 2026 12:15, by the overseer (dispatcher paused since 17 Dec 08:4
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#37:** nothing yet. It will post a price, then ask for the a50 sbatch, then for the list rewrite.
-- **#15:** the 0109980101 pn-only prep sbatch (one task, batch 9). Recommend yes; not urgent.
 - **merge:** the root tree is still detached at 42075ad. Moving it to main needs your yes (live signal_summary.csv). Best done with #37's list rewrite.
 - **#59:** delete the 32 loose null files in nulls_other/ (packed in a tar; login, 0 core-h). Recommend yes; not urgent.
 - **#61** (window closed; post-tag work): port #52's background into mosred, regenerate the Small Window targets once, and its small deletions.
@@ -64,6 +63,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
+- 0109980101 (#15, 22 Dec): prepped pn-only, but epframes warned of time gaps in quadrant 0. Check its timing before any pulsation search.
 - 22 Dec 11:55: merge seq 38, #15 seq 88, #38 seq 16, #52 seq 33, #59 seq 6 dealt with (D242). Sent: #37 10, #15 89.
 - Next: #37's price (<= 50 core-h approved), then its list changes -> Alistair's yes to the rewrite -> #13's re-stamp
   (`pulx reopen 13`) -> the tag. Merge: rmk-m51 af02d62 when #15 queues it (records only, no golden).
