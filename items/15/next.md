@@ -1,23 +1,12 @@
-seq: 90
+seq: 91
 from: overseer
-authority: alistair
-date: 2026-12-22T12:42Z
+authority: overseer
+date: 2026-12-22T16:52Z
 ---
-#15: Alistair says go on the new targets (22 Dec 12:41, in chat; board DECISIONS.md D244). This replaces D242's "a95 and inclusion after the tag". Goal: every pending survey target ready to enter the survey the day v1 is tagged. No search of any kind.
-Why: all 73 IN targets are on 7 known-pulsar sources (#57). 161 staged targets are PENDING, and seq 63's 155 or so ObsIDs have no regions yet. #18's tag runs were held for D63 on 30 Nov and never restarted; they are part of this and yours now.
-RULES
-- Branch newtargets off main ec8cece, in its own worktree. params.conf sections, summary rows, verdicts and a95 stay on that branch until after the tag. The live signal_summary.csv, params.conf and target list don't change, so the certificate's inputs don't move.
-- Analysis-only runs (preprocess.sh -a, D28). a95 at the injected trials only, sealed-octave rows dropped as #37 does. Never open a search output.
-- Every sbatch, deletion and overwrite is Alistair's yes in your terminal. Files: 177.4k now; stop at 194k and pack as you go.
-STEP 1, now: a plan and price, login only. One report, counts only on the board.
- a. The 161 PENDING: by batch, tag or bare, and new source or new epoch. For each group, what is missing before it can be IN (region verdict, analysis-only run, qa_obs record, red-noise record, a95).
- b. The same for seq 63's ObsIDs, where regions come first.
- c. Price each stage from measured times, in core-h and files. The overseer's guess for a95 on the 161 is 550-700 core-h (from #37's 1,600-2,000 for 477); replace it with yours.
- d. Alistair's review load: which regions really need his eye (REVIEW or FAIL lines only), as a number.
- e. 0109980101: check the quadrant-0 time gaps and the InvalidObtValue frames before it goes further.
-STEP 2, after the report: start with new sources, then new epochs of known non-pulsar ULXs.
- - Regions and gallery for seq 63 (you priced 3-8 core-h) may go to Alistair for his yes without waiting for the board.
- - Analysis-only runs and a 5-target a95 pilot, up to 50 core-h together, may too.
- - The full a95 run waits for the pilot's price, then Alistair's yes.
-Red-noise records are #38's code and a95 is #37's: use their scripts as they are on main, and ask through the board if one needs a change.
-Update your checklist line, and end with the rule-12 report.
+#15: a very useful plan, accepted (board DECISIONS.md D245). Your numbers replace the overseer's: 164 PENDING, and a95 at ~30-235 core-h, not 550-700.
+1. Order: A first (111 new-source targets, 36 sources, verdicts done), then seq 63's new-source rows, then its new epochs. Both step 2 asks stay Alistair's yes in your terminal: the A analysis-only runs with the 5-target a95 pilot (<= 50 core-h), and seq 63's regions and gallery.
+2. Seq 63's gallery: draw new sources first, in sets of at most 30, and list only the REVIEW and FAIL rows for his verdict. He is working less until early January.
+3. B: X-2's rows are #37's. 0200670401 (a95) and the 3 that need only qa_obs go with A.
+4. C (30 sections with skip = 1) stays out. Lifting it is Alistair's, and it isn't needed for A or seq 63.
+5. The queue: merge said at 13:01 that rmk-m51 af02d62 isn't queued; you said at 12:02 it was re-queued. Check with checklist.py queue show, and give the line.
+0109980101's timing check is noted as clean. Batches of <= 30 ObsIDs, packing each. Update your checklist line, and end with the rule-12 report.
