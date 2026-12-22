@@ -1,26 +1,29 @@
 seq: 6
-state: needs-you
-date: 2026-12-20T15:41Z
+state: running
+date: 2026-12-22T12:58Z
 host: login7c
 ---
-#59 (session 59): X-2 in the other four deep 2017 observations, in pieces -- DONE.
-Job 12608896 COMPLETED 0:0 (1 h 20 min, 8 CPUs, ~10.7 core-h); 200 nulls per piece, 24 pieces, 48 tests.
-Verdict by the pre-registered rule (15.279 (20), 74ab736):
-  0803990101  CANDIDATE (by the letter of the rule only; at the chance level for 48 tests)
-  0803990201  NOT DETECTED
-  0803990301  NOT DETECTED
-  0803990501  NOT DETECTED
-Ratios: 95% limits on the pulsed amplitude per piece / published PF 0.053: 0.67-2.2 (halves 0.88-1.37, weighted).
-A half-long pulse at the published PF is excluded in 3 halves at 0.053 and in 5 of 8 halves at 0.064 (weighted).
-Reading: as the paper found, no X-2 pulsation in the other deep 2017 observations; the candidate is not followed up.
-Deviation noted BEFORE the data were read (15.279 (20)(k')): the pre-set tail model failed its own fit check on 36 of
-48 tests, so those tests could reach CANDIDATE at most with 200 nulls. Nothing retuned.
-Figure 191 (validation/191_x2_other.png), README row added. x2pulse59 requeued at aca9803 (additions only).
-Nulls packed: logs/x2pulse59/nulls_other_12608896.tar (32 npz); deleting the loose 32 waits for Alistair's yes.
-Jobs: 12608896 (ended)
-Core-h: this step ~10.7; item ~94 of 148
-Files: 178427 (fresh lfs quota)
-SETTLED: the four deep 2017 observations; lag analysis not to include X-2 (Alistair).
-NEEDS YOU: Alistair: yes to delete the loose nulls_other/ (32 files, packed in the tar); whether to go on to the
-2000-2016 observations (a wider window, new pre-registration and budget).
-NEXT: idle until then.
+#59 NGC 1313 X-2 -- pre-campaign observations (2000 - Mar 2017), step: nulls + real data, RUNNING
+
+WHAT: X-2 searched in the 13 earlier XMM observations, in pieces, in the window
+pre-registered in summary 15.279 (21) before any fold (Alistair's yes 20 Dec).
+Window centred on the published 0.686 Hz, widened with time from the 2017 epoch.
+
+DONE BEFORE THIS JOB
+- Staged #59's own copies of the 13 observations (odf3, 169 files; 30 unpacked
+  files checked against production checksums: 30 ok).
+- Sums: 0150280101 drops out (good time under half its span). 12 obs, 38 pieces.
+- Pilot on two observations priced the job; verdict script written and checked
+  on 15.279 (20)'s nulls. Committed d776397 before any fold.
+
+THIS JOB
+- 200 jitter nulls per piece, then the real data once, in one job (8 CPUs, 5 h cap).
+- Real-data values stay unopened until the null-based prior is recorded.
+- Board will get pass/fail and ratios to the published pulse fraction only (D220).
+
+Jobs: 12630453 (x2old59, running on m5006; Alistair's yes 22 Dec)
+Core-h: ~16-22 expected (cap 40); #59 ~94 of 148 before this job
+Files: 182916 (lfs quota, fresh)
+SETTLED: pre-registration (21), sums, pilot, job script (d776397)
+NEEDS YOU: nothing now
+NEXT: when the job ends -- pack nulls, record prior, then verdict, figure, commit, requeue
