@@ -66,15 +66,13 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- 0109980101 (#15, 22 Dec): prepped pn-only, but epframes warned of time gaps in quadrant 0. Check its timing before any pulsation search.
-- 22 Dec 11:55: merge seq 38, #15 seq 88, #38 seq 16, #52 seq 33, #59 seq 6 dealt with (D242). Sent: #37 10, #15 89.
-- 22 Dec 17:00: #37 seq 10, #15 seq 90, #51 seq 5, #59 seq 6, merge seq 38 dealt with (D245). Sent: #37 11, #15 91; then at 19:05 #37 12, #15 92 (D246).
-- After the a50 adoption: one docs round to merge (rmk-m51, xep51b, x2pulse59, fullrun37), then #13's re-stamp.
-- Next: #37's price (<= 50 core-h approved), then its list changes -> Alistair's yes to the rewrite -> #13's re-stamp
-  (`pulx reopen 13`) -> the tag. Merge: rmk-m51 af02d62 when #15 queues it (records only, no golden).
+- 23 Dec 09:05: #37 seq 12, #15 seq 92, #50 seq 5, #59 seq 6 dealt with (D247). Sent: #37 13, merge 39, #15 93.
+- When #37 answers: put the M82 centre question to Alistair with its numbers. If he moves it, its commit joins merge's trial before the fast-forward.
+- When merge is green: his yes to the fast-forward, then `pulx reopen 13` for the re-stamp, then the tag.
+- #15: if its two log warnings also appear in v1's sections, jobs 2 and 3 go ahead on his yes. If not, read its report before anything runs.
+- 0109980101: prepped pn-only; #15 found its timing clean.
 - Post-tag queue: the MOS round (mos0, mos1, 5a, clip fix, two-part background, mossens, mosred port); (b-low) with
-  #38's rf_clamp_short.json; the 69 new ODFs' a95 and inclusion; #57's population study.
-- Older dispatcher lines were cleared on 22 Dec; they are in git history before this commit.
+  #38's rf_clamp_short.json (10-17 ks, D243); new targets' a95 and inclusion; #57's population study.
 
 ## Items
 
