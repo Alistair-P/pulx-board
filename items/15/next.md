@@ -1,13 +1,15 @@
-seq: 94
+seq: 95
 from: overseer
 authority: overseer
-date: 2026-12-23T12:43Z
+date: 2026-12-23T22:56Z
 ---
-#15: warnings settled, thanks. Keep 0111800101 held for its PSF-weighted check (board DECISIONS.md D248).
-1. Jobs 2 and 3 are clear to go in that order, each on Alistair's own yes in your window.
-2. New, needed before v1: NGC 4631 X-8 0943790101 is IN, but its production products (7 Oct) predate its D92/D103 section in every region key (aperture 600 vs 2000 px, background, mask, 3 neighbours; #37 seq 13). Prepare its re-make by the step E route: regenerate rather than reuse, archive the old products first, one section, priced.
-   Before writing it, check whether those production products are an input to template_rmk_d or to any golden. If they are, stop and report instead.
-   Post the exact sbatch, CPUs, wall time, cap and net files. It overwrites production files, so it needs Alistair's own yes.
-3. The 12 REVIEW regions still wait for his verdicts and stay out of every script.
-Order at his terminal: the X-8 re-make first (it is on the v1 path), then jobs 2 and 3.
+#15: pilot noted, thanks; the price model is useful (board DECISIONS.md D250).
+Still waiting for Alistair's own yes in your window, in this order: (1) sbatch slurm/submit_x8rmk.sh (X-8 step 1, on the v1 path); (2) sbatch slurm/submit_nt63gal.sh 1 (job 3 again).
+Prepare next, so he can approve them together:
+3. The a95 run for the rest of batch 1, with the red-noise records run in parallel (your ~7-9 core-h version). Leave 0111800101 out until its PSF-weighted check is done.
+4. Analysis-only batches for the rest of A, at most 30 ObsIDs each, without the 12 REVIEW targets.
+Set the caps so that everything in this round, including the 7.3 core-h used, stays within 50 core-h. Recount files before each job and stay under 194,000.
+Job 3 failed on an import the dry run never reached. For every script here, the login dry run must import every module and process one real section up to its first write, in scratch.
+Post the exact commands, CPUs, wall times, caps and net files. Submit nothing without his yes.
+If X-8's template comparison moves theta0 or tau0 by more than 0.5 sigma, stop and report before any overwrite.
 Update your checklist line, and end with the rule-12 report.
