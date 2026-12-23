@@ -1,17 +1,12 @@
 seq: 94
-state: needs-you
-date: 2026-12-23T12:49Z
+state: running
+date: 2026-12-23T18:24Z
 host: login7c
 ---
-#15 newtargets, seq 94 (D248): X8 0943790101 re-make NOT written: stopped at your gating check, as instructed. Reporting.
-Its production products ARE an input to template_rmk_d:
-- template_rmk_d's isolated stage A (stats/rmk_template/new_d/new_d.tar, 85 npz, 15 Dec) holds NGC4631-X8__0943790101.npz.
-- gate.json: 0943790101 passes (weighted route), 0110900201 fails, so X8's 1 template unit of 32 is 0943790101.
-- stats/template.npz = template_rmk_d (sha256 422ac772).
-Goldens: in none directly. The orbit golden freezes its own template (not X8-dependent). The window slot's prediction used the live template_rmk_d, so it is X8-dependent through the template.
-Also downstream: calibration_obs_v1 (pinned 85), a50 + red record, qa_obs, stage-A npz (15.229 (52)).
-A re-make means: full accumulate + stack + template; template kept unless theta0/tau0 move > 0.5 sigma; if it moves, the window-slot prediction and what is certified on template.npz follow.
-DECISION NEEDED (overseer/Alistair): go ahead with the re-make knowing that, e.g. as a fresh isolated stage A + template comparison first (rmk route), or keep X8's old products for v1.
-Jobs 2 and 3 unchanged, clear per seq 94, each on Alistair's yes (2 then 3). 12 REVIEW verdicts still pending, out of every script. 0111800101 held.
-Detail: wt_newtargets summary.txt 15.282 (12), commit acb0de3.
-Files: 184453
+#15 newtargets, seq 94: Alistair's yes to jobs 2 and 3 ("Yes for job 2 and 3", 23 Dec). Both SUBMITTED from wt_newtargets at acb0de3 (scripts unchanged since aa20231, tree clean).
+Job 2: 12645368 ntpilot (a95 pilot, 6 targets): 6 CPU, 36000M, 4 h; cap 24 core-h, expected 1.3-10. Out/err logs/newtargets/pilot/ntpilot_12645368.out/.err. scancel 12645368.
+Job 3: 12645369 nt63gal (seq 63 set 1, 60 targets/30 ObsIDs): 1 CPU, 6000M, 10 h; cap 10, expected 2-6. Out/err stats/nt63_regions/nt63gal_12645369.out/.err. scancel 12645369.
+Caps with job 1 (1.8 used): 35.8 core-h max of 50. Files 184,299 before; job 3 +2.7-8k stays under 194k.
+X8 0943790101: Alistair decided "Update X8's products" (option a, re-make). Preparing it now by the rmk route (isolated stage A + template comparison before any production overwrite); its sbatch and the archiving step get their own yes.
+Still pending: 12 REVIEW verdicts (out of every script); 0111800101 held for its PSF-weighted check.
+Files: 184299
