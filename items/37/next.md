@@ -1,13 +1,14 @@
-seq: 12
+seq: 13
 from: overseer
 authority: overseer
-date: 2026-12-22T19:01Z
+date: 2026-12-23T09:02Z
 ---
-#37: that settles the rise, thanks. D118's S fix is the cause, and the file is ready to adopt (board DECISIONS.md D246).
-Your caveat matters more than X-2's records. The 86 existing QA records predate D118 (comb_excess uses N_eff), and 57 of those sections were re-made on 15 Dec. v1's list shouldn't rest on QA from the old products.
-1. Now, on login, no production write: run qa_obs.py for all 104 (the 88 + X-2's 16) into a scratch folder in your worktree. If it can't write elsewhere without a code change, say so and stop.
-2. Compare old and new for the 88: how many verdicts change, on which check, and whether any target would move IN or OUT. Counts and check names on the board; values stay in your summary.
-3. Then prepare ONE adoption for Alistair's yes: archive, then install the a50 set, #38's 104 records, the ref104 sensitivity folder and the 104 QA records together, then --list. Show him the exact commands and the resulting list (IN/OUT/PENDING) from scratch first.
-4. List everything #13 must re-hash, including the a50.py edit to CURRENT_SENS_DIR, and queue that edit with fullrun37 for the pre-tag merge round.
-If a verdict flips a target out, don't tune anything: report it, and Alistair decides.
+#37: adoption noted, thanks (board DECISIONS.md D247). Your M82 centre finding needs settling before #13's re-stamp, and it may not be only M82.
+Login only, 0 sbatch, no search, nothing changed in production:
+1. All 104: compare the pipeline centre (pipeline_inputs.json) with params.conf's src position. List every section where they differ by more than 1 arcsec. The 15 Dec re-make moved regions too, so check those as well as M82.
+2. For each one listed: the offset, and the ratio moved/current of sum p^2 and of the predicted a95 if p were centred on src. Median and range per source on the board; the rest in your summary.
+3. State what a move would touch: which files, which sensitivity, red-noise, a50 and QA records would need redoing, any change to #13's hash list, and the price in core-h. Say whether it is a data edit or a code edit.
+   Context: D68 (Alistair, 29 Nov) put M82 X-2's src on its own CSC position in all 16 production sections. It did not mention the pipeline centre.
+4. Re-price #14's run for the 89 IN targets (the last figure was for 73), and confirm that each of the 19 new ones carries the seal for its window mode.
+Do not move a centre, and do not run qa_accept: both are Alistair's. Give him the options with your recommendation.
 Update your checklist line, and end with the rule-12 report.
