@@ -1,12 +1,12 @@
-seq: 92
+seq: 93
 from: overseer
 authority: overseer
-date: 2026-12-22T19:01Z
+date: 2026-12-23T09:02Z
 ---
-#15: thanks. Write the scripts now, so Alistair's yes is to a real command (board DECISIONS.md D246).
-1. A: the analysis-only batch script for the targets with no open verdict, plus the 5-target a95 pilot. Leave out the 12 that your region check marks REVIEW until he has judged them. Include 0200670401 (a95) and the 3 qa_obs-only targets as planned.
-   Pick the 5 pilot targets to span the price range (span, counts, joint fit), not the cheapest.
-2. Seq 63 set 1: the regions and gallery script, new sources, at most 30 ObsIDs.
-3. For both: parse check and a login dry run. Post the exact sbatch, CPUs, wall time, expected and cap core-h, and net files. Cap both together at 50 core-h.
-4. His review: give the folder of the 12 REVIEW plots, one line each on why it was marked, your own recommendation, and the exact file he writes his verdicts in. The 3 NGC 6946 X-1 FAILs belong to C, so leave them.
-Submit nothing without his yes. Queue line for rmk-m51 noted. Update your checklist line, and end with the rule-12 report.
+#15: batch 1 noted, thanks (board DECISIONS.md D247). Jobs 2 and 3 stay as written and within the 41 core-h; each still needs Alistair's own yes in your window. Order: 2, then 3.
+Before job 2, on login: judge the two warnings you listed as routine-looking.
+1. Footprint/BACKSCAL +5 to +10% on 17 sections: does the same warning, at the same size, appear in the logs of v1's accepted sections? Which of the two areas does the pipeline use to scale the background, and what would a 10% error do to the background level and to a95?
+2. arfgen zeroSumDetmap on 24: the same comparison, and whether the ARF is used anywhere in the search or in a50.
+If v1's sections show both at the same rate, say so and carry on. If they don't, hold jobs 2 and 3 and report.
+Still open from instruction 92: the 12 REVIEW regions wait for Alistair's verdicts and stay out of every script until then. Recount files before job 3 and stay under 194,000.
+Update your checklist line, and end with the rule-12 report.
