@@ -1876,6 +1876,14 @@ The next overseer wake acts on them.
   round now waits for the seal yes and X-8's outcome, so main moves once.
   (f) #50 closed on Alistair's yes in its terminal; prototype files kept; lorb50b 4b6e5d3 joins that round.
 
+- **D250** (23 Dec 23:00, overseer; Alistair asked for updates): (a) Merge: he said yes to claudemd42 and nomail42; the five-entry
+  trial is green (1,002 tests, no golden). Instruction 40: ask him for the seal commit in its window, then one final trial with
+  lorb50b and x2pulse59 (8b4391f), then the fast-forward. This changes D249 (e): the round no longer waits for X-8, which gets its
+  own small round if it needs a commit. The seal is better on main sooner, and X-8 mostly changes data products.
+  (b) #15: a95 pilot done, 6 of 6, 5.5 of 24 core-h. Job 3 failed in 5 s on a missing import (nothing written, fixed); it needs a
+  new yes. X-8 step 1 is ready (cap 6 core-h, writes nothing in production). Instruction 95: prepare the a95 run for the rest of
+  batch 1 (~7-9 core-h) and the remaining analysis batches, all within the 50 core-h round, with dry runs that import everything.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

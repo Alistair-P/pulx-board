@@ -1,19 +1,19 @@
 # PULX status
 
-Updated: 23 Dec 2026 18:30, by the overseer (dispatcher paused since 17 Dec 08:49)
+Updated: 23 Dec 2026 23:00, by the overseer (dispatcher paused since 17 Dec 08:49)
 
 ## Today (23 Dec)
-- **Main** is ec8cece. v1's list is adopted: IN 89, OUT 15, PENDING 145. Before the tag: your yes to the seal fix, X-8's re-make, one merge round, #13's re-stamp. Then #14's run.
-- **Running:** #15's a95 pilot (12645368, cap 24 core-h, 4 h) and seq 63 regions (12645369, cap 10, 10 h).
-- **#15:** preparing X-8's re-make by the isolated route. It feeds the weights template (1 of 32 units), so the template is compared first.
-- **#37:** seal fix committed and tested; M82's off-centre weights cost at most 2.5%. X-8's follow-on job is scripted (cap 12 core-h).
-- **#50:** closed on your yes; branch queued. **#59:** done, branch re-queued.
-- Files 184,489 of 200,000 (stop at 194,000).
+- **Main** is ec8cece. v1's list is adopted: IN 89, OUT 15, PENDING 145. Before the tag: the final merge round, X-8's re-make, #13's re-stamp. Then #14's run.
+- **merge:** five-entry trial green. It asks for the seal commit, then builds the final trial (instruction 40).
+- **#15:** a95 pilot done (6 of 6, 5.5 core-h). Regions job failed at once on an import, fixed. X-8 step 1 ready. Preparing the next batches (instruction 95).
+- **#37:** waiting on your answers below. **#50, #59:** done.
+- Nothing is running on Slurm. Files 184,372 of 200,000 (stop at 194,000).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#15:** your 12 REVIEW verdicts: gallery wt_newtargets/stats/region_check_20261222/gallery/01-12; write them in field 2 of stats/region_review_gallery_d109/REVIEW_VERDICTS.txt. #15 recommends yes to all 12.
-- **#15**, coming: NGC 4631 X-8's isolated stage A and template comparison, then the overwrite as its own yes. After it, **#37**: `sbatch slurm/submit_x8_post.sh` (cap 12 core-h, expected 1-2).
-- **merge:** it asks whether to take claudemd42 (one CLAUDE.md line). The fast-forward waits for the seal yes and X-8.
+- **#15**, ready now, in this order: (1) `sbatch slurm/submit_x8rmk.sh` (X-8 step 1, 2 CPU, 3 h, cap 6 core-h; writes nothing in production); (2) `sbatch slurm/submit_nt63gal.sh 1` (1 CPU, 10 h, cap 10). Both from wt_newtargets.
+- **#15** then **#37**, later: X-8's overwrite as its own yes, then `sbatch slurm/submit_x8_post.sh` (cap 12 core-h, expected 1-2).
+- **merge:** (1) the seal commit, fullrun37 0451918 (recommend yes); (2) the fast-forward of main, once its final trial is green.
 - **#61** (window closed; post-tag work): port #52's background into mosred, regenerate the Small Window targets once, and its small deletions.
 - **#57** (optional): delete its two pn_clean.fits copies (0.87 GB, 2 files).
 - **#44:** the rm of 4 leftovers, then `pulx close 44`. **#50, #59:** done: `pulx close 50`, `pulx close 59`.
@@ -69,8 +69,9 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- 23 Dec 18:30: #37 seq 14, #59 seq 7, #15 seq 94 read and held (D249). Nothing sent.
-- When Alistair has said yes to the seal commit and X-8's re-make has reported: send merge one instruction for the final trial (add nomail42 and lorb50b), then his yes to the fast-forward, `pulx reopen 13`, the re-stamp, the tag.
+- 23 Dec 23:00: merge seq 39 and #15 seq 94 dealt with (D250). Sent: merge 40, #15 95.
+- After merge's final round (instruction 40) and X-8's outcome: `pulx reopen 13`, the re-stamp, the tag.
+- When Alistair answers on the seal: #37 changes 45 to 46 Small Window targets in DETECTION_POLICY_v1, with his yes, and writes the M82 deviation note.
 - When X-8's re-make has run: #37 does its sensitivity, red-noise, QA and a50 rows. This also comes before the re-stamp.
 - After the tag: a docs round for d35 (#38), phys165 (#57), item56 (#56); each owner merges main in first.
 - Post-tag queue: the MOS round (mos0, mos1, 5a, clip fix, two-part background, mossens, mosred port); (b-low) with
@@ -80,10 +81,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | waiting | trial-pretag green (1,002 tests, no golden); fast-forward held for #37's seal commit and x2pulse59 (D248) | 23 Dec 09:49 |
+| merge | merge session | root tree | high | needs you | instruction 40 (D250): seal commit yes/no, final trial with lorb50b and x2pulse59, then the fast-forward | 23 Dec 18:56 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | running | jobs 12645368 (a95 pilot) and 12645369 (seq 63 regions); preparing X-8's isolated re-make; 12 REVIEW verdicts open | 23 Dec 18:24 |
+| 15 | survey intake | wt_d109 | medium | needs you | X-8 step 1 and job 3 on Alistair's yes; instruction 95 (D250): prepare the rest of batch 1's a95 and the next analysis batches; 12 REVIEW verdicts open | 23 Dec 19:21 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
