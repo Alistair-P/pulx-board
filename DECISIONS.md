@@ -1851,6 +1851,20 @@ The next overseer wake acts on them.
   of up to 3 lattice steps holds the full bank's best template. v1 unchanged. Accepting and closing is Alistair's; the overseer
   recommends yes, and no re-registration at k=6, because k would be chosen after seeing the draws. (e) #59 complete and held.
 
+- **D248** (23 Dec 12:50, overseer): (a) #37 seq 13: 87 of 104 sections match params.conf exactly; 17 differ. The 16 M82 X-2
+  sections are centred 1.2-6.5" (median 3.4") off src; a move changes the predicted a95 by <= 3%, moves nobody across 0.25, and
+  doesn't clear the 3 QA fails. That ratio is not the cost of mis-centred weights. An overseer King-model estimate of the
+  mismatch gives 1-5% in a50 at 3.4" and 2-10% at 6.5" (background/source <= 0.5; more in a bright field). It can only lose
+  sensitivity to a known pulsar. Recommendation: leave it for v1, recorded with the mismatch figure. #37 instruction 14 computes
+  it with the real PSF. (b) SEAL GAP: 0943990301 (M51 ULX-7, IN) is Small Window in both MOS cameras but missing from the mode
+  table, so it is sealed to 0.2125 instead of 1.7 Hz. Nothing was searched. #37 prepares the fix, a collect-time refusal for any
+  missing observation, and a test; installing it is Alistair's (blinding). (c) NGC 4631 X-8 0943790101 (IN) still has
+  products from before its D92/D103 regions. #15 instruction 94 prepares its re-make; his yes. (d) #14 at 89 targets: ~996
+  core-h billed, up to ~1,500 (was 654 for 73): Alistair's. (e) #15 seq 93: both log warnings occur in v1 at the same rate, and
+  the background scale is untouched; jobs 2 and 3 clear to go on his yes. (f) Merge seq 39: trial green (1,002 tests), a50.py needs no
+  golden. Fast-forward held so the seal commit and x2pulse59 (#59 instruction 7) join one trial. nomail42 may join;
+  claudemd42 on his yes. d35, phys165 and item56 go to a docs round after the tag.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
