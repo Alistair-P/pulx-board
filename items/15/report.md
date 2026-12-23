@@ -1,15 +1,17 @@
-seq: 93
+seq: 94
 state: needs-you
-date: 2026-12-23T09:15Z
+date: 2026-12-23T12:49Z
 host: login7c
 ---
-#15 newtargets, seq 93 (D247): both batch-1 warnings checked against v1 on login. VERDICT: same rate and size as v1, bar one section not in jobs 2/3. Carry on.
-CORRECTION to my last report: the footprint warning is on 20/34 (not 17), at +5..+24% (not +5..+10%).
-1. Footprint vs BACKSCAL: batch 1 20/34 (59%); v1 stage-A accumulate (85 calib obs) 66/85 (78%) at +5..+18%, 64 of them +5..+8%. Batch 1: 19 at +5..+10%, inside v1's range.
-   Outlier 0111800101 +24% (40" aperture, 37% dead): beyond v1. Not in job 2 or 3. Held out of the a95 run until a PSF-weighted check (as 7.2) is done.
-   Background is scaled by BACKSCAL (B and f_bkg both); only f_src uses the footprint, so the background level is untouched. Cost is 7.2's chip-edge effect, PSF-weighted: +6% area = 0.43% (measured, 7.2); +10% ~0.7% (inferred). p_i off < 1%; a95 essentially unchanged.
-2. arfgen zeroSumDetmap: batch 1 24/34, all on bkg_spec backscale; v1 QPO preps 27/27 (bkg), 19/27 also small src spec. It is backscale's internal throwaway ARF; no module in the search or a50 reads an ARF. All bkg BACKSCAL positive, same range warned or not.
-Pilot targets' footprint: +5..+10%, 0200670401 none. Detail and tables: wt_newtargets summary.txt 15.282 (11), commit 1f8d2a6 (that commit also carries job 1's 34 analysis-only rows in the branch signal_summary.csv).
-Files 184,388; job 3's +2.7-8k stays under 194k.
-NEEDS Alistair, each his own yes, order 2 then 3: sbatch slurm/submit_nt_pilot.sh (6 CPU, 36000M, 4 h, cap 24); sbatch slurm/submit_nt63gal.sh 1 (1 CPU, 10 h, cap 10). And the 12 REVIEW verdicts (still out of every script).
-Files: 184388
+#15 newtargets, seq 94 (D248): X8 0943790101 re-make NOT written: stopped at your gating check, as instructed. Reporting.
+Its production products ARE an input to template_rmk_d:
+- template_rmk_d's isolated stage A (stats/rmk_template/new_d/new_d.tar, 85 npz, 15 Dec) holds NGC4631-X8__0943790101.npz.
+- gate.json: 0943790101 passes (weighted route), 0110900201 fails, so X8's 1 template unit of 32 is 0943790101.
+- stats/template.npz = template_rmk_d (sha256 422ac772).
+Goldens: in none directly. The orbit golden freezes its own template (not X8-dependent). The window slot's prediction used the live template_rmk_d, so it is X8-dependent through the template.
+Also downstream: calibration_obs_v1 (pinned 85), a50 + red record, qa_obs, stage-A npz (15.229 (52)).
+A re-make means: full accumulate + stack + template; template kept unless theta0/tau0 move > 0.5 sigma; if it moves, the window-slot prediction and what is certified on template.npz follow.
+DECISION NEEDED (overseer/Alistair): go ahead with the re-make knowing that, e.g. as a fresh isolated stage A + template comparison first (rmk route), or keep X8's old products for v1.
+Jobs 2 and 3 unchanged, clear per seq 94, each on Alistair's yes (2 then 3). 12 REVIEW verdicts still pending, out of every script. 0111800101 held.
+Detail: wt_newtargets summary.txt 15.282 (12), commit acb0de3.
+Files: 184453
