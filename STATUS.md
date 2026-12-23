@@ -7,17 +7,16 @@ Updated: 23 Dec 2026 18:30, by the overseer (dispatcher paused since 17 Dec 08:4
 - **Running:** #15's a95 pilot (12645368, cap 24 core-h, 4 h) and seq 63 regions (12645369, cap 10, 10 h).
 - **#15:** preparing X-8's re-make by the isolated route. It feeds the weights template (1 of 32 units), so the template is compared first.
 - **#37:** seal fix committed and tested; M82's off-centre weights cost at most 2.5%. X-8's follow-on job is scripted (cap 12 core-h).
-- **#50:** STOPPED by its registered rule; waits for your yes to close. **#59:** done, branch re-queued.
+- **#50:** closed on your yes; branch queued. **#59:** done, branch re-queued.
 - Files 184,489 of 200,000 (stop at 194,000).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#50:** (1) accept the STOP and close (recommend yes); (2) delete logs/lorb50b/out/proto.d*.q*.npz (16 files) and the scratch dry-run files; then it queues lorb50b.
 - **#15:** your 12 REVIEW verdicts: gallery wt_newtargets/stats/region_check_20261222/gallery/01-12; write them in field 2 of stats/region_review_gallery_d109/REVIEW_VERDICTS.txt. #15 recommends yes to all 12.
 - **#15**, coming: NGC 4631 X-8's isolated stage A and template comparison, then the overwrite as its own yes. After it, **#37**: `sbatch slurm/submit_x8_post.sh` (cap 12 core-h, expected 1-2).
 - **merge:** it asks whether to take claudemd42 (one CLAUDE.md line). The fast-forward waits for the seal yes and X-8.
 - **#61** (window closed; post-tag work): port #52's background into mosred, regenerate the Small Window targets once, and its small deletions.
 - **#57** (optional): delete its two pn_clean.fits copies (0.87 GB, 2 files).
-- **#44:** the rm of 4 leftovers, then `pulx close 44`. **#59:** `pulx close 59`.
+- **#44:** the rm of 4 leftovers, then `pulx close 44`. **#50, #59:** done: `pulx close 50`, `pulx close 59`.
 
 ## Needs Alistair
 - **Seal fix (#37, D249):** yes to commit 0451918 (0943990301 sealed to 1.7 Hz; the collect step refuses any observation missing from the mode table)
@@ -71,7 +70,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 ## For overseer
 - 23 Dec 18:30: #37 seq 14, #59 seq 7, #15 seq 94 read and held (D249). Nothing sent.
-- When Alistair has said yes to the seal commit and X-8's re-make has reported: send merge one instruction for the final trial (add nomail42), then his yes to the fast-forward, `pulx reopen 13`, the re-stamp, the tag.
+- When Alistair has said yes to the seal commit and X-8's re-make has reported: send merge one instruction for the final trial (add nomail42 and lorb50b), then his yes to the fast-forward, `pulx reopen 13`, the re-stamp, the tag.
 - When X-8's re-make has run: #37 does its sensitivity, red-noise, QA and a50 rows. This also comes before the re-stamp.
 - After the tag: a docs round for d35 (#38), phys165 (#57), item56 (#56); each owner merges main in first.
 - Post-tag queue: the MOS round (mos0, mos1, 5a, clip fix, two-part background, mossens, mosred port); (b-low) with
@@ -91,7 +90,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 38 | D35: spans below 17 ks | wt_d35 | medium | done | seq 16: X-2's 16 records built; short-span refit validated (12.5, 16.5 ks), installs post-tag with (b-low); 340.0 core-h | 21 Dec 00:20 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | seq 4: orbit cells on the He-donor bank (16 cells, fbc68aa); checklist #54 = board 48; for overseer | 9 Dec 12:41 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
-| 50 | coherent long-orbit study | wt_lorb50 | high | needs you | STOP by the registered rule (103.8 core-h); accept and close, delete 16 proto files, queue lorb50b | 22 Dec 23:23 |
+| 50 | coherent long-orbit study | wt_lorb50 | high | done | closed on Alistair's yes (STOP, 103.8 core-h); lorb50b 4b6e5d3 queued; pulx close 50 | 23 Dec 18:26 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | done | closed: pre-registered FAIL (x0.96-0.97 at 2/3 pulsing, needed 0.85); xep51b queued; 2.5 core-h | 22 Dec 13:18 |
 | 52 | MOS add-on (v2) | wt_inst52 | medium | idle | seq 33: T1 fixed and re-checked; two-part background PASS (synthetic + 4 real cameras); waits for the post-tag MOS round | 20 Dec 15:59 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |

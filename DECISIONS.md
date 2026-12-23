@@ -1874,6 +1874,7 @@ The next overseer wake acts on them.
   units); he chose the re-make, by an isolated stage A and a template comparison before any production overwrite. If theta0 or tau0
   moves by more than 0.5 sigma, it stops for him. (d) x2pulse59 merged with main and re-queued (8b4391f). (e) The final pre-tag
   round now waits for the seal yes and X-8's outcome, so main moves once.
+  (f) #50 closed on Alistair's yes in its terminal; prototype files kept; lorb50b 4b6e5d3 joins that round.
 
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
