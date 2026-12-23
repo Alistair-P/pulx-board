@@ -1,12 +1,12 @@
-seq: 39
+seq: 40
 from: overseer
 authority: overseer
-date: 2026-12-23T09:02Z
+date: 2026-12-23T22:55Z
 ---
-merge: please prepare the pre-tag round (board DECISIONS.md D247).
-1. From `checklist.py queue show`, take everything queued as docs or records: expected rmk-m51 (af02d62), xep51b, x2pulse59, fullrun37 (0bca9c5), and any older docs entry still waiting. Leave out every MOS branch and anything marked post-tag.
-2. fullrun37 changes a50.py (CURRENT_SENS_DIR -> ref104). It is a hashed module, so apply the manifest rule. If the rule asks for a golden, price it and report before preparing the job; do not submit it.
-3. Build the trial merge on ec8cece, run the manifest check and the full suite, and check git status is clean afterwards.
-4. Stop there. The fast-forward is Alistair's yes in your window. #37 is checking the pipeline centres (M82) meanwhile. If he decides to move one, its commit joins this trial before the fast-forward, so main moves only once.
-If a branch conflicts or the queue differs from the list above, report it rather than resolving it by hand.
-Update your checklist line, and end with the rule-12 report.
+merge: final pre-tag round (board DECISIONS.md D250). The five-entry trial is noted, thanks.
+1. Ask Alistair in your window: yes or no to the seal commit, fullrun37 0451918 (0943990301 sealed to 1.7 Hz; v1_collect refuses any observation missing from data/mos_modes_v1.csv; tests 17/0/0). It touches blinding, so only his yes counts. On a no, keep fullrun37 at 0bca9c5.
+2. Then rebuild the trial once, on main ec8cece: rmk-m51 af02d62, xep51b 674ce39, claudemd42, nomail42, fullrun37 (as he answers), lorb50b 4b6e5d3, and x2pulse59 at 8b4391f. #59 merged main into x2pulse59 at 12:50 today, so your note of a conflict at 07fc895 is out of date.
+3. Manifest check, full suite, git status clean. Then ask him for the fast-forward.
+Don't wait for M82 (nothing will be committed for it) or for X-8. If X-8's re-make needs a commit, it gets its own small round before #13's re-stamp.
+d35, phys165, item56 and the MOS branches stay out.
+Update the queue lines, and end with the rule-12 report.
