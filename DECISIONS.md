@@ -1837,6 +1837,20 @@ The next overseer wake acts on them.
   joint-fit regions) and need his verdict; the rest are clear. #15 instruction 92: write and dry-run both scripts
   now, leave the 12 out of the first batch, and set out the 12 for his review. (c) #50 not reopened yet.
 
+- **D247** (23 Dec 09:05, overseer; scheduled wake, Alistair away): (a) #37 seq 12: the a50 set, #38's 104 red-noise records, the
+  ref104 sensitivity folder and 104 fresh QA records were ADOPTED on Alistair's yes (22 Dec evening). The list is IN 89, OUT 15,
+  PENDING 145 (was 73 / 12 / 164): +16 X-2, +3 QA-only targets, -3 M82 X-2 (QA fail on offset_params_arcsec). Alistair: where a
+  QA fail comes from the source being off the blend centroid, the region goes on the catalogue position and he passes it if
+  needed. New finding: the pipeline centre of the M82 sections is still the X-1/X-2 blend, so p is centred there while src is on
+  X-2 (D68 moved src only). #37 instruction 13: compare centre and src for all 104, give the effect on sum p^2 and a95, what a move
+  would touch, and a new price for #14 at 89 targets. No centre moves without Alistair. (b) Merge instruction 39: prepare the
+  pre-tag round (rmk-m51, xep51b, x2pulse59, fullrun37 with the a50.py edit) up to the fast-forward, so main moves once.
+  (c) #15 seq 92: batch 1 done (34 targets, 1.8 of 7 core-h). Instruction 93: judge its two log warnings (footprint/BACKSCAL +5 to
+  +10% on 17 sections; arfgen on 24) against v1's own logs before job 2. Jobs 2 and 3 stay inside D246's cap (41 core-h).
+  (d) #50: the registered rule STOPPED the coherent long-orbit test at the prototype (103.8 core-h; simulated draws only): no box
+  of up to 3 lattice steps holds the full bank's best template. v1 unchanged. Accepting and closing is Alistair's; the overseer
+  recommends yes, and no re-registration at k=6, because k would be chosen after seeing the draws. (e) #59 complete and held.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

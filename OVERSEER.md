@@ -102,6 +102,7 @@ Keep this short. Remove items once they're settled.
   rerun reused old products for want of -f, 30 Nov).
 
 ### Last wake
+- 23 Dec 09:00 (fallback; dispatcher paused). D247. Sent #37 13, merge 39, #15 93; held #50, #59. Fallback to 26 Dec 09:00.
 - 2 Dec 07:47 (morning; read 09:47). Fallback to 5 Dec 09:00. Trial merge to be redone on d63 cbbea48 (test
   leak). #44: 16 ks bank at every span; budget ~78 vs 75 to Alistair. Gallery v2 examples to Alistair.
 - 1 Dec 21:47 (fired: merge's trial merge and golden ask; the 19:47 wake was missed). D99 (study banks

@@ -1,23 +1,27 @@
 # PULX status
 
-Updated: 22 Dec 2026 19:05, by the overseer (dispatcher paused since 17 Dec 08:49)
+Updated: 23 Dec 2026 09:05, by the overseer (dispatcher paused since 17 Dec 08:49)
 
-## Today (22 Dec)
-- **Main** is ec8cece. Path to v1: #37 refreshes the QA records in scratch (instruction 12), you adopt them with the new a50 file in one go, one pre-tag merge round, #13's re-stamp, the tag, #14's run.
-- **#37:** a50 and list rerun done: no target moves (IN 73). The a95 rise is D118's S fix. **#15:** 111 new-source targets ready but for 12 regions to review.
-- **#51:** closed (pre-registered FAIL: median gain 3-7%). **#59:** X-2 not detected in 12 earlier observations.
-- **#50:** waiting to be reopened. Alistair is working less until early January (D241).
+## Today (23 Dec)
+- **Main** is ec8cece. v1's list is adopted: IN 89, OUT 15, PENDING 145. Path to v1: #37's centre check (instruction 13) and merge's pre-tag round (instruction 39), your yes to the fast-forward, #13's re-stamp, the tag, #14's run.
+- **#37:** adopted on your yes. The M82 pipeline centre is still the X-1/X-2 blend while src is on X-2; it is checking all 104 for the same mismatch.
+- **#15:** batch 1 done (34 targets analysed, 1.8 core-h). It checks two log warnings, then jobs 2 and 3.
+- **#50:** STOPPED by its registered rule (103.8 core-h). v1 unchanged. **#59:** complete.
+- Nothing is running on Slurm. Files 184,305 of 200,000 (stop at 194,000).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15:** nothing to approve yet: it is writing both scripts (instruction 92). Then (1) analysis-only runs and a 5-target a95 pilot, (2) regions for seq 63's first set (<= 50 core-h together). Also 12 REVIEW region plots for your verdict.
-- **#37:** one adoption, once its QA comparison is in: a50 set, red records, sensitivity folder and QA records (old ones archived).
-- **#50:** `pulx reopen 50`; its instruction is waiting. It will ask you to choose its decision rule.
-- **#59:** delete its loose nulls (24 + 32, packed) and staged copies (odf3, 169 files). Login, 0 core-h. Recommend yes.
+- **#50:** (1) accept the STOP and close (recommend yes); (2) delete logs/lorb50b/out/proto.d*.q*.npz (16 files) and the scratch dry-run files; then it queues lorb50b.
+- **#15**, once its warning check is clean: (1) `sbatch slurm/submit_nt_pilot.sh` (a95 pilot, 6 CPU, 4 h, cap 24 core-h); (2) `sbatch slurm/submit_nt63gal.sh 1` (seq 63 regions, 1 CPU, 10 h, cap 10). Both from wt_newtargets.
+- **#15:** your 12 REVIEW verdicts: gallery wt_newtargets/stats/region_check_20261222/gallery/01-12; write them in field 2 of stats/region_review_gallery_d109/REVIEW_VERDICTS.txt. #15 recommends yes to all 12.
+- **merge:** the fast-forward of main, once its trial is green and the M82 question is settled.
 - **#61** (window closed; post-tag work): port #52's background into mosred, regenerate the Small Window targets once, and its small deletions.
 - **#57** (optional): delete its two pn_clean.fits copies (0.87 GB, 2 files).
-- **#44:** the rm of 4 leftovers, then `pulx close 44`.
+- **#44:** the rm of 4 leftovers, then `pulx close 44`. **#59:** `pulx close 59`.
 
 ## Needs Alistair
+- **M82 X-2 before the tag (#37, D247, 23 Dec):** (a) the 3 sections OUT on the QA offset check: accept OUT, or qa_accept. (b) Should the
+  pipeline centre move from the blend to X-2's position? Wait for #37's numbers (instruction 13) before answering either. It has to be
+  settled before #13's re-stamp.
 - **X-2's 3 older rows (#38, D242):** 0405090101, 0693850501, 0693851201 share ObsIDs with X-1 rows and have no
   sensitivity record. In v1 they need obsid:tag IDs, records and a50 (extra work before the tag). Recommend leaving
   them to the post-tag extension.
@@ -76,28 +80,28 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | waiting | root tree now at main ec8cece; next: one docs round after the a50 adoption | 22 Dec 13:01 |
+| merge | merge session | root tree | high | working | instruction 39 (D247): prepare the pre-tag round up to the fast-forward (Alistair's yes) | 23 Dec 09:05 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | working | instruction 92 (D246): write and dry-run both scripts; set out the 12 REVIEW regions for Alistair | 22 Dec 19:05 |
+| 15 | survey intake | wt_d109 | medium | working | batch 1 done; instruction 93 (D247): judge two log warnings, then jobs 2 and 3 on Alistair's yes; 12 REVIEW verdicts open | 23 Dec 09:05 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
 | 38 | D35: spans below 17 ks | wt_d35 | medium | done | seq 16: X-2's 16 records built; short-span refit validated (12.5, 16.5 ks), installs post-tag with (b-low); 340.0 core-h | 21 Dec 00:20 |
 | 48 | completeness maps (checklist #54) | wt_compl48 | medium | needs-you | seq 4: orbit cells on the He-donor bank (16 cells, fbc68aa); checklist #54 = board 48; for overseer | 9 Dec 12:41 |
 | 49 | full-span stack above 120 ks | wt_stack49 | high | done | closed: gain <= 0.8%, no target > 135.8 ks; stack49 docs-only to the queue | 3 Dec 14:26 |
-| 50 | coherent long-orbit study | wt_lorb50 | high | reopened | instruction 5 (D244): re-check 15.243, register the 1-7 d orbit test with Alistair's rule, price (cap 75) | 22 Dec 12:50 |
+| 50 | coherent long-orbit study | wt_lorb50 | high | needs you | STOP by the registered rule (103.8 core-h); accept and close, delete 16 proto files, queue lorb50b | 22 Dec 23:23 |
 | 51 | cross-epoch scoping (v2) | wt_xep51 | medium | done | closed: pre-registered FAIL (x0.96-0.97 at 2/3 pulsing, needed 0.85); xep51b queued; 2.5 core-h | 22 Dec 13:18 |
 | 52 | MOS add-on (v2) | wt_inst52 | medium | idle | seq 33: T1 fixed and re-checked; two-part background PASS (synthetic + 4 real cameras); waits for the post-tag MOS round | 20 Dec 15:59 |
 | 53 | better refine (peak finding), in v1 | wt_refine53 | medium | waiting | refine53 20e5721 queued (deviation accepted); in merge.7 | 4 Dec 20:30 |
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO by the pre-registered rule (89.2% vs 90% at 1/14 points); item56 queued (docs batch); 26.3 core-h; pulx close 56 | 13 Dec 17:28 |
 | 57 | weights template study (v2) | wt_weights57 | medium | done | seq 8: direct T2 test on X-2 done, AGAINST B (outside the adoption rule); paused (D225); for overseer | 16 Dec 16:01 |
-| 59 | NGC 1313 X-2 known-pulsar recovery (2017 obs) | wt_x2pulse59 | medium | idle | seq 6: X-2 not detected in 12 observations 2000-Mar 2017; deletions on Alistair's yes; ~107 of 148 core-h | 22 Dec 14:45 |
+| 59 | NGC 1313 X-2 known-pulsar recovery (2017 obs) | wt_x2pulse59 | medium | done | archive search and cleanup complete; x2pulse59 in the pre-tag round; pulx close 59 | 22 Dec 21:28 |
 | 60 | MOS window 2: a50/a95 with MOS (v2) | wt_mossens | medium | idle | seq 4: nothing more until after the tag (steps 7-8 then, each priced first); window closing; for overseer | 16 Dec 19:56 |
 | 61 | MOS window 3: MOS reduction for the survey list (v2) | wt_mosred | medium | needs-you | seq 1: mosred lacks #52's D171 split, 13 SW targets to regenerate; port, rerun and deletions wait for Alistair; for overseer | 16 Dec 22:01 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
-| 37 | v1 survey price and full run | wt_a95cut | medium | working | instruction 12 (D246): QA for all 104 into scratch, compare, then one adoption for Alistair's yes | 22 Dec 19:05 |
+| 37 | v1 survey price and full run | wt_a95cut | medium | working | adopted: IN 89 / OUT 15 / PENDING 145; instruction 13 (D247): centre against src for all 104, re-price #14 | 23 Dec 09:05 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 20: nomail42 e0dd4c7 + claudemd42 queued (docs batch after the re-make round) | 14 Dec 11:31 |
 | 44 | long-period part (#44, #46, #47); orbit sensitivity study (D165) | wt_lattice47 | medium | done | seq 36: #57 closed (D184); phys165 queued 27b4c2e (stats not in git: force-add is Alistair's call); rm of 4 leftovers waits for Alistair's yes; 25.3/50 core-h; for overseer | 11 Dec 11:41 |
