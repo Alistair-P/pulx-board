@@ -1,31 +1,31 @@
 # PULX status
 
-Updated: 23 Dec 2026 12:50, by the overseer (dispatcher paused since 17 Dec 08:49)
+Updated: 23 Dec 2026 18:30, by the overseer (dispatcher paused since 17 Dec 08:49)
 
 ## Today (23 Dec)
-- **Main** is ec8cece. v1's list is adopted: IN 89, OUT 15, PENDING 145. Before the tag: the seal fix, X-8's re-make, your M82 answers, one merge round (trial already green), #13's re-stamp. Then #14's run.
-- **#37:** found a seal gap (0943990301) before anything was searched, and one target (NGC 4631 X-8) with outdated regions. It is preparing the fixes (instruction 14).
-- **#15:** batch 1 clean. Preparing X-8's re-make (instruction 94); jobs 2 and 3 are ready.
-- **#50:** STOPPED by its registered rule (103.8 core-h). v1 unchanged. **#59:** re-queues its branch (instruction 7).
-- Nothing is running on Slurm. Files 184,440 of 200,000 (stop at 194,000).
+- **Main** is ec8cece. v1's list is adopted: IN 89, OUT 15, PENDING 145. Before the tag: your yes to the seal fix, X-8's re-make, one merge round, #13's re-stamp. Then #14's run.
+- **Running:** #15's a95 pilot (12645368, cap 24 core-h, 4 h) and seq 63 regions (12645369, cap 10, 10 h).
+- **#15:** preparing X-8's re-make by the isolated route. It feeds the weights template (1 of 32 units), so the template is compared first.
+- **#37:** seal fix committed and tested; M82's off-centre weights cost at most 2.5%. X-8's follow-on job is scripted (cap 12 core-h).
+- **#50:** STOPPED by its registered rule; waits for your yes to close. **#59:** done, branch re-queued.
+- Files 184,489 of 200,000 (stop at 194,000).
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
 - **#50:** (1) accept the STOP and close (recommend yes); (2) delete logs/lorb50b/out/proto.d*.q*.npz (16 files) and the scratch dry-run files; then it queues lorb50b.
-- **#15**, ready now: (1) `sbatch slurm/submit_nt_pilot.sh` (a95 pilot, 6 CPU, 4 h, cap 24 core-h); (2) `sbatch slurm/submit_nt63gal.sh 1` (seq 63 regions, 1 CPU, 10 h, cap 10). Both from wt_newtargets.
 - **#15:** your 12 REVIEW verdicts: gallery wt_newtargets/stats/region_check_20261222/gallery/01-12; write them in field 2 of stats/region_review_gallery_d109/REVIEW_VERDICTS.txt. #15 recommends yes to all 12.
-- **#15**, coming: the re-make of NGC 4631 X-8 0943790101 (on the v1 path, so before the other two if it is ready).
-- **merge:** it asks whether to take claudemd42 (one CLAUDE.md line). The fast-forward waits for the seal commit and x2pulse59.
+- **#15**, coming: NGC 4631 X-8's isolated stage A and template comparison, then the overwrite as its own yes. After it, **#37**: `sbatch slurm/submit_x8_post.sh` (cap 12 core-h, expected 1-2).
+- **merge:** it asks whether to take claudemd42 (one CLAUDE.md line). The fast-forward waits for the seal yes and X-8.
 - **#61** (window closed; post-tag work): port #52's background into mosred, regenerate the Small Window targets once, and its small deletions.
 - **#57** (optional): delete its two pn_clean.fits copies (0.87 GB, 2 files).
-- **#44:** the rm of 4 leftovers, then `pulx close 44`. **#59:** `pulx close 59` once its branch is re-queued.
+- **#44:** the rm of 4 leftovers, then `pulx close 44`. **#59:** `pulx close 59`.
 
 ## Needs Alistair
-- **Seal fix (#37, D248, 23 Dec):** add 0943990301 (M51 ULX-7, MOS Small Window) at 1.7 Hz and rebuild seal_v1; the collect step refuses any
-  observation missing from the mode table. It applies your existing rule, and nothing was searched. Recommend yes.
+- **Seal fix (#37, D249):** yes to commit 0451918 (0943990301 sealed to 1.7 Hz; the collect step refuses any observation missing from the mode table)
+  and to changing 45 to 46 Small Window targets in DETECTION_POLICY_v1. It applies your existing rule; nothing was searched. Recommend yes.
 - **#14's price (#37, D248):** ~996 core-h billed for 89 targets, up to ~1,500 with margin (was 654 for 73). Longest array 40.8 h. OK to budget it?
-- **M82 X-2 before the tag (#37, D248):** (a) leave the pipeline centre on the X-1/X-2 blend for v1 (recommended; costs a few % in a50, perhaps
-  10% in the worst sections), or move it to X-2 (~2.5 core-h, and it changes template and lag inputs). (b) The 3 sections
-  failing the QA offset check: qa_accept or leave OUT. Moving the centre doesn't fix them.
+- **M82 X-2 before the tag (#37, D248):** (a) leave the pipeline centre on the X-1/X-2 blend for v1 (recommended; costs at most
+  2.5% in a50, noted as a deviation), or move it to X-2 (~2.5 core-h, and it changes template and lag inputs). (b) The 3 sections
+  failing the QA offset check: qa_accept or leave OUT. Moving the centre doesn't fix them. Recommend qa_accept.
 - **X-2's 3 older rows (#38, D242):** 0405090101, 0693850501, 0693851201 share ObsIDs with X-1 rows and have no
   sensitivity record. In v1 they need obsid:tag IDs, records and a50 (extra work before the tag). Recommend leaving
   them to the post-tag extension.
@@ -70,8 +70,8 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 (b) for v2.
 
 ## For overseer
-- 23 Dec 12:50: #15 seq 93, #37 seq 13, merge seq 39 dealt with (D248). Sent: #37 14, #15 94, #59 7. Merge held.
-- When #37's seal commit (with Alistair's yes) and #59's x2pulse59 are queued: send merge one instruction for the final trial (add nomail42), then his yes to the fast-forward, `pulx reopen 13`, the re-stamp, the tag.
+- 23 Dec 18:30: #37 seq 14, #59 seq 7, #15 seq 94 read and held (D249). Nothing sent.
+- When Alistair has said yes to the seal commit and X-8's re-make has reported: send merge one instruction for the final trial (add nomail42), then his yes to the fast-forward, `pulx reopen 13`, the re-stamp, the tag.
 - When X-8's re-make has run: #37 does its sensitivity, red-noise, QA and a50 rows. This also comes before the re-stamp.
 - After the tag: a docs round for d35 (#38), phys165 (#57), item56 (#56); each owner merges main in first.
 - Post-tag queue: the MOS round (mos0, mos1, 5a, clip fix, two-part background, mossens, mosred port); (b-low) with
@@ -84,7 +84,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | merge | merge session | root tree | high | waiting | trial-pretag green (1,002 tests, no golden); fast-forward held for #37's seal commit and x2pulse59 (D248) | 23 Dec 09:49 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | working | warnings settled; instruction 94 (D248): prepare X-8 0943790101's re-make; jobs 2 and 3 on Alistair's yes; 12 REVIEW verdicts open | 23 Dec 09:15 |
+| 15 | survey intake | wt_d109 | medium | running | jobs 12645368 (a95 pilot) and 12645369 (seq 63 regions); preparing X-8's isolated re-make; 12 REVIEW verdicts open | 23 Dec 18:24 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -98,11 +98,11 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 55 | ULX-3 paper: jerk / short-orbit paragraph test (study outside the repo) | wt_jerk55 | medium | done | seq 3: tasks 1-5 done, write-up in study folder; waits for Alistair's read | 8 Dec 11:35 |
 | 56 | dip, flare and wind census: feasibility (post-v1 decision) | wt_dips56 | medium | done | seq 5: NO-GO by the pre-registered rule (89.2% vs 90% at 1/14 points); item56 queued (docs batch); 26.3 core-h; pulx close 56 | 13 Dec 17:28 |
 | 57 | weights template study (v2) | wt_weights57 | medium | done | seq 8: direct T2 test on X-2 done, AGAINST B (outside the adoption rule); paused (D225); for overseer | 16 Dec 16:01 |
-| 59 | NGC 1313 X-2 known-pulsar recovery (2017 obs) | wt_x2pulse59 | medium | working | instruction 7 (D248): merge main into x2pulse59 and re-queue; then pulx close 59 | 23 Dec 12:50 |
+| 59 | NGC 1313 X-2 known-pulsar recovery (2017 obs) | wt_x2pulse59 | medium | done | x2pulse59 8b4391f re-queued for the pre-tag round; pulx close 59 | 23 Dec 12:50 |
 | 60 | MOS window 2: a50/a95 with MOS (v2) | wt_mossens | medium | idle | seq 4: nothing more until after the tag (steps 7-8 then, each priced first); window closing; for overseer | 16 Dec 19:56 |
 | 61 | MOS window 3: MOS reduction for the survey list (v2) | wt_mosred | medium | needs-you | seq 1: mosred lacks #52's D171 split, 13 SW targets to regenerate; port, rerun and deletions wait for Alistair; for overseer | 16 Dec 22:01 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
-| 37 | v1 survey price and full run | wt_a95cut | medium | working | instruction 14 (D248): M82 mismatch loss, seal fix prepared for his yes, X-8 follow-on script; #14 ~996 core-h | 23 Dec 09:18 |
+| 37 | v1 survey price and full run | wt_a95cut | medium | needs you | seal commit 0451918, M82 centre, 3 qa_accepts, #14's ~996 core-h; X-8 follow-on scripted | 23 Dec 12:59 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 20: nomail42 e0dd4c7 + claudemd42 queued (docs batch after the re-make round) | 14 Dec 11:31 |
 | 44 | long-period part (#44, #46, #47); orbit sensitivity study (D165) | wt_lattice47 | medium | done | seq 36: #57 closed (D184); phys165 queued 27b4c2e (stats not in git: force-add is Alistair's call); rm of 4 leftovers waits for Alistair's yes; 25.3/50 core-h; for overseer | 11 Dec 11:41 |

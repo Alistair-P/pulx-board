@@ -1865,6 +1865,16 @@ The next overseer wake acts on them.
   golden. Fast-forward held so the seal commit and x2pulse59 (#59 instruction 7) join one trial. nomail42 may join;
   claudemd42 on his yes. d35, phys165 and item56 go to a docs round after the tag.
 
+- **D249** (23 Dec 18:30, overseer; Alistair asked for updates): (a) #37 seq 14: the M82 mismatch, computed with the production
+  classifier, costs at most 2.5% in a50 (median 0.05-0.5%). It replaces D248's King estimate (up to 10%), which was too high
+  because M82 is bright. Injections draw from p, so M82 X-2's a50 and a95 are optimistic by that factor; it goes in the
+  deviation note. (b) The seal fix is committed (fullrun37 0451918), 33 observations, 54 targets, tests pass, no change to #13's hash
+  list; it waits for Alistair's yes. DETECTION_POLICY_v1's count (45 Small Window targets) would become 46, also his. (c) #15: Alistair
+  said yes to jobs 2 and 3 (12645368, 12645369, running). X-8 0943790101 turned out to be an input to template_rmk_d (1 of 32
+  units); he chose the re-make, by an isolated stage A and a template comparison before any production overwrite. If theta0 or tau0
+  moves by more than 0.5 sigma, it stops for him. (d) x2pulse59 merged with main and re-queued (8b4391f). (e) The final pre-tag
+  round now waits for the seal yes and X-8's outcome, so main moves once.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
