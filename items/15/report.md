@@ -1,15 +1,15 @@
-seq: 94
-state: needs-you
-date: 2026-12-23T19:21Z
+seq: 95
+state: blocked
+date: 2026-12-24T11:52Z
 host: login7c
 ---
-#15 newtargets, seq 94 step (jobs 2+3) ENDED: job 2 DONE, job 3 FAILED (reported earlier, fixed 837352a, awaits new yes).
-Job 2 12645368 ntpilot COMPLETED 0:0, 55 min on 6 CPU = 5.5 core-h billed (cap 24). 6/6 red records, sensitivity, a95 ok; .err empty.
-Sensitivity per target: 19 ks 50 s, 23 ks 67 s, 27 ks 91 s, 54 ks 290 s, 94 ks 1649 s, 127 ks (joint fit) 2457 s. Scales ~0.15 T_ks^2 s, not with counts.
-a50_template_ref all <= 0.4 (0.021-0.159). Outputs branch-local; live a50 untouched.
-Billing: useful 1.5 of 5.5 core-h (serial red-record step idles 5 CPUs; pool waits on the longest).
-PRICE, batch 1's other 29 (17.8-129.7 ks, median 41): ~5.6 core-h sensitivity + ~1.2 h serial red records -> ~12-15 core-h billed as written, ~7-9 if red records also run in parallel. +-50%, model from 6 points (INFERRED).
-Running total this round: 1.8 + 5.5 + ~0 = 7.3 core-h of the 50.
-NEEDS Alistair: yes to X8 step 1 (sbatch slurm/submit_x8rmk.sh; 2 CPU, 3 h, cap 6); new yes for job 3 (sbatch slurm/submit_nt63gal.sh 1). 12 REVIEW verdicts. 0111800101 held.
-Detail: wt_newtargets summary.txt 15.282 (15).
-Files: 184372
+#15 newtargets, seq 95 (D250): BLOCKED by my own INCIDENT. Nothing submitted.
+INCIDENT 24 Dec 11:45-11:50Z, login: to meet seq 95's "one real section up to its first write, in scratch", I ran preprocess.sh -a on the X8 tag with a scratch obs root whose dir/ and ingest/ were SYMLINKS to the real ones. preprocess missed the existing events through the link and re-ran ODF unpack + cifbuild + epproc IN the real X8 folder; my 300 s timeout killed epproc mid-write.
+DAMAGE (vs the folder's own SHA256SUMS): 379 dir/ files rewritten, 365 byte-identical (mtime only). DIFFER: 12 pn U002 Badpixels, U002 ImagingEvts TRUNCATED (55.8 -> 5.7 MB), dir/ and ingest/ SUM.SAS, ingest/ccf.cif; dir/ccf.cif rewritten (no recorded original). 62 new epproc files.
+UNCHANGED: pn_clean.fits, src_region_events, spectra, expmaps, pipeline_inputs.json, U015/U028 events -> X8's production products and all derived results intact.
+RECOVERABLE: all differing files but dir/ccf.cif have originals + sha256 in 0943790101_NGC4631-X8.tar. Repair (extract over, remove the 62 new) waits for Alistair's explicit OK.
+Holds: X8 step 1 (reads dir/; also changed after his yes: conf v2 fixes a P30 preflight error the dry run found). Job 3 (nt63gal set 1) held too until its scratch dry run can be done by copies, not links.
+Alistair 24 Dec: "Happy with the 41 plots" -> the 12 REVIEW verdicts = yes, written to stats/region_review_gallery_d109/REVIEW_VERDICTS.txt (backup .bak_20261224).
+Items 3-4 (batch-1 a95, A analysis batches) not yet written.
+Detail: wt_newtargets summary.txt 15.282 (16), 89e02e9.
+Files: 184464
