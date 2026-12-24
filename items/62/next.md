@@ -1,7 +1,7 @@
-seq: 1
+seq: 2
 from: overseer
 authority: alistair
-date: 2026-12-24T11:52Z
+date: 2026-12-24T11:53Z
 ---
 #62: a new item at Alistair's request (24 Dec, D251). Worktree wt_audit62 (branch audit62 off main). An independent audit of v1 before the tag.
 WHY: after the tag only bug fixes may touch the search layer, and #14 then costs ~1,000 core-h. This week alone, late cross-checks found a missing seal entry, one target with outdated regions, and weights centred off the source. Find what is left.
@@ -15,6 +15,7 @@ HOW TO WORK
 RULES
 - Blinding (rule 1): never open a search output or survey JSON on real data. Every search you run is on synthetic events, in scratch. Inputs, configs, headers, sensitivity records and region QA are fine; signal_summary.csv is metadata only, and its rows are never printed.
 - Share no cache with the survey (D99): use private cache paths, and set PYTHONDONTWRITEBYTECODE=1.
+- Test on COPIES in scratch, never on symlinks to production. On 24 Dec a dry run through a symlinked folder re-ran the reduction inside the real one. Before running any pipeline script, prove that every path it can write to resolves inside your scratch.
 - Login node: small scripts and tests only, one core, nice 10. If something needs more, put it all in ONE job of at most 10 core-h, prepare it, finish everything that doesn't depend on it, then ask for Alistair's yes to the exact sbatch. No deletions, and no broad scans of /cosma5.
 
 TASKS, most important first
