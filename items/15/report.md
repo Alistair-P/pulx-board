@@ -1,12 +1,14 @@
-seq: 95
+seq: 96
 state: needs-you
-date: 2026-12-24T11:57Z
+date: 2026-12-24T12:12Z
 host: login7c
 ---
-#15 newtargets, seq 95: X8 folder REPAIRED on Alistair's yes. 795 of 795 recorded files sha256 OK.
-- 16 differing files restored from 0943790101_NGC4631-X8.tar (16/16 OK; U002 events whole again); 62 leftover epproc files removed; dir/ names == pre-incident.
-- Left: 365 identical files carry 24 Dec mtimes; ingest/ccf_check.json (origin unknown); dir/ccf.cif = same 127 calibration rows as the original, header date only; no result reads it. Alistair to choose copy-over or leave.
-Nothing submitted. Next: copy-based (never linked) scratch dry runs for X8 step 1 and job 3, then items 3-4, all for Alistair's yes.
-12 REVIEW verdicts = yes (recorded). 0111800101 held.
-Detail: wt_newtargets summary.txt 15.282 (16)-(17).
-Files: 185876
+#15 newtargets, seq 96 (D252): repair checks done; X8 step 1 and job 3 dry-run ON COPIES, both clean; nothing submitted.
+Repair: no other ODFs/ file changed 11:44-11:52; dir/ccf.cif == ingest/ccf.cif in 5/5 untouched obs -> restore X8's from the tar's ingest/ccf.cif, on Alistair's OK. (The 16 were extracted in place on his yes yesterday-style, 795/795 sha OK.)
+X8 step 1 on a copy (real paths rewritten, no links, real folder unchanged): preprocess rc 0 ~4 min with joint fit; x8rmk accumulate+template rc 0: theta0 +0.008 sigma, theta1 -0.003, tau0 -0.043 -> keep rule not hit, template stays.
+  Found + fixed: preprocess ignores SUMMARY_OVERRIDE (line 56 resets it); job now uses -o. The dry run's row landed in wt_newtargets signal_summary.csv (1 line, uncommitted): removal needs Alistair's OK.
+  Change after his yes (one line): conf v2 = [DEFAULT]/[GLOBAL] + the X8 tag only (P30 preflight fix), and -o for the summary row. Needs his new yes.
+Job 3 on a copy: all imports, gallery_d63.regions() on 0203880101:D202038801010004 -> OK; real folders unchanged. Script unchanged since his yes; resubmission needs his new yes.
+Item 4 (batch-1 a95, A batches incl. the 12 REVIEW yeses) next, not yet written.
+LESSONS.md group 6: symlink dry-run lesson. Detail: wt_newtargets summary.txt 15.282 (18), 98e646d.
+Files: 190327
