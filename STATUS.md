@@ -1,8 +1,11 @@
 # PULX status
 
-Updated: 23 Dec 2026 23:00, by the overseer (dispatcher paused since 17 Dec 08:49)
+Updated: 24 Dec 2026 11:55, by the overseer (dispatcher paused since 17 Dec 08:49)
 
-## Today (23 Dec)
+## Today (24 Dec)
+- **New, to start (D251):** #62 audit of v1, #63 population inference, #64 absorption-line feasibility. Each works alone and reports once, at the end.
+- **merge** (instruction 40) and **#15** (instruction 95) haven't answered since 23 Dec 22:55: check their windows.
+- As of 23 Dec:
 - **Main** is ec8cece. v1's list is adopted: IN 89, OUT 15, PENDING 145. Before the tag: the final merge round, X-8's re-make, #13's re-stamp. Then #14's run.
 - **merge:** five-entry trial green. It asks for the seal commit, then builds the final trial (instruction 40).
 - **#15:** a95 pilot done (6 of 6, 5.5 core-h). Regions job failed at once on an import, fixed. X-8 step 1 ready. Preparing the next batches (instruction 95).
@@ -19,6 +22,8 @@ Updated: 23 Dec 2026 23:00, by the overseer (dispatcher paused since 17 Dec 08:4
 - **#44:** the rm of 4 leftovers, then `pulx close 44`. **#50, #59:** done: `pulx close 50`, `pulx close 59`.
 
 ## Needs Alistair
+- **Tag and the audit (D251, 24 Dec):** should the v1 tag wait for #62's report? Recommend yes: afterwards only bug fixes may touch the search
+  layer, and #14 costs ~1,000 core-h.
 - **Seal fix (#37, D249):** yes to commit 0451918 (0943990301 sealed to 1.7 Hz; the collect step refuses any observation missing from the mode table)
   and to changing 45 to 46 Small Window targets in DETECTION_POLICY_v1. It applies your existing rule; nothing was searched. Recommend yes.
 - **#14's price (#37, D248):** ~996 core-h billed for 89 targets, up to ~1,500 with margin (was 654 for 73). Longest array 40.8 h. OK to budget it?
@@ -70,6 +75,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 ## For overseer
 - 23 Dec 23:00: merge seq 39 and #15 seq 94 dealt with (D250). Sent: merge 40, #15 95.
+- #62-#64: hold any running report. A class A defect from #62 comes first: read in full, then to Alistair before the tag.
 - After merge's final round (instruction 40) and X-8's outcome: `pulx reopen 13`, the re-stamp, the tag.
 - When Alistair answers on the seal: #37 changes 45 to 46 Small Window targets in DETECTION_POLICY_v1, with his yes, and writes the M82 deviation note.
 - When X-8's re-make has run: #37 does its sensitivity, red-noise, QA and a50 rows. This also comes before the re-stamp.
@@ -107,6 +113,9 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 20: nomail42 e0dd4c7 + claudemd42 queued (docs batch after the re-make round) | 14 Dec 11:31 |
 | 44 | long-period part (#44, #46, #47); orbit sensitivity study (D165) | wt_lattice47 | medium | done | seq 36: #57 closed (D184); phys165 queued 27b4c2e (stats not in git: force-add is Alistair's call); rm of 4 leftovers waits for Alistair's yes; 25.3/50 core-h; for overseer | 11 Dec 11:41 |
 | 47 | β study | - | high | not started | no conversation found | - |
+| 62 | independent audit of v1 before the tag (D251) | wt_audit62 | high | to start | instruction 1: works alone, one report at the end; early only for a class A defect | - |
+| 63 | population inference: fraction of ULXs that pulse (D251) | wt_popinf63 (plain folder) | high | to start | instruction 1: synthetic only; model, coverage tests, forecast, pre-registration draft; one report at the end | - |
+| 64 | absorption-line search feasibility (D251) | wt_lines64 (plain folder) | high | to start | instruction 1: simulated spectra only; GO/NO-GO; one report at the end | - |
 
 ## Plans
 The dispatcher may send only these steps, when their conditions are clearly met. Anything else

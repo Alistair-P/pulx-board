@@ -1884,6 +1884,16 @@ The next overseer wake acts on them.
   new yes. X-8 step 1 is ready (cap 6 core-h, writes nothing in production). Instruction 95: prepare the a95 run for the rest of
   batch 1 (~7-9 core-h) and the remaining analysis batches, all within the 50 core-h round, with dry runs that import everything.
 
+- **D251** (24 Dec 11:50, Alistair): "Yes write these up as new board items." Three new items, written by the overseer, to use spare tokens
+  over the holidays. He wants them to work alone for a long stretch and report once, at the end. #62: independent audit of v1
+  (clean-room rebuild, every-target consistency, seal, silent failures, statistics, blind synthetic end to end); finds, never fixes; early
+  report only for a defect that changes a v1 result or breaks the seal. The overseer recommends that the tag waits for it. #63:
+  population inference, on synthetic surveys, pre-registered before any v1 result is opened. Today's IN list is nearly all on known
+  pulsars, so it can't give a fraction alone; the item forecasts what the new-source targets add. #64: feasibility of a uniform
+  narrow-absorption-line search, simulated spectra only, GO/NO-GO by a rule written in the instruction. The real search would be a
+  new item (his). Compute: small tests on login; at most one job each (10 / 20 / 20 core-h, within the overseer's limit), each sbatch
+  on his yes. #63 and #64 use plain folders, not worktrees, to save ~3,000 files. QPO work and v2 building stay as ideas.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext
