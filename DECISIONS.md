@@ -1894,6 +1894,16 @@ The next overseer wake acts on them.
   new item (his). Compute: small tests on login; at most one job each (10 / 20 / 20 core-h, within the overseer's limit), each sbatch
   on his yes. #63 and #64 use plain folders, not worktrees, to save ~3,000 files. QPO work and v2 building stay as ideas.
 
+- **D252** (24 Dec 12:00, overseer): (a) Alistair, in #37's window: M82's centre stays on the blend for v1 (deviation note 15.265 (23));
+  the 3 M82 X-2 QA fails are released; the seal fix is approved (fullrun37 57422f3). The list is now IN 92, OUT 12, PENDING 145.
+  #14 at 92: 1,033 core-h billed, up to ~1,550; still his. (b) INCIDENT, #15, 24 Dec 11:45-11:50Z: a dry run through symlinks re-ran the
+  reduction inside the real X-8 folder (0943790101) and was killed part-way. One imaging event file is truncated, about 15 files
+  differ and 62 are new. The production products and all derived results are intact by checksum, and all but one file (dir/ccf.cif)
+  can be restored from the tar. Contributing cause: the overseer's instruction 95 asked for a dry run on a real section "in scratch" without
+  requiring copies. #15 instruction 96: repair on Alistair's explicit OK, verify, then X-8 step 1 and job 3 with new yeses. The
+  same rule is now in #62 (instruction 2). (c) Alistair passed the 12 REVIEW regions. (d) Merge instruction 41 replaces 40 with
+  fullrun37 57422f3; the seal needs no second yes.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

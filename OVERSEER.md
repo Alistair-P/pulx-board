@@ -101,6 +101,9 @@ Keep this short. Remove items once they're settled.
 - A rerun after a mask or code change must regenerate its products. Ask for proof in the log (#15's
   rerun reused old products for want of -f, 30 Nov).
 
+- A dry run on a real section must say "copies, never symlinks", and prove that every write path is inside scratch. #15's
+  ran through links into X-8's real folder (24 Dec, D252).
+
 ### Last wake
 - 23 Dec 09:00 (fallback; dispatcher paused). D247. Sent #37 13, merge 39, #15 93; held #50, #59. Fallback to 26 Dec 09:00.
 - 2 Dec 07:47 (morning; read 09:47). Fallback to 5 Dec 09:00. Trial merge to be redone on d63 cbbea48 (test
