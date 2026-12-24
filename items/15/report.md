@@ -1,14 +1,24 @@
 seq: 96
-state: running
-date: 2026-12-24T17:28Z
+state: needs-you
+date: 2026-12-24T18:47Z
 host: login7c
 ---
-#15 newtargets, seq 96: on Alistair's yeses (24 Dec): dir/ccf.cif restored, stray row removed, scratch cleared; X8 step 1 and job 3 SUBMITTED.
-- X8 dir/ccf.cif: tar's ingest/ccf.cif extracted to scratch, sha OK (afc95612), copied; dir == ingest now.
-- wt_newtargets signal_summary.csv stray line removed (git checkout); tree clean at 98e646d. 383 scratch dry-run files deleted.
-X8 step 1: 12654399 x8rmk (2 CPU, 12000M, 3 h; cap 6 core-h). Out/err logs/newtargets/x8rmk/x8rmk_12654399.out/.err. scancel 12654399.
-Job 3: 12654400 nt63gal set 1 (1 CPU, 6000M, 10 h; cap 10). Out/err stats/nt63_regions/nt63gal_12654400.out/.err. scancel 12654400.
-Caps: 7.3 used + 6 + 10 = 23.3 core-h max of 50.
-FILES RISK: 191987 now (others' worktrees +~3.5k today). X8 +0.2-0.4k; job 3 +2.7-8k INFERRED -> may pass 194k. Alistair said "don't hold 3", knowing the count. I watch the count and report.
-Next: item 4 (batch-1 a95, A batches); then on X8's end, step 2 (install) for his OK.
-Files: 191987
+#15 newtargets -- step end: X8 step 1 and job 3 both COMPLETED (exit 0). FILES OVER SOFT QUOTA.
+Files: 200173 (lfs quota, fresh; soft 200,000, hard 220,000, grace 6d23h)
+
+X8 re-make step 1 (12654399): 3 min 41 s, ~0.12 core-h (cap 6).
+- All six stages rc 0. New X8 products are in stats/x8rmk only; nothing in production changed.
+- Template check: moves of at most 0.043 sigma; keep rule (0.5 sigma) NOT hit, so stats/template.npz stays.
+- Step 2 (archive X8 dir/ files and npz, install the re-made products) waits for Alistair's OK.
+
+Job 3, gallery set 1 (12654400): 1 h 17 min, ~1.3 core-h (cap 10).
+- 60 region plots for 40 obs, 0 failed. Tool verdicts: 41 REVIEW, 19 PASS, 0 FAIL.
+- REVIEW plots go to Alistair for checking.
+
+Files: this step added ~1,790; the rest of the rise from 191,987 is other sessions' worktrees.
+Over the soft quota: hard limit in 7 days, or at 220,000. No new file-writing work from #15 until Alistair decides.
+
+Core-h: ~8.7 used of 50 (7.3 + 0.12 + 1.3).
+Details: wt_newtargets summary.txt 15.282 (19).
+
+NEEDS YOU (Alistair): the file quota; X8 step 2; the 41 REVIEW plots.
