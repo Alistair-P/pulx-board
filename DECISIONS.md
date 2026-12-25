@@ -1914,6 +1914,11 @@ The next overseer wake acts on them.
   clean, template unchanged; seq 63 set 1 has 60 plots, 41 for review. (e) FILES 200,173, over the soft quota; grace to about 31 Dec.
   (f) Merge's conflict (figures 191-193) is mechanical: keep both. Sent: merge 42, #15 97, #37 15. Held #62, #63, #64.
 
+- **D254** (25 Dec 10:04, Alistair: "Yes i agree to your final point"): after the tag, the new sources are searched first, one best
+  observation of each, with a few known pulsars as the recovery test, instead of #14's run over all 92 (nearly all known pulsars). The
+  known-pulsar subset, the final new-source list and the price (~2,000 core-h, #63's inferred figure) still come to him before any job.
+  #14's 1,033 core-h question is replaced by that price.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

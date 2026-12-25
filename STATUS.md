@@ -19,13 +19,10 @@ Updated: 25 Dec 2026 10:00, by the overseer (dispatcher paused since 17 Dec 08:4
 - **#44:** the rm of 4 leftovers, then `pulx close 44`. **#50, #59, #63, #64:** done, can be closed.
 
 ## Needs Alistair
-- **What to search first after the tag (#63, D253, 25 Dec):** today's 92 targets hold only 2 usable new sources, and #14 costs ~1,033 core-h on them. One best
-  observation of each of the 118 new sources is ~2,000 core-h and is what gives the population result. Recommend new sources first,
-  with a small known-pulsar subset as the recovery test. The order is yours.
+- **After the tag (D254, answered 25 Dec):** new sources first, one best observation each, plus a few known pulsars as the recovery test. To come: the list, the subset and a real price.
 - **#63's draft:** adopt in principle; headline the fraction pulsing at any one time; leave NGC 7793 ULX-4 and NGC 4559 X7 out of the main fit.
   Recommend yes to all three; sign after its two gaps are closed.
 - **a50 is ~10% conservative (#62):** quote it as such for v1, or correct it? Recommend quote.
-- **#14's price (#37, D252):** ~1,033 core-h billed for 92 targets, up to ~1,550 with margin. Longest array 40.8 h. #37 recommends yes once #13's certificate is stamped.
 - **X-2's 3 older rows (#38, D242):** 0405090101, 0693850501, 0693851201 share ObsIDs with X-1 rows and have no
   sensitivity record. In v1 they need obsid:tag IDs, records and a50 (extra work before the tag). Recommend leaving
   them to the post-tag extension.
@@ -71,6 +68,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 ## For overseer
 - 23 Dec 23:00: merge seq 39 and #15 seq 94 dealt with (D250). Sent: merge 40, #15 95.
+- D254: once #37 has finished instruction 15, ask it for the post-tag plan: best observation per new source, a known-pulsar recovery subset, price.
 - After merge 42, X-8 and 0803990301: #62 re-checks both fixes before #13's re-stamp.
 - After merge's final round (instruction 40) and X-8's outcome: `pulx reopen 13`, the re-stamp, the tag.
 - DETECTION_POLICY_v1 still says 45 Small Window targets (now 46): #37 changes it with Alistair's yes.
