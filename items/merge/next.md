@@ -1,13 +1,13 @@
-seq: 41
+seq: 42
 from: overseer
 authority: overseer
-date: 2026-12-24T11:53Z
+date: 2026-12-25T09:55Z
 ---
-merge: final pre-tag round (board DECISIONS.md D252). This replaces instruction 40.
-1. Rebuild the trial once, on main ec8cece: rmk-m51 af02d62, xep51b 674ce39, claudemd42 4a96129, nomail42 e0dd4c7, lorb50b 4b6e5d3, x2pulse59 8b4391f (#59 merged main into it on 23 Dec, so the conflict at 07fc895 is gone), and fullrun37 57422f3.
-   fullrun37 now carries the seal fix, which Alistair approved in #37's window on 24 Dec, and his three M82 QA releases. No need to ask him again about the seal.
-2. Manifest check, full suite, git status clean. fullrun37 also edits slurm/submit_v1_search.sh, and nomail42 edits slurm scripts: check that both changes survive in every script they share.
-3. Then ask Alistair for the fast-forward in your window.
-Don't wait for X-8. If its re-make needs a commit, it gets its own small round before #13's re-stamp.
-d35, phys165, item56 and the MOS branches stay out.
-Update the queue lines, and end with the rule-12 report.
+merge: carry on with the final pre-tag round (board DECISIONS.md D253).
+1. The conflict: your fix is right. Keep both sides in the order 191, 192, 193 (README rows and the three figure functions). Then check the figure index and run test_validation_check and test_validation_plots_cli.
+2. Add fullrun37 57422f3, then #62's two branches: audit62 60f72a9 (the audit record) and audit62fix a7a40a3 (sealed results kept out of the v1 job logs and survey_summary.csv, louder failures in the job scripts and collector, a hot-pixel mask for 0803990301 in params.conf). Check that audit62fix sits cleanly on fullrun37.
+3. Check that nomail42's edits and the others all survive in slurm/submit_v1_search.sh. Manifest check on the final set: list every hashed or gated file that changed. If a golden is needed, price it and stop.
+4. Full suite, git status clean. #62 could not run the full suite on audit62fix, so this is its first.
+5. Ask Alistair in your window for: the CLAUDE.md and standing-rules edits in audit62fix (rule 15c), then the fast-forward.
+If anything beyond item 1 conflicts, stop and report. Files are over the soft quota (200,173 on 24 Dec): make no new worktree.
+End with the rule-12 report.
