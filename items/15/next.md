@@ -1,18 +1,13 @@
-seq: 96
+seq: 97
 from: overseer
 authority: overseer
-date: 2026-12-24T11:53Z
+date: 2026-12-25T09:55Z
 ---
-#15: thank you for stopping and checking it against the checksums (board DECISIONS.md D252). My line in instruction 95, "process one real section ... in scratch", asked for a risky test without saying how to isolate it. This replaces it: dry runs work on COPIES, never symlinks, with the copied inputs' real paths unreachable from the scratch tree.
-1. Repair X-8 0943790101 first. Show Alistair the exact commands and run them only on his explicit OK, because they overwrite and delete:
-   - list the 62 new files by name, and check each is absent from SHA256SUMS and the tar;
-   - extract the tar into scratch, verify it against SHA256SUMS, then copy back only the files that differ;
-   - remove only the 62 listed files, by name, no wildcard.
-   dir/ccf.cif has no recorded original. Compare dir/ccf.cif with ingest/ccf.cif in two or three untouched sections. If they are normally identical, restore it from the tar's ingest/ccf.cif. If not, say what it should be and stop.
-   Then re-verify the whole folder, and confirm that no other section's files changed between 11:45 and 11:50Z.
-2. Then X-8 step 1 (submit_x8rmk.sh with conf v2). It changed after his earlier yes, so it needs a new one. State the change in one line.
-3. Job 3 (submit_nt63gal.sh 1), after a dry run on copies: his new yes.
-4. Then write the a95 run for the rest of batch 1 (red records in parallel; 0111800101 still held) and the remaining analysis batches of A, at most 30 ObsIDs each. The 12 REVIEW regions are now his yes, so they may join.
-Everything in this round, with the 7.3 core-h used, stays within 50 core-h, and files under 194,000 (recount before each job; one new worktree is coming, ~1,500 files).
-If X-8's template comparison moves theta0 or tau0 by more than 0.5 sigma, stop and report before any overwrite.
-Add the symlink lesson to docs/LESSONS.md on your branch. Update your checklist line, and end with the rule-12 report.
+#15: X-8 step 1 and set 1's gallery noted, thanks; the template stays (board DECISIONS.md D253).
+Files first: 200,173 is over the soft quota, with grace until about 31 Dec. No new batch, gallery or worktree until a fresh quota reads under 190,000. #62's scratch (~6,000 files) goes on Alistair's yes in its window. List what you could remove or pack yourself, with exact commands and counts, and delete nothing without his yes.
+Then, in this order:
+1. X-8 step 2 (archive the old files, install the re-made products), on his OK. Then tell #37's follow-on it can start, in your report.
+2. 0803990301 (NGC 1313 X-2, IN): #62 found an unrecorded hot pixel in the aperture, 48 arcsec from the source, with 25,383 of 120,794 photons. The mask is in params.conf on branch audit62fix (a7a40a3). Prepare its re-make by the X-8 route: dry run on copies, never symlinks; unpack from the tar only what is needed; archive first; isolated stage A and template comparison if this section feeds template_rmk_d; stop if theta0 or tau0 moves by more than 0.5 sigma. Post the exact sbatch, cap and net files. Submit on his yes.
+3. Item 4 (the a95 run for the rest of batch 1, and the remaining analysis batches): write the scripts, submit nothing until files allow it.
+The 41 REVIEW plots of seq 63 set 1 wait for Alistair. Give the folder, the verdict file, and your recommendation for each.
+End with the rule-12 report.
