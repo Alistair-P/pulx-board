@@ -1904,6 +1904,16 @@ The next overseer wake acts on them.
   same rule is now in #62 (instruction 2). (c) Alistair passed the 12 REVIEW regions. (d) Merge instruction 41 replaces 40 with
   fullrun37 57422f3; the seal needs no second yes.
 
+- **D253** (25 Dec 10:00, overseer; Alistair asked for updates): (a) #62's audit is finished: v1 is NOT ready to tag. Class A: (1) the v1
+  search job wrote sealed results to its Slurm logs and survey_summary.csv for every target. #14 had not run, so nothing leaked. Fixed on
+  audit62fix, on Alistair's word. (2) 0803990301 (NGC 1313 X-2) has an unrecorded hot pixel in its aperture; a50 13% too low; mask written,
+  products not remade. Class B: quiet failures fixed; a50 ~10% conservative end to end. The statistic, weights, thresholds and a50
+  match a clean-room version. (b) #63: coverage passes after two fixes to its own code (first run failed). The current 92 hold 2
+  usable new sources, so v1's list can't measure the fraction; the full list's 118 can (f_on < 0.037 if none is found). One best
+  observation of each is ~2,000 core-h. (c) #64: NO-GO by its rule (3 sources, 20 needed; limited by counts). (d) #15: X-8 step 1
+  clean, template unchanged; seq 63 set 1 has 60 plots, 41 for review. (e) FILES 200,173, over the soft quota; grace to about 31 Dec.
+  (f) Merge's conflict (figures 191-193) is mechanical: keep both. Sent: merge 42, #15 97, #37 15. Held #62, #63, #64.
+
 ## Sent 25 Nov (where each stood on 26 Nov)
 - **S1, merge** (mcseed step done, 2513b12; the rest unconfirmed until merge reports): yes to all four. Merge quota41b's head dfa0244 into the trial, run the suite and
   fast-forward. The order is mcseed, then quota41b, intake15, p14a-calib (5f9a009), longpext

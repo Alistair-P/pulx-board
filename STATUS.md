@@ -1,25 +1,30 @@
 # PULX status
 
-Updated: 24 Dec 2026 12:00, by the overseer (dispatcher paused since 17 Dec 08:49)
+Updated: 25 Dec 2026 10:00, by the overseer (dispatcher paused since 17 Dec 08:49)
 
-## Today (24 Dec)
-- **Main** is ec8cece. v1's list: IN 92, OUT 12, PENDING 145. Before the tag: X-8's repair and re-make, the merge round, #62's audit, #13's re-stamp. Then #14's run.
-- **#15: INCIDENT (D252).** A dry run wrote into X-8's real folder. Products and results are intact; the raw reduction needs repair from its tar, on your OK. Its other jobs wait for that.
-- **#37:** M82, the QA releases and the seal are settled. **merge:** building the final trial (instruction 41).
-- **New, to start (D251):** #62 audit of v1, #63 population inference, #64 absorption-line feasibility. Each works alone and reports once, at the end.
-- Nothing is running on Slurm. Files 184,464 of 200,000 (stop at 194,000).
+## Today (25 Dec)
+- **FILES OVER THE SOFT QUOTA:** 200,173 on 24 Dec 18:47, grace to about 31 Dec (hard limit 220,000). First fix: #62's scratch, ~6,000 files, on your yes.
+- **#62's audit:** v1 isn't ready to tag. Two faults: sealed results in the job logs (fixed on a branch, nothing leaked) and a hot pixel in 0803990301 (re-make to do). The statistic matches an independent version.
+- **Main** is ec8cece. IN 92, OUT 12, PENDING 145. Before the tag: X-8's install and follow-on, 0803990301's re-make, merge's final round, #62's re-check, #13's re-stamp.
+- **#63** done: the inference works, but needs the new sources. **#64** done: NO-GO.
+- Nothing known to be running on Slurm.
 
 ## Waiting at your terminals (cluster policy: your yes, in that window, to the exact command)
-- **#15**, in this order: (1) the X-8 repair (restores files from its tar, removes 62 stray files; recommend yes); (2) `sbatch slurm/submit_x8rmk.sh` (cap 6 core-h; changed since your last yes); (3) `sbatch slurm/submit_nt63gal.sh 1` (cap 10), after a new dry run.
-- **#37**, after X-8's re-make: `sbatch slurm/submit_x8_post.sh` (cap 12 core-h, expected 1-2).
-- **merge:** the fast-forward of main, once its final trial is green.
+- **#62:** delete its four scratch test copies (~6,000 files). Do this first.
+- **#15:** (1) X-8 step 2, install the re-made products; (2) later, 0803990301's re-make; (3) verdicts on the 41 REVIEW plots of seq 63 set 1 (not on the v1 path).
+- **#37**, after X-8 step 2: `sbatch slurm/submit_x8_post.sh` (cap 12 core-h, expected 1-2).
+- **merge:** the CLAUDE.md and standing-rules edits in audit62fix, then the fast-forward, once its final trial is green.
 - **#61** (window closed; post-tag work): port #52's background into mosred, regenerate the Small Window targets once, and its small deletions.
 - **#57** (optional): delete its two pn_clean.fits copies (0.87 GB, 2 files).
-- **#44:** the rm of 4 leftovers, then `pulx close 44`. **#50, #59:** done: `pulx close 50`, `pulx close 59`.
+- **#44:** the rm of 4 leftovers, then `pulx close 44`. **#50, #59, #63, #64:** done, can be closed.
 
 ## Needs Alistair
-- **Tag and the audit (D251, 24 Dec):** should the v1 tag wait for #62's report? Recommend yes: afterwards only bug fixes may touch the search
-  layer, and #14 costs ~1,000 core-h.
+- **What to search first after the tag (#63, D253, 25 Dec):** today's 92 targets hold only 2 usable new sources, and #14 costs ~1,033 core-h on them. One best
+  observation of each of the 118 new sources is ~2,000 core-h and is what gives the population result. Recommend new sources first,
+  with a small known-pulsar subset as the recovery test. The order is yours.
+- **#63's draft:** adopt in principle; headline the fraction pulsing at any one time; leave NGC 7793 ULX-4 and NGC 4559 X7 out of the main fit.
+  Recommend yes to all three; sign after its two gaps are closed.
+- **a50 is ~10% conservative (#62):** quote it as such for v1, or correct it? Recommend quote.
 - **#14's price (#37, D252):** ~1,033 core-h billed for 92 targets, up to ~1,550 with margin. Longest array 40.8 h. #37 recommends yes once #13's certificate is stamped.
 - **X-2's 3 older rows (#38, D242):** 0405090101, 0693850501, 0693851201 share ObsIDs with X-1 rows and have no
   sensitivity record. In v1 they need obsid:tag IDs, records and a50 (extra work before the tag). Recommend leaving
@@ -66,7 +71,7 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 ## For overseer
 - 23 Dec 23:00: merge seq 39 and #15 seq 94 dealt with (D250). Sent: merge 40, #15 95.
-- #62-#64: hold any running report. A class A defect from #62 comes first: read in full, then to Alistair before the tag.
+- After merge 42, X-8 and 0803990301: #62 re-checks both fixes before #13's re-stamp.
 - After merge's final round (instruction 40) and X-8's outcome: `pulx reopen 13`, the re-stamp, the tag.
 - DETECTION_POLICY_v1 still says 45 Small Window targets (now 46): #37 changes it with Alistair's yes.
 - When X-8's re-make has run: #37 does its sensitivity, red-noise, QA and a50 rows. This also comes before the re-stamp.
@@ -78,10 +83,10 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 
 | ID | Item | Folder of its conversation | Effort | State | Doing | Last report |
 |---|---|---|---|---|---|---|
-| merge | merge session | root tree | high | working | instruction 41 (D252): final trial with fullrun37 57422f3 (seal approved), lorb50b, x2pulse59; then the fast-forward on Alistair's yes | 23 Dec 18:56 |
+| merge | merge session | root tree | high | working | instruction 42 (D253): keep both sides of figures 191-193, add audit62 and audit62fix, full suite, then the fast-forward | 24 Dec 11:57 |
 | 11 | #18 (multi-target), was #11 | wt_mt | medium | idle | RA_OBJ barycentring for X-2 bare accepted by Alistair (15.235 (11)); targets18 on main; tag runs wait for D63 | 30 Nov 14:56 |
 | 13 | certificate | wt_cert13 | high | done | max rule coded (6849f7c), union 2 -> 2, suite 827/0/5; cert13 re-queued at 325eb1b; waits for combined golden (D65) | 28 Nov 16:36 |
-| 15 | survey intake | wt_d109 | medium | blocked | INCIDENT in X-8's folder; instruction 96 (D252): repair on Alistair's OK, then X-8 step 1, job 3, the next batches | 24 Dec 11:52 |
+| 15 | survey intake | wt_d109 | medium | needs you | X-8 step 2 on Alistair's OK; instruction 97 (D253): files first, then 0803990301's re-make; 41 REVIEW plots | 24 Dec 18:47 |
 | 23 | C1: real-data jitter nulls | wt_jitter23 | medium | idle | seq 6: D143 rules recorded (e2b1400); waits for the tag, then the pilot at Alistair's terminal | 4 Dec 09:25 |
 | 24 | C2: local whitening | wt_whiten24 | medium | needs-you | seq 8: open-band D2 flag calibrated in 8/9 cells; asks (i)/(ii) for ordinary targets at 10 ks (2.7%) | 7 Dec 21:00 |
 | 27 | detection policy | wt_policy27 | high | done | seq 14: D152, REV. 14 seal consequences DECIDED; waits for #23/#24 or #19's N | 6 Dec 15:52 |
@@ -99,14 +104,14 @@ prepares it; each sbatch is your yes in #15's window. a50, the red-noise records
 | 60 | MOS window 2: a50/a95 with MOS (v2) | wt_mossens | medium | idle | seq 4: nothing more until after the tag (steps 7-8 then, each priced first); window closing; for overseer | 16 Dec 19:56 |
 | 61 | MOS window 3: MOS reduction for the survey list (v2) | wt_mosred | medium | needs-you | seq 1: mosred lacks #52's D171 split, 13 SW targets to regenerate; port, rerun and deletions wait for Alistair; for overseer | 16 Dec 22:01 |
 | 25 | artefact battery rev3 | root tree | medium | settled | p14a-calib on main (15285f7) | 26 Nov 21:50 |
-| 37 | v1 survey price and full run | wt_a95cut | medium | waiting | M82, QA releases and seal settled; IN 92; X-8 follow-on after #15's re-make; #14 ~1,033 core-h is Alistair's | 24 Dec 11:51 |
+| 37 | v1 survey price and full run | wt_a95cut | medium | working | instruction 15 (D253): X-8 and 0803990301 follow-ons, a50 wording | 24 Dec 11:51 |
 | 41 | quota and packing | root tree | medium | paused | settled; window closed (30 Nov); reopen if the file quota needs work | 27 Nov 19:44 |
 | 42 | methods paper (#43, #45) | root tree | medium | waiting | seq 20: nomail42 e0dd4c7 + claudemd42 queued (docs batch after the re-make round) | 14 Dec 11:31 |
 | 44 | long-period part (#44, #46, #47); orbit sensitivity study (D165) | wt_lattice47 | medium | done | seq 36: #57 closed (D184); phys165 queued 27b4c2e (stats not in git: force-add is Alistair's call); rm of 4 leftovers waits for Alistair's yes; 25.3/50 core-h; for overseer | 11 Dec 11:41 |
 | 47 | β study | - | high | not started | no conversation found | - |
-| 62 | independent audit of v1 before the tag (D251) | wt_audit62 | high | to start | instruction 2 (copies, never symlinks): works alone, one report at the end; early only for a class A defect | - |
-| 63 | population inference: fraction of ULXs that pulse (D251) | wt_popinf63 (plain folder) | high | to start | instruction 1: synthetic only; model, coverage tests, forecast, pre-registration draft; one report at the end | - |
-| 64 | absorption-line search feasibility (D251) | wt_lines64 (plain folder) | high | to start | instruction 1: simulated spectra only; GO/NO-GO; one report at the end | - |
+| 62 | independent audit of v1 before the tag (D251) | wt_audit62 | high | needs you | audit finished: 2 class A (one fixed, one half fixed); delete ~6,000 scratch files on Alistair's yes; re-check before the tag | 24 Dec 18:04 |
+| 63 | population inference: fraction of ULXs that pulse (D251) | wt_popinf63 (plain folder) | high | done | inference built, coverage passes; forecast and pre-registration draft; decisions with Alistair | 24 Dec 13:22 |
+| 64 | absorption-line search feasibility (D251) | wt_lines64 (plain folder) | high | done | NO-GO by its rule (3 of 20 sources); closed unless Alistair objects | 24 Dec 13:31 |
 
 ## Plans
 The dispatcher may send only these steps, when their conditions are clearly met. Anything else
