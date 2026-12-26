@@ -1,6 +1,6 @@
 # PULX status
 
-Updated: 25 Dec 2026 10:00, by the overseer (dispatcher paused since 17 Dec 08:49)
+Updated: 26 Dec 2026 09:00, by the overseer (dispatcher paused since 17 Dec 08:49). No reports since 24 Dec 18:47; merge 42, #15 97 and #37 15 unanswered.
 
 ## Today (25 Dec)
 - **FILES OVER THE SOFT QUOTA:** 200,173 on 24 Dec 18:47, grace to about 31 Dec (hard limit 220,000). First fix: #62's scratch, ~6,000 files, on your yes.

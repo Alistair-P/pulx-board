@@ -105,6 +105,7 @@ Keep this short. Remove items once they're settled.
   ran through links into X-8's real folder (24 Dec, D252).
 
 ### Last wake
+- 26 Dec 09:00 (fallback; dispatcher paused). Nothing new on the board, nothing sent. File quota grace ends about 31 Dec: remind Alistair on 29 Dec if it is still over. Fallback to 29 Dec 09:00.
 - 23 Dec 09:00 (fallback; dispatcher paused). D247. Sent #37 13, merge 39, #15 93; held #50, #59. Fallback to 26 Dec 09:00.
 - 2 Dec 07:47 (morning; read 09:47). Fallback to 5 Dec 09:00. Trial merge to be redone on d63 cbbea48 (test
   leak). #44: 16 ks bank at every span; budget ~78 vs 75 to Alistair. Gallery v2 examples to Alistair.
